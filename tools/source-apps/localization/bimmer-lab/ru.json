@@ -3279,7 +3279,7 @@
   "Same as the drive mode": "Как в режиме движения",
   "In Electric": "В электрическом режиме",
   "Start with the car": "Запускать вместе с автомобилем",
-  "Match speed": "Согласовать скорость",
+  "Match speed": "По единицам скорости",
   "Start with the car is off: waiting to be opened": "Автозапуск выключен: ожидает открытия",
   "Pressure": "Давление",
   "Same": "Так же",
@@ -3294,5 +3294,14 @@
   "Waiting for the theme to show on the cluster": "Ожидание появления темы на приборной панели",
   "Waiting for the theme to draw": "Ожидание отрисовки темы",
   "Waiting to show the map": "Ожидание показа карты",
-  "Waiting for the cluster": "Ожидание приборной панели"
+  "Waiting for the cluster": "Ожидание приборной панели",
+  "hp": "л. с.",
+  "Maps on cluster isn't running": "Приложение Maps on cluster не запущено",
+  "Maps on cluster: this car isn't supported": "Maps on cluster не поддерживает этот автомобиль",
+  "Can't reach Maps on cluster": "Нет связи с Maps on cluster",
+  "Maps on cluster reports an error": "Приложение Maps on cluster сообщает об ошибке",
+  "Update Maps on cluster and cluster-render to show the map in the theme": "Обновите Maps on cluster и cluster-render для показа карты внутри темы",
+  "Update Maps on cluster to show its map in the theme": "Обновите Maps on cluster для показа карты внутри темы",
+  "Needs robertnisipeanu's Maps on cluster (its waze-on-cluster part 0.14.5 or newer)": "Нужно приложение Maps on cluster от robertnisipeanu (компонент waze-on-cluster версии 0.14.5 или новее)",
+  "with cluster-render 0.8.2 or newer.": "и cluster-render версии 0.8.2 или новее."
 }

@@ -185,6 +185,15 @@ ok(c.every((q) => !q.shift && !q.limiter), 'no rpm: nothing lit');
     ['PHEV_SPORT_STANDARD', 'sport'], ['BOOST', 'sport'], ['PHEV_HYBRID_STANDARD', 'hybrid'], ['PHEV_HYBRID_ECO', 'hybrid'],
     ['PHEV_ELECTRIC_STANDARD', 'hybrid'], [null, null], [undefined, null], ['', null]]
     .forEach((c) => ok(Hud.driveModeOf(c[0]) === c[1], 'driving mode ' + JSON.stringify(c[0]) + ' -> ' + Hud.driveModeOf(c[0]) + ', not ' + c[1]));
+// Legacy M Setup engine mode uses 1 for Comfort and 4 for the dark display.
+[[1, 'comfort'], ['KOMFORT', 'comfort'], [{ name: 'SPORT' }, 'sport'], [2, 'sport'],
+    [{ value: 3 }, 'sport'], ['SPORT_PLUS', 'sport'], [4, null], [0, null], [undefined, null]]
+    .forEach(([raw, expected]) => ok(Hud.mSetupEngineModeOf(raw) === expected,
+        'M Setup engine mode ' + JSON.stringify(raw) + ' -> ' + expected));
+// M Setup's engine mode and the driving mode: whichever changed last
+ok(Hud.latestMode('comfort', 200, 'sport', 100) === 'comfort', 'M Setup changed last: its mode');
+ok(Hud.latestMode('comfort', 100, 'sport', 200) === 'sport', 'the driving mode changed last (M1 / M2, the mode button): its mode');
+ok(Hud.latestMode(null, 0, 'eco', 100) === 'eco' && Hud.latestMode('sport', 100, null, 0) === 'sport' && Hud.latestMode(null, 0, null, 0) === null, 'either alone');
 
 /* ---------- a plug-in hybrid's Hybrid / Electric modes: their own setup, once the car is known to be a hybrid ---------- */
 {
@@ -676,7 +685,7 @@ const labels = (items) => items.map((r) => r.label).join(',');
     ok(st.seen() && sv.hudTyresSeen === true, 'the first real pressure: hudTyresSeen set');
     // the HUD looks page: the TYRES tab and the Tyres readout switch only with tyres
     const mainSrc = fs.readFileSync(path.join(APP, 'main.js'), 'utf8');
-    ok(/tyres\.seen\(\) \? \[\['tyres', 'TYRES'\]\]/.test(mainSrc) && /tyres\.seen\(\) \? \[\['Tyres', o\.tyres/.test(mainSrc), 'HUD looks: TYRES tab and Tyres switch only once tyres came');
+    ok(/tyres\.seen\(\) \? \[\['tyres', 'Tyres'\]\]/.test(mainSrc) && /tyres\.seen\(\) \? \[\['Tyres', o\.tyres/.test(mainSrc), 'HUD looks: TYRES tab and Tyres switch only once tyres came');
     ok(/tyres\.seen\(\) \? 'Tyre sensors' : 'No tyre sensors'/.test(mainSrc) && /electrical\.hybrid\(\) \? ' hybrid' : ' car'/.test(mainSrc), 'Learned page: the car (Petrol car, Diesel hybrid ...) and whether it has tyre sensors');
 
     // the widget (200 x 76, the directions' size): every part on and off, every unit, Normal and Clearer, °C and °F

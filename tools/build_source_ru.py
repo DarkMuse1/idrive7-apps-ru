@@ -65,15 +65,6 @@ def main():
         assert body.startswith(b"'use strict';")
         entry.write_bytes(body.replace(b"'use strict';", b"'use strict';\nrequire('./ru-fonts');", 1))
         if args.app in ('cluster_layouts', 'cluster_centre'):
-            # These authors mark UI labels as literal; install our existing
-            # display translator at the build boundary, leaving source intact.
-            body = entry.read_text(encoding='utf8')
-            marker = '    async start(ctx) {'
-            hook = "        require('./ru-display')(ctx);"
-            if hook not in body:
-                if body.count(marker) != 1:
-                    raise ValueError('Review display localization entry for ' + args.app)
-                entry.write_text(body.replace(marker, marker + '\n' + hook, 1), encoding='utf8')
             for p in (assets / 'cluster-sdf').iterdir():
                 shutil.copyfile(p, js / p.name)
     else:
@@ -89,6 +80,17 @@ def main():
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(p, dest)
             pack_data.pack(str(hud), str(js / 'hud.pack'))
+    if provider == 'bimmer-lab' or args.app in ('cluster_layouts', 'cluster_centre'):
+        # These apps mark their canvas labels as literal. Translate strings at
+        # the display boundary so settings keys and vehicle values stay intact.
+        entry = js / 'app.js'
+        body = entry.read_bytes()
+        marker = b'    start(ctx) {' if provider == 'bimmer-lab' else b'    async start(ctx) {'
+        hook = b"        require('./ru-display')(ctx);"
+        if hook not in body:
+            if body.count(marker) != 1:
+                raise ValueError('Review display localization entry for ' + args.app)
+            entry.write_bytes(body.replace(marker, marker + b'\n' + hook, 1))
     shutil.copyfile(LOCAL / 'localization/fonts/OFL-NotoSans.txt', js / 'OFL-NotoSans.txt')
 
     if args.language == 'auto':

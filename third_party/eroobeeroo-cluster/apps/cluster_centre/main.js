@@ -113,7 +113,10 @@ mgu.run({
             layout: () => layout, options, log, data: all, onFresh: data.onFresh,
             theme: () => palette(settings.get('accent'), settings.get('look')),
             font: () => (settings.get('look') === 'modern' ? 'bold' : 'light'),
-            live: () => data.car.data().demo || data.car.subs.some((s) => s.available) || data.car.lastCar > 0,
+            // Parked (locked, nobody in it): never "live", so the engine hides every layer and releases the
+            // panel back to the stock gauges. Holding the panel keeps cluster-render driving the KOMBI, which
+            // stops the car sleeping ("no sleep in parking state" / KOMBI secure-ethernet, BDC 801C16-18/026072).
+            live: () => data.car.data().demo || (!data.awake().parked && (data.car.subs.some((s) => s.available) || data.car.lastCar > 0)),
             // not while Cluster Layouts covers the whole panel (the pages would be hidden under it and take the
             // renderer's layers the layout needs)
             enabled: () => showing() && !!page && !blockedByLayout(),

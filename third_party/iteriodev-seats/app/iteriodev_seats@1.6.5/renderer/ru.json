@@ -61,5 +61,9 @@
   "Make room moves the passenger seat out of the way; Move back puts it where it was.": "«Сдвинуть» освобождает место перед пассажиром. «Вернуть» возвращает сиденье обратно.",
   "The seats move while you drive too, as with their own switches (which always win); Make room only while parked.": "Сиденья регулируются и в движении. Штатные кнопки имеют приоритет. Освобождение места — на стоянке.",
   "While a seat moves to a memory or makes room, tap its lit button or any control to stop it.": "При возврате по памяти или освобождении места нажмите любую кнопку для остановки.",
-  "Easy exit, each seat: Save, then Easy exit. Door open, car standing: out of the way; shut: back (driver: car on, passenger: seated).": "Выход — «Сохр.», «Выход». На стоянке дверь открыта — выход, закрыта — возврат. Водителю — зажигание, пассажиру — сесть."
+  "Easy exit, each seat: Save, then Easy exit. Door open, car standing: out of the way; shut: back (driver: car on, passenger: seated).": "Выход — «Сохр.», «Выход». На стоянке дверь открыта — выход, закрыта — возврат. Водителю — зажигание, пассажиру — сесть.",
+  "refused by the seat module": "отказ блока сиденья",
+  "no answer · try again": "нет ответа · повторите",
+  "not taken by the car · try again": "сбой передачи · повторите",
+  "service shutting down": "служба завершает работу"
 }

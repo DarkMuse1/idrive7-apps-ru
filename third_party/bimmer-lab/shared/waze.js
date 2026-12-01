@@ -118,16 +118,16 @@ class Waze {
     /** For the page: { text, up, ok } (ok: false when something is wrong). */
     info() {
         const s = this.st;
-        if (!s) return { text: 'Waze on Cluster isn\'t running', up: false, ok: false };
-        if (s.state === 'unsupported') return { text: 'Waze on Cluster: this car isn\'t supported', up: false, ok: false };
+        if (!s) return { text: 'Maps on cluster isn\'t running', up: false, ok: false };
+        if (s.state === 'unsupported') return { text: 'Maps on cluster: this car isn\'t supported', up: false, ok: false };
         if (s.state === 'off') return { text: 'Waze map is turned off in the Waze app', up: false, ok: false };
         if (!this.wanted) return { text: 'Off. Waze shows the map in BMW\'s own map view', up: false, ok: true };
         if (this.hostMode) return this._hostInfo(s);
         if (this.hostMode === null) return { text: 'Waiting for the cluster', up: false, ok: true };
         if (s.target !== 'panel') {
-            if (this.ignored >= IGNORED_SENDS) return { text: 'Update Waze on Cluster and cluster-render to show the map in the theme', up: false, ok: false };
+            if (this.ignored >= IGNORED_SENDS) return { text: 'Update Maps on cluster and cluster-render to show the map in the theme', up: false, ok: false };
             if (this.problem === 'busy') return { text: 'Waze app is open, retrying', up: false, ok: false };
-            if (this.problem) return { text: 'Can\'t reach Waze on Cluster (' + this.problem + ')', up: false, ok: false };
+            if (this.problem) return { text: 'Can\'t reach Maps on cluster (' + this.problem + ')', up: false, ok: false };
             return { text: 'Moving the map into the theme', up: false, ok: true };
         }
         return this._stateInfo(s);
@@ -139,7 +139,7 @@ class Waze {
         if (s.state === 'showing' || s.state === 'starting') {
             if (!this.host) return { text: 'Moving the map into the theme', up: false, ok: true };
             if (this.host.state !== 'live') return Waze._waiting(this.host.reason);
-            if (this.unhostedSince && Date.now() - this.unhostedSince >= OLD_WAZE_MS) return { text: 'Update Waze on Cluster to show its map in the theme', up: false, ok: false };
+            if (this.unhostedSince && Date.now() - this.unhostedSince >= OLD_WAZE_MS) return { text: 'Update Maps on cluster to show its map in the theme', up: false, ok: false };
             return { text: 'Moving the map into the theme', up: false, ok: true };
         }
         return this._stateInfo(s);
@@ -158,7 +158,7 @@ class Waze {
     _stateInfo(s) {
         if (s.state === 'showing') return { text: 'Map showing in the theme', up: true, ok: true };
         if (s.state === 'frozen') return { text: 'Map frozen, waiting for the phone', up: false, ok: false };
-        if (s.state === 'error') return { text: 'Waze on Cluster reports an error', up: false, ok: false };
+        if (s.state === 'error') return { text: 'Maps on cluster reports an error', up: false, ok: false };
         return { text: 'Waiting for the map', up: false, ok: true };
     }
 

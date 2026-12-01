@@ -16,17 +16,18 @@
 const CATS = ['Engine', 'Temps', 'Chassis', 'Fuel', 'Tyres', 'Drive'];
 const T = (us) => (us ? '°F' : '°C');
 const P = (us) => (us ? 'PSI' : 'BAR');
-T.kind = 'temp'; P.kind = 'pressure';      // which units setting their `us` follows (imperial below)
+const KW = (us) => (us ? 'HP' : 'KW');
+T.kind = 'temp'; P.kind = 'pressure'; KW.kind = 'power';      // which units setting their `us` follows (imperial below)
 
 /**
  * Whether `kind` ('temp', 'pressure', anything else = speed) shows in US units. get(key) -> a setting. Cluster Themes
- * has Temperature and Pressure settings (issues #24, #32: mph with °C and psi in the UK); "speed" (Match speed, the
+ * has Temperature, Pressure and Power settings (issues #24, #32, #37: mph with °C and psi in the UK, km/h with hp); "speed" (Match speed, the
  * default) or no such setting (HUD Widgets) follows Units.
  */
 function imperial(get, kind) {
-    const v = kind === 'temp' ? get('tempUnits') : kind === 'pressure' ? get('pressureUnits') : null;
-    if (v === 'f' || v === 'psi') return true;
-    if (v === 'c' || v === 'bar') return false;
+    const v = kind === 'temp' ? get('tempUnits') : kind === 'pressure' ? get('pressureUnits') : kind === 'power' ? get('powerUnits') : null;
+    if (v === 'f' || v === 'psi' || v === 'hp') return true;
+    if (v === 'c' || v === 'bar' || v === 'kw') return false;
     return get('units') === 'us';
 }
 
@@ -34,7 +35,7 @@ const LIST = [
     { id: 'rpm', name: 'Engine speed', cat: 'Engine', head: 'RPM', tok: 'rpm', unit: () => '' },
     { id: 'boost', name: 'Boost', cat: 'Engine', head: 'BOOST', tok: 'boost', unit: P },
     { id: 'torque', name: 'Engine torque', cat: 'Engine', head: 'TORQUE', tok: 'torque', unit: (us) => (us ? 'LB-FT' : 'NM') },
-    { id: 'power', name: 'Power', cat: 'Engine', head: 'POWER', tok: 'power', unit: (us) => (us ? 'HP' : 'KW') },
+    { id: 'power', name: 'Power', cat: 'Engine', head: 'POWER', tok: 'power', unit: KW },
     { id: 'torquePct', name: 'Torque, % of max', cat: 'Engine', head: 'TORQUE', tok: 'torquePct', unit: () => '%' },
     { id: 'powerPct', name: 'Power, % of max', cat: 'Engine', head: 'POWER', tok: 'powerPct', unit: () => '%' },
     { id: 'oil', name: 'Oil temperature', cat: 'Temps', head: 'OIL', tok: 'oil', unit: T, suffix: '°' },

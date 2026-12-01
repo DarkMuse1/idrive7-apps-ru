@@ -32,6 +32,7 @@ const G = require('./kit/gauges');
 const { hex } = require('./kit/diag');
 const { t: translate, plural } = require('./kit/i18n');
 const { FastKw } = require('./fastkw');
+const { speedBandOf } = require('./range');
 
 const W = 1600, H = 520;
 const GO = '#2fd27a';
@@ -153,13 +154,23 @@ module.exports = function live(ctx, sh) {
         return out;
     }
     /** A value's candidates, starting with the one that answered last. */
+    /** The candidates in turn, from the one that answered last. Once one has answered, a miss (the car skips a reply
+     *  now and then) asks only that one: the others would each wait out their timeout, and held the link ~2 s. After
+     *  GROUP_MISSES misses in a row the others are tried again. */
+    const GROUP_MISSES = 5, answered = {};
     async function readGroup(name, list) {
         list = list || [];
         const start = pick[name] || 0;
+        if (answered[name] > 0 && answered[name] <= GROUP_MISSES && start < list.length) {
+            const v = await readFields(list[start]);
+            answered[name] = v ? 1 : answered[name] + 1;
+            return v;
+        }
         for (let k = 0; k < list.length; k++) {
             const i = (start + k) % list.length, v = await readFields(list[i]);
-            if (v) { pick[name] = i; return v; }
+            if (v) { pick[name] = i; answered[name] = 1; return v; }
         }
+        answered[name] = 0;
         return null;
     }
     /** readGroup with each candidate in a turn of its own on the link: a power read can go between them, so candidates
@@ -240,29 +251,77 @@ module.exports = function live(ctx, sh) {
      * last minute (useNow). This is what "range at this rate" on the Energy page divides by. */
     const USE_KM = 10, NOW_S = 60, useNow = [];
     const KW_KEEP = 15000;           // a missed power read: the last value stays (dimmed) this long
+    const emptyLearnBatch = () => ({ km: 0, totalKwh: 0, climateKwh: 0, h: 0, speeds: {}, mixedClimate: false,
+        climateState: null, climateKnown: true, comfortKw: 0, comfortKwh: 0 });
+    const validLearnBatch = (b) => b && G.isNum(b.km) && G.isNum(b.totalKwh) && G.isNum(b.climateKwh)
+        && G.isNum(b.h) && G.isNum(b.comfortKw) && G.isNum(b.comfortKwh) && typeof b.mixedClimate === 'boolean'
+        && typeof b.climateKnown === 'boolean' && b.speeds && typeof b.speeds === 'object';
+    if (!validLearnBatch(st.learnBatch)) st.learnBatch = emptyLearnBatch();
+    let flushLearnBatch = false;
     function onPower(kw, now, taken) {
         // a gap in the power readings while shown: say how many were missed and how often the link was held
         if (live.kwT && now - live.kwT > 3000 && shown()) log.warn('power gap ' + (now - live.kwT) + ' ms' + (pMiss ? ', ' + pMiss + ' missed so far' : '') + ', stalls ' + (exclusive.stalls || 0));
         if (live.kwT && G.isNum(live.kw)) {
             const h = Math.min(now - live.kwT, 3 * Math.max(BG_POWER_S, POWER_S) * 1000) / 3600000;
             const moving = G.isNum(L.speed) && L.speed > 1;
+            const stepKwh = kw * h;
+            let climateSample;
+            const climateNow = () => {
+                if (!climateSample) {
+                    const d = data(), c = comfortKw(d), cp = climatePower(d, now);
+                    const fallback = cp.how === 'estimated' && !(cp.kw > 0) && sh.climateKw;
+                    const kw = fallback ? sh.climateKw() : cp.kw;
+                    climateSample = {
+                        kw: G.isNum(kw) ? Math.max(0, kw) : 0,
+                        auxKw: d.climate === false ? 0
+                            : G.isNum(kw) ? Math.max(0, kw - (fallback ? 0 : c.seats + c.wheel)) : 0,
+                        known: d.climate === false || cp.how !== 'estimated',
+                    };
+                }
+                return climateSample;
+            };
             if (kw > 0) {
-                trip.out += kw * h;
+                trip.out += stepKwh;
                 // the part of it the climate took (compressor, heater, blower, seats, pumps): never more than the battery gave
                 // (estimated from what the car reports, or that is nothing: eDrive's typical climate draw)
-                const cp = climatePower(data(), now);
-                const cl = cp.how === 'estimated' && !(cp.kw > 0) && sh.climateKw ? sh.climateKw() : cp.kw;
-                if (G.isNum(cl) && cl > 0) trip.climate += Math.min(cl, kw) * h;
+                trip.climate += Math.min(climateNow().kw, kw) * h;
             }
-            else if (moving) trip.regen -= kw * h;
-            else trip.charged -= kw * h;
+            else if (moving) trip.regen -= stepKwh;
+            else trip.charged -= stepKwh;
             if (!engineOn() && G.isNum(L.speed) && !(kw < 0 && !moving)) {     // not while plugged in
                 const km = moving ? L.speed * h : 0, u = st.use || (st.use = { km: 0, kwh: 0 });
-                u.km += km; u.kwh += kw * h;
+                u.km += km; u.kwh += stepKwh;
                 if (u.km > USE_KM) { u.kwh *= USE_KM / u.km; u.km = USE_KM; }
                 if (now - savedAt > USE_SAVE_MS) save();
-                useNow.push([now, km, kw * h]);
+                useNow.push([now, km, stepKwh]);
                 while (useNow.length && now - useNow[0][0] > NOW_S * 1000) useNow.shift();
+                if (!flushLearnBatch && h > 0) {
+                    const b = st.learnBatch, comfort = comfortKw(data()), comfortPower = comfort.seats + comfort.wheel;
+                    const climate = climateNow();
+                    if (b.h === 0) b.climateState = L.climate;
+                    else if (b.climateState !== L.climate) b.mixedClimate = true;
+                    if (!climate.known) b.climateKnown = false;
+                    b.km += km;
+                    b.totalKwh += stepKwh;
+                    b.climateKwh += climate.auxKw * h;
+                    b.comfortKwh += comfortPower * h;
+                    b.h += h;
+                    b.comfortKw = b.comfortKwh / b.h;
+                    if (moving) {
+                        const band = speedBandOf(L.speed);
+                        const s = b.speeds[band] || (b.speeds[band] = { km: 0, totalKwh: 0, climateKwh: 0, h: 0,
+                            climateKnown: true, comfortKwh: 0 });
+                        s.km += km;
+                        s.totalKwh += stepKwh;
+                        s.climateKwh += climate.auxKw * h;
+                        s.h += h;
+                        s.comfortKwh += comfortPower * h;
+                        if (!climate.known) s.climateKnown = false;
+                    }
+                }
+            } else if (engineOn() && st.learnBatch.h > 0) {
+                if (st.learnBatch.km >= 0.05) flushLearnBatch = true;
+                else st.learnBatch = emptyLearnBatch();
             }
         }
         trip.peakOut = Math.max(trip.peakOut, kw);
@@ -670,14 +729,14 @@ module.exports = function live(ctx, sh) {
 
     /** Power for display: { text, col, what }; held 0.25 s so it doesn't flicker at 60 fps. */
     function power(d, t) {
-        if (!d.demo && !inUse()) return { kw: null, text: '--', col: t.dim, what: 'PAUSED - PARKED, CAR CAN SLEEP' };
+        if (!d.demo && !inUse()) return { kw: null, text: '--', col: t.dim, what: 'Paused - parked, car can sleep' };
         if (!G.isNum(d.kw)) {
-            const why = d.demo ? 'DEMO' : !diag.available ? 'NO DIAGNOSTIC LINK' : iFail >= 3 ? (settings.get('diagPage') ? 'NO REPLY - SEE DIAGNOSTICS' : 'NO REPLY') : 'READING';
+            const why = d.demo ? 'Demo' : !diag.available ? 'No diagnostic link' : iFail >= 3 ? (settings.get('diagPage') ? 'No reply - see diagnostics' : 'No reply') : 'Reading';
             return { kw: null, text: '--', col: t.dim, what: why };
         }
         const v = G.hold('live.kw', d.kw, 150), a = Math.abs(v);
         const moving = G.isNum(d.speed) && d.speed > 1;
-        const what = v > IDLE_KW ? (moving ? 'DRIVING' : 'DRAWING') : v < -IDLE_KW ? (moving ? 'REGEN' : 'CHARGING') : 'IDLE';
+        const what = v > IDLE_KW ? (moving ? 'Driving' : 'Drawing') : v < -IDLE_KW ? (moving ? 'Regen' : 'Charging') : 'Idle';
         // older than a couple of reads: the last value, dimmed, until a new one arrives
         const old = !d.demo && G.isNum(d.kwAge) && d.kwAge > 1500;
         return { kw: v, text: (v < -IDLE_KW ? '-' : '') + G.fmt(a, a < 10 ? 1 : 0), col: old ? t.dim : v < -IDLE_KW ? GO : a >= 60 ? t.warn : t.text, what, old };
@@ -699,7 +758,7 @@ module.exports = function live(ctx, sh) {
             head: !!head, label: head && head.label, unit: 'kW', text: head && head.pw.text, valueColor: head && head.pw.col,
             value: kw, min: -inMax, max: outMax, origin: 0, ramp: 'hot', negColor: GO, smooth: 22, ticks,
             labels: [
-                { value: -inMax, text: (inLim ? 'REGEN MAX ' : '') + '-' + lbl(inMax), color: inLim ? GO : null, align: 'left' },
+                { value: -inMax, text: (inLim ? 'Regen max ' : '') + '-' + lbl(inMax), color: inLim ? GO : null, align: 'left' },
                 { value: 0, text: '0' },
                 { value: outMax, text: lbl(outMax), align: 'right' },
             ],
@@ -749,10 +808,10 @@ module.exports = function live(ctx, sh) {
         const ky = y + (big ? 152 : 118);
         const vw = cv.text(pw.text, x + 24, ky, big ? 120 : 84, pw.col, { font: 'num' });
         cv.text('kW', x + 34 + vw, ky, big ? 38 : 30, t.dim, { font: 'bold' });
-        const pcol = pw.what === 'REGEN' || pw.what === 'CHARGING' ? GO : pw.kw === null ? t.dim : t.text;
-        cv.text(pw.what, r, y + 72, 26, pcol, { font: 'bold', spacing: 2, align: 'right' });
+        const pcol = pw.what === 'Regen' || pw.what === 'Charging' ? GO : pw.kw === null ? t.dim : t.text;
+        cv.text(pw.what, r, y + 72, 26, pcol, { font: 'bold', spacing: 0.3, align: 'right' });
         cv.text(G.isNum(d.v) ? (d.vEst ? '~' : '') + G.fmt(d.v, 0) + ' V' + (G.isNum(d.a) ? '  ·  ' + G.fmt(-d.a * (cfg.powerSign < 0 ? 1 : -1), 0) + ' A' : '') : 'pack --', r, y + 106, 22, t.dim, { align: 'right' });
-        if (d.engine) cv.text('ENGINE RUNNING', r, y + 138, 20, t.warn, { font: 'bold', spacing: 1.5, align: 'right' });
+        if (d.engine) cv.text('Engine running', r, y + 138, 20, t.warn, { font: 'bold', spacing: 0.3, align: 'right' });
         const by = ky + 30;
         powerBar(cv, t, x + 24, by, w - 48, pw.kw, lim);
         // (with room: its time labels end G.MARGIN over the panel's bottom, as the other panels' last lines)
@@ -777,24 +836,24 @@ module.exports = function live(ctx, sh) {
         const spread = hasV ? (cvv.max - cvv.min) * 1000 : null;
         const scol = !G.isNum(spread) ? t.dim : spread > 100 ? t.crit : spread > 50 ? t.warn : GO;
         const head = (hx, label, v, c, sub) => {
-            cv.text(label, hx, 112, 18, t.dim, { font: 'bold', spacing: 1.2 });
+            cv.text(label, hx, 112, 18, t.dim, { font: 'bold', spacing: 0.3 });
             cv.text(v, hx, 148, 32, c, { font: 'bold' });
             if (sub) cv.text(sub, hx, 172, 16, t.dim);
         };
         if (hasV || !cs) {
-            head(x + 24, 'LOWEST', hasV ? G.fmt(cvv.min, 3) + ' V' : '--', t.warn, cvv && cvv.minAt ? translate('cell') + ' ' + cvv.minAt : '');
-            head(x + 234, 'HIGHEST', hasV ? G.fmt(cvv.max, 3) + ' V' : '--', t.accent2 || t.text, cvv && cvv.maxAt ? translate('cell') + ' ' + cvv.maxAt : '');
-            head(x + 444, 'SPREAD', G.isNum(spread) ? G.fmt(spread, 0) + ' mV' : '--', scol,
+            head(x + 24, 'Lowest', hasV ? G.fmt(cvv.min, 3) + ' V' : '--', t.warn, cvv && cvv.minAt ? translate('cell') + ' ' + cvv.minAt : '');
+            head(x + 234, 'Highest', hasV ? G.fmt(cvv.max, 3) + ' V' : '--', t.accent2 || t.text, cvv && cvv.maxAt ? translate('cell') + ' ' + cvv.maxAt : '');
+            head(x + 444, 'Spread', G.isNum(spread) ? G.fmt(spread, 0) + ' mV' : '--', scol,
                 G.isNum(spread) ? (spread > 100 ? 'out of balance' : spread > 50 ? 'high (normal under load)' : 'well balanced') : '');
         } else {
-            head(x + 24, 'LOWEST', G.fmt(cs.min, 2) + ' %', t.warn, 'cell charge');
-            head(x + 234, 'HIGHEST', G.fmt(cs.max, 2) + ' %', t.accent2 || t.text, 'cell charge');
-            head(x + 444, 'SPREAD', G.fmt(cs.max - cs.min, 2) + ' %', t.text, 'lowest to highest cell');
+            head(x + 24, 'Lowest', G.fmt(cs.min, 2) + ' %', t.warn, 'cell charge');
+            head(x + 234, 'Highest', G.fmt(cs.max, 2) + ' %', t.accent2 || t.text, 'cell charge');
+            head(x + 444, 'Spread', G.fmt(cs.max - cs.min, 2) + ' %', t.text, 'lowest to highest cell');
         }
         const ct = cellTemps(d);
-        head(x + 654, 'TEMPERATURE', ct ? fmtT(ct.avg) : '--', ct ? tempColor(t, ct.avg) : t.dim,
+        head(x + 654, 'Temperature', ct ? fmtT(ct.avg) : '--', ct ? tempColor(t, ct.avg) : t.dim,
             ct && G.isNum(ct.min) && G.isNum(ct.max) ? G.fmt(T(ct.min), 0) + ' - ' + G.fmt(T(ct.max), 0) + ' ' + tU() : '');
-        cv.text('CHARGE', r, 112, 18, t.dim, { font: 'bold', spacing: 1.2, align: 'right' });
+        cv.text('Charge', r, 112, 18, t.dim, { font: 'bold', spacing: 0.3, align: 'right' });
         const pc = cv.text('%', r, 148, 20, t.dim, { font: 'bold', align: 'right' });
         cv.text(G.isNum(d.soc) ? G.fmt(d.soc, 1) : '--', r - pc - 6, 148, 32, d.stale && d.stale.soc ? t.dim : t.text, { font: 'bold', align: 'right' });
         if (G.isNum(d.soc)) cv.text('~' + G.fmt(d.soc / 100 * (sh.fullKwh ? sh.fullKwh() : settings.get('designKwh')), 1) + ' kWh', r, 172, 16, t.dim, { align: 'right' });
@@ -843,20 +902,20 @@ module.exports = function live(ctx, sh) {
         // room below the page (ex): the parts spread down, the foot at the bottom
         const tp = tripNow(d), r = x + w - 24, e1 = Math.round(ex / 3), e2 = Math.round(ex * 2 / 3);
         const row = (y, label, v, c) => {
-            cv.text(label, x + 24, y, 20, t.dim, { font: 'bold', spacing: 1.5 });
+            cv.text(label, x + 24, y, 20, t.dim, { font: 'bold', spacing: 0.3 });
             const kw = cv.text('kWh', r, y + 44, 22, t.dim, { align: 'right' });
             cv.text(G.fmt(v, v >= 10 ? 1 : 2), r - kw - 8, y + 44, 48, c, { font: 'num', align: 'right' });
         };
         // used - regen = total, side by side (kWh)
-        const cols = [[x + 24, 'USED', tp.out, t.text, 'left'], [x + w / 2, 'REGEN', tp.regen, GO, 'center'],
-            [r, 'TOTAL', tp.out - tp.regen, t.text, 'right']];
+        const cols = [[x + 24, 'Used', tp.out, t.text, 'left'], [x + w / 2, 'Regen', tp.regen, GO, 'center'],
+            [r, 'Total', tp.out - tp.regen, t.text, 'right']];
         cols.forEach(([cx, label, v, c, align]) => {
-            cv.text(label, cx, y0 + 84, 20, t.dim, { font: 'bold', spacing: 1.5, align });
+            cv.text(label, cx, y0 + 84, 20, t.dim, { font: 'bold', spacing: 0.3, align });
             cv.text(G.fmt(v, v >= 10 ? 1 : 2), cx, y0 + 136, 44, c, { font: 'num', align });
             cv.text('kWh', cx, y0 + 166, 18, t.dim, { align });
         });
         if (inBattery) {
-            cv.text('IN BATTERY', x + 24, y0 + 222 + e1, 20, t.dim, { font: 'bold', spacing: 1.5 });
+            cv.text('In battery', x + 24, y0 + 222 + e1, 20, t.dim, { font: 'bold', spacing: 0.3 });
             const kw2 = cv.text('kWh', r, y0 + 278 + e1, 22, t.dim, { align: 'right' });
             const tw = cv.text(' / ' + inBattery[1], r - kw2 - 8, y0 + 278 + e1, 30, t.dim, { font: 'bold', align: 'right' });
             cv.text(inBattery[0], r - kw2 - 8 - tw, y0 + 278 + e1, 48, t.text, { font: 'num', align: 'right' });
@@ -864,15 +923,15 @@ module.exports = function live(ctx, sh) {
         const clim = Math.min(tp.climate || 0, tp.out), drive = Math.max(0, tp.out - clim);
         const cp2 = tp.out > 0.005 ? clim / tp.out : 0, dp = tp.out > 0.005 ? 1 - cp2 : 0;
         const pct = (f) => (tp.out > 0.005 ? Math.round(f * 100) + ' %' : '--'), yb = y0 + 340 + e2, sw = w - 48;
-        cv.text('DRIVING ' + pct(dp), x + 24, yb, 18, t.text, { font: 'bold', spacing: 1 });
-        cv.text('CLIMATE ' + pct(cp2), r, yb, 18, t.warn, { font: 'bold', spacing: 1, align: 'right' });
+        cv.text('Driving ' + pct(dp), x + 24, yb, 18, t.text, { font: 'bold', spacing: 0.3 });
+        cv.text('Climate ' + pct(cp2), r, yb, 18, t.warn, { font: 'bold', spacing: 0.3, align: 'right' });
         // the split as a kit bar (G.bar, as Full and Holds): driving from the left, the climate's share the
         // rest of the track
         const has = tp.out > 0.005;
         G.bar(cv, t, x + 24, yb + 12, sw, 26, {
             head: false, value: has ? dp * 100 : null, max: 100, color: G.mix(t.text, t.bg, 0.25), track: has && cp2 > 0.005 ? 'warn' : null, ticks: [], smooth: false,
         });
-        (foot || []).forEach(([txt, col], i) => cv.text(txt, x + 24, y0 + 412 + ex + i * 30, 20, col || t.dim, { font: 'bold', spacing: 1 }));
+        (foot || []).forEach(([txt, col], i) => cv.text(txt, x + 24, y0 + 412 + ex + i * 30, 20, col || t.dim, { font: 'bold', spacing: 0.3 }));
     }
 
     function renderUnit(cv, t, d) {
@@ -881,7 +940,7 @@ module.exports = function live(ctx, sh) {
         const rr = readRate();
         cv.text('UDS 22  ·  ' + link + '  ·  power read ' + (rr ? G.fmt(rr.hz, 1) + 'x/s, ' + G.fmt(rr.ms, 0) + ' ms each' : translate('n/a')) + (pMiss ? '  ·  power missed ' + pMiss : '') + (Object.keys(slowFail).length ? '  ·  missed ' + Object.keys(slowFail).map((k) => k + ' ' + slowFail[k]).join(' ') : '') + '  ·  power sign ' + cfg.powerSign + '  ·  baseline ' + G.fmt(baseline(), 2) + ' kW (' + (st.baseN || 0) + ' samples)', 48, 112, 22, t.text, { font: 'label' });
         const cols = [48, 200, 290, 380, 900, 1290];
-        ['VALUE', 'ECU', 'DID', 'REPLY', 'DECODED', 'STATUS'].forEach((h, i) => cv.text(h, cols[i], 156, 20, t.dim, { font: 'bold', spacing: 1 }));
+        ['Value', 'ECU', 'DID', 'Reply', 'Decoded', 'Status'].forEach((h, i) => cv.text(h, cols[i], 156, 20, t.dim, { font: 'bold', spacing: 0.3 }));
         cv.fillRect(48, 168, 1504, 1, t.tick);
         const nRows = Object.keys(Object.assign({}, cfg.fast, cfg.slow)).reduce((a, k) => a + ((cfg.fast[k] || cfg.slow[k]) || []).length, 0);
         const rowH = Math.min(36, Math.floor(270 / Math.max(1, nRows))), fz = rowH >= 30 ? 20 : 16;
@@ -910,14 +969,14 @@ module.exports = function live(ctx, sh) {
         G.panel(cv, t, 24, 44, 1552, 468, 'Scan: ' + SCAN_UNITS[scan.unit].name + ' 0x' + hex(scan.unit));
         const pct = Math.round(scan.done / scan.total * 100);
         const ago = (ms) => (ms < 90000 ? 'just now' : ms < 5400000 ? Math.round(ms / 60000) + ' min ago' : Math.round(ms / 3600000) + ' h ago');
-        cv.text(scan.running ? 'SCANNING  ' + pct + ' %  (' + scan.done + ' / ' + scan.total + ')  -  stay on this page, car in READY'
+        cv.text(scan.running ? 'Scanning  ' + pct + ' %  (' + scan.done + ' / ' + scan.total + ')  -  stay on this page, car in READY'
             : scan.known ? scan.hits.length + ' ' + plural(scan.hits.length, 'identifiers known for this car', 'identifiers known for this car') + '  ·  Reset = new baseline'
-            : scan.t ? 'DONE ' + ago(Date.now() - scan.t) + '  ·  ' + scan.hits.length + ' answer' + (scan.noReply >= 25 && !scan.hits.length ? ' (unit not answering)' : '') + '  ·  Reset = new baseline'
+            : scan.t ? 'Done ' + ago(Date.now() - scan.t) + '  ·  ' + scan.hits.length + ' answer' + (scan.noReply >= 25 && !scan.hits.length ? ' (unit not answering)' : '') + '  ·  Reset = new baseline'
             : diag.available ? 'starting...' : 'no diagnostic link yet', 1552, 80, 20, scan.running ? t.warn : t.dim, { font: 'bold', align: 'right' });
         const cells = [], packs = [], ch = changes();
         if (scan.unit === 7) scan.hits.forEach((h) => guesses(h.bytes).forEach((g) => (g.kind === 'cell' ? cells : packs).push(h.did + '@' + g.at + ' ' + (g.kind === 'cell' ? g.value.toFixed(3) : g.value.toFixed(1)))));
         const block = (y, label, list) => {
-            cv.text(label + ' (' + list.length + ')', 48, y, 20, t.dim, { font: 'bold', spacing: 1 });
+            cv.text(label + ' (' + list.length + ')', 48, y, 20, t.dim, { font: 'bold', spacing: 0.3 });
             const txt = list.join('   ') || '-';
             for (let i = 0, line = 0; i < txt.length && line < 3; line++) {
                 let j = Math.min(txt.length, i + 150);
@@ -927,14 +986,14 @@ module.exports = function live(ctx, sh) {
             }
         };
         if (scan.unit === 7) {
-            block(126, 'LOOK LIKE CELL VOLTAGES (V)', cells);
-            block(236, 'LOOK LIKE PACK VOLTAGE (V)', packs);
+            block(126, 'Look like cell voltages (V)', cells);
+            block(236, 'Look like pack voltage (V)', packs);
         } else {
-            block(126, ch ? 'CHANGED SINCE RESET ' + ago(Date.now() - cmpState.t).toUpperCase() + ' (identifier@byte before>now)  ·  live, read ' + cmpState.cycles + 'x' : 'LIVE COMPARISON: starts when the scan is done', ch || []);
+            block(126, ch ? 'Changed since reset ' + ago(Date.now() - cmpState.t) + ' (identifier@byte before>now)  ·  live, read ' + cmpState.cycles + 'x' : 'Live comparison: starts when the scan is done', ch || []);
             cv.text('Climate OFF, press Reset drive totals, then set HI (heater) or LO with A/C: the values that follow it show up here.', 48, 300, 18, t.dim);
         }
         cv.fillRect(48, 330, 1504, 1, t.tick);
-        cv.text('ALL THAT ANSWER (identifier: bytes)', 48, 358, 20, t.dim, { font: 'bold', spacing: 1 });
+        cv.text('All that answer (identifier: bytes)', 48, 358, 20, t.dim, { font: 'bold', spacing: 0.3 });
         const all = scan.hits.map((h) => h.did + ':' + (h.bytes.length || (cmpState.now[h.did] || []).length)).join('  ');
         for (let i = 0, line = 0; i < all.length && line < 4; line++) {
             cv.text(all.slice(i, i + 170), 48, 388 + line * 24, 17, t.text, { font: 'label' });
@@ -1011,15 +1070,15 @@ module.exports = function live(ctx, sh) {
         const key = w + 'x' + h, scale = sw0.scale || 1;
         const cv = (wcan[key] = wcan[key] || new ScaledCanvas(w, h, scale)).clear([0, 0, 0, 0]);
         const t = ctx.theme(), d = data(), pw = power(d, t), lim = limitsKw(d);
-        const scol = pw.what === 'REGEN' || pw.what === 'CHARGING' ? GO : pw.kw === null ? t.dim : t.text;
+        const scol = pw.what === 'Regen' || pw.what === 'Charging' ? GO : pw.kw === null ? t.dim : t.text;
         const b = widgetBox(w, h, sw0.safe || [0.09, 0.1], settings.get('widgetFit')), x0 = b.x0, x1 = b.x1, iw = x1 - x0;
         // the layout at scale s, centred in the room from top to bottom: Y(y) and F(size) in the layout's own units
         const s = Math.min(1, iw / WIDGET_BOX[0], (b.y1 - b.y0) / WIDGET_BOX[1]);
         const top = b.y0 + Math.round((b.y1 - b.y0 - WIDGET_BOX[1] * s) / 2), Y = (v) => top + v * s, F = (v) => v * s;
         // top row: state left, electric range left right
-        cv.text(pw.what, x0, Y(18), F(18), scol, { font: 'bold', spacing: F(1.5) });
+        cv.text(pw.what, x0, Y(18), F(18), scol, { font: 'bold', spacing: F(0.3) });
         cv.text(sh.rangeText ? sh.rangeText(d.soc) : '', x1, Y(18), F(18), t.text, { font: 'bold', align: 'right' });
-        if (d.engine || d.demo) cv.text(d.engine ? 'ENGINE ON' : 'DEMO', (x0 + x1) / 2, Y(18), F(13), t.warn, { font: 'bold', spacing: F(1), align: 'center' });
+        if (d.engine || d.demo) cv.text(d.engine ? 'Engine on' : 'Demo', (x0 + x1) / 2, Y(18), F(13), t.warn, { font: 'bold', spacing: F(0.3), align: 'center' });
         // power and charge
         const ky = Y(92);
         const vw = cv.text(pw.text, x0, ky, F(70), pw.col, { font: 'num' });
@@ -1030,12 +1089,12 @@ module.exports = function live(ctx, sh) {
         // bottom row
         const ct = cellTemps(d), tp = d.demo ? { out: 2.84, regen: 0.61 } : trip, yb = Y(WIDGET_BOX[1] - 26);
         const colm = (x, label, v, c, align) => {
-            cv.text(label, x, yb, F(13), t.dim, { font: 'bold', spacing: F(1), align });
+            cv.text(label, x, yb, F(13), t.dim, { font: 'bold', spacing: F(0.3), align });
             cv.text(v, x, yb + F(24), F(21), c, { font: 'bold', align });
         };
-        colm(x0, 'CELLS', ct ? fmtT(ct.avg) : '--', ct ? tempColor(t, ct.avg) : t.dim);
-        colm((x0 + x1) / 2, 'THIS DRIVE', G.fmt(tp.out - tp.regen, 2) + ' kWh', t.text, 'center');
-        colm(x1, 'REGEN', G.fmt(tp.regen, 2) + ' kWh', GO, 'right');
+        colm(x0, 'Cells', ct ? fmtT(ct.avg) : '--', ct ? tempColor(t, ct.avg) : t.dim);
+        colm((x0 + x1) / 2, 'This drive', G.fmt(tp.out - tp.regen, 2) + ' kWh', t.text, 'center');
+        colm(x1, 'Regen', G.fmt(tp.regen, 2) + ' kWh', GO, 'right');
         return cv.canvas;
     }
     if (ctx.widget) {
@@ -1080,6 +1139,24 @@ module.exports = function live(ctx, sh) {
             if (usingDemo()) return { perKm: 0.168, km: USE_KM, nowPerKm: 0.21, demo: true };
             const u = st.use, nk = useNow.reduce((a, s) => a + s[1], 0), ne = useNow.reduce((a, s) => a + s[2], 0);
             return { perKm: u && u.km >= 1 ? Math.max(0.02, u.kwh / u.km) : null, km: u ? u.km : 0, nowPerKm: nk >= 0.1 ? ne / nk : null };
+        },
+        /** Whether a real HV current reading has been received in this session. */
+        hasPowerReadings() { return live.kwT > 0; },
+        /** Drains a complete distance/time batch for RangeModel, or null until enough data is available. */
+        drainLearnBatch() {
+            const b = st.learnBatch, standing = b.km < 0.05 && b.h >= 5 / 60;
+            if (!(flushLearnBatch || b.km >= 1 || standing)) return null;
+            flushLearnBatch = false;
+            st.learnBatch = emptyLearnBatch();
+            save();
+            return b;
+        },
+        discardLearnBatch() {
+            if (st.learnBatch.h > 0) {
+                flushLearnBatch = false;
+                st.learnBatch = emptyLearnBatch();
+                save();
+            }
         },
         /** Draws page `name`; returns the data it showed. */
         draw(name, cv, t) {

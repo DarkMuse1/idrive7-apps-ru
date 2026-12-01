@@ -141,13 +141,14 @@
           "tools/auto-language",
           "tools/source-apps",
           "third_party/eroobeeroo-cluster/kit",
+          "third_party/eroobeeroo-cluster/shared",
           "oap-sdk"
         ]
       },
       "requires": {
         "idrive7-renderd": "2.1.7",
         "mgu-inputgate": "1.0.0",
-        "cluster-render": "0.4.2"
+        "cluster-render": "0.8.0"
       }
     },
     {
@@ -172,6 +173,7 @@
           "tools/auto-language",
           "tools/source-apps",
           "third_party/eroobeeroo-cluster/kit",
+          "third_party/eroobeeroo-cluster/shared",
           "oap-sdk"
         ]
       },
@@ -203,13 +205,14 @@
           "tools/auto-language",
           "tools/source-apps",
           "third_party/eroobeeroo-cluster/kit",
+          "third_party/eroobeeroo-cluster/shared",
           "oap-sdk"
         ]
       },
       "requires": {
         "idrive7-renderd": "2.1.7",
         "mgu-inputgate": "1.0.0",
-        "cluster-render": "0.4.2"
+        "cluster-render": "0.8.0"
       }
     },
     {
@@ -234,6 +237,7 @@
           "tools/auto-language",
           "tools/source-apps",
           "third_party/bimmer-lab/kit",
+          "third_party/bimmer-lab/shared",
           "oap-sdk"
         ]
       },
@@ -266,6 +270,7 @@
           "tools/auto-language",
           "tools/source-apps",
           "third_party/bimmer-lab/kit",
+          "third_party/bimmer-lab/shared",
           "oap-sdk"
         ]
       },

@@ -3260,3 +3260,122 @@ Rough running, cylinder 8	Неравномерность работы, цили�
 Misfire counter, cylinder 8	Счётчик пропусков, цилиндр 8
 Laufunruhe Zylinder 8	Неравномерность работы, цилиндр 8
 Zaehler Aussetzerkennung Zylinder 8	Счётчик пропусков, цилиндр 8
+Footwell lights white with a door open (the car's own entry light)	Белая подсветка ног при открытой двери (штатная подсветка при посадке)
+Footwell lights always the car's (keeps the white reading light)	Всегда использовать штатную подсветку ног (белый свет для чтения сохраняется)
+Stops corrected to a flat road	Пересчитывать результаты торможения для ровной дороги
+Times corrected to a flat road	Пересчитывать время разгона для ровной дороги
+Wig-Wag	Вспышки слева и справа
+Dual Flash	Двойная вспышка
+Chase	Бегущий огонь
+Knight Rider	Рыцарь дорог
+Front-Rear Wave	Волна спереди назад
+All Flash	Общая вспышка
+Alternating	Чередование
+Heartbeat	Сердцебиение
+Sparkle	Искры
+Headlights dark	Фары выключены
+Effect	Эффект
+Slope: stand still	Для замера уклона остановитесь
+No slope: shown as measured	Уклон неизвестен, результат без поправки
+Flat road (slope	Ровная дорога (уклон
+100-0 km/h, last	100–0 км/ч, последние
+60-0 mph, last	60–0 миль/ч, последние
+All stops (flat road)	Все торможения (с поправкой на уклон)
+Pump fuel	Бензин с АЗС
+(flat, SAE)	(с поправками на уклон и по SAE)
+(flat)	(с поправкой на уклон)
+Invalid run · rollout	Заезд не засчитан · вычет первого фута
+Invalid run · no slope	Заезд не засчитан · уклон неизвестен
+Invalid run · slope	Заезд не засчитан · превышен допустимый уклон
+Average	Среднее
+Odd	Расхождение
+1 odd	1 расхождение
+2 odd	2 расхождения
+3 odd	3 расхождения
+4 odd	4 расхождения
+5 odd	5 расхождений
+1 late	1 задержка
+2 late	2 задержки
+3 late	3 задержки
+4 late	4 задержки
+5 late	5 задержек
+All in agreement	Показания согласуются
+Quiet for	Нет данных
+Voltage range	Диапазон напряжения
+Voltage  (V)	Напряжение (В)
+Hard stop	Резкое торможение
+Sport stretch	Участок в режиме Sport
+Saved by hand	Сохранено вручную
+Saved for this	Момент события
+Saving now	Идёт запись
+Hardest braking	Макс. замедление
+Most G	Макс. перегрузка
+Most power	Макс. мощность
+Length	Длительность
+Braking	Торможение
+Accelerating	Разгон
+Sideways	Боковая перегрузка
+Before	До
+Times	Число изменений
+Trace	График
+Saved here	Момент сохранения
+Changes	Изменения
+At this moment	В этот момент
+graded	оценено
+Shows	Отображать
+Unlit	Неактивные индикаторы
+Temps	Температуры
+Grade	Оценка
+Arrows	Стрелки
+Also	Дополнительно
+Parts	Детали
+Move	Сдвиг
+Reaction	Время реакции
+RPM drop at each change	Падение оборотов при переключении
+Newest	Последнее
+Weak	Слабый заряд
+This wake, last 10 minutes	Последние 10 минут после пробуждения автомобиля
+Engine start	Пуск двигателя
+Not enough starts yet	Пока мало данных о пусках
+Healthy	В норме
+Have it tested	Проверьте аккумулятор
+Watch it	Следите за состоянием
+Refuel seen	Обнаружена заправка
+Per station	По АЗС
+Next milestone	Следующая отметка пробега
+Your own	Свой интервал
+Your own, due	Свой интервал, срок подошёл
+Your own, soon	Свой интервал, скоро ТО
+Regenerations	Регенерации
+details: next view	подробнее на следующем экране
+Due	Срок подошёл
+Soon	Скоро
+Fine	В норме
+Not marked	Нет отметки
+Wear	Износ
+Wear normal	Износ в норме
+Driven, recorded	Учтённый пробег
+Counts as about	Эквивалентный пробег
+Extra wear	Доп. износ
+Drives	Поездки
+Driven on them	Пробег на комплекте
+Check the wheel bolts and pressures now	Проверьте затяжку колёсных болтов и давление в шинах
+After 50 to 100 km: check the wheel bolts	Через 50–100 км проверьте затяжку колёсных болтов
+Next swap	Следующая смена колёс
+Tread depth	Глубина протектора
+Start	Начало
+Km per drive	Км за поездку
+What	Показатель
+After	После
+Change, % of before (grey: normal variation)	Изменение, % от прежнего значения (серым — обычный разброс)
+Oil hot	Масло перегрето
+Cooled	Остыло
+Rev limit	Предел оборотов
+Press again to mark	Нажмите ещё раз для отметки
+Mark a change	Отметить изменение
+Check	Проверка
+Too hot	Перегрев
+After a hard drive	После интенсивной езды
+Ready in about	До готовности около
+Also check	Также проверьте
+Hot	Горячо

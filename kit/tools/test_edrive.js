@@ -351,18 +351,18 @@ const checks = [
         for (let i = 0; i < 4; i++) { now += 20000; await b.read(); }
         assert.deepStrictEqual([state(dir).noHybrid, state(dir).mild48], [true, true], JSON.stringify(state(dir)));
         const t = await b.draw();
-        assert(t.includes('48 V SYSTEM') && !t.includes('RANGE') && !t.includes('CHARGE LOG'), t.join(' | '));
-        ['62', '47.4 V', '-0.57 kW', '96 %', 'CHARGING', 'Charging 12 V', '14.1 V   +34.0 A   +480 W', '47.4 V   -10.5 A   -498 W']
+        assert(t.includes('48 V system') && !t.includes('Range') && !t.includes('Charge log'), t.join(' | '));
+        ['62', '47.4 V', '-0.57 kW', '96 %', 'Charging', 'Charging 12 V', '14.1 V   +34.0 A   +480 W', '47.4 V   -10.5 A   -498 W']
             .forEach((s) => assert(t.some((x) => x.includes(s)), s + ' in ' + t.join(' | ')));
         // Details: what the battery reports about its life
         await b.page();
         const det = await b.draw();
         ['412.6 kWh', '5000.0 Ah', '4990.0 Ah', '47.38 V', '11.0 Ah', '10.6 Ah', '10.4 Ah', '11.50 mOhm', '9.25 mOhm', '90 % · 88 %']
             .forEach((x) => assert(det.includes(x), x + ' in ' + det.join(' | ')));
-        assert(det.includes('DETAILS'), 'the Details tab');
+        assert(det.includes('Details'), 'the Details tab');
         // remembered: the next start shows the 48 V page before anything is read
         const b2 = await boot(dir, {}, { demo: 'off' });
-        assert((await b2.draw()).includes('48 V SYSTEM'));
+        assert((await b2.draw()).includes('48 V system'));
         replies = {};
     }],
     ['9b. the 12 V charge from the car signal when the battery sensor does not answer', async () => {
@@ -381,9 +381,9 @@ const checks = [
         for (let i = 0; i < 7; i++) { now += 20000; await b.read(); }
         assert.deepStrictEqual([state(dir).noHybrid, state(dir).no48, !!state(dir).mild48], [true, true, false], JSON.stringify(state(dir)));
         const t = await b.draw();
-        assert(t.includes('12 V BATTERY') && t.includes('CURRENT') && !t.includes('48 V SYSTEM'), t.join(' | '));
-        ['+2.4 A', '84', '92 %', '40 A', 'CHARGING', 'Hybrid or electric car? Settings > Drive system'].forEach((s) => assert(t.includes(s), s + ' in ' + t.join(' | ')));
-        assert(t.includes('HISTORY'), 'the History tab');
+        assert(t.includes('12 V battery') && t.includes('Current') && !t.includes('48 V system'), t.join(' | '));
+        ['+2.4 A', '84', '92 %', '40 A', 'Charging', 'Hybrid or electric car? Settings > Drive system'].forEach((s) => assert(t.includes(s), s + ' in ' + t.join(' | ')));
+        assert(t.includes('History'), 'the History tab');
         replies = {};
     }],
     ['11. a G20 320i (no hybrid system): 402B all FF, F442 refused - the voltage from OBD 42, kept; charge and capacity, History, regen, parked', async () => {
@@ -402,11 +402,11 @@ const checks = [
         let t = await b.draw();
         assert(t.includes('12.65'), 'the voltage from OBD 42: ' + t.join(' | '));
         assert.strictEqual(state(dir).v12Pick, SPEC.config.battery.v12.findIndex((c) => c.ecu === 18 && c.obd === '42'), 'the source kept');
-        assert(t.includes('VOLTAGE, LAST 2 MIN') && !t.includes('POWER'), 'no current from this engine unit: the voltage trend in its place');
-        ['48', '~43 / 90 Ah', '90 Ah  (orig. 80)', '50  52  49  47  51 %', '92 %', 'HEALTH (SOH)', 'low - use a battery charger']
+        assert(t.includes('Voltage, last 2 min') && !t.includes('Power'), 'no current from this engine unit: the voltage trend in its place');
+        ['48', '~43 / 90 Ah', '90 Ah  (orig. 80)', '50  52  49  47  51 %', '92 %', 'Health (SOH)', 'low - use a battery charger']
             .forEach((x) => assert(t.includes(x), x + ' in ' + t.join(' | ')));
         // the temperature and the alternator this engine unit does not give: the engine and the voltage's source in their place
-        assert(!t.includes('TEMPERATURE') && !t.includes('ALTERNATOR') && t.includes('OUTSIDE') && t.includes('ENGINE') && t.includes('VOLTAGE FROM')
+        assert(!t.includes('Temperature') && !t.includes('Alternator') && t.includes('Outside') && t.includes('Engine') && t.includes('Voltage from')
             && t.includes('DME  ·  OBD 42'), 'rows: ' + t.join(' | '));
         assert(asked.every((q) => q.sid === 0x22 || q.sid === 0x01), 'read-only: UDS 22 / OBD 01 only');
         // the next reads ask the source that answered first (no time lost on the refusing / FF ones)
@@ -427,7 +427,7 @@ const checks = [
         // History: the charge the car recorded, time per charge band
         await b.page();
         t = await b.draw();
-        assert(t.includes('HISTORY') && t.includes('TIME SPENT PER CHARGE BAND') && t.includes('40-60%') && t.includes('75%'), t.join(' | '));
+        assert(t.includes('History') && t.includes('Time spent per charge band') && t.includes('40-60%') && t.includes('75%'), t.join(' | '));
         // parked: nothing is read, so the car can sleep; Read now asks again
         // (the page left open: drawn every few seconds - a gap counts as opening it again, and opening it reads)
         b.drive(0); await b.page();                  // back to the 12 V battery page
@@ -436,7 +436,7 @@ const checks = [
         await b.read();
         assert.deepStrictEqual(asked.filter((q) => q.ecu === 18 || q.ecu === 24), [], 'no reads parked');
         t = await b.draw();
-        assert(t.includes('PAUSED') && t.includes('14.60'), 'paused, the last voltage: ' + t.join(' | '));
+        assert(t.includes('Paused') && t.includes('14.60'), 'paused, the last voltage: ' + t.join(' | '));
         await b.readNow();
         assert(asked.some((q) => q.ecu === 18), 'Read now reads');
         replies = {};
@@ -446,9 +446,9 @@ const checks = [
         const b = await boot(dir, { soc: 55, soh: 90, v12: 12.5 }, { demo: 'off' });
         for (let i = 0; i < 3; i++) { now += 20000; await b.read(); }
         assert(!state(dir).noHybrid && !state(dir).mild48, JSON.stringify(state(dir)));
-        assert((await b.draw()).includes('RANGE'));
-        assert((await (await boot(dir, {}, { demo: 'off', hybrid: '48v' })).draw()).includes('48 V SYSTEM'));
-        assert((await (await boot(dir, {}, { demo: 'off', hybrid: 'no' })).draw()).includes('ALTERNATOR'));
+        assert((await b.draw()).includes('Range'));
+        assert((await (await boot(dir, {}, { demo: 'off', hybrid: '48v' })).draw()).includes('48 V system'));
+        assert((await (await boot(dir, {}, { demo: 'off', hybrid: 'no' })).draw()).includes('Alternator'));
     }],
     ['12. the car locked and left (VehicleCondition: parked, nobody in it): nothing is read, so it can sleep; the charge done meanwhile is logged from the level before it', async () => {
         const dir = tmp('left');
@@ -507,7 +507,7 @@ const checks = [
         assert.strictEqual(b.reader.raws['7:DDBC'].why, 'out of range', 'DDBC\'s zero is not a charge');
         const t = await b.draw();
         ['87', 'down to 0 %', '62.3', ' / 74.2'].forEach((x) => assert(t.includes(x), x + ' in ' + t.join(' | ')));
-        assert(!t.some((x) => /HYBRID|ENGINE|engine/.test(x)), 'nothing about an engine: ' + t.join(' | '));
+        assert(!t.some((x) => /HYBRID|ENGINE|engine/i.test(x)), 'nothing about an engine: ' + t.join(' | '));
         // before any driving is learned: 74.21 kWh at 19.5 kWh / 100 km (10 °C: no outside temperature) x 86.86 %
         const big = b.texts.find((x) => x.x === 48 && x.y === 196);
         assert.strictEqual(big && big.str, String(Math.round(74.21 / 0.195 * 0.8686)), 'range ' + (big && big.str));
@@ -532,8 +532,7 @@ const checks = [
         replies = {};
     }],
     ['B3. fully electric: learns from driving without an engine signal; the motor\'s speed is no engine', async () => {
-        // 12.5 km in town at 50 km/h and 14 kWh / 100 km: 0.17 % per km after the on-board draw, under the hybrid's
-        // 0.2 % per km floor (range.js scale)
+        // 12.5 km in town at 50 km/h and 14 kWh / 100 km, with no HV current readings: SOC polling remains the fallback.
         const dir = tmp('learn');
         let soc = 80;
         replies = IX3(soc, soc * 0.74, 74);
@@ -550,7 +549,7 @@ const checks = [
         assert(s.learn && s.learn.km > 12 && !s.engineStarts, JSON.stringify(s));
         b.signal('statusEngineSpeed2', { actualValueRPMEngineCrankshaft: 6000 / 0.25 });   // a motor at 6000 rpm
         const t = await b.draw();
-        assert(!t.some((x) => /ENGINE|engine/.test(x)), t.join(' | '));
+        assert(!t.some((x) => /ENGINE|engine/i.test(x)), t.join(' | '));
         assert(t.some((x) => /^learned from 1[23] km$/.test(x)), t.join(' | '));
         // the range at what it learned: what is left over 14 kWh / 100 km (the on-board draw at 50 km/h included)
         const big = b.texts.find((x) => x.x === 48 && x.y === 196), want = soc * 0.74 / 0.14;
@@ -585,6 +584,7 @@ const checks = [
         for (let i = 0; i < round; i++) { now += 2000; await power(); }
         let d = lv.draw('battery', cv(), th);
         assert(Math.abs(d.kw - 376.46 * 79.13 / 1000) < 1e-6 && !d.vEst, JSON.stringify([d.kw, d.v, d.vEst]));
+        assert(lv.hasPowerReadings(), 'successful HV current readings are exposed');
         lv = startLive(tmp('bevest'), L(), { E561: -79.13 }, config, { isBev: () => true });
         for (let i = 0; i < round + 1; i++) { now += 2000; await power(); }
         d = lv.draw('battery', cv(), th);
@@ -595,6 +595,24 @@ const checks = [
         for (let i = 0; i < 3; i++) { now += 2000; await power(); }
         d = lv.draw('battery', cv(), th);
         assert(d.kw === null && d.v === null, JSON.stringify([d.kw, d.v]));
+    }],
+    ['B5b. a plug-in hybrid\'s missed power read asks only DD69 again, not the fully electric E561', async () => {
+        const bat = SPEC.config.battery, config = { battery: { fast: bat.fast, slow: {}, powerSign: bat.powerSign } };
+        assert(bat.fast.hvI.length > 1 && bat.fast.hvI[0].did === 'DD69', 'DD69 first, more candidates after it');
+        const asked = [], vals = { DD68: 350, DD69: -30 };
+        const seen = new Proxy(vals, { get: (o, k) => { if (/^[0-9A-F]{4}$/.test(k)) asked.push(k); return o[k]; } });
+        const lv = startLive(tmp('phevmiss'), Object.assign(L0(), { speed: 50, standSince: 0 }), seen, config, { isBev: () => false });
+        for (let i = 0; i < 10 && !lv.hasPowerReadings(); i++) { now += 2000; await power(); }
+        assert(lv.hasPowerReadings(), 'DD69 answered (' + asked.join(' ') + ')');
+        const others = () => asked.filter((d) => bat.fast.hvI.some((c) => c.did === d) && d !== 'DD69').length;
+        delete vals.DD69;
+        for (let i = 0; i < 4; i++) { now += 2000; await power(); }
+        assert.strictEqual(others(), 0, 'four misses: only DD69 asked (' + asked.join(' ') + ')');
+        for (let i = 0; i < 3; i++) { now += 2000; await power(); }
+        assert(others() > 0, 'after five misses in a row the other candidates are tried again');
+        vals.DD69 = -30; asked.length = 0;
+        for (let i = 0; i < 3; i++) { now += 31000; await power(); }
+        assert(asked.indexOf('DD69') >= 0, 'DD69 read again once it answers (' + asked.join(' ') + ')');
     }],
     ['B6. the settings per drive system', async () => {
         const offered = (hybrid) => {
@@ -615,7 +633,81 @@ const checks = [
         const m = new RangeModel({ learn: { km: 20, pct: 20 * 0.17 } });
         assert.strictEqual(m.drivePctPerKm(50), null, '0.17 % per km is under the hybrid\'s floor');
         m.scale = 0.12 / 0.74;
-        assert(Math.abs(m.drivePctPerKm(50) - 0.17) < 1e-9);
+        assert(Math.abs(m.drivePctPerKm(50) - 0.17) < 1e-9, 'the iX3 floor scales with usable battery capacity');
+        const low = new RangeModel({ learn: { km: 20, pct: 20 * 0.10 } });     // 7.4 kWh/100 km
+        low.scale = 0.12 / 0.74;
+        assert.strictEqual(low.drivePctPerKm(50), null, 'implausibly low BEV consumption is rejected');
+        const thrifty = new RangeModel({ learn: { km: 20, pct: 20 * 0.13 } });   // 9.6 kWh/100 km: an efficient BEV in mild city driving
+        thrifty.scale = 0.12 / 0.74;
+        assert(Math.abs(thrifty.drivePctPerKm(50) - 0.13) < 1e-9, 'a thrifty but real BEV consumption is kept');
+        const banded = new RangeModel({ learn: { km: 20, pct: 4 }, drive: { v3: { km: 30, pct: 4.5 } } });
+        banded.scale = 0.12 / 0.74;
+        assert(Math.abs(banded.drivePctPerKm(90) - (0.15 * 30 + 0.2 * 15) / 45) < 1e-9, 'the speed-band prior spans 15 km');
+        const off = new RangeModel({ driveOff: { v3: { km: 3, pct: 3 * 0.10 } } });
+        off.scale = 0.12 / 0.74;
+        assert.strictEqual(off.driveOffPctPerKm(90), null, 'the climate-off floor also scales for a BEV');
+        const sample = { km: 10, h: 0.1, totalKwh: 1.9, climateKwh: 0, climateKnown: true, comfortKwh: 0 };
+        const learned = new RangeModel({ evSpeed: { km: 0, h: 0 }, learn: { km: 0, pct: 0 } });
+        learned.scale = 0.12 / 0.74;
+        learned.learn(1.9 / 0.74, 0.1, 10, 10, 0.74, false, 0, { v4: sample }, 0);
+        const range = learned.range(70, 10, 0.74, false, 100, 0);
+        const city = learned.range(70, 10, 0.74, false, 30, 0);
+        assert(range && Math.abs(range.mid - 70 * 0.74 / 0.19) < 2, JSON.stringify(range));
+        assert(city && city.pace === 82.5 && Math.abs(city.mid - range.mid) < 20, JSON.stringify([range, city]));
+    }],
+    ['B15. live power drains electric batches and flushes before engine-on intervals', async () => {
+        const bat = SPEC.config.battery, config = { battery: { fast: bat.fast, slow: {}, powerSign: bat.powerSign, packV: bat.packV } };
+        const data = { E54D: 376.46, E561: -79.13 }, round = bat.fast.hvV.length;
+        const L = Object.assign(L0(), { speed: 50, standSince: 0 });
+        const lv = startLive(tmp('learn-batch'), L, data, config, { isBev: () => true });
+        for (let i = 0; i < round; i++) { now += 2000; await power(); }
+        assert(lv.hasPowerReadings());
+        for (let i = 0; i < 40; i++) { now += 2000; await power(); }
+        const batch = lv.drainLearnBatch();
+        assert(batch && batch.km >= 1 && batch.h > 0 && batch.totalKwh > 0, JSON.stringify(batch));
+        assert(batch.speeds.v1 && batch.speeds.v1.km > 0, JSON.stringify(batch.speeds));
+        assert(batch.climateKnown && batch.climateKwh === 0 && batch.climateState === false, JSON.stringify(batch));
+        assert.strictEqual(lv.drainLearnBatch(), null, 'a drained batch is reset');
+
+        const engineLive = Object.assign(L0(), { speed: 50, standSince: 0 });
+        const engineLv = startLive(tmp('learn-engine'), engineLive, data, config, { isBev: () => true });
+        for (let i = 0; i < round; i++) { now += 2000; await power(); }
+        for (let i = 0; i < 4; i++) { now += 2000; await power(); }
+        engineLive.rpm = 1000; engineLive.rpmT = now;
+        now += 2000; await power();
+        const flushed = engineLv.drainLearnBatch();
+        assert(flushed && flushed.km >= 0.05 && flushed.km < 1 && flushed.h < 0.004, JSON.stringify(flushed));
+    }],
+    ['B17. the measured power checked against the charge level: off by more than 25 %, the charge level teaches', async () => {
+        const R = require(path.join(ROOT, 'apps', 'edrive', 'range.js'));
+        const st = {}, kpp = 0.74;
+        assert(R.powerTrusted(st), 'no ratio yet: the power teaches');
+        for (let i = 0; i < 4; i++) assert.strictEqual(R.powerCheck(st, 1, 1 * kpp, kpp), undefined, 'under 5 %: not measured yet');
+        assert.strictEqual(R.powerCheck(st, 1, 1 * kpp, kpp), 1, 'matches after 5 %');
+        assert(R.powerTrusted(st));
+        for (let i = 0; i < 5; i++) R.powerCheck(st, 1, 1.4 * kpp, kpp);       // kWh per % too high by 40 %
+        assert(st.powerFit === 1.4 && !R.powerTrusted(st), 'off by 40 %: the charge level teaches (' + st.powerFit + ')');
+        for (let i = 0; i < 5; i++) R.powerCheck(st, 1, 1.2 * kpp, kpp);
+        assert(R.powerTrusted(st), 'within 25 % again: the power teaches again (' + st.powerFit + ')');
+        R.powerCheck(st, -1, -0.5 * kpp, kpp);                                // regen down a hill: summed with the rest
+        assert(st.powerChk.pct === -1, JSON.stringify(st.powerChk));
+        assert.strictEqual(R.powerCheck(st, 1, 1, 0), undefined, 'no kWh per %: nothing');
+    }],
+    ['B18. the A/C\'s typical draw in mild weather stays under 1 kW above the climate off (#274)', async () => {
+        const R = require(path.join(ROOT, 'apps', 'edrive', 'range.js'));
+        const extra = R.auxKwTypical(21) + R.acKwTypical(21) - R.BASE_KW;
+        assert(extra > 0.5 && extra < 1, 'A/C on at 21 C: ' + extra.toFixed(2) + ' kW above the climate off');
+        assert(R.acKwTypical(35) > R.acKwTypical(25) && R.acKwTypical(25) > R.acKwTypical(18), 'more with the heat');
+    }],
+    ['B16. range migration limits old learning and resets speed bands', async () => {
+        const dir = tmp('range-migration'), file = path.join(dir, 'battery.json');
+        fs.writeFileSync(file, JSON.stringify({ rangeV: 2, learn: { km: 100, pct: 20 }, drive: { v4: { km: 100, pct: 5 } },
+            driveOff: { v4: { km: 100, pct: 5 } } }));
+        await boot(dir, { v12: 12.6 }, { demo: 'off', hybrid: 'bev' });
+        const s = state(dir);
+        assert.strictEqual(s.rangeV, 3, JSON.stringify(s));
+        assert.deepStrictEqual(s.learn, { km: 10, pct: 2 }, JSON.stringify(s.learn));
+        assert(!s.drive && !s.driveOff, JSON.stringify(s));
     }],
     ['B8. "range counts down to" 10 %', async () => {
         replies = IX3(50, 37, 74);

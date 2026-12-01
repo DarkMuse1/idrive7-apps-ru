@@ -83,6 +83,10 @@ mgu.run({
          * provider that is there counts), or a value came in the last STALE_MS. */
         const live = () => {
             if (car.data().demo) return true;
+            // Parked (locked, nobody in it): release the panel so the car can sleep. A provider staying
+            // "available" otherwise keeps the layout up around the clock, holding cluster-render on the KOMBI
+            // and logging "no sleep in parking state" / KOMBI secure-ethernet (BDC 801C16-18 / 026072).
+            if (D.awake().parked) return false;
             return car.subs.some((s) => s.available) || (car.lastCar > 0 && Date.now() - car.lastCar < STALE_MS);
         };
         let layout = byId(settings.get('layout'));

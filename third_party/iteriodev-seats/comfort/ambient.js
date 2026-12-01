@@ -6,10 +6,14 @@
  * request bytes out; comfort.js sends them.
  *   read   22 DA 5F (LIN 1) / 22 E3 D1 (LIN 2): 26 records of 10 bytes + 1: location, blue, green, red, brightness,
  *          white, short circuit, over-temperature, open load, internal fault; an empty slot has location FF.
+ *          0.6.8: a G20's BDC (330e, 2026-11-25) sends 11-byte records (one more byte at the end), 290 bytes in all.
  *          The BDC polls its LIN slaves first: 7F 22 78 (pending), the reply a few seconds later.
  *   write  2E DA 5E / 2E E3 D1 <NAD> <on 1> <brightness 0-100> <red> <green> <blue> <seconds 0-254>: NAD = the
  *          record's place (1-based). The module shows it for that long, then the car's own colour again. Colour
  *          bytes are capped at FE (FF = no change); off = <NAD> 00 00 00 00 00 00 (the car's colour at once).
+ *          0.6.12: NAD 0 = every light on that bus, also one the read leaves out (customer G20 2026-11-30: a
+ *          retrofitted console light stayed in the car's colour); written first, the listed lights' own after it.
+ *          A read can also come back busy (7F 22 21): asked again.
  */
 const BDC = 0x40;
 const BUSES = [{ name: 'lin1', read: [0xda, 0x5f], write: [0xda, 0x5e] }, { name: 'lin2', read: [0xe3, 0xd1], write: [0xe3, 0xd1] }];
@@ -84,9 +88,9 @@ const kindOf = (loc) => (LOC[loc] ? LOC[loc].split('|')[0] : 'other');
 const FAULTS = ['short circuit', 'over-temperature', 'open load', 'internal fault'];   // record bytes 6-9
 /** a 22 DA5F / 22 E3D1 reply -> the modules fitted on that bus */
 function parse(uds, bus) {
-    const out = [];
-    for (let i = 3, nad = 1; i + 10 <= uds.length; i += 10, nad++) {
-        const r = uds.slice(i, i + 10);
+    const out = [], size = uds.length === 3 + 26 * 11 + 1 ? 11 : 10;
+    for (let i = 3, nad = 1; i + size <= uds.length; i += size, nad++) {
+        const r = uds.slice(i, i + size);
         if (r[0] === 0xff) continue;
         const base = zoneOf(r[0]), faults = FAULTS.filter((f, k) => r[6 + k]);
         out.push({ bus, nad, loc: r[0], base, kind: kindOf(r[0]), zone: base, name: nameOf(r[0]), rgb: [r[3], r[2], r[1]], bright: r[4],
@@ -127,6 +131,20 @@ function plan(mods, set, oem) {
     });
 }
 const key = (m) => m.bus + '.' + m.nad;
+/** 0.6.12: the write to every light (NAD 0) of each bus with a listed light: the main colour (off: the car's own), at
+ *  the brightest listed light's own brightness when following the car's. A bus with a listed light in a colour of its
+ *  own (a zone) or left to the car: none (each renewal would flash the main colour over it until its own write) */
+function toAll(mods, set, oem) {
+    const ps = plan(mods, set, oem);
+    return BUSES.map((b) => {
+        const mine = ps.filter((x) => x.m.bus === b.name), m = { bus: b.name, nad: 0 };
+        if (!mine.length) return null;
+        if (!set.on) return { m, off: true };
+        if (mine.some((x) => x.off || x.rgb.join() !== set.rgb.join())) return null;
+        const base = Math.max.apply(null, mine.map((x) => (oem && oem[key(x.m)]) || 100));
+        return { m, rgb: set.rgb, bright: set.follow === false ? set.bright : base * set.bright / 100 };
+    }).filter(Boolean);
+}
 
 /** h 0-360, s 0-1, v 0-1 -> [r, g, b] 0-255 (the app's wheel sends RGB; kept here for the self-check and presets) */
 function hsv(h, s, v) {
@@ -183,7 +201,7 @@ function settings(cur, p) {
     return out;
 }
 
-module.exports = { BDC, BUSES, HOLD_S, RENEW_MS, ZONES, KINDS, PART, MODES, parse, split, frame, release, plan, key, hsv, settings,
+module.exports = { BDC, BUSES, HOLD_S, RENEW_MS, ZONES, KINDS, PART, MODES, parse, split, frame, release, plan, toAll, key, hsv, settings,
     driveMode, effective, zoneOf, nameOf, kindOf };
 
 if (require.main === module && process.argv.includes('--test')) {
@@ -198,6 +216,14 @@ if (require.main === module && process.argv.includes('--test')) {
     // 0.6.5: which fault (record bytes 6-9): a footwell record with open load
     const f = parse([0x62, 0xda, 0x5f, 0x03, 0x3c, 0x02, 0x00, 0x10, 0x00, 0x00, 0x00, 0x01, 0x00], 'lin1')[0];
     assert.deepStrictEqual([f.name, f.fault, f.faults], ['Footwell passenger front', true, ['open load']]);
+    // 0.6.8: mgu-330e's LIN 2 reply (G20 BDC, 2026-11-25): 11-byte records, 12 modules, no faults
+    const g20 = '62e3d1' + ['15', '17', '13', '03', '01', '08', '07', '05', '0b', '21', '09', '02']
+        .map((loc, i) => loc + '0000fe' + (i === 2 || i === 4 ? '01' : '64') + '000000000000').join('') +
+        'ffffffff7f030707070703'.repeat(14) + '02';
+    const g = parse(Array.from(Buffer.from(g20, 'hex')), 'lin2');
+    assert.deepStrictEqual(g.map((m) => m.loc), [0x15, 0x17, 0x13, 0x03, 0x01, 0x08, 0x07, 0x05, 0x0b, 0x21, 0x09, 0x02]);
+    assert.deepStrictEqual([g[2].nad, g[2].bright, g[11].nad, g[11].name], [3, 1, 12, 'Footwell driver rear']);
+    assert.ok(g.every((m) => !m.fault && m.rgb[0] === 254), 'no faults, all red');
     // the write that turned the dash centre green on the car
     assert.deepStrictEqual(frame(mods[0], [0, 254, 0], 100, 5), [0xe3, 0xd1, 1, 1, 0x64, 0, 0xfe, 0, 5]);
     assert.deepStrictEqual(frame({ bus: 'lin1', nad: 1 }, [255, 300, -1], 150, 999), [0xda, 0x5e, 1, 1, 100, 0xfe, 0xfe, 0, 254]);
@@ -230,5 +256,18 @@ if (require.main === module && process.argv.includes('--test')) {
     assert.ok([4, 12, null].every((v) => effective(dm, v) === dm) && effective(settings(dm, { modes: { on: false } }), 1).on === false);
     // FES statusFESVehicleDynamicSwitchHMI: byte 0 the mode; INITIALISIERUNG (0): byte 5; nothing usable: null
     assert.deepStrictEqual([driveMode('01000000003f3f'), driveMode('00000000000505'), driveMode('3f000000003f3f'), driveMode('')], [1, 5, null, null]);
+    // 0.6.12: every light of each bus with a listed one (NAD 0): the main colour at the brightest one's own brightness
+    const two2 = [{ bus: 'lin2', nad: 1 }, { bus: 'lin2', nad: 2 }];
+    const one = settings(null, { on: true, rgb: [0, 0, 254], bright: 50 });
+    // per bus: lin2's dash light has a zone colour, lin1's roof light the main one, lin1's door left to the car
+    assert.deepStrictEqual(toAll([{ bus: 'lin2', nad: 1, zone: 'dash' }, { bus: 'lin1', nad: 1, zone: 'roof' }], set),
+        [{ m: { bus: 'lin1', nad: 0 }, rgb: [0, 0, 254], bright: 50 }], 'a bus with a zone colour of its own: none');
+    assert.deepStrictEqual(toAll([{ bus: 'lin1', nad: 1, zone: 'roof' }, { bus: 'lin1', nad: 2, zone: 'doors' }], set), [], 'a light left to the car: none');
+    const ta = toAll(two2, one, { 'lin2.1': 30, 'lin2.2': 80 });
+    assert.deepStrictEqual(ta, [{ m: { bus: 'lin2', nad: 0 }, rgb: [0, 0, 254], bright: 40 }], 'lin2 only, 80 x 50 %');
+    assert.deepStrictEqual(frame(ta[0].m, ta[0].rgb, ta[0].bright), [0xe3, 0xd1, 0, 1, 40, 0, 0, 0xfe, 254]);
+    assert.deepStrictEqual([toAll(two2, settings(one, { follow: false }))[0].bright, toAll(two2, settings(set, { on: false })), toAll([], one)],
+        [50, [{ m: { bus: 'lin2', nad: 0 }, off: true }], []]);
+    assert.deepStrictEqual(release(ta[0].m), [0xe3, 0xd1, 0, 0, 0, 0, 0, 0, 0]);
     console.log('ambient ok');
 }

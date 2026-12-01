@@ -35,6 +35,8 @@
  * 1.6.3 (issue #37, iDrive 7): FrontCCU waited for with a plain timeout (oap-shared/frontccu.js: iDrive 7's SDK timed
  * { timeoutMs } out at once); the builder's newer controller runtime (the ring follows the screen). Needs Comfort 0.6.1
  * (issue #42: Make room / easy exit only on a known standing car).
+ * 1.6.5 (owner 2026-11-30: "sometimes it moves, sometimes it does nothing"): a move that failed says why in its seat's
+ * status line for 6 s (<- seats.failed, Comfort 0.6.11; older tools send none: as before).
  *
  * Screens: drawn by the GPU renderer, designed in the HMI UI builder: apps/hmi-ui-builder/projects/seats.json
  * (scripts/oap-tools/make_seats_project.js), exported into this folder (rhmiData/ = one empty RHMI host state per
@@ -79,6 +81,10 @@ const PILL = { Fore: 'SLV', Height: 'SHV', Tilt: 'SNV', Head: 'KHV' };          
 const ROUND = { BackUp: ['LNV', 1], BackDown: ['LNV', -1] };
 const PARTS = { SLV: ['Fore', 'ForeLbl'], SHV: ['Height', 'HeightLbl'], LNV: ['Arc', 'BackUp', 'BackDown', 'BackLbl'], SNV: ['Tilt', 'TiltLbl'], KHV: ['Head', 'HeadLbl'] };
 const COL = { dim: '#8b9099', accent: '#ffb020', warn: '#ffb020' };        // tele-widgets C
+// why a move failed (the tool's 'error: ...'), in words
+const failText = (why) => (/NRC 22/.test(why) ? 'refused by the seat module'
+    : /no answer/.test(why) ? 'no answer · try again'
+        : /gateway/.test(why) ? 'not taken by the car · try again' : String(why).replace(/^error: /, ''));
 // the halves: 'd' left, 'p' right. Which seat each one moves: the steering wheel's side (Settings, user 2026-11-08):
 // left-hand drive the driver's seat left, right-hand drive the driver's seat right; kept in data/seats.json { side }
 const SIDE_FILE = `${DATA}/seats.json`;
@@ -214,7 +220,10 @@ function renderSeat(seat) {
     if (seat === 'passenger') screens.set(`${p}Gentleman`, { text: job === 'gentleman' ? 'Stop' : s.roomOut ? 'Move back' : 'Make room', disabled: !parked && job !== 'gentleman' });
     // what moves on this seat
     const driver = seat === 'driver';
+    // 1.6.5: a move that failed (Comfort 0.6.11 seats.failed, 6 s): said, not silent - "sometimes it does nothing" (owner)
+    const f = s.failed && s.failed.seat === seat ? s.failed : null;
     const status = going >= 0 ? [`Moving to M${going + 1} · tap M${going + 1} to stop`, COL.accent]
+            : f ? [`${NAME[f.axis] || 'Seat'}: ${failText(f.why)}`, COL.warn]
             : job === 'gentleman' && !driver ? [s.roomOut ? 'Moving back · tap Stop to stop' : 'Making room · tap Stop to stop', COL.accent]
                 : out ? [job === 'exit' ? 'Moving out of the way · tap Easy exit to stop' : 'Back to where you sat · tap Easy exit to stop', COL.accent]
                     : job === 'memory' && !recall ? ['Moving to a memory · tap any control to stop', COL.accent]
