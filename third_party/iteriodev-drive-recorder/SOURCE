@@ -1,5 +1,9 @@
 Upstream: https://github.com/IterioDev/car-apps
-Commit: f6e2b756ac26883637b6632cd2b1d5ee81aa256d
-Based on Drive Recorder 2.5.2 and Drive Recorder player 1.2.6
-Local Drive Recorder package version: 2.5.3
+Drive Recorder 2.5.2 base: f6e2b756ac26883637b6632cd2b1d5ee81aa256d
+Drive Recorder 2.5.3 ID7 bookmark update: 50e21382200d1732a38916168b9c864cf599fb33
+Drive Recorder player: 1.2.6
+Local Drive Recorder candidate version: 2.6.0 (optional continuous recording)
 Russian display localization by DarkMuse1. Original author notices are retained.
+The physical-USB identity check in ring-target.js adapts recorder/files/usb.js
+from Hexphase/BimmerVision v0.2.87 (5b9ccc2a98d62e8d7d347cf3d9104c5103cfa2c1).
+MIT notice: Copyright (c) 2026 BMWDriveCam contributors (see ring-target.js).

@@ -8,6 +8,7 @@ const { vicon } = require('./kit/vicons');
 const W = require('./widgets');
 const S = require('./store-widgets');                             // the clip grid's geometry, scrolling and taps
 const { C, T, caps, hair, fit, empty, videoBox } = require('./tele-widgets');
+const loc = require('./localization');
 
 const DRAW = {};
 const TRY = {};
@@ -22,6 +23,22 @@ DRAW.teleClipGrid = (cv, t, b, o) => {
     if (!v.all.length) { if (o.empty) empty(cv, b.x, b.y, b.w, b.h, 'camera', o.empty, o.emptyLine); return; }
     v.all.slice(v.top * v.cols, (v.top + v.n) * v.cols).forEach((it, k) => {
         const x = b.x + (k % v.cols) * (v.cw + v.gap), y = b.y + Math.floor(k / v.cols) * v.rh, h = v.rh - 10;
+        if (o.compactRows) {
+            const selected = it.id === o.sel, lock = it.locked ? loc.t('Locked') : '';
+            const lockWidth = lock ? cv.textWidth(lock, T.cap) + 60 : 0;
+            if (selected) {
+                cv.fillRect(x, y + 4, v.cw - 8, h, C.panel);
+                cv.fillRect(x, y + 4, 5, h, C.accent);
+            }
+            cv.text(fit(cv, it.title, v.cw - lockWidth - 48, T.sub), x + 20, y + 34, T.sub, C.text);
+            cv.text(fit(cv, it.sub, v.cw - 48, T.cap), x + 20, y + 68, T.cap, C.dim);
+            if (lock) {
+                vicon(cv, 'lock', x + v.cw - lockWidth - 10, y + 12, 32, C.accent);
+                cv.text(lock, x + v.cw - 20, y + 38, T.cap, C.accent, { align: 'right' });
+            }
+            hair(cv, x, y + h, v.cw - 8);
+            return;
+        }
         const th = h - 30, tw = Math.round(th * 4 / 3), img = it.thumb ? W.picture(it.thumb) : null;
         if (img) cv.image(img, x, y + 10, tw, th, 0); else videoBox(cv, x, y + 10, tw, th, '');
         if (it.dur) {
@@ -33,7 +50,7 @@ DRAW.teleClipGrid = (cv, t, b, o) => {
         cv.text(fit(cv, String(it.title || ''), room, T.body - 4), tx, y + 50, T.body - 4, C.text);
         if (it.sub) cv.text(fit(cv, String(it.sub), room, T.cap), tx, y + 88, T.cap, C.dim);
         if (it.sub2) cv.text(fit(cv, String(it.sub2), room, T.cap, { font: 'num' }), tx, y + 124, T.cap, C.dim, { font: 'num' });
-        if (it.locked) { vicon(cv, 'lock', tx, y + 140, 34, C.accent); caps(cv, 'Locked', tx + 44, y + 166, C.accent); }
+        if (it.locked) { vicon(cv, 'lock', tx, y + 140, 34, C.accent); caps(cv, loc.t('Locked'), tx + 44, y + 166, C.accent); }
         if (o.sel && it.id === o.sel) cv.fillRect(x, y + 10, 5, th, C.accent);
         hair(cv, x, y + h - 2, v.cw);
     });

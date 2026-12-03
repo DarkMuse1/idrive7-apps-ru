@@ -44,6 +44,20 @@ const IDLE = { state: 'idle', clip: '', pos: 0, dur: 0, cam: 0, cams: 0, text: '
 const ACTIVE = ['loading', 'playing', 'paused'];
 // the Clips grid (drive-recorder.json: teleClipGrid 472 high, rows 236, 3 columns): pictures for the rows shown + one each side
 const GRID_COLS = 3, GRID_ROWS = 2;
+const LOOP_LIMITS = [0.5, 1, 2, 3.5];
+const LOOP_DEFAULT = { enabled: false, status: 'off', message: '', limitGB: 3.5, target: 'usb',
+    camera: 'current', quality: 'original', groups: [], bytes: 0, rateBps: 0 };
+const LOOP_STATUS = { off: 'Loop recording off', waiting: 'Waiting to record', recording: 'Continuous recording', paused: 'Recording paused' };
+const loopSize = (b) => b >= 1e9 ? (b / 1e9).toFixed(2) + ' GB' : Math.round((b || 0) / 1e6) + ' MB';
+const loopDate = (d) => [pad(d.getDate()), pad(d.getMonth() + 1), d.getFullYear()].join('.');
+const loopTime = (d) => [pad(d.getHours()), pad(d.getMinutes()), pad(d.getSeconds())].join(':');
+const loopTarget = (r) => r.target === 'usb' ? 'USB' : 'Head unit';
+const loopUsage = (r) => loopSize(r.bytes) + ' / ' + r.limitGB + ' GB';
+function loopRate(r) {
+    if (!(r.rateBps > 0)) return 'Waiting for a rate measurement';
+    const minutes = Math.round(r.limitGB * 1e9 / r.rateBps / 60);
+    return (r.rateBps / 1e6).toFixed(1) + ' MB/s · About ' + minutes + ' min at this rate';
+}
 
 const pad = (n) => (n < 10 ? '0' : '') + n;
 const clock = (s) => { s = Math.max(0, Math.floor(Number(s) || 0)); return `${Math.floor(s / 60)}:${pad(s % 60)}`; };
@@ -95,6 +109,11 @@ class Ui {
         this.shown = null;
         this.filter = 0;                     // clips: 0 all, 1 locked
         this.gridTop = 0;                    // clips: the first grid row shown (scrolled)
+        this.ring = Object.assign({}, LOOP_DEFAULT);
+        this.loopArchive = false;
+        this.ringDeletePending = null;
+        this.groupKey = null; this.segmentId = null;
+        this.groupTop = 0; this.segmentTop = 0;
         this.clipId = null; this.from = 'clips';
         this.metaAt = null;
         this.copy = null;                    // { clip, what, pct, text: encoding <cam> | the USB stick } while copying
@@ -121,6 +140,19 @@ class Ui {
         if (!up) { this.clips = []; this.total = 0; this.full = false; this.st = Object.assign({}, IDLE); this.copy = null; this.usb = null; }
     }
     setClips(list, total, full) { this.clips = list || []; this.total = total || 0; this.full = !!full; }
+    setRing(snapshot) {
+        this.ring = Object.assign({}, LOOP_DEFAULT, snapshot);
+        const groups = this.ring.groups;
+        let group = groups.find((g) => g.key === this.groupKey);
+        if (!group) {
+            group = groups[0];
+            this.groupKey = group ? group.key : null;
+            this.segmentId = null; this.groupTop = 0; this.segmentTop = 0;
+        }
+        if (group && this.segmentId !== null && !group.clips.some((c) => c.id === this.segmentId)) {
+            this.segmentId = null;
+        }
+    }
     setPlayer(st) {
         this.st = st || Object.assign({}, IDLE);
         // the player got where play / a seek went (within 1 s): its own position from now on
@@ -150,6 +182,7 @@ class Ui {
     }
     setShown(page) {
         const was = this.shown, viewing = (p) => p === 'viewer' || p === 'confirm' || p === 'export';
+        if (was === 'confirm' && page !== 'confirm') this.ringDeletePending = null;
         this.shown = page;
         if (viewing(was) && !viewing(page) && ACTIVE.indexOf(this.st.state) >= 0) this.push({ do: 'stop' });
         if (!page) this.gridTop = 0;                      // closed: the screens start from the top again
@@ -231,7 +264,7 @@ class Ui {
         const failed = r.lastState === 'failed';
         const ok = saving || (last && last.pending) ? ['Saving…', WARN] : failed ? ['Not saved', CRIT] : r.lastState === 'saved' ? ['Saved', OK]
             : last && last.locked ? ['Locked', WARN] : ['', OK];
-        return {
+        const v = {
             // 2.3.9: the seconds a clip can have before the tap (Drive Recorder frames since the cameras last came back)
             nav: { title: 'Record', sub: bad ? 'Not recording' : r.filled < r.before ? `${Math.max(0, r.filled - 1)} of the ${r.before} s before the tap recorded`
                 : `The last ${r.before} s are kept for a clip`, chips: this.chips() },
@@ -261,16 +294,49 @@ class Ui {
             storageSub: { text: !this.up ? 'Drive Recorder player not running' : this.full ? 'Locked clips fill the 4 GB: unlock some to save new ones'
                 : 'Over 4 GB the oldest unlocked clips are replaced' },
         };
+        if (this.ring.enabled) {
+            const ring = this.ring, active = ring.status === 'recording';
+            const latestGroup = ring.groups[0], segment = latestGroup && latestGroup.clips[0];
+            v.nav = { title: 'Record', sub: '20 s segments', chips: [[loopTarget(ring), 'dim']] };
+            v.recWord = { text: up(LOOP_STATUS[ring.status] || LOOP_STATUS.waiting), color: TEXT };
+            v.recDot = { color: active ? CRIT : WARN };
+            v.recSub = { text: active ? 'Writing to the loop archive' : 'Waiting for the next segment', color: active ? DIM : WARN };
+            if (ring.camera === 'front') {
+                v.view.hidden = true;
+                v.viewName = { hidden: false, text: 'Front camera', color: TEXT };
+            }
+            v.save = { hidden: false, disabled: !(ring.canProtect || active), text: 'Protect this moment', icon: 'lock' };
+            v.saveHint = { text: ring.message || (active ? 'Keeps the event segments when older footage is overwritten.' : ''),
+                color: active ? DIM : WARN, wrap: true };
+            v.saving = { hidden: true };
+            v.lastWord = { text: 'LATEST SEGMENT' };
+            v.lastThumb.hidden = v.lastDurBg.hidden = v.lastDur.hidden = true;
+            v.lastTitle.hidden = v.lastSub.hidden = v.lastOk.hidden = v.lastPlay.hidden = true;
+            v.loopLatest = { hidden: false, icon: segment && segment.protected ? 'lock' : 'clock',
+                label: segment ? loopTime(new Date(segment.startMs)) + ' – ' + loopTime(new Date(segment.endMs)) : 'No segments yet',
+                sub: segment ? [loopDate(new Date(segment.startMs)), loopSize(segment.bytes), segment.protected ? 'Locked' : '',
+                    segment.incomplete ? 'Incomplete segment' : ''].filter(Boolean).join(' · ') : '' };
+            v.storage = { label: 'Loop archive', right: loopUsage(ring), value: Math.min(1, ring.bytes / (ring.limitGB * 1e9)) };
+            v.storageSub = { text: loopRate(ring) };
+        } else {
+            v.lastWord = { text: 'LAST CLIP' };
+            v.lastTitle.hidden = v.lastSub.hidden = v.lastPlay.hidden = false;
+            v.loopLatest = { hidden: true };
+            v.storage.label = 'Storage'; v.save.icon = 'arrowDown';
+            if (word === 'Recording') v.recWord.text = 'CAMERA BUFFER';
+        }
+        return v;
     }
 
     clipsValues() {
         const now = this.now(), n = this.clips.length, r = this.rec;
-        return {
+        const v = {
             nav: { title: 'Clips', chips: this.chips(), sub: this.noteText() || (!this.up ? 'Drive Recorder player not running'
                 : n ? `${n} clip${n === 1 ? '' : 's'} · ${size(this.total)} of 4 GB · newest first` : `No clips · ${size(this.total)} of 4 GB`) },
-            filter: { sel: this.filter, disabled: !this.up || (!n && !this.filter) },
+            archiveMode: { sel: this.loopArchive ? 1 : 0 },
+            filter: { hidden: this.loopArchive, sel: this.filter, disabled: !this.up || (!n && !this.filter) },
             grid: {
-                tap: null, top: this.gridTop, sel: this.clipId || '',
+                hidden: this.loopArchive, tap: null, top: this.gridTop, sel: this.clipId || '',
                 items: this.shownList().map((c) => ({ id: c.id, thumb: `key:t:${c.id}`, title: when(c.id, now), sub: `${c.secs} s · ${LAYOUT[lay(c.cams)]}`,
                     sub2: c.pending ? 'saving…' : size(c.bytes), dur: clock(c.secs), locked: !!c.locked })),
                 // none: the grid's empty state (approved p4 clips-empty)
@@ -279,6 +345,26 @@ class Ui {
                     : `Save clip on the Record tab keeps the last ${r.before} s and the next ${r.after} s.`,
             },
         };
+        const loop = this.loopArchive;
+        ['hoursHead', 'segmentsHead', 'hours', 'segments', 'ringLock', 'ringDelete'].forEach((el) => { v[el] = { hidden: !loop }; });
+        if (!loop) return v;
+        const ring = this.ring, group = ring.groups.find((g) => g.key === this.groupKey);
+        const segments = group ? group.clips : [], selected = segments.find((c) => c.id === this.segmentId);
+        v.nav = { title: 'Loop archive', sub: [loopTarget(ring), loopUsage(ring)].join(' · '), chips: [] };
+        v.hours = { hidden: false, top: this.groupTop, sel: group ? String(group.key) : '', tap: null,
+            items: ring.groups.map((g) => {
+                const hourMs = Number(g.key) || Math.floor((g.clips.length ? g.clips[0].startMs : 0) / 3600000) * 3600000;
+                const date = new Date(hourMs);
+                return { id: String(g.key), title: g.label || loopDate(date) + '  ' + loopTime(date).slice(0, 5),
+                    sub: g.clips.length + ' segments' };
+            }) };
+        v.segments = { hidden: false, top: this.segmentTop, sel: this.segmentId || '', tap: null,
+            items: segments.map((c) => ({ id: c.id, title: loopTime(new Date(c.startMs)) + ' – ' + loopTime(new Date(c.endMs)),
+                sub: loopSize(c.bytes) + (c.incomplete ? ' · Incomplete segment' : ''), locked: !!c.protected })) };
+        v.ringLock = { hidden: !selected, text: selected ? (selected.protected ? 'Unlock ' : 'Protect ') + loopTime(new Date(selected.startMs)) : '',
+            icon: selected && selected.protected ? 'unlock' : 'lock' };
+        v.ringDelete = { hidden: !selected, disabled: !!selected && selected.protected, text: 'Delete', icon: 'trash' };
+        return v;
     }
 
     viewerValues() {
@@ -357,16 +443,29 @@ class Ui {
     }
 
     settingsValues() {
-        const r = this.rec;
+        const r = this.rec, ring = this.ring, hidden = !ring.enabled;
         return {
             nav: { title: 'Settings', sub: 'Saved on the head unit' },
             lenRow: { sub: `${r.before} s before the tap · ${r.after} s after`, text: `${r.before} / ${r.after} s` },
             autoRow: { on: !!r.autoCam },
+            loopEnabled: { on: ring.enabled, sub: ring.enabled ? '20 s segments' : 'Save only when pressed' },
+            loopTarget: { hidden, sel: ring.target === 'internal' ? 1 : 0, sub: ring.target === 'internal' ? 'Writes to internal flash' : '' },
+            loopLimit: { hidden, sel: LOOP_LIMITS.indexOf(ring.limitGB) },
+            loopCamera: { hidden, sel: ring.camera === 'front' ? 1 : 0 },
+            loopQuality: { hidden, sel: ring.quality === 'half-fps' ? 1 : 0 },
+            qualityHint: { hidden, text: ring.quality === 'half-fps' ? 'Half frame rate requires independent frames. Other streams pause recording.'
+                : 'The receiver sets the original bitrate and frame rate.' },
+            rateHint: { hidden, text: loopRate(ring) },
         };
     }
 
     // the delete dialog over the viewer (the confirm screen holds the viewer's elements under the same names)
     confirmValues() {
+        if (this.ringDeletePending) {
+            const r = this.ringDeletePending;
+            return Object.assign(this.viewerValues(), { dialog: { body: [loopDate(new Date(r.startMs)), loopTime(new Date(r.startMs)), loopSize(r.bytes)].join(' · '),
+                body2: 'The selected segment will be removed from the loop archive.' } });
+        }
         const c = this.clip();
         return Object.assign(this.viewerValues(), { dialog: { body: c ? [when(c.id, this.now()), `${c.secs} s`, size(c.bytes)].join(' · ') : 'This clip is gone' } });
     }
@@ -386,6 +485,29 @@ class Ui {
         const tap = o.tap;
         // a tab (the frame's sel): the tabs replace each other over Record (main.js); a sub-page's own tab is its list
         if (el === 'nav' && typeof o.sel === 'number') { const p = TABS[o.sel]; if (p && p !== page) this.push({ do: 'tab', page: p }); }
+        else if (page === 'settings' && el === 'loopEnabled' && typeof o.on === 'boolean') {
+            if (o.on !== this.ring.enabled) this.push({ do: 'ringSetting', key: 'enabled', value: o.on });
+        } else if (page === 'settings' && this.ring.enabled && typeof o.sel === 'number' && /^loop/.test(el)) {
+            const options = { loopTarget: ['target', ['usb', 'internal']], loopLimit: ['limitGB', LOOP_LIMITS],
+                loopCamera: ['camera', ['current', 'front']], loopQuality: ['quality', ['original', 'half-fps']] }[el];
+            if (options) {
+                const value = options[1][o.sel];
+                if (value !== undefined && value !== this.ring[options[0]]) this.push({ do: 'ringSetting', key: options[0], value });
+            }
+        } else if (page === 'clips' && el === 'archiveMode') this.loopArchive = o.sel === 1;
+        else if (page === 'clips' && this.loopArchive && el === 'hours') {
+            if (typeof o.top === 'number') this.groupTop = Math.max(0, o.top);
+            const g = tap && this.ring.groups.find((group) => String(group.key) === tap.id);
+            if (g && g.key !== this.groupKey) {
+                this.groupKey = g.key; this.segmentTop = 0; this.segmentId = null;
+            }
+        } else if (page === 'clips' && this.loopArchive && el === 'segments') {
+            if (typeof o.top === 'number') this.segmentTop = Math.max(0, o.top);
+            if (tap) {
+                const group = this.ring.groups.find((g) => g.key === this.groupKey);
+                if (group && group.clips.some((c) => c.id === tap.id)) this.segmentId = tap.id;
+            }
+        }
         else if (el === 'view' && typeof o.sel === 'number') {
             const v = (this.rec.views || [])[o.sel];
             if (v && (v.req !== this.rec.view || !this.rec.camView)) this.push({ do: 'view', view: v.req });
@@ -402,6 +524,32 @@ class Ui {
     event(page, name) {
         const c = this.clip(), s = this.mine();
         if (page === 'export') return this.exportEvent(c, name);
+        if (page === 'record' && this.ring.enabled) {
+            if (name === 'save') {
+                if (this.ring.canProtect || this.ring.status === 'recording') this.push({ do: 'save' });
+                return;
+            }
+            if (name === 'lastPlay') {
+                const first = this.ring.groups[0];
+                this.loopArchive = true; this.groupTop = 0; this.segmentTop = 0;
+                this.groupKey = first ? first.key : null;
+                this.segmentId = first && first.clips.length ? first.clips[0].id : null;
+                this.push({ do: 'tab', page: 'clips' });
+                return;
+            }
+        }
+        if (page === 'confirm' && this.ringDeletePending && (name === 'yes' || name === 'no')) {
+            const id = this.ringDeletePending.id;
+            if (name === 'yes' && this.ring.groups.some((g) => g.clips.some((v) => v.id === id && !v.protected))) this.push({ do: 'ringDelete', id });
+            this.push({ do: 'close', page: 'confirm' }); return;
+        }
+        if (page === 'clips' && this.loopArchive && (name === 'ringLock' || name === 'ringDelete')) {
+            const group = this.ring.groups.find((g) => g.key === this.groupKey);
+            const selected = group && group.clips.find((clip) => clip.id === this.segmentId);
+            if (selected && name === 'ringLock') this.push({ do: 'ringLock', id: selected.id, on: !selected.protected });
+            if (selected && name === 'ringDelete' && !selected.protected) { this.ringDeletePending = selected; this.go('confirm'); }
+            return;
+        }
         // 2.3.12: from minBefore s on, as the button (2.3.9 enabled it then and this tap still waited for "before")
         if (name === 'save') { if (this.rec.filled >= (this.rec.minBefore || 5) && (this.rec.views || []).length) this.push({ do: 'save' }); }
         else if (name === 'check') { if (!this.rec.checking) this.push({ do: 'detect' }); }

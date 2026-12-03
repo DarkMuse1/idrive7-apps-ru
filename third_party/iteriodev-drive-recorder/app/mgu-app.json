@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "id": "oap-driverecorder-next",
-  "version": "2.5.3",
-  "tree": "oap-driverecorder-next@2.5.2",
+  "version": "2.6.0",
+  "tree": "oap-driverecorder-next@2.6.0",
   "modules": [
     "src/main.js",
     "src/online-host.js",
@@ -10,7 +10,13 @@
     "src/recorder.js",
     "src/player.js",
     "src/meta.js",
-    "src/ui.js"
+    "src/ui.js",
+    "src/ring-media.js",
+    "src/ring-archive.js",
+    "src/ring-target.js",
+    "src/ring-volume.js",
+    "src/ring-recording.js",
+    "src/ring-scratch.js"
   ],
   "sdk": [
     "oap-sdk/src/core/OnlineApp.js",
@@ -18,7 +24,7 @@
     "oap-sdk/src/someip/someipBuilders"
   ],
   "title": "Drive Recorder",
-  "description": "Keeps the car's cameras recording and saves a clip when you ask; watch, lock, delete and copy clips to a USB stick while the car stands still. Works by touch or with the iDrive controller. Over 4 GB the oldest unlocked clips are replaced. The Store installs the Drive Recorder player with it. The car must be coded for the Drive Recorder.",
+  "description": "Saves camera clips on demand. Optional continuous recording saves 20-second segments to USB or the head unit. The loop archive keeps protected segments and groups footage by hour. Supports touch and the iDrive controller. Requires Drive Recorder cameras.",
   "mguHmi": [
     "ID7",
     "ID8"
@@ -28,12 +34,13 @@
   ],
   "requires": {
     "mgu-deploy": "0.7.5",
-    "iteriodev-drplay": "1.2.0"
+    "iteriodev-drplay": "1.2.6",
+    "easy-bimmer-driverecorder-storage": "0.1.0"
   },
   "texts": {
     "ru": {
       "title": "Видеорегистратор",
-      "description": "Записывает камеры автомобиля и сохраняет клип по нажатию. Просмотр на стоянке, защита и удаление клипов, копирование на USB. Сенсорное управление и контроллер iDrive. При заполнении 4 ГБ заменяются старые незащищённые записи. Проигрыватель устанавливается вместе с приложением. Автомобиль должен быть закодирован для Drive Recorder."
+      "description": "Сохраняет записи камер по нажатию. Постоянная запись включается в настройках и сохраняет сегменты по 20 секунд на USB или в память ГУ. Архив сгруппирован по часам. Защищённые сегменты сохраняются при перезаписи. Доступно управление касанием и контроллером iDrive. Требуются камеры Drive Recorder."
     }
   },
   "uninstallable": true

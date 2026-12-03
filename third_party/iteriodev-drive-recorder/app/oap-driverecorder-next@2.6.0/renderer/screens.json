@@ -129,14 +129,14 @@
           "x": 40,
           "y": 491,
           "w": 1360,
-          "h": 31,
+          "h": 122,
           "opts": {
             "text": "Save clip writes the last 20 s and the next 10 s to the head unit.",
             "size": 24,
             "font": "label",
             "align": "left",
             "color": "#8b9099",
-            "wrap": false
+            "wrap": true
           }
         },
         {
@@ -301,6 +301,24 @@
           "onTap": "event:lastPlay"
         },
         {
+          "name": "loopLatest",
+          "rtype": "gpu",
+          "gpu": "teleRow",
+          "x": 1480,
+          "y": 319,
+          "w": 1360,
+          "h": 125,
+          "opts": {
+            "icon": "clock",
+            "label": "",
+            "sub": "",
+            "control": "chevron",
+            "text": "Segments",
+            "hidden": true
+          },
+          "onTap": "event:lastPlay"
+        },
+        {
           "name": "storage",
           "rtype": "gpu",
           "gpu": "teleProgress",
@@ -452,7 +470,7 @@
             "x": 116,
             "y": 473,
             "w": 862,
-            "h": 64,
+            "h": 90,
             "opts": {
               "text": "Save clip writes the last 20 s and the next 10 s to the head unit.",
               "size": 24,
@@ -624,6 +642,24 @@
             "onTap": "event:lastPlay"
           },
           {
+            "name": "loopLatest",
+            "rtype": "gpu",
+            "gpu": "teleRow",
+            "x": 1026,
+            "y": 294,
+            "w": 862,
+            "h": 125,
+            "opts": {
+              "icon": "clock",
+              "label": "",
+              "sub": "",
+              "control": "chevron",
+              "text": "Segments",
+              "hidden": true
+            },
+            "onTap": "event:lastPlay"
+          },
+          {
             "name": "storage",
             "rtype": "gpu",
             "gpu": "teleProgress",
@@ -696,12 +732,25 @@
           }
         },
         {
-          "name": "filter",
+          "name": "archiveMode",
           "rtype": "gpu",
           "gpu": "teleSeg",
           "x": 40,
           "y": 248,
-          "w": 420,
+          "w": 970,
+          "h": 72,
+          "opts": {
+            "items": "Event clips, Loop archive",
+            "sel": 0
+          }
+        },
+        {
+          "name": "filter",
+          "rtype": "gpu",
+          "gpu": "teleSeg",
+          "x": 2290,
+          "y": 248,
+          "w": 550,
           "h": 72,
           "opts": {
             "items": "All, Locked",
@@ -781,6 +830,114 @@
             "empty": "No clips yet",
             "emptyLine": "Save clip on the Record tab keeps the last 20 s and the next 10 s."
           }
+        },
+        {
+          "name": "hoursHead",
+          "rtype": "gpu",
+          "gpu": "text",
+          "x": 40,
+          "y": 348,
+          "w": 1000,
+          "h": 34,
+          "opts": {
+            "text": "HOURS",
+            "size": 24,
+            "font": "bold",
+            "align": "left",
+            "color": "#8b9099",
+            "wrap": false,
+            "hidden": true,
+            "spacing": 2
+          }
+        },
+        {
+          "name": "hours",
+          "rtype": "gpu",
+          "gpu": "teleClipGrid",
+          "x": 40,
+          "y": 385,
+          "w": 1000,
+          "h": 324,
+          "opts": {
+            "cols": 1,
+            "rowH": 108,
+            "top": 0,
+            "items": [],
+            "compactRows": true,
+            "hidden": true,
+            "empty": "No segments yet",
+            "emptyLine": ""
+          }
+        },
+        {
+          "name": "segmentsHead",
+          "rtype": "gpu",
+          "gpu": "text",
+          "x": 1100,
+          "y": 348,
+          "w": 1740,
+          "h": 34,
+          "opts": {
+            "text": "SEGMENTS",
+            "size": 24,
+            "font": "bold",
+            "align": "left",
+            "color": "#8b9099",
+            "wrap": false,
+            "hidden": true,
+            "spacing": 2
+          }
+        },
+        {
+          "name": "segments",
+          "rtype": "gpu",
+          "gpu": "teleClipGrid",
+          "x": 1100,
+          "y": 385,
+          "w": 1740,
+          "h": 324,
+          "opts": {
+            "cols": 1,
+            "rowH": 108,
+            "top": 0,
+            "items": [],
+            "compactRows": true,
+            "hidden": true,
+            "empty": "",
+            "emptyLine": ""
+          }
+        },
+        {
+          "name": "ringLock",
+          "rtype": "gpu",
+          "gpu": "teleButton",
+          "x": 1100,
+          "y": 724,
+          "w": 1009,
+          "h": 83,
+          "opts": {
+            "text": "Lock",
+            "icon": "lock",
+            "kind": "outline",
+            "hidden": true
+          },
+          "onTap": "event:ringLock"
+        },
+        {
+          "name": "ringDelete",
+          "rtype": "gpu",
+          "gpu": "teleButton",
+          "x": 2125,
+          "y": 724,
+          "w": 715,
+          "h": 83,
+          "opts": {
+            "text": "Lock",
+            "icon": "lock",
+            "kind": "outline",
+            "hidden": true
+          },
+          "onTap": "event:ringDelete"
         }
       ],
       "id7": {
@@ -816,12 +973,25 @@
             }
           },
           {
-            "name": "filter",
+            "name": "archiveMode",
             "rtype": "gpu",
             "gpu": "teleSeg",
             "x": 116,
             "y": 230,
-            "w": 360,
+            "w": 730,
+            "h": 72,
+            "opts": {
+              "items": "Event clips, Loop archive",
+              "sel": 0
+            }
+          },
+          {
+            "name": "filter",
+            "rtype": "gpu",
+            "gpu": "teleSeg",
+            "x": 1438,
+            "y": 230,
+            "w": 450,
             "h": 72,
             "opts": {
               "items": "All, Locked",
@@ -901,6 +1071,114 @@
               "empty": "No clips yet",
               "emptyLine": "Save clip on the Record tab keeps the last 20 s and the next 10 s."
             }
+          },
+          {
+            "name": "hoursHead",
+            "rtype": "gpu",
+            "gpu": "text",
+            "x": 116,
+            "y": 320,
+            "w": 672,
+            "h": 34,
+            "opts": {
+              "text": "HOURS",
+              "size": 24,
+              "font": "bold",
+              "align": "left",
+              "color": "#8b9099",
+              "wrap": false,
+              "hidden": true,
+              "spacing": 2
+            }
+          },
+          {
+            "name": "hours",
+            "rtype": "gpu",
+            "gpu": "teleClipGrid",
+            "x": 116,
+            "y": 357,
+            "w": 672,
+            "h": 264,
+            "opts": {
+              "cols": 1,
+              "rowH": 88,
+              "top": 0,
+              "items": [],
+              "compactRows": true,
+              "hidden": true,
+              "empty": "No segments yet",
+              "emptyLine": ""
+            }
+          },
+          {
+            "name": "segmentsHead",
+            "rtype": "gpu",
+            "gpu": "text",
+            "x": 848,
+            "y": 320,
+            "w": 1040,
+            "h": 34,
+            "opts": {
+              "text": "SEGMENTS",
+              "size": 24,
+              "font": "bold",
+              "align": "left",
+              "color": "#8b9099",
+              "wrap": false,
+              "hidden": true,
+              "spacing": 2
+            }
+          },
+          {
+            "name": "segments",
+            "rtype": "gpu",
+            "gpu": "teleClipGrid",
+            "x": 848,
+            "y": 357,
+            "w": 1040,
+            "h": 264,
+            "opts": {
+              "cols": 1,
+              "rowH": 88,
+              "top": 0,
+              "items": [],
+              "compactRows": true,
+              "hidden": true,
+              "empty": "",
+              "emptyLine": ""
+            }
+          },
+          {
+            "name": "ringLock",
+            "rtype": "gpu",
+            "gpu": "teleButton",
+            "x": 848,
+            "y": 631,
+            "w": 603,
+            "h": 72,
+            "opts": {
+              "text": "Lock",
+              "icon": "lock",
+              "kind": "outline",
+              "hidden": true
+            },
+            "onTap": "event:ringLock"
+          },
+          {
+            "name": "ringDelete",
+            "rtype": "gpu",
+            "gpu": "teleButton",
+            "x": 1467,
+            "y": 631,
+            "w": 421,
+            "h": 72,
+            "opts": {
+              "text": "Lock",
+              "icon": "lock",
+              "kind": "outline",
+              "hidden": true
+            },
+            "onTap": "event:ringDelete"
           }
         ]
       }
@@ -2195,8 +2473,8 @@
           "gpu": "teleRow",
           "x": 40,
           "y": 248,
-          "w": 1800,
-          "h": 120,
+          "w": 1370,
+          "h": 110,
           "opts": {
             "icon": "clock",
             "label": "Clip length",
@@ -2212,9 +2490,9 @@
           "rtype": "gpu",
           "gpu": "teleRow",
           "x": 40,
-          "y": 368,
-          "w": 1800,
-          "h": 120,
+          "y": 358,
+          "w": 1370,
+          "h": 110,
           "opts": {
             "icon": "camera",
             "label": "Start with the car",
@@ -2228,17 +2506,150 @@
           "rtype": "gpu",
           "gpu": "teleRow",
           "x": 40,
-          "y": 488,
-          "w": 1800,
-          "h": 120,
+          "y": 468,
+          "w": 1370,
+          "h": 110,
           "opts": {
             "icon": "wrench",
             "label": "Diagnostics",
-            "sub": "Provisioning, buffer, camera ECU, player · for support",
+            "sub": "Provisioning, buffer, camera ECU, player",
             "control": "chevron",
             "text": ""
           },
           "onTap": "event:diag"
+        },
+        {
+          "name": "loopEnabled",
+          "rtype": "gpu",
+          "gpu": "teleRow",
+          "x": 1470,
+          "y": 248,
+          "w": 1370,
+          "h": 110,
+          "opts": {
+            "icon": "",
+            "label": "Continuous recording",
+            "control": "toggle",
+            "on": false,
+            "sub": "Save only when pressed"
+          }
+        },
+        {
+          "name": "loopTarget",
+          "rtype": "gpu",
+          "gpu": "teleRow",
+          "x": 1470,
+          "y": 358,
+          "w": 1370,
+          "h": 110,
+          "opts": {
+            "icon": "",
+            "label": "Save to",
+            "control": "seg",
+            "sw": 420,
+            "items": "USB, Head unit",
+            "sel": 0,
+            "hidden": true,
+            "sub": ""
+          }
+        },
+        {
+          "name": "loopLimit",
+          "rtype": "gpu",
+          "gpu": "teleRow",
+          "x": 1470,
+          "y": 468,
+          "w": 1370,
+          "h": 110,
+          "opts": {
+            "icon": "",
+            "label": "Archive limit",
+            "control": "seg",
+            "sw": 468,
+            "items": [
+              "0.5 GB",
+              "1 GB",
+              "2 GB",
+              "3.5 GB"
+            ],
+            "sel": 3,
+            "hidden": true,
+            "sub": ""
+          }
+        },
+        {
+          "name": "loopCamera",
+          "rtype": "gpu",
+          "gpu": "teleRow",
+          "x": 1470,
+          "y": 578,
+          "w": 1370,
+          "h": 110,
+          "opts": {
+            "icon": "",
+            "label": "Cameras",
+            "control": "seg",
+            "sw": 476,
+            "items": "Current, Front only",
+            "sel": 0,
+            "hidden": true,
+            "sub": ""
+          }
+        },
+        {
+          "name": "loopQuality",
+          "rtype": "gpu",
+          "gpu": "teleRow",
+          "x": 1470,
+          "y": 688,
+          "w": 1370,
+          "h": 110,
+          "opts": {
+            "icon": "",
+            "label": "Frame rate",
+            "control": "seg",
+            "sw": 460,
+            "items": "Original, Half",
+            "sel": 0,
+            "hidden": true,
+            "sub": ""
+          }
+        },
+        {
+          "name": "qualityHint",
+          "rtype": "gpu",
+          "gpu": "text",
+          "x": 40,
+          "y": 595,
+          "w": 1370,
+          "h": 80,
+          "opts": {
+            "text": "",
+            "size": 24,
+            "font": "label",
+            "align": "left",
+            "color": "#8b9099",
+            "wrap": true,
+            "hidden": true
+          }
+        },
+        {
+          "name": "rateHint",
+          "rtype": "gpu",
+          "gpu": "text",
+          "x": 40,
+          "y": 704,
+          "w": 1370,
+          "h": 64,
+          "opts": {
+            "text": "",
+            "size": 24,
+            "font": "label",
+            "align": "left",
+            "color": "#8b9099",
+            "wrap": true,
+            "hidden": true
+          }
         }
       ],
       "id7": {
@@ -2270,8 +2681,8 @@
             "gpu": "teleRow",
             "x": 116,
             "y": 230,
-            "w": 1772,
-            "h": 120,
+            "w": 856,
+            "h": 91,
             "opts": {
               "icon": "clock",
               "label": "Clip length",
@@ -2287,9 +2698,9 @@
             "rtype": "gpu",
             "gpu": "teleRow",
             "x": 116,
-            "y": 350,
-            "w": 1772,
-            "h": 120,
+            "y": 321,
+            "w": 856,
+            "h": 91,
             "opts": {
               "icon": "camera",
               "label": "Start with the car",
@@ -2303,17 +2714,150 @@
             "rtype": "gpu",
             "gpu": "teleRow",
             "x": 116,
-            "y": 470,
-            "w": 1772,
-            "h": 120,
+            "y": 412,
+            "w": 856,
+            "h": 91,
             "opts": {
               "icon": "wrench",
               "label": "Diagnostics",
-              "sub": "Provisioning, buffer, camera ECU, player · for support",
+              "sub": "Provisioning, buffer, camera ECU, player",
               "control": "chevron",
               "text": ""
             },
             "onTap": "event:diag"
+          },
+          {
+            "name": "loopEnabled",
+            "rtype": "gpu",
+            "gpu": "teleRow",
+            "x": 1032,
+            "y": 230,
+            "w": 856,
+            "h": 91,
+            "opts": {
+              "icon": "",
+              "label": "Continuous recording",
+              "control": "toggle",
+              "on": false,
+              "sub": "Save only when pressed"
+            }
+          },
+          {
+            "name": "loopTarget",
+            "rtype": "gpu",
+            "gpu": "teleRow",
+            "x": 1032,
+            "y": 321,
+            "w": 856,
+            "h": 91,
+            "opts": {
+              "icon": "",
+              "label": "Save to",
+              "control": "seg",
+              "sw": 420,
+              "items": "USB, Head unit",
+              "sel": 0,
+              "hidden": true,
+              "sub": ""
+            }
+          },
+          {
+            "name": "loopLimit",
+            "rtype": "gpu",
+            "gpu": "teleRow",
+            "x": 1032,
+            "y": 412,
+            "w": 856,
+            "h": 91,
+            "opts": {
+              "icon": "",
+              "label": "Archive limit",
+              "control": "seg",
+              "sw": 468,
+              "items": [
+                "0.5 GB",
+                "1 GB",
+                "2 GB",
+                "3.5 GB"
+              ],
+              "sel": 3,
+              "hidden": true,
+              "sub": ""
+            }
+          },
+          {
+            "name": "loopCamera",
+            "rtype": "gpu",
+            "gpu": "teleRow",
+            "x": 1032,
+            "y": 503,
+            "w": 856,
+            "h": 91,
+            "opts": {
+              "icon": "",
+              "label": "Cameras",
+              "control": "seg",
+              "sw": 476,
+              "items": "Current, Front only",
+              "sel": 0,
+              "hidden": true,
+              "sub": ""
+            }
+          },
+          {
+            "name": "loopQuality",
+            "rtype": "gpu",
+            "gpu": "teleRow",
+            "x": 1032,
+            "y": 594,
+            "w": 856,
+            "h": 91,
+            "opts": {
+              "icon": "",
+              "label": "Frame rate",
+              "control": "seg",
+              "sw": 460,
+              "items": "Original, Half",
+              "sel": 0,
+              "hidden": true,
+              "sub": ""
+            }
+          },
+          {
+            "name": "qualityHint",
+            "rtype": "gpu",
+            "gpu": "text",
+            "x": 116,
+            "y": 520,
+            "w": 856,
+            "h": 80,
+            "opts": {
+              "text": "",
+              "size": 24,
+              "font": "label",
+              "align": "left",
+              "color": "#8b9099",
+              "wrap": true,
+              "hidden": true
+            }
+          },
+          {
+            "name": "rateHint",
+            "rtype": "gpu",
+            "gpu": "text",
+            "x": 116,
+            "y": 610,
+            "w": 856,
+            "h": 64,
+            "opts": {
+              "text": "",
+              "size": 24,
+              "font": "label",
+              "align": "left",
+              "color": "#8b9099",
+              "wrap": true,
+              "hidden": true
+            }
           }
         ]
       }

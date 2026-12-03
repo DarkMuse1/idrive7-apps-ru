@@ -142,7 +142,7 @@ function create(o) {
         });
         const drop = (why) => {
             if (rxSock !== s) return;
-            rxSock = null; rxBuf = ''; rx.up = false; rx.state = null;
+            rxSock = null; rxBuf = ''; rx.up = false; rx.state = null; camSince = null; cameraEpoch++;
             if (rxStatusWait) { const f = rxStatusWait; rxStatusWait = null; f(null); }
             if (rxSaveWait) { const f = rxSaveWait; rxSaveWait = null; f({ ok: false, text: `receiver not running (${why})` }); }
             changed();
@@ -206,7 +206,7 @@ function create(o) {
     // 2.0.2 (user): Save only once the clip's "before" seconds are held. 2.4.0: the receiver daemon owns the ring and
     // reports how many seconds it holds (rx.state.held); the camera view confirmed (camSince) still bounds it, since
     // frames from before the Drive Recorder view (a parking view, the ECU starting) are the wrong layout for a clip.
-    let camSince = null;
+    let camSince = null, cameraEpoch = 0;
     const filled = () => {
         const held = rx.state && rx.state.state === 'RECORDING' ? rx.state.held : 0;
         if (camSince === null) return 0;
@@ -225,7 +225,7 @@ function create(o) {
         if (applied(camView, s)) {
             if (camSince === null) { camSince = Date.now(); log(`camera: ${camState(s)}, the Drive Recorder frames count from now`); changed(); }
         } else if (camSince !== null) {
-            camSince = null;
+            camSince = null; cameraEpoch++;
             log(`camera: ${camState(s)}, not the Drive Recorder view: the frames count again when ${viewLabel(camView)} is back`);
             changed();
         }
@@ -359,26 +359,32 @@ function create(o) {
         if (view === null) { camMsg = 'no drive-recorder cameras found (Diagnostics: Check cameras)'; changed(); return Promise.resolve(); }
         settings.view = view;
         saveSettings();
-        return ask(clusterView !== null ? clusterView : view);
+        return ask(effectiveView(view));
     }
 
     // 2.1.6: the cluster widget (mgu-camcluster, main.js) shows one camera: while it does, that camera's own view is
     // asked for; settings.view stays the user's and is asked again when the widget goes. Only while DR mode runs.
     let clusterView = null;
+    function effectiveView(view) {
+        if (clusterView !== null) return clusterView;
+        const ring = settings.ring;
+        return ring && ring.enabled === true && ring.camera === 'front' && pick(1) === 1 ? 1 : view;
+    }
     function setCluster(req) {
         const view = req !== null && pick(req) === req ? req : null;    // a view this car has, else none
         if (view === clusterView) return Promise.resolve();
         clusterView = view;
         log(`camera: cluster widget ${view === null ? `gone, back to ${viewLabel(settings.view)}` : `shows ${viewLabel(view)}`}`);
         if (camView === null || probing) return Promise.resolve();
-        return ask(view !== null ? view : settings.view);
+        return ask(effectiveView(pick(settings.view)));
     }
 
     function ask(view) {
         if (!px.icam) { camMsg = `not possible: ICAM2Proxy ${link.icam || '-'}`; changed(); return Promise.resolve(); }
         return attach()
             .then(() => camRequest('DR_ACTIVE', view))
-            .then(() => { camView = view; camMsg = `cookie ${camCookie}, requested DR_ACTIVE / MODE_MOSAIK / ${viewLabel(view)}`; log(`camera: ${camMsg}`); camCheck(view, 0); },
+            .then(() => { if (view !== camView) { camSince = null; cameraEpoch++; }
+                camView = view; camMsg = `cookie ${camCookie}, requested DR_ACTIVE / MODE_MOSAIK / ${viewLabel(view)}`; log(`camera: ${camMsg}`); camCheck(view, 0); },
                 (e) => { camMsg = `DR_ACTIVE ${viewLabel(view)} failed: ${errText(e)}`; log('camera request failed:', e); })
             .then(() => { changed(); poll(); });
     }
@@ -543,7 +549,7 @@ function create(o) {
         return {
             // vb: the receiver's recording state (the Record page reads it like the old buffer state), null = down
             vb: rx.up ? (rx.state ? rx.state.state : '?') : null, verdict: gates()[1],
-            camView, camOk: !!camView && applied(camView, s),
+            camView, cameraEpoch, camOk: !!camView && applied(camView, s),
             camLayout: camView && byReq(camView) ? byReq(camView).layout : null,
             camMsg,
             view: pick(settings.view),                    // the view chosen (null: the car has none)
@@ -569,6 +575,17 @@ function create(o) {
         }, POLL_MS);
     };
     api.save = saveClip; api.setView = setView; api.setCluster = setCluster; api.camEvent = camSeen;
+    api.snapshot = (dir) => {
+        if (!require('./ring-scratch.js').validSlot(dir) || saving || filled() < 8) {
+            return Promise.resolve({ ok: false, text: 'Snapshot unavailable' });
+        }
+        return rxSave(8, 0, dir);
+    };
+    api.applyRingView = () => {
+        const want = effectiveView(pick(settings.view));
+        if (!probing && camView !== null && want !== null && want !== camView) return ask(want);
+        return Promise.resolve();
+    };
     api.detect = () => detect(camView !== null);        // Diagnostics: the camera as it was afterwards
     api.probe = (views) => probe(views, 8000).then((seen) => (seen ? setView(settings.view) : null));
     api.setLength = (i) => { settings.length = LENGTHS[i] ? i : 1; return restartBuffer(); };   // restartBuffer saves it

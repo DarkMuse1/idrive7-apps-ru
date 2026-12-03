@@ -51,6 +51,7 @@
         "insertionGroup": 0,
         "isGroupHeader": false,
         "availability": "ENABLED",
+        "bookmarkable": true,
         "icon": "oap-driverecorder-next_icon.png"
       }
     ],

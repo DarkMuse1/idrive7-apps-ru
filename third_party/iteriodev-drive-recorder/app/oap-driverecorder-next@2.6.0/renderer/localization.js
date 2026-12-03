@@ -52,7 +52,8 @@ function translate(text, depth) {
         .replace(/(\d) s\b/g, '$1 с').replace(/(\d) fps\b/g, '$1 кадр/с');
 }
 function t(text) {
-    return language === 'ru' && typeof text === 'string' ? translate(text, 0) : text;
+    return language === 'ru' && typeof text === 'string'
+        ? translate(text, 0).replace(/(\d)\.(\d+)(?= (?:ГБ|МБ))/g, '$1,$2') : text;
 }
 
 const textKeys = new Set(['app', 'title', 'sub', 'sub2', 'text', 'label', 'body', 'body2', 'empty', 'emptyLine', 'left', 'right', 'unit']);

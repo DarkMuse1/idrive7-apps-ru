@@ -65,6 +65,10 @@
       "path": "third_party/iteriodev-drive-recorder/player"
     },
     {
+      "id": "easy-bimmer-driverecorder-storage",
+      "path": "third_party/iteriodev-drive-recorder/storage"
+    },
+    {
       "id": "iteriodev-comfort",
       "path": "third_party/iteriodev-seats/comfort"
     },

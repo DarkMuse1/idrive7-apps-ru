@@ -1,0 +1,15 @@
+[Unit]
+Description=Private RAM snapshot buffer for Drive Recorder
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStartPre=/var/opt/easy-bimmer-driverecorder-storage/current/scratch.sh
+ExecStart=/usr/bin/node /var/opt/easy-bimmer-driverecorder-storage/current/scratchd.js
+ExecStopPost=-/var/opt/easy-bimmer-driverecorder-storage/current/scratch.sh stop
+UMask=0077
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,28 @@
+{
+  "id": "easy-bimmer-driverecorder-storage",
+  "kind": "tool",
+  "version": "0.1.0",
+  "title": "Хранилище видеорегистратора",
+  "description": "Закрытый буфер в оперативной памяти и кольцевой архив видеорегистратора на USB или во внутренней памяти.",
+  "optional": true,
+  "uninstallable": true,
+  "requires": {},
+  "mguHmi": ["ID7", "ID8"],
+  "files": [
+    {"from":"scratch.sh","path":"scratch.sh","mode":"0755"},
+    {"from":"scratchd.js","path":"scratchd.js","mode":"0644"},
+    {"from":"volume-daemon.js","path":"volume-daemon.js","mode":"0644"},
+    {"from":"volume-worker.js","path":"volume-worker.js","mode":"0644"},
+    {"from":"ring-archive.js","path":"ring-archive.js","mode":"0644"},
+    {"from":"ring-media.js","path":"ring-media.js","mode":"0644"},
+    {"from":"ring-scratch.js","path":"ring-scratch.js","mode":"0644"},
+    {"from":"ring-target.js","path":"ring-target.js","mode":"0644"}
+  ],
+  "units": [
+    {"from":"easy-bimmer-driverecorder-storage.service","name":"easy-bimmer-driverecorder-storage.service"}
+  ],
+  "enable": [
+    {"unit":"easy-bimmer-driverecorder-storage.service","target":"multi-user.target"}
+  ],
+  "restart": ["easy-bimmer-driverecorder-storage.service"]
+}

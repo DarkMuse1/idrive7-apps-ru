@@ -69,6 +69,10 @@ const recorder                         = require('./recorder.js');
 const { Player }                       = require('./player.js');
 const meta                             = require('./meta.js');
 const { Ui, exportOptions, crop }      = require('./ui.js');
+const { Recording }                    = require('./ring-recording.js');
+const ringTarget                       = require('./ring-target.js');
+const ringScratch                      = require('./ring-scratch.js');
+const ringVolume                       = require('./ring-volume.js');
 
 const LOG = '[oap-driverec]';
 const FRAMES = '/dev/shm/mgu-video-drplay';
@@ -100,7 +104,19 @@ function log() {
 let settings = { length: 1, buffer: true, autoCam: true };
 try { settings = Object.assign(settings, JSON.parse(fs.readFileSync(SETTINGS_FILE, 'utf8'))); } catch (e) { /* defaults */ }
 delete settings.saveButton; delete settings.buttonSave;      // 2.1.2-2.1.6's Save with a button
-const saveSettings = () => { try { fs.writeFileSync(SETTINGS_FILE, JSON.stringify(settings)); } catch (e) { log('settings not saved:', e); } };
+function saveSettings() {
+    const tmp = SETTINGS_FILE + '.tmp';
+    try {
+        const fd = fs.openSync(tmp, 'w', 0o600);
+        try { fs.writeFileSync(fd, JSON.stringify(settings)); fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
+        fs.renameSync(tmp, SETTINGS_FILE);
+        try {
+            const parent = fs.openSync(DATA, 'r');
+            try { fs.fsyncSync(parent); } finally { fs.closeSync(parent); }
+        } catch (e) { log('settings replaced; directory sync failed:', e); }
+        return true;
+    } catch (e) { log('settings not saved:', e); return false; }
+}
 
 // 2.3.6: the SDK's uncaughtException handler (registered after this one, in OnlineApp's constructor) exits the process,
 // and MainApp's CorruptAppsHandler then wipes the data folder: the stack is written first, to the log and to CRASH_FILE
@@ -132,6 +148,8 @@ const failed = (() => {
 })();
 
 const rec = recorder.create({ someipBuilders, log, settings, saveSettings });
+const ring = new Recording({ settings, rec, now: Date.now, persist: saveSettings, log,
+    connect: ringVolume.connect, capture: ringScratch.capture, applyView: () => rec.applyRingView() });
 // 2.0.3: a file DATA/probe-views ("1 2 3 4 6"), put there over SSH, makes the recorder ask each view once (rec.probe);
 // looked for every second, deleted when read
 const PROBE_FILE = `${DATA}/probe-views`;
@@ -189,7 +207,10 @@ function exec(a) {
     if (a.do === 'go') showState(a.page);
     else if (a.do === 'tab') tabTo(a.page);
     else if (a.do === 'close') closeState(a.page);
-    else if (a.do === 'save') rec.save();
+    else if (a.do === 'save') ring.save();
+    else if (a.do === 'ringSetting') ring.configure(a.key, a.value);
+    else if (a.do === 'ringLock') ring.lock(a.id, a.on);
+    else if (a.do === 'ringDelete') ring.remove(a.id);
     else if (a.do === 'view') rec.setView(a.view);
     else if (a.do === 'detect') rec.detect();
     else if (a.do === 'setting' && a.key === 'len') rec.setLength((settings.length + 1) % recorder.LENGTHS.length);
@@ -215,6 +236,8 @@ function refreshNow() {
     const s = rec.status();
     ui.setRecorder(s);
     const page = screens && screens.status().page;
+    if (page === 'clips') ring.browse();
+    ui.setRing(ring.snapshot(localization.t('Settings') === 'Настройки'));
     if (!page) return;
     const v = ui.values(page);
     Object.keys(v).forEach((el) => screens.set(el, v[el], page));
@@ -375,7 +398,7 @@ const USB_FLAG = '/dev/shm/oap-driverecorder-usb';
 let usbFlagAt = 0, usbAskAt = 0;
 function usbWanted() {
     const page = screens ? screens.status().page : null;
-    if (page !== 'export' && !ui.copy) return;
+    if (page !== 'export' && !ui.copy && !(ring.cfg.enabled && ring.cfg.target === 'usb' && ringTarget.singleUsb())) return;
     const now = Date.now();
     if (now - usbFlagAt >= 3000) {
         usbFlagAt = now;
@@ -402,9 +425,10 @@ function startServices() {
             checkCluster();
             pollSpeed();
             const page = screens ? screens.status().page : null;
-            rec.active = !!page;            // services read every 2 s while a screen is open
+            rec.active = !!page || ring.cfg.enabled;
             ui.tick();
             usbWanted();
+            ring.tick();
         } catch (e) { failed('tick', e); }
         refresh();                          // the parked rule, times, chips
     }, 1000);
@@ -424,7 +448,7 @@ const host = createHost({
         if (stopLanguage) stopLanguage();
         log('usage at shutdown:', usageText());
         if (player.up) player.stop();
-        return Promise.race([rec.release(), new Promise((r) => setTimeout(r, 2000))]);
+        return Promise.race([Promise.all([ring.stop(), rec.release()]), new Promise((r) => setTimeout(r, 2000))]);
     },
 });
 host.once('initialized', startServices);
