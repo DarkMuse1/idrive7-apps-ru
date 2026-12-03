@@ -292,6 +292,20 @@
       "path": "third_party/iteriodev-seats/app"
     },
     {
+      "id": "exhaust_flap",
+      "kind": "app",
+      "path": "third_party/evangoyuk-exhaust",
+      "manifest": "app.json",
+      "icon": "icon.png",
+      "mguHmi": ["ID7"],
+      "build": {
+        "python": "third_party/evangoyuk-exhaust/build.py",
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": ["tools/auto-language", "oap-sdk"]
+      }
+    },
+    {
       "id": "iteriodev_turnview",
       "kind": "app",
       "path": "third_party/iteriodev-turnview/app"

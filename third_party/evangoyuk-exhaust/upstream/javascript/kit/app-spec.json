@@ -1,0 +1,105 @@
+{
+ "id": "exhaust_flap",
+ "title": "Exhaust & Start/Stop",
+ "version": "1.4.0",
+ "screens": [
+  {
+   "name": "MAIN",
+   "kind": "menu",
+   "title": "Exhaust & Start/Stop",
+   "settings": true,
+   "items": [
+    [
+     "header",
+     "HDR_FLAP",
+     "EXHAUST FLAP"
+    ],
+    [
+     "checkbox",
+     "BTN_OPEN",
+     "Open"
+    ],
+    [
+     "checkbox",
+     "BTN_CLOSE",
+     "Closed"
+    ],
+    [
+     "checkbox",
+     "BTN_AUTO",
+     "Automatic (driving mode decides)"
+    ],
+    [
+     "text",
+     "TXT_STATUS",
+     ""
+    ],
+    [
+     "header",
+     "HDR_MSA",
+     "AUTO START/STOP"
+    ],
+    [
+     "checkbox",
+     "BTN_MSA_OFF",
+     "Off"
+    ],
+    [
+     "checkbox",
+     "BTN_MSA_CAR",
+     "On"
+    ],
+    [
+     "text",
+     "TXT_MSA",
+     ""
+    ],
+    [
+     "text",
+     "TXT_INFO",
+     ""
+    ],
+    [
+     "header",
+     "HDR_SETTINGS",
+     "SETTINGS"
+    ]
+   ]
+  }
+ ],
+ "settings": [
+  {
+   "key": "keep",
+   "label": "Keep my choices after the car restarts",
+   "type": "bool",
+   "default": true
+  },
+  {
+   "key": "demo",
+   "label": "Demo data",
+   "type": "choice",
+   "default": "off",
+   "options": [
+    [
+     "auto",
+     "Auto"
+    ],
+    [
+     "on",
+     "Always"
+    ],
+    [
+     "off",
+     "Never"
+    ]
+   ],
+   "hidden": true,
+   "reset": 7101
+  }
+ ],
+ "config": null,
+ "startWidget": null,
+ "stateIds": {
+  "MAIN": 1
+ }
+}

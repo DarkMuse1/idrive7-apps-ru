@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.3.0",
+  "application": {
+    "uuid": "5c0a92ab-b89a-59a8-8b48-a97e40aa6c87",
+    "type": "OnlineApp",
+    "name": "exhaust_flap",
+    "vendor": "custom",
+    "version": "1.4.0",
+    "defaultLanguage": "en_GB",
+    "stringBundleUuid": "0df49ced-ad5f-572e-b3b0-4a1d3fde0f66",
+    "resourceBundleUuid": "3c29e7a6-acb2-533b-8517-f2c59cc3e0d8",
+    "entryPoints": [
+      {
+        "name": "EXHAUST_FLAP_ENTRY",
+        "uuid": "928c7431-ddc9-51c4-b0c4-83224af4b52c",
+        "textId": "SID_EXHAUST_FLAP_TITLE",
+        "icon": "exhaust_flap_icon.png",
+        "insertionStateId": 20974,
+        "insertionFocusId": 2,
+        "insertionMode": "INSERT_BELOW",
+        "insertionOrder": 0,
+        "insertionPriority": 0,
+        "previewType": "NONE",
+        "bookmarkable": true,
+        "private": false,
+        "appearance": "DEFAULT",
+        "isGroupHeader": false,
+        "insertionGroup": 0
+      }
+    ],
+    "uiDescriptions": [
+      {
+        "applicationFilePath": "./uiDescriptions/ID7/application.xml",
+        "uiDescriptionFilePath": "./uiDescriptions/ID7/uiDescription.json",
+        "hmi": [
+          "ID7"
+        ]
+      }
+    ],
+    "variantGroups": [
+      {
+        "stringsPath": "./variantGroups/Common/texts",
+        "resourcesPath": "./variantGroups/Common/images",
+        "hmi": [
+          "ID7"
+        ],
+        "brands": [
+          "BMW"
+        ]
+      }
+    ]
+  }
+}

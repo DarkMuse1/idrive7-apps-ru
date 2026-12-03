@@ -1,0 +1,16 @@
+{
+  "id": "exhaust_flap",
+  "version": "1.4.0",
+  "title": "Exhaust & Start/Stop",
+  "description": "Open or close the exhaust flap and control automatic start/stop on supported DME8FF and dme9ff engines. By Evan.",
+  "author": "Evan",
+  "autostart": true,
+  "uninstallable": true,
+  "mguHmi": ["ID7"],
+  "texts": {
+    "ru": {
+      "title": "Выхлоп и Старт/Стоп",
+      "description": "Управление выхлопной заслонкой и системой Старт/Стоп на двигателях с поддерживаемыми блоками DME8FF и dme9ff. Автор — Evan."
+    }
+  }
+}

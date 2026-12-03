@@ -1,0 +1,24 @@
+{
+  "name": "exhaust_flap",
+  "version": "1.4.0",
+  "description": "Open or close the exhaust flap in every driving mode, and switch auto start/stop off (DME actuator control and routine over UDS)",
+  "main": "javascript/app.js",
+  "private": false,
+  "author": "custom",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=8.7.0"
+  },
+  "oapAppSettings": {
+    "maxDiskUsage": 20971520,
+    "cpuLimit": 60,
+    "memoryThresholdKB": 196608,
+    "priority": "PRIO_LOW",
+    "visibility": "FOREGROUND",
+    "latencyClass": "FOREGROUND",
+    "loggingId": "OAB1",
+    "userLoginRequired": false,
+    "backgroundPriority": 200,
+    "someipManifest": "manifest.json"
+  }
+}

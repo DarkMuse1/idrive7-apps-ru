@@ -24,6 +24,6 @@
 
 ## Авторы
 
-В каталоге представлены работы [cauliflowermossgrape](https://github.com/cauliflowermossgrape/idrive7-apps), [IterioDev](https://github.com/IterioDev/car-apps), [bimmer-lab](https://github.com/bimmer-lab/apps), [eroobeeroo](https://github.com/eroobeeroo/idrive7-cluster-info) и [skalitov-bit](https://github.com/skalitov-bit/bmwcaminfo).
+В каталоге представлены работы [cauliflowermossgrape](https://github.com/cauliflowermossgrape/idrive7-apps), [IterioDev](https://github.com/IterioDev/car-apps), [bimmer-lab](https://github.com/bimmer-lab/apps), [eroobeeroo](https://github.com/eroobeeroo/idrive7-cluster-info), [skalitov-bit](https://github.com/skalitov-bit/bmwcaminfo) и [Evan](https://github.com/evangoyuk/mgu-store-apps).
 
 Русская локализация — **DarkMuse1**. Авторские уведомления и условия использования приведены в файлах соответствующих приложений.

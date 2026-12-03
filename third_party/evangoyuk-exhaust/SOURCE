@@ -1,0 +1,8 @@
+Exhaust & Start/Stop 1.4.0 by Evan
+Upstream: https://github.com/evangoyuk/mgu-store-apps/releases/tag/v1.5.0
+Tag commit: 09d5fbec188d35e6d707bc2a7ea1324af0dec937
+Original exhaust_flap@1.4.0.tgz SHA-256: f0e76e0caf8a298499a8aff101ae6fdb39cc3dcbb0128b3e29420a8d154d14ce
+Original exhaust_flap.png SHA-256: ef6d67bbcd437b29346bc68129bb58424da31221d468a37e90db42bf0277623d
+The upstream folder contains the full original package contents. The upstream README identifies the project and its idrive7-apps kit as MIT. The release's package.json also contains the original "UNLICENSED" npm field.
+The accompanying LICENSE is from the tagged repository. The embedded JavaScript kit and fonts retain their own notices.
+Russian display strings and automatic head-unit language selection are applied at build time.
