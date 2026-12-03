@@ -14,6 +14,29 @@ sys.path.insert(0, str(ROOT / 'tools/auto-language'))
 import auto_language as locale
 
 
+def support_background(package):
+    # Keep the older release kit and its regular foreground path. A platform start
+    # without RHMI must run the same implementation once and attach its controls later.
+    host = package / 'javascript/kit/mgu.js'
+    source = host.read_text(encoding='utf-8')
+    replacements = [
+        ("    // visibility of our states", "    const lateEntry = ui.rhmi ? null : await require('../late-hmi').wait(ctx, impl);\n    // visibility of our states"),
+        ("    app.on('entryPointExecute', (uuid, reason, name)", "    const queuedEntry = lateEntry && lateEntry();\n    app.on('entryPointExecute', (uuid, reason, name)"),
+        ("if (impl && impl.start) await step('app start'", "if (!lateEntry && impl && impl.start) await step('app start'"),
+        ("    await app.initialized();", "    if (!lateEntry) await app.initialized();"),
+        ("    if (lastEntry &&", "    if (queuedEntry) openEntry(queuedEntry);\n    else if (lastEntry &&")]
+    for old, new in replacements:
+        if source.count(old) != 1:
+            raise ValueError('Unexpected upstream host: ' + old)
+        source = source.replace(old, new)
+    locale.write_text(host, source)
+    shutil.copyfile(str(APP / 'late-hmi.js'), str(package / 'javascript/late-hmi.js'))
+    config = package / 'config/base.json'
+    data = locale.read_json(config)
+    data.update(rhmiLoadingEnabled=True, entryPointLoadingEnabled=True)
+    locale.write_json(config, data)
+
+
 def build(sdk, dist):
     spec = locale.read_json(APP / 'app.json')
     with tempfile.TemporaryDirectory(prefix='exhaust-flap-') as tmp:
@@ -31,6 +54,7 @@ def build(sdk, dist):
         russian = {key: words.get(value, value) for key, value in locale.read_json(bundle).items()}
         languages = {'en': {}, 'ru': words, 'zh-CN': locale.read_json(package / 'javascript/kit/locales/zh-CN.json')}
         locale.apply(stage, spec, languages, {'ru': russian})
+        support_background(package)
         manifest = locale.read_json(package / 'package.json')
         manifest['mguAppStartType'] = 'autostart'
         manifest['mguHmi'] = spec['mguHmi']

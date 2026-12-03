@@ -5,4 +5,4 @@ Original exhaust_flap@1.4.0.tgz SHA-256: f0e76e0caf8a298499a8aff101ae6fdb39cc3dc
 Original exhaust_flap.png SHA-256: ef6d67bbcd437b29346bc68129bb58424da31221d468a37e90db42bf0277623d
 The upstream folder contains the full original package contents. The upstream README identifies the project and its idrive7-apps kit as MIT. The release's package.json also contains the original "UNLICENSED" npm field.
 The accompanying LICENSE is from the tagged repository. The embedded JavaScript kit and fonts retain their own notices.
-Russian display strings and automatic head-unit language selection are applied at build time.
+Russian display strings and automatic head-unit language selection are applied at build time. The package requests ID7 autostart. Its host retains one application instance when the head unit supplies the UI after startup. The original DME logic is preserved.
