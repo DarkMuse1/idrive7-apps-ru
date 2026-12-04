@@ -3379,3 +3379,25 @@ After a hard drive	После интенсивной езды
 Ready in about	До готовности около
 Also check	Также проверьте
 Hot	Горячо
+Off by day (on when the car switches to night)	Выключать днём, включать при переходе в ночной режим
+xDrive: Cancel hold 4 s	xDrive: удержание Cancel 4 с
+Off · the steering wheel is not read	Выкл. · кнопки на руле не опрашиваются
+Learn · hold Cancel 3 s, release	Обучение · удерживайте Cancel 3 с и отпустите
+On · hold Cancel 4 s: xDrive off / on	Вкл. · удерживайте Cancel 4 с для переключения xDrive
+Selector in P or D	Селектор в положении P или D
+This BDC does not report the steering-wheel buttons	Этот блок BDC не передаёт состояние кнопок на руле
+Hold Cancel about 3 s, then release	Удерживайте Cancel около 3 с, затем отпустите
+Got it · now release Cancel	Кнопка распознана · отпустите Cancel
+Cancel learned · hold Cancel 4 s: xDrive off / on	Кнопка запомнена · удерживайте Cancel 4 с для переключения xDrive
+Not learned: that value stays after release · try again	После отпускания сигнал не изменился. Повторите обучение
+Cancel gesture off (Settings)	Удержание Cancel отключено в настройках
+Cancel hold waits for: ignition on, car stationary	Для удержания Cancel включите зажигание и остановите автомобиль
+Learn: hold Cancel about 3 s, then release	Обучение: удерживайте Cancel около 3 с и отпустите
+Looking for the steering-wheel buttons in the BDC...	Поиск сигналов кнопок на руле в блоке BDC…
+Cancel not learned yet · Settings > xDrive: Cancel hold 4 s > Learn	Кнопка ещё не запомнена. Настройки → xDrive: удержание Cancel 4 с → Обучение
+Hold Cancel 4 s: xDrive off / back on	Удерживайте Cancel 4 с, чтобы выключить или снова включить xDrive
+Cancel held 0 / 4 s	Удержание Cancel: 0 из 4 с
+Cancel held 1 / 4 s	Удержание Cancel: 1 из 4 с
+Cancel held 2 / 4 s	Удержание Cancel: 2 из 4 с
+Cancel held 3 / 4 s	Удержание Cancel: 3 из 4 с
+Cancel held 4 / 4 s	Удержание Cancel: 4 из 4 с

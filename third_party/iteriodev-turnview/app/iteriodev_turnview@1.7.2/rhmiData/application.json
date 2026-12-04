@@ -51,7 +51,8 @@
         "insertionGroup": 0,
         "isGroupHeader": false,
         "availability": "ENABLED",
-        "icon": "iteriodev_turnview_icon.png"
+        "icon": "iteriodev_turnview_icon.png",
+        "bookmarkable": true
       }
     ],
     "appletId": 20125
