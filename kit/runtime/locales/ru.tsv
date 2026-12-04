@@ -3401,3 +3401,19 @@ Cancel held 1 / 4 s	Удержание Cancel: 1 из 4 с
 Cancel held 2 / 4 s	Удержание Cancel: 2 из 4 с
 Cancel held 3 / 4 s	Удержание Cancel: 3 из 4 с
 Cancel held 4 / 4 s	Удержание Cancel: 4 из 4 с
+Pressure unit (boost, oil, fuel, tyres)	Единица давления (наддув, масло, топливо, шины)
+Distance and speed	Расстояние и скорость
+km, km/h	км, км/ч
+miles, mph	мили, мили/ч
+Fuel volume (with miles: consumption in mpg)	Единица объёма топлива (при выборе миль расход в милях на галлон)
+litres	литры
+US gallons	галлоны США
+UK gallons	британские галлоны
+Lambda shown as	Отображение состава смеси
+AFR (air-fuel ratio)	AFR (соотношение воздуха и топлива)
+Yellow shift band on the rev bar (warm engine)	Жёлтая зона переключения на тахометре (прогретый двигатель)
+From the shift point to the redline	От точки переключения до красной зоны
+500 rpm before the shift point	За 500 об/мин до переключения
+1000 rpm before the shift point	За 1000 об/мин до переключения
+1500 rpm before the shift point	За 1500 об/мин до переключения
+Misfires, all cylinders	Пропуски зажигания по всем цилиндрам
