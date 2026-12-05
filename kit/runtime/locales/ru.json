@@ -3401,5 +3401,15 @@
   "500 rpm before the shift point": "За 500 об/мин до переключения",
   "1000 rpm before the shift point": "За 1000 об/мин до переключения",
   "1500 rpm before the shift point": "За 1500 об/мин до переключения",
-  "Misfires, all cylinders": "Пропуски зажигания по всем цилиндрам"
+  "Misfires, all cylinders": "Пропуски зажигания по всем цилиндрам",
+  "Quick flasher pulls that start the strobe": "Число коротких миганий для запуска стробоскопа",
+  "Lever start: quick flashes": "Запуск рычагом: короткие мигания",
+  "2 flashes": "2 мигания",
+  "Lever start: flash the high beam 2 times quickly while parked to start it. Hold the stalk on to stop it.": "На стоянке быстро мигните дальним 2 раза. Для остановки удерживайте рычаг.",
+  "3 flashes": "3 мигания",
+  "Lever start: flash the high beam 3 times quickly while parked to start it. Hold the stalk on to stop it.": "На стоянке быстро мигните дальним 3 раза. Для остановки удерживайте рычаг.",
+  "4 flashes": "4 мигания",
+  "Lever start: flash the high beam 4 times quickly while parked to start it. Hold the stalk on to stop it.": "На стоянке быстро мигните дальним 4 раза. Для остановки удерживайте рычаг.",
+  "5 flashes": "5 миганий",
+  "Lever start: flash the high beam 5 times quickly while parked to start it. Hold the stalk on to stop it.": "На стоянке быстро мигните дальним 5 раз. Для остановки удерживайте рычаг."
 }
