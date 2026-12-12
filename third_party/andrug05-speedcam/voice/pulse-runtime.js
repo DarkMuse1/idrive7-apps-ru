@@ -40,7 +40,9 @@ class PulseRuntime {
   fs.writeFileSync(this.cookie,crypto.randomBytes(256),{mode:0o600,flag:'wx'});
   this.stats.authentication='private-cookie';
   fs.writeFileSync(path.join(this.dir,'client.conf'),'autospawn = no\nenable-shm = no\ncookie-file = '+this.cookie+'\n',{mode:0o600});
-  fs.writeFileSync(path.join(this.dir,'daemon.conf'),'flat-volumes = no\nrealtime-scheduling = no\nhigh-priority = no\ndefault-sample-format = s16le\ndefault-sample-rate = 24000\nalternate-sample-rate = 24000\ndefault-sample-channels = 1\ndefault-channel-map = mono\nresample-method = trivial\nenable-shm = no\n',{mode:0o600});
+  // Both streams and the sink stay at 24 kHz. Only convert on a rate mismatch.
+  this.stats.resampleMethod='speex-float-3';
+  fs.writeFileSync(path.join(this.dir,'daemon.conf'),'flat-volumes = no\nrealtime-scheduling = no\nhigh-priority = no\ndefault-sample-format = s16le\ndefault-sample-rate = 24000\nalternate-sample-rate = 24000\ndefault-sample-channels = 1\ndefault-channel-map = mono\nresample-method = '+this.stats.resampleMethod+'\nenable-shm = no\n',{mode:0o600});
   fs.writeFileSync(path.join(this.dir,'private.pa'),config(this.socket,this.cookie),{mode:0o600});
   this.stats.stage='daemon-start';
   this.server=this.child('pulseaudio',['-n','--file='+path.join(this.dir,'private.pa'),'--daemonize=no','--use-pid-file=no','--system=no','--disable-shm=yes','--exit-idle-time=-1','--disallow-exit=yes','--disallow-module-loading=yes','--dl-search-path='+path.join(this.root,'lib'),'--log-target=stderr','--log-level=notice']);

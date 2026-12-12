@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "id": "iteriodev_turnview",
-  "version": "1.7.2",
-  "tree": "iteriodev_turnview@1.7.2",
+  "version": "1.7.3",
+  "tree": "iteriodev_turnview@1.7.3",
   "modules": [
     "src/main.js",
     "src/online-host.js",
@@ -23,7 +23,7 @@
     "renderer"
   ],
   "requires": {
-    "iteriodev-turnview": "0.10.0",
+    "iteriodev-turnview": "0.11.1",
     "mgu-deploy": "0.7.5"
   },
   "texts": {

@@ -480,6 +480,10 @@ mgu.run({
         // a signal shown without details: one whose scaling is known (raw numbers only with the details)
         const sigListed = (it) => details() || !it.raw;
 
+        const GEAR_PROBE = { 'de.bmw.infotainment.displaydata.DisplayDataServer2 functionalLibraryData': 'gear',
+            'de.bmw.infotainment.displaydataserver.DisplayDataServer functionalLibraryData': 'currentGear' };
+        const gearSeen = {};
+        let gearLogs = 0;
         function sigFeed(i, f, v, demo) {
             if (!v || typeof v !== 'object') return;
             const t = Date.now(), key = i + ' ' + f;
@@ -487,6 +491,9 @@ mgu.run({
             else {
                 // the first of each field to the log: what the car really sends (enum names or numbers ...)
                 if (!sigLast[key]) log.info('signal ' + SIG.short(i) + '.' + f + ': ' + JSON.stringify(v).slice(0, 400));
+                // the cluster's display gear (#301): its every new number, which the 400 characters above cut off
+                const gm = GEAR_PROBE[key];
+                if (gm && v[gm] !== gearSeen[key] && gearLogs < 60) { gearSeen[key] = v[gm]; gearLogs++; log.info('display gear: ' + SIG.short(i) + '.' + gm + ' = ' + JSON.stringify(v[gm]) + ' with ' + JSON.stringify({ speed: v.speed, rpm: v.rpm !== undefined ? v.rpm : v.pointerPositionRevolution })); }
                 sigLast[key] = { v, t }; sigAny = true;
             }
             if (f === 'statusInjectionVolume') (demo ? demoFlow : flow).feed(v.injectionVolumeFuelEngine, t);
@@ -573,8 +580,7 @@ mgu.run({
                 });
             }
             const store = sigDemo() ? sigDemoLast : sigLast;
-            let best = null;
-            SIG.sourcesOf(it).forEach((s) => { const x = store[s.i + ' ' + s.f]; if (x && (!best || x.t > best.x.t)) best = { s, x }; });
+            const best = SIG.pick(it, store);
             return best ? SIG.value(it, best.s, best.x.v) : null;
         }
         /** what a signal shows: { text, dim } */
@@ -716,10 +722,9 @@ mgu.run({
         /** a car signal as the car sent it (never the demo's), null when none came (or it is older than maxAge) */
         function realValue(id, maxAge) {
             const it = SIG.ITEMS[id];
-            let best = null;
-            SIG.sourcesOf(it).forEach((src) => { const x = sigLast[src.i + ' ' + src.f]; if (x && (!best || x.t > best.x.t)) best = { src, x }; });
+            const best = SIG.pick(it, sigLast);
             if (!best || (maxAge && Date.now() - best.x.t > maxAge)) return null;
-            const v = SIG.value(it, best.src, best.x.v);
+            const v = SIG.value(it, best.s, best.x.v);
             return v && !v.bad ? v : null;
         }
         const engineOn = () => { const r = realValue('running'); return !!r && (r.text === 'running' || r.text === 'starting'); };

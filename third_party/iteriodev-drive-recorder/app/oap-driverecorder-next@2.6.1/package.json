@@ -1,6 +1,6 @@
 {
   "name": "oap-driverecorder-next",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "description": "Drive Recorder for iDrive 7 and 8 with manual clips and optional continuous recording to a size-limited archive.",
   "private": false,
   "main": "javascript/runner.js",

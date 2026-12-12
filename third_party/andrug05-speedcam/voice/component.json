@@ -1,7 +1,7 @@
 {
   "id": "bmwcaminfo-voice",
   "kind": "tool",
-  "version": "0.1.52",
+  "version": "0.1.53",
   "title": "BMW Camera Voice Service",
   "description": "ALSA voice and beeper mixer, M4A compatibility mode, experimental private PulseAudio + Overlay",
   "enable": [
@@ -38,7 +38,7 @@
     {
       "path": "voice.js",
       "mode": "0644",
-      "sha256": "a1584c45d149620e2ce55564192755eeab70b027666a4d9d01376ccd073c7b22"
+      "sha256": "18fa0752c8bea47f5322979b3703093a7f63364e335049bd95c5001c1aa765ca"
     },
     {
       "path": "audio-manifest.json",
@@ -898,12 +898,12 @@
     {
       "path": "pulse-runtime.js",
       "mode": "0644",
-      "sha256": "eb15b8d58a8a502de03c62c45257725f0b02acc9ef1409d2eea56008090c5274"
+      "sha256": "f078384824bb15929e956ae89dee49a423f832283f6080d63595252801f04376"
     },
     {
       "path": "pulse-output.js",
       "mode": "0644",
-      "sha256": "bc633726bdd5fc2636a131ca370ccb02fdd042037d2e0dbfb16b905a8d6da0ba"
+      "sha256": "d89fdf941a50767b6e12b7976ede589f62a61f392a75e585a5662450789dd806"
     },
     {
       "path": "pulse/provenance.json",
