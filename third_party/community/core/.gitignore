@@ -1,0 +1,6 @@
+# Cluster+ pins this one decoder; it is source, never the BMW SDK.
+!cluster-plus/node_modules/
+!cluster-plus/node_modules/jpeg-js/
+!cluster-plus/node_modules/jpeg-js/lib/
+!cluster-plus/node_modules/jpeg-js/lib/decoder.js
+!cluster-plus/node_modules/jpeg-js/LICENSE

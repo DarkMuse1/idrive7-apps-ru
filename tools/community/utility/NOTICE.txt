@@ -1,0 +1,10 @@
+Selected utility applications are preserved from their original authors.
+Pinned commits and per-file SHA-256 are in third_party/community/utility/SOURCE-LOCK.json.
+arefahmad: Car Care, Car Watch, ETA Bar, Car Lyrics (MIT).
+pinguinooo: Car Logs and adam-carlogs-d (GPL-3.0-or-later).
+iAbadia: M Arcade (GPL-3.0-or-later; reused kit components retain their notices).
+alexpereap: Flex Fuel (upstream license and bundled notices retained).
+Easy Bimmer adds Russian display text and automatic HU language selection in the build output.
+Upstream application IDs, stored settings, network/vehicle protocols and helper security rules are unchanged.
+Ubuntu Cyrillic atlas is covered by the accompanying LICENSE-UbuntuFont.txt.
+No BMW SDK, donor runtime or SDK-linked test artifact is distributed in this source import.

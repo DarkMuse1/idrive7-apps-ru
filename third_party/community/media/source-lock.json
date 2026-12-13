@@ -1,0 +1,479 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-12-14",
+  "note": "App archives are repackaged with display-only Russian overlays. Tool artifacts remain byte-identical upstream downloads. Commits identify source snapshots at audit time, not necessarily the exact build commit of every release asset.",
+  "components": [
+    {
+      "repo": "noth4m4d/mgu-hamadstools",
+      "id": "apm_airplay",
+      "kind": "app",
+      "title": "AirPlay",
+      "description": "Your iPhone's screen on the central display by AirPlay screen mirroring, parked only. Sound stays on Bluetooth. In Apps and Communication.",
+      "author": "h4m4d",
+      "version": "1.0.6",
+      "artifact": {
+        "name": "apm_airplay@1.0.6.tgz",
+        "size": 802852,
+        "sha256": "75a8f310aa5a62bc6bc64c6ced6cc5be6c8324f551284f3068119ef718a9402b",
+        "url": "https://github.com/noth4m4d/mgu-hamadstools/releases/download/catalog/apm_airplay%401.0.6.tgz",
+        "upstreamApiUrl": "https://api.github.com/repos/noth4m4d/mgu-hamadstools/releases/assets/711907512"
+      },
+      "requires": {
+        "mgu-deploy": "0.7.0",
+        "airplay-rx": "1.0.0"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ],
+      "icon": "apm_airplay.png",
+      "iconSha256": "a3d1714eb267dfdaa8eafeee8be77374fbe3f302f6d22ea8198c4c2cb77a539c",
+      "sourceCommit": "e327b30e48019eab79ace5fb7d610610d0e96d92",
+      "sourceUrl": "https://github.com/noth4m4d/mgu-hamadstools/tree/e327b30e48019eab79ace5fb7d610610d0e96d92"
+    },
+    {
+      "repo": "noth4m4d/mgu-hamadstools",
+      "id": "airplay-rx",
+      "kind": "tool",
+      "title": "AirPlay receiver",
+      "description": "Needed by the AirPlay app: receives the iPhone's screen (AirPlay screen mirroring).",
+      "author": "h4m4d",
+      "version": "1.0.0",
+      "artifact": {
+        "name": "airplay-rx@1.0.0.tgz",
+        "size": 3313575,
+        "sha256": "b4ada38b813ee1e4f489583eb569d540db294ae2f466b30142136717aab5b36c",
+        "url": "https://github.com/noth4m4d/mgu-hamadstools/releases/download/catalog/airplay-rx%401.0.0.tgz",
+        "upstreamApiUrl": "https://api.github.com/repos/noth4m4d/mgu-hamadstools/releases/assets/711907509"
+      },
+      "requires": {
+        "mgu-deploy": "0.7.0"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ],
+      "optional": true,
+      "sourceCommit": "e327b30e48019eab79ace5fb7d610610d0e96d92",
+      "sourceUrl": "https://github.com/noth4m4d/mgu-hamadstools/tree/e327b30e48019eab79ace5fb7d610610d0e96d92"
+    },
+    {
+      "repo": "pllanaio/mgu-browser",
+      "id": "mgu_browser",
+      "kind": "app",
+      "version": "0.16.1",
+      "title": "Browser (experimental)",
+      "description": "Experimental iDrive browser with BMW audio integration and support for an owner-provided CDM; hardware/provider qualification remains required.",
+      "mguHmi": [
+        "ID7"
+      ],
+      "uninstallable": true,
+      "requires": {
+        "mgu-browser": "0.16.1",
+        "mgu-browser-engine": "0.1.0",
+        "mgu-uplink": "0.7.3",
+        "mgu-render": "0.6.11",
+        "mgu-deploy": "0.7.17"
+      },
+      "artifact": {
+        "name": "mgu_browser@0.16.1.tgz",
+        "size": 1906908,
+        "sha256": "893d78ec509168b6efe922955943aaaa1125a3b07a8cecd00ea4248e4a3ae7ad",
+        "url": "https://github.com/pllanaio/mgu-browser/releases/download/v0.16.1/mgu_browser%400.16.1.tgz"
+      },
+      "author": "Leon Pllana",
+      "sourceCommit": "fe5398a284e701a14a2cc2e13217e3c1a5467ee3",
+      "sourceUrl": "https://github.com/pllanaio/mgu-browser/tree/fe5398a284e701a14a2cc2e13217e3c1a5467ee3"
+    },
+    {
+      "repo": "pllanaio/mgu-browser",
+      "id": "mgu-browser",
+      "kind": "tool",
+      "version": "0.16.1",
+      "title": "Browser runtime (experimental)",
+      "mguHmi": [
+        "ID7"
+      ],
+      "artifact": {
+        "name": "mgu-browser@0.16.1.tgz",
+        "size": 406404,
+        "sha256": "dac91634fe5ff877913b66add4205895a86f90800d48e8a9897c6cd75cf157aa",
+        "url": "https://github.com/pllanaio/mgu-browser/releases/download/v0.16.1/mgu-browser%400.16.1.tgz"
+      },
+      "requires": {
+        "mgu-browser-engine": "0.1.0",
+        "mgu-uplink": "0.7.3",
+        "mgu-deploy": "0.7.17"
+      },
+      "uninstallable": true,
+      "author": "Leon Pllana",
+      "sourceCommit": "fe5398a284e701a14a2cc2e13217e3c1a5467ee3",
+      "sourceUrl": "https://github.com/pllanaio/mgu-browser/tree/fe5398a284e701a14a2cc2e13217e3c1a5467ee3"
+    },
+    {
+      "repo": "pllanaio/mgu-browser",
+      "id": "mgu-browser-engine",
+      "kind": "tool",
+      "version": "0.1.0",
+      "title": "Browser Chromium engine (experimental)",
+      "mguHmi": [
+        "ID7"
+      ],
+      "artifact": {
+        "name": "mgu-browser-engine@0.1.0.tgz",
+        "size": 181048639,
+        "sha256": "0b6a73c964354214262d01f2d9bec2d0ab253cac8d27de04708912e804ef0874",
+        "url": "https://github.com/pllanaio/mgu-browser/releases/download/v0.10.0/mgu-browser-engine%400.1.0.tgz"
+      },
+      "requires": {
+        "mgu-deploy": "0.7.17"
+      },
+      "uninstallable": true,
+      "author": "Leon Pllana",
+      "sourceCommit": "fe5398a284e701a14a2cc2e13217e3c1a5467ee3",
+      "sourceUrl": "https://github.com/pllanaio/mgu-browser/tree/fe5398a284e701a14a2cc2e13217e3c1a5467ee3"
+    },
+    {
+      "repo": "JustAnotherPU/waze-hud",
+      "id": "jap_waze_cluster",
+      "kind": "app",
+      "title": "Waze HUD",
+      "description": "Puts the CarPlay Waze map on the instrument cluster and Waze's turns on BMW's HUD: enable the patch from the HMI and the map follows CarPlay",
+      "version": "1.0.2",
+      "artifact": {
+        "name": "jap_waze_cluster@1.0.2.tgz",
+        "size": 51656,
+        "sha256": "a9c881818800ea79493237f3a88969edcae19db797bc7a18a9d903b5a0efd4bd",
+        "url": "https://github.com/JustAnotherPU/waze-hud/releases/download/jap_waze_cluster%401.0.2/jap_waze_cluster%401.0.2.tgz"
+      },
+      "build": "unit",
+      "requires": {
+        "jap-waze-on-cluster": "1.1.1"
+      },
+      "mguHmi": [
+        "ID7"
+      ],
+      "uninstallable": true,
+      "sourceCommit": "da89649de210d0d6695225b14be8cb3e8f24a6a4",
+      "sourceUrl": "https://github.com/JustAnotherPU/waze-hud/tree/da89649de210d0d6695225b14be8cb3e8f24a6a4"
+    },
+    {
+      "repo": "JustAnotherPU/waze-hud",
+      "id": "jap-waze-on-cluster",
+      "kind": "tool",
+      "title": "Waze HUD on cluster",
+      "description": "Shows the CarPlay or Android Auto map on the instrument cluster and Waze's next turn on BMW's own HUD arrows: a root helper applies the reversible carplay and aapd patches where each is supported, and the capture, running from boot, decodes the map's H.264 and draws it through the cluster renderer whenever the stream flows. Stays off while robertnisipeanu's Waze on cluster is installed",
+      "version": "1.2.0",
+      "artifact": {
+        "name": "jap-waze-on-cluster@1.2.0.tgz",
+        "size": 2590020,
+        "sha256": "4dcf84662057a4b137427b5bbfd8f437faf715c270562113b03effb61fe7cfb6",
+        "url": "https://github.com/JustAnotherPU/waze-hud/releases/download/jap-waze-on-cluster%401.2.0/jap-waze-on-cluster%401.2.0.tgz"
+      },
+      "requires": {
+        "mgu-deploy": "0.7.11",
+        "cluster-render": "0.3.7"
+      },
+      "mguHmi": [
+        "ID7"
+      ],
+      "uninstallable": true,
+      "sourceCommit": "da89649de210d0d6695225b14be8cb3e8f24a6a4",
+      "sourceUrl": "https://github.com/JustAnotherPU/waze-hud/tree/da89649de210d0d6695225b14be8cb3e8f24a6a4"
+    },
+    {
+      "repo": "istt1899/x3",
+      "id": "jap_ridetube",
+      "kind": "app",
+      "title": "RideTube",
+      "description": "Video in the car: an unofficial client for YouTube. Your Home, Subscriptions and Watch later (signed in on the car), search, channels and chapters; the sound through the car's media player, the picture only while parked (a podcast view while driving). Needs the jap-ridetube-d tool.",
+      "version": "0.4.1",
+      "artifact": {
+        "name": "jap_ridetube@0.4.1.tgz",
+        "size": 3247854,
+        "sha256": "2270661998dd52b4cf97bc2e633139f211d597b46ab9b95f3b95505bbdc0a794",
+        "url": "https://github.com/istt1899/x3/releases/download/media-preview-0.4.6/jap_ridetube@0.4.1.tgz"
+      },
+      "requires": {
+        "jap-ridetube-d": "0.4.7",
+        "mgu-render": "0.6.11",
+        "mgu-inputgate": "1.0.0",
+        "mgu-deploy": "0.7.11"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ],
+      "icon": "https://github.com/istt1899/ridetube/releases/download/catalog/jap_ridetube.png",
+      "iconSha256": "afbf63c28de964d4f249f062bdbddf853fe1e676cc8d62f59028ea0f1c6a9876",
+      "sourceCommit": "3189afe3389f2f9ae4a019e5862d5751a01aa7c0",
+      "sourceUrl": "https://github.com/istt1899/x3/tree/3189afe3389f2f9ae4a019e5862d5751a01aa7c0"
+    },
+    {
+      "repo": "istt1899/x3",
+      "id": "marku_vk_video",
+      "kind": "app",
+      "title": "VK Видео",
+      "version": "0.1.8",
+      "description": "VK Видео: тестовый выпуск для MGU, поиск и видео напрямую, вход с телефона.",
+      "artifact": {
+        "name": "marku_vk_video@0.1.8.tgz",
+        "size": 1302067,
+        "sha256": "cc7a833c197cb69e78393bbfac7edfc5666fb1126e7a36005e7d307df7cd800a",
+        "url": "https://github.com/istt1899/x3/releases/download/media-preview-0.4.5-r4/marku_vk_video@0.1.8.tgz"
+      },
+      "requires": {
+        "jap-ridetube-d": "0.4.7",
+        "mgu-deploy": "0.7.11",
+        "mgu-render": "0.6.11",
+        "mgu-inputgate": "1.0.0"
+      },
+      "mguHmi": [
+        "ID7"
+      ],
+      "uninstallable": true,
+      "icon": "https://github.com/istt1899/x3/releases/download/media-preview-0.4.5-r4/marku_vk_video@0.1.8.png",
+      "iconSha256": "c1fbca216dc8bd1076678272fa417c927de444121c2fe25feced24b960f6c612",
+      "sourceCommit": "3189afe3389f2f9ae4a019e5862d5751a01aa7c0",
+      "sourceUrl": "https://github.com/istt1899/x3/tree/3189afe3389f2f9ae4a019e5862d5751a01aa7c0"
+    },
+    {
+      "repo": "istt1899/x3",
+      "id": "marku_rutube",
+      "kind": "app",
+      "title": "RUTUBE",
+      "version": "0.1.8",
+      "description": "RUTUBE: тестовый выпуск для MGU, поиск и видео напрямую, вход с телефона.",
+      "artifact": {
+        "name": "marku_rutube@0.1.8.tgz",
+        "size": 1301727,
+        "sha256": "a5436d2744503ca49bdbc855e4ff4e9e55393ca7f6e9856d8ea1057c5c681837",
+        "url": "https://github.com/istt1899/x3/releases/download/media-preview-0.4.5-r4/marku_rutube@0.1.8.tgz"
+      },
+      "requires": {
+        "jap-ridetube-d": "0.4.5",
+        "mgu-deploy": "0.7.11",
+        "mgu-render": "0.6.11",
+        "mgu-inputgate": "1.0.0"
+      },
+      "mguHmi": [
+        "ID7"
+      ],
+      "uninstallable": true,
+      "icon": "https://github.com/istt1899/x3/releases/download/media-preview-0.4.5-r4/marku_rutube@0.1.8.png",
+      "iconSha256": "7fd5f5e022633b7f66cef1a57fc40b248b3346a3f5bc29fefb75c41cb41b85ac",
+      "sourceCommit": "3189afe3389f2f9ae4a019e5862d5751a01aa7c0",
+      "sourceUrl": "https://github.com/istt1899/x3/tree/3189afe3389f2f9ae4a019e5862d5751a01aa7c0"
+    },
+    {
+      "repo": "istt1899/x3",
+      "id": "jap-ridetube-d",
+      "kind": "tool",
+      "title": "MGU Video service",
+      "version": "0.4.7",
+      "description": "Тестовый общий проигрыватель: YouTube через прежний прокси, VK Видео и RUTUBE напрямую. Раздельные аккаунты.",
+      "requires": {
+        "mgu-deploy": "0.7.11",
+        "mgu-python": "1.0.2",
+        "jap-node22": "22.23.4",
+        "mgu-render": "0.6.11",
+        "mgu-uplink": "0.7.3",
+        "cluster-render": "0.4.0"
+      },
+      "artifact": {
+        "name": "jap-ridetube-d@0.4.7.tgz",
+        "size": 10695578,
+        "sha256": "298ffc2a0aedff378509a2e449af7de5d72d70b645018a023d8cb760ebd77c97",
+        "url": "https://github.com/istt1899/x3/releases/download/media-preview-0.4.7/jap-ridetube-d@0.4.7.tgz"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ],
+      "sourceCommit": "3189afe3389f2f9ae4a019e5862d5751a01aa7c0",
+      "sourceUrl": "https://github.com/istt1899/x3/tree/3189afe3389f2f9ae4a019e5862d5751a01aa7c0"
+    },
+    {
+      "repo": "istt1899/x3",
+      "id": "marku_x3_home",
+      "kind": "app",
+      "version": "0.2.0",
+      "title": "X3 ↔ Дом",
+      "description": "Разрешённые сцены Home Assistant кнопками на экране и ручная телеметрия через локальный bridge",
+      "requires": {
+        "marku-home-bridge": "0.1.0",
+        "mgu-deploy": "0.7.11"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ],
+      "artifact": {
+        "name": "marku_x3_home@0.2.0.tgz",
+        "size": 1273540,
+        "sha256": "21ad6b721e2e86eab58ae8fc62db01a6242161c1e3133d1960716faaae89ee1e",
+        "url": "https://github.com/istt1899/x3/releases/download/marku_x3_home@0.2.0/marku_x3_home@0.2.0.tgz"
+      },
+      "sourceCommit": "3189afe3389f2f9ae4a019e5862d5751a01aa7c0",
+      "sourceUrl": "https://github.com/istt1899/x3/tree/3189afe3389f2f9ae4a019e5862d5751a01aa7c0"
+    },
+    {
+      "repo": "istt1899/x3",
+      "id": "marku-home-bridge",
+      "kind": "tool",
+      "version": "0.1.0",
+      "title": "X3 Home bridge",
+      "description": "Локальный bridge с pairing и запретом произвольных команд Home Assistant",
+      "requires": {
+        "jap-node22": "22.23.4",
+        "mgu-deploy": "0.7.11",
+        "mgu-uplink": "0.7.3"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ],
+      "artifact": {
+        "name": "marku-home-bridge@0.1.0.tgz",
+        "size": 17858,
+        "sha256": "4c7cd6ac623ba374b29bda9aa78a2f205263324b9880b39f5b3621830948f508",
+        "url": "https://github.com/istt1899/x3/releases/download/marku-home-bridge@0.1.0/marku-home-bridge@0.1.0.tgz"
+      },
+      "internet": true,
+      "uids": [
+        5000
+      ],
+      "sourceCommit": "3189afe3389f2f9ae4a019e5862d5751a01aa7c0",
+      "sourceUrl": "https://github.com/istt1899/x3/tree/3189afe3389f2f9ae4a019e5862d5751a01aa7c0"
+    },
+    {
+      "repo": "JustAnotherPU/ridewatch",
+      "id": "jap_ridewatch",
+      "kind": "app",
+      "title": "RideWatch",
+      "description": "Your UniFi Protect cameras on the iDrive 7 screen, parked only by default: the camera that matters big, the others beside it, a timeline of detections with their clips. Needs your own RideWatch server (Linux, ffmpeg) and a tunnel to it.",
+      "author": "JustAnotherPU",
+      "version": "0.3.2",
+      "artifact": {
+        "name": "jap_ridewatch@0.3.2.tgz",
+        "size": 1198526,
+        "sha256": "1aeffd39e93c0b2f0de57246852c8e8caa4c65a85db9cc16855416d2e35dbe87",
+        "url": "https://github.com/JustAnotherPU/ridewatch/releases/download/catalog/jap_ridewatch@0.3.2.tgz"
+      },
+      "requires": {
+        "jap-ridewatch": "0.3.2",
+        "mgu-render": "0.6.8"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ],
+      "icon": "jap_ridewatch.png",
+      "iconSha256": "1b4c6c63e4cb78e4265de6bba0a5792a7fb81425f3082d69dc741b1c58319b99",
+      "sourceCommit": "4b64fe238f35dce57073278658134691908fe13b",
+      "sourceUrl": "https://github.com/JustAnotherPU/ridewatch/tree/4b64fe238f35dce57073278658134691908fe13b"
+    },
+    {
+      "repo": "JustAnotherPU/ridewatch",
+      "id": "jap-ridewatch",
+      "kind": "tool",
+      "title": "RideWatch service",
+      "description": "The RideWatch app's background service: the stream and the events from your RideWatch server through a local SOCKS5 proxy, the H.264 decoder (Intel MSDK) into mgu-render",
+      "author": "JustAnotherPU",
+      "version": "0.3.2",
+      "artifact": {
+        "name": "jap-ridewatch@0.3.2.tgz",
+        "size": 387348,
+        "sha256": "be1111a4ade9e183d2b8e5221f84fb49d24e8aa49ecc56eb0a687dcb0a531515",
+        "url": "https://github.com/JustAnotherPU/ridewatch/releases/download/catalog/jap-ridewatch@0.3.2.tgz"
+      },
+      "requires": {
+        "mgu-deploy": "0.7.0",
+        "jap-node22": "22.23.4"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ],
+      "sourceCommit": "4b64fe238f35dce57073278658134691908fe13b",
+      "sourceUrl": "https://github.com/JustAnotherPU/ridewatch/tree/4b64fe238f35dce57073278658134691908fe13b"
+    },
+    {
+      "repo": "JustAnotherPU/moonride",
+      "id": "jap_moonride",
+      "kind": "app",
+      "title": "Moonride",
+      "description": "Moonlight game streaming from your PC (Sunshine / Apollo / Vibepollo) on the iDrive 7 screen, parked only by default. Needs a USB gamepad (XInput) or the touchscreen.",
+      "author": "JustAnotherPU",
+      "version": "0.3.4",
+      "artifact": {
+        "name": "jap_moonride@0.3.4.tgz",
+        "size": 1223456,
+        "sha256": "530bb9b0cb00c3f40726307d50305401fdc2ffc7a97ba1a296276d0e2f2d05a5",
+        "url": "https://github.com/JustAnotherPU/moonride/releases/download/catalog/jap_moonride@0.3.4.tgz"
+      },
+      "requires": {
+        "jap-moonride": "0.3.4",
+        "mgu-render": "0.6.8"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ],
+      "icon": "jap_moonride.png",
+      "iconSha256": "02f6374c9ccf1bb0f3d2d40015900b4442d93885e7757e65989c69577fceef71",
+      "sourceCommit": "e81909824b6ff6111303b1b8fe91c9191694f00e",
+      "sourceUrl": "https://github.com/JustAnotherPU/moonride/tree/e81909824b6ff6111303b1b8fe91c9191694f00e"
+    },
+    {
+      "repo": "JustAnotherPU/moonride",
+      "id": "jap-moonride",
+      "kind": "tool",
+      "title": "Moonride streaming service",
+      "description": "Moonride's background service: pairing, launch, the H.264/HEVC decoder (Intel MSDK) into mgu-render, the car's speakers, USB pads",
+      "author": "JustAnotherPU",
+      "version": "0.3.4",
+      "artifact": {
+        "name": "jap-moonride@0.3.4.tgz",
+        "size": 588700,
+        "sha256": "ef426b9b367c170becf76899306d584d899e34be4ef879aee71de04898dd24fb",
+        "url": "https://github.com/JustAnotherPU/moonride/releases/download/catalog/jap-moonride@0.3.4.tgz"
+      },
+      "requires": {
+        "mgu-deploy": "0.7.0",
+        "jap-node22": "22.23.4"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ],
+      "sourceCommit": "e81909824b6ff6111303b1b8fe91c9191694f00e",
+      "sourceUrl": "https://github.com/JustAnotherPU/moonride/tree/e81909824b6ff6111303b1b8fe91c9191694f00e"
+    },
+    {
+      "repo": "JustAnotherPU/mgu-apps",
+      "id": "jap-node22",
+      "kind": "tool",
+      "title": "Node.js 22",
+      "description": "Node.js 22 LTS for the background services of Moonride and RideTube (BMW's apps keep the system Node 8)",
+      "author": "JustAnotherPU",
+      "version": "22.23.4",
+      "artifact": {
+        "name": "jap-node22@22.23.4.tgz",
+        "size": 49203293,
+        "sha256": "c62a8e2a3803b858b4d1020cb19746c8bd9ae8b753145f80c5adf7d781692743",
+        "url": "https://github.com/JustAnotherPU/mgu-apps/releases/download/catalog/jap-node22@22.23.4.tgz"
+      },
+      "requires": {
+        "mgu-deploy": "0.7.0"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ],
+      "optional": true,
+      "sourceCommit": "f07b1f2c6956021f5363165fd2d1ed7cab7c57c5",
+      "sourceUrl": "https://github.com/JustAnotherPU/mgu-apps/tree/f07b1f2c6956021f5363165fd2d1ed7cab7c57c5"
+    }
+  ]
+}

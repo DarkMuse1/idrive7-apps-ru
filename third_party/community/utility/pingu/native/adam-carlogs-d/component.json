@@ -1,0 +1,67 @@
+{
+  "id": "adam-carlogs-d",
+  "kind": "tool",
+  "version": "0.2.0",
+  "license": "GPL-3.0-or-later",
+  "title": "Car Logs helper",
+  "description": "The root side of Car Logs: collects the car's logs read-only into one file on /run and serves it once to a phone on the car's Wi-Fi hotspot, for the Car Logs app only. Starts only when the Car Logs app connects (systemd socket activation); idle: no process, no timer, nothing on the network",
+  "requires": {
+    "mgu-deploy": "0.7.11"
+  },
+  "uninstallable": true,
+  "mguHmi": [
+    "ID7"
+  ],
+  "files": [
+    {
+      "path": "carlogsd.js",
+      "from": "carlogsd.js",
+      "mode": "0644"
+    },
+    {
+      "path": "carlogs.js",
+      "from": "carlogs.js",
+      "mode": "0644"
+    },
+    {
+      "path": "evidence.js",
+      "from": "evidence.js",
+      "mode": "0644"
+    },
+    {
+      "path": "remote.js",
+      "from": "remote.js",
+      "mode": "0644"
+    },
+    {
+      "path": "ytd.js",
+      "from": "ytd.js",
+      "mode": "0644"
+    },
+    {
+      "path": "LICENSE",
+      "from": "LICENSE",
+      "mode": "0644"
+    }
+  ],
+  "units": [
+    {
+      "name": "adam-carlogs-d.socket",
+      "from": "systemd/adam-carlogs-d.socket"
+    },
+    {
+      "name": "adam-carlogs-d@.service",
+      "from": "systemd/adam-carlogs-d@.service"
+    }
+  ],
+  "enable": [
+    {
+      "unit": "adam-carlogs-d.socket",
+      "target": "sockets.target"
+    }
+  ],
+  "recmgr": [
+    "adam-carlogs-d",
+    "adam-carlogs-d@"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "mgu-equalizer-dsp",
+  "kind": "tool",
+  "version": "0.4.2",
+  "title": "Equalizer PCM DSP",
+  "description": "Parametric PCM equalizer (15 bands, peaking and shelving) for connected audio apps and, when switched on in the Equalizer app, for CarPlay music via a runtime-only CarPlay filter; the same filter mixes Active Sound engine audio into CarPlay music",
+  "mguHmi": [
+    "ID7"
+  ],
+  "files": [
+    {
+      "path": "mgu-equalizer-dsp",
+      "mode": "0755"
+    },
+    {
+      "path": "server.js",
+      "mode": "0644"
+    },
+    {
+      "path": "core.js",
+      "mode": "0644"
+    },
+    {
+      "path": "snapshot.js",
+      "mode": "0644"
+    },
+    {
+      "path": "mix.js",
+      "mode": "0644"
+    },
+    {
+      "path": "carplay.js",
+      "mode": "0644"
+    },
+    {
+      "path": "libmgu_cp_live.so",
+      "mode": "0755"
+    },
+    {
+      "path": "probe.js",
+      "mode": "0644"
+    },
+    {
+      "path": "README.md",
+      "mode": "0644"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "0644"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "mode": "0644"
+    }
+  ],
+  "units": [
+    {
+      "name": "mgu-equalizer-dsp.service",
+      "from": "mgu-equalizer-dsp.service"
+    },
+    {
+      "name": "mgu-equalizer-carplay-boot.service",
+      "from": "mgu-equalizer-carplay-boot.service"
+    }
+  ],
+  "enable": [
+    {
+      "unit": "mgu-equalizer-dsp.service",
+      "target": "multi-user.target"
+    },
+    {
+      "unit": "mgu-equalizer-carplay-boot.service",
+      "target": "multi-user.target"
+    }
+  ],
+  "recmgr": [
+    "mgu-equalizer-dsp"
+  ],
+  "restart": [
+    "mgu-equalizer-dsp.service"
+  ],
+  "dropins": [
+    {
+      "unit": "carplay.service",
+      "name": "60-mgu-equalizer.conf",
+      "from": "carplay-dropin.conf"
+    }
+  ]
+}

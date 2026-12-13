@@ -1,0 +1,2104 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "provider": "aref",
+      "repo": "arefahmad/idrive7-apps",
+      "sha": "7c1024e74d2632c528d89879fd2e5a4ab75aa943",
+      "versions": {
+        "aref_carcare": "0.2.10",
+        "aref_carwatch": "0.1.10",
+        "aref_eta": "1.39.10",
+        "aref_carlyrics": "0.25.5"
+      },
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "7fdf11e53b3808ad03e45087efdd922ddee4fce1d713bddb101e4e344b0f0a2f",
+          "bytes": 1082
+        },
+        {
+          "path": "README.md",
+          "sha256": "859c51298e663906ba158dab95bfe30f8ca571b3beb4006131c20107388dbf4d",
+          "bytes": 6667
+        },
+        {
+          "path": "apps/aref_carcare/README.md",
+          "sha256": "06d42b50f0e58eb5d9b412b24c9a29331efa73cb47492b6db92608ead41803f4",
+          "bytes": 3869
+        },
+        {
+          "path": "apps/aref_carcare/app.json",
+          "sha256": "4db8ebb35ec344385874adbca69c546e481482f967003f8b30900be295aa8eac",
+          "bytes": 5741
+        },
+        {
+          "path": "apps/aref_carcare/care/items.js",
+          "sha256": "c4d4d3edcdc9650ed55599b0bb1a0945fa6174e08e8ffd6eea4cb5b9dccb5ae7",
+          "bytes": 3747
+        },
+        {
+          "path": "apps/aref_carcare/icon.png",
+          "sha256": "1d78ec365fca0ec0b379310cb96fb35873a388875f85d12cc2e281f21a7c0e64",
+          "bytes": 9956
+        },
+        {
+          "path": "apps/aref_carcare/main.js",
+          "sha256": "00a4d3529699a15c5824349fb8eb04724daa0652291822340f8678a960cef69b",
+          "bytes": 11877
+        },
+        {
+          "path": "apps/aref_carlyrics/LICENSE",
+          "sha256": "a2a79d2b5e7f89606d1cd2cad935a175e015f8fec6ed2a9a11fd2add2a6f71bf",
+          "bytes": 15291
+        },
+        {
+          "path": "apps/aref_carlyrics/README.md",
+          "sha256": "95f990a37a15e7455d4fce6d0a72d65d13cf996dfd484f2b8334306fdfb0b849",
+          "bytes": 4976
+        },
+        {
+          "path": "apps/aref_carlyrics/app.json",
+          "sha256": "1f9211c6fcc27c2ba546924df7657a573cd20e76ad8342c868b3d51c726e3293",
+          "bytes": 8771
+        },
+        {
+          "path": "apps/aref_carlyrics/art/artwork.js",
+          "sha256": "350e477132762d7544477cba8345496ea46cd87b1008763907f961e0895f04cc",
+          "bytes": 36761
+        },
+        {
+          "path": "apps/aref_carlyrics/car/nowplaying.js",
+          "sha256": "11b3376d2694269271f41047b4a0b90afbf99b5f5dc26f14cb4c72f3d5136bc7",
+          "bytes": 19736
+        },
+        {
+          "path": "apps/aref_carlyrics/data/fonts/LICENSE-Inter.txt",
+          "sha256": "b3195af0fb14368d1b3b10fb9d3fe503b7163ea083859d2ee553bc74da07c320",
+          "bytes": 4472
+        },
+        {
+          "path": "apps/aref_carlyrics/data/fonts/cl_bold.json",
+          "sha256": "708876c2b79f2579d070ae3e1ff5975c70db02399c1b3c52d7e7dbe71d003164",
+          "bytes": 414750
+        },
+        {
+          "path": "apps/aref_carlyrics/data/fonts/cl_med.json",
+          "sha256": "fec1379cd8512b2d55303c46512c3d2f39378ceb34d278eaf7b885f82905c65c",
+          "bytes": 175872
+        },
+        {
+          "path": "apps/aref_carlyrics/icon.png",
+          "sha256": "73739612ae0bfa1419cf339847cc91d9a394bc4e11df431bdd298f79319f6faf",
+          "bytes": 10409
+        },
+        {
+          "path": "apps/aref_carlyrics/main.js",
+          "sha256": "97fb26cdaf54b69301227c8359ffb20500cbc8099df71278ef236a355d031d47",
+          "bytes": 90576
+        },
+        {
+          "path": "apps/aref_carlyrics/net/http.js",
+          "sha256": "e0d3319235c2d415989a1a8194d412e6099aadf0a42a8b3f268cca2f3dd08771",
+          "bytes": 2552
+        },
+        {
+          "path": "apps/aref_carlyrics/stage/hudlyrics.js",
+          "sha256": "8af436de860b9779288050f4630877a4e7e8b9fe22df631853973c816cec478d",
+          "bytes": 19983
+        },
+        {
+          "path": "apps/aref_carlyrics/stage/lyrics.js",
+          "sha256": "ac8bc48c0c3e70f9f46083978ee0c9084b47b8ea74730b1ff8e3d9799c081f23",
+          "bytes": 20506
+        },
+        {
+          "path": "apps/aref_carlyrics/stage/translate.js",
+          "sha256": "6bac925652391d8a46d3da8eb6ec22066b10413f8cb92e3800bfc2252d8392f5",
+          "bytes": 7639
+        },
+        {
+          "path": "apps/aref_carlyrics/stage/words.js",
+          "sha256": "a0c1b94b67cd6edfc2e9feb2e5a9fc09d42bc95d453530acfb736a5fa9ed87a6",
+          "bytes": 5551
+        },
+        {
+          "path": "apps/aref_carlyrics/vendor/jpeg_decoder.js",
+          "sha256": "efe7bcd5c232d9066df5adc674cb494269d4f07f8d05b2a0385ba5c5b39e5cbd",
+          "bytes": 43172
+        },
+        {
+          "path": "apps/aref_carwatch/LICENSE",
+          "sha256": "b722d44ab8d16e7623dc99b70b78b53bc34f9862fbf1d16a2011b54628e6cca1",
+          "bytes": 1292
+        },
+        {
+          "path": "apps/aref_carwatch/README.md",
+          "sha256": "b45128177d6d6a517270586c981bce6f80e9c1182fe4724a065d2a9d84ff685d",
+          "bytes": 1783
+        },
+        {
+          "path": "apps/aref_carwatch/app.json",
+          "sha256": "6b89f8fd62d275cce510770288d00e065296ed9df32b5611cf93d66825427d1c",
+          "bytes": 5379
+        },
+        {
+          "path": "apps/aref_carwatch/icon.png",
+          "sha256": "61ad29060162a0730a84f6f7b9fa11ad9b3b0625610dc62d649657837ec04d44",
+          "bytes": 17235
+        },
+        {
+          "path": "apps/aref_carwatch/main.js",
+          "sha256": "0ce5ed7b2b9b87c713332dc66d614e257249b2b2cb73fbd1feaa51caa5777e5c",
+          "bytes": 9781
+        },
+        {
+          "path": "apps/aref_carwatch/sections/dids.js",
+          "sha256": "2c256c90d651060021dc5fccd1b59201f43e12113e753b5e47c02ed09c7845db",
+          "bytes": 7428
+        },
+        {
+          "path": "apps/aref_carwatch/sections/dragy.js",
+          "sha256": "3f58dc6b22cee0da09e17debc2ba5ad07d572c9b434d1e5e7479d780b28f056c",
+          "bytes": 3624
+        },
+        {
+          "path": "apps/aref_carwatch/sections/sec_drives.js",
+          "sha256": "30c615ceff0397602b19b2e3e7eb71bda308308e9fcdf670a4aab65189811082",
+          "bytes": 15376
+        },
+        {
+          "path": "apps/aref_carwatch/sections/sec_faults.js",
+          "sha256": "2953a18e556e62b6de81719a1df788d6926d1a127deb5f3eba5278fa603ed252",
+          "bytes": 9737
+        },
+        {
+          "path": "apps/aref_carwatch/sections/sec_misfire.js",
+          "sha256": "13feeaab14ba75495465e6a3bd487942ef9e4d1ec4b93f038b4dc41b19929a96",
+          "bytes": 17112
+        },
+        {
+          "path": "apps/aref_carwatch/sections/track.js",
+          "sha256": "7944a104bf12be10b28f84cc844cbe064b293c3710622b489b489487f9a1874b",
+          "bytes": 6373
+        },
+        {
+          "path": "apps/aref_carwatch/sections/trip.js",
+          "sha256": "cdc3a828152ebafe39071a6dec34a850eb82d06cc54bfc674fcbbb5293f9bb28",
+          "bytes": 7448
+        },
+        {
+          "path": "apps/aref_carwatch/sections/watch.js",
+          "sha256": "4016bbb401ef1f272e2eccaacfbe01ea468810cfbadb5f7f41140f672cc052ed",
+          "bytes": 4199
+        },
+        {
+          "path": "apps/aref_eta/LICENSE",
+          "sha256": "3c996d50f334590065fc17a08d43f441336ac4780b93f530db6db75832ef95ef",
+          "bytes": 1379
+        },
+        {
+          "path": "apps/aref_eta/README.md",
+          "sha256": "d915dc542bb63fa160247c337f09d272fd4e2682fa856e1ad2acda8128116dd7",
+          "bytes": 5532
+        },
+        {
+          "path": "apps/aref_eta/app.json",
+          "sha256": "f95d7fc1ff76bc1a34bc3e484f04a77cb45079d5b06f29180d36725eaaf55df4",
+          "bytes": 16767
+        },
+        {
+          "path": "apps/aref_eta/data/fonts/LICENSE-Barlow.txt",
+          "sha256": "b4cc842153e834885f3f9385ce26de4e1213d3ffbe473a6c0519e5522a8e3608",
+          "bytes": 4470
+        },
+        {
+          "path": "apps/aref_eta/data/fonts/LICENSE-Inter.txt",
+          "sha256": "b3195af0fb14368d1b3b10fb9d3fe503b7163ea083859d2ee553bc74da07c320",
+          "bytes": 4472
+        },
+        {
+          "path": "apps/aref_eta/data/fonts/bw_bold.json",
+          "sha256": "c2fae4f3610659a337e7dace96ec4167f7a116a6207226fa3e6512c7ebe0a2ad",
+          "bytes": 287119
+        },
+        {
+          "path": "apps/aref_eta/data/fonts/bw_med.json",
+          "sha256": "289114718f2f6a7a8ebf79227202434db3dccdfd69597648746d057d82fa423d",
+          "bytes": 75933
+        },
+        {
+          "path": "apps/aref_eta/data/fonts/cl_bold.json",
+          "sha256": "708876c2b79f2579d070ae3e1ff5975c70db02399c1b3c52d7e7dbe71d003164",
+          "bytes": 414750
+        },
+        {
+          "path": "apps/aref_eta/data/fonts/cl_med.json",
+          "sha256": "fec1379cd8512b2d55303c46512c3d2f39378ceb34d278eaf7b885f82905c65c",
+          "bytes": 175872
+        },
+        {
+          "path": "apps/aref_eta/eta/design.js",
+          "sha256": "a75cbed6cdb69a7fc5dbc09d7bb41f8d4485e375464939dd2416c52cead8289c",
+          "bytes": 3069
+        },
+        {
+          "path": "apps/aref_eta/eta/hudcard.js",
+          "sha256": "efaf1413e0e442f60e651a8020d5e41b79054cb3a2779b9e2a0bb27cf5c42fcf",
+          "bytes": 9858
+        },
+        {
+          "path": "apps/aref_eta/eta/island.js",
+          "sha256": "dd7d0ba7e8142f66f01a39e1bdb4a5591afd52cda7e084009d31a72bd0372870",
+          "bytes": 12581
+        },
+        {
+          "path": "apps/aref_eta/eta/look.js",
+          "sha256": "7af3c1b59e3f6c6ceda6bb6056ac6b82574e08aca499f8d47f75319a94c7e6da",
+          "bytes": 9560
+        },
+        {
+          "path": "apps/aref_eta/eta/maphud.js",
+          "sha256": "2c42934cdaeb007cbf5c9513d78368e960311ebb158d0ebd0affd5a095827bfc",
+          "bytes": 7083
+        },
+        {
+          "path": "apps/aref_eta/eta/route.js",
+          "sha256": "55a8337e3d102dedf381c2a3a7da4e710baaee54319c53bdcb90c4143ecb1fb4",
+          "bytes": 8646
+        },
+        {
+          "path": "apps/aref_eta/eta/slot.js",
+          "sha256": "c4a98fb5a03b2ef28b55e32c9a76f73cb5f9b20a1c9b6939ec5fd4a641a44aef",
+          "bytes": 39644
+        },
+        {
+          "path": "apps/aref_eta/eta/strip.js",
+          "sha256": "d00be5528e6544011ab8e39aa11578063743ef5fa99c217687531298799412da",
+          "bytes": 44351
+        },
+        {
+          "path": "apps/aref_eta/icon.png",
+          "sha256": "fcd64c74278fc7917b7888fc3620c1866f64807ca5b59f65f60609e14c6233ab",
+          "bytes": 14685
+        },
+        {
+          "path": "apps/aref_eta/main.js",
+          "sha256": "619fe1c23ba07bfa8596f7a264af86733b370a04c224ce660f55ae660b93d64a",
+          "bytes": 41058
+        },
+        {
+          "path": "kit/LICENSE.idrive7-apps",
+          "sha256": "141b1bba99355650dd5b85bf2c0cd9501e25c40ddb4d7bfb57cc0fa109f3917e",
+          "bytes": 1173
+        },
+        {
+          "path": "kit/LICENSE.nickgcode",
+          "sha256": "925930f6241ff2a71d1338bcfcda75960a33c7d3df5d2c72529d6fee491a78f2",
+          "bytes": 1393
+        },
+        {
+          "path": "kit/localization/credit.zh-CN.json",
+          "sha256": "b48b58c7ba10d2c4b288945cb90adc0d16426bc44290f69895c4d4e1f7e38645",
+          "bytes": 586
+        },
+        {
+          "path": "kit/platform/permissions.json",
+          "sha256": "785f1daecff7cfd3de09cc295e7becc6b05cba7356e3a0838840a5ffb8842992",
+          "bytes": 9360
+        },
+        {
+          "path": "kit/runtime/anim.js",
+          "sha256": "2c75b7e3e581ed16da3bc1e0db19ca1a944700d32c3e5318a75f33b0c67b2d3b",
+          "bytes": 13654
+        },
+        {
+          "path": "kit/runtime/arabic.js",
+          "sha256": "5da402f5b3ab2e9a1760dcc4a45139e1423c49cbc8caa1ad2823be60bbdfbce7",
+          "bytes": 5925
+        },
+        {
+          "path": "kit/runtime/audio_probe.js",
+          "sha256": "9dc75127d2d9af5a05f35bf5ebc91ce37ed776631d9968e6b59f434989b7637a",
+          "bytes": 9162
+        },
+        {
+          "path": "kit/runtime/canvas.js",
+          "sha256": "a6ab976375a0dd4c5c8b4a1e844e73c032ee364a165172a818dfa9a8fab4ecf0",
+          "bytes": 25729
+        },
+        {
+          "path": "kit/runtime/car.js",
+          "sha256": "3eee831f1e44e94457eca86c9bac46c8fc9f2b0e37d242bbf0627899eb48b1b7",
+          "bytes": 24281
+        },
+        {
+          "path": "kit/runtime/cluster_render.js",
+          "sha256": "aed6736b3370ccefa16cb7ed82c1106b6a25fdf2dffcf48dc3ab93c274b04add",
+          "bytes": 6743
+        },
+        {
+          "path": "kit/runtime/credits.js",
+          "sha256": "67251bffe1f361880a2904671f605abc13b48893e801fe731e8c6fb12b5ccb1e",
+          "bytes": 590
+        },
+        {
+          "path": "kit/runtime/diag.js",
+          "sha256": "c684e0e98826c5533c064fd3b894e2f355693b0dca69c181969dd4cad6e828e4",
+          "bytes": 10869
+        },
+        {
+          "path": "kit/runtime/display.js",
+          "sha256": "28d45a49bce9acb4ee33e25b427174e0b39a005300b19128dcb82da0b764c501",
+          "bytes": 66286
+        },
+        {
+          "path": "kit/runtime/ecus.js",
+          "sha256": "063fda9bf3f5b96470c351e818bee1927e32927f578e91bad7f27a7977e72984",
+          "bytes": 1278
+        },
+        {
+          "path": "kit/runtime/fonts.js",
+          "sha256": "22558144993a7c26fe692028401c3bad794c27f571e61e1d17e00df0138b9bf5",
+          "bytes": 2863
+        },
+        {
+          "path": "kit/runtime/fonts/OFL-Inter.txt",
+          "sha256": "f14f2b95a38f4f20cad4d27f7710593f37534c046641be0348da7c28365f4e39",
+          "bytes": 4470
+        },
+        {
+          "path": "kit/runtime/fonts/OFL-NotoSansArabic.txt",
+          "sha256": "3b7e321615e412e5fbb9eab5bf1c0a4cb84c732d3d5a9e9e3822972d5fb70b97",
+          "bytes": 4475
+        },
+        {
+          "path": "kit/runtime/fonts/OFL-NotoSansSC.txt",
+          "sha256": "7accca2f29220c9ab44e4950799b821f36ebf5bbe6b5fb5342724b32228a8daf",
+          "bytes": 4480
+        },
+        {
+          "path": "kit/runtime/fonts/arabic.json",
+          "sha256": "434c7b6d4e48b43129d29783d42658ba7a72a4aa7c85da3be8543b8589d1df08",
+          "bytes": 440854
+        },
+        {
+          "path": "kit/runtime/fonts/bold.json",
+          "sha256": "c8185d6874a4ca1f79ffc2b73434d40426381b4bbf395f6f49733bd7020d7e76",
+          "bytes": 101476
+        },
+        {
+          "path": "kit/runtime/fonts/cjk.json",
+          "sha256": "848af859100bc053bd941ff7db6a7e2d5ed4906ca9e2bf4f8fd53d79642d04eb",
+          "bytes": 480105
+        },
+        {
+          "path": "kit/runtime/fonts/gear.json",
+          "sha256": "d449f2afa02529e244a2499d294beb6ce20c887a56cb7ce8c9cf296413c6f592",
+          "bytes": 65999
+        },
+        {
+          "path": "kit/runtime/fonts/label.json",
+          "sha256": "4dd985232ef36675f30ec855e8c4d5e6db5d44c8a0e04d82d50adc56c9eaf4cf",
+          "bytes": 72561
+        },
+        {
+          "path": "kit/runtime/fonts/light.json",
+          "sha256": "961ac19e874ed013c4cdfaaf009e85977e47889cbf3d470901f3d33b4bf4e0df",
+          "bytes": 91880
+        },
+        {
+          "path": "kit/runtime/fonts/num.json",
+          "sha256": "02a02e0c8e8da9c7bed35d66fce8c993998adf93080050e47511b602dbbcf9fc",
+          "bytes": 110925
+        },
+        {
+          "path": "kit/runtime/fullscreen.js",
+          "sha256": "084ada3973f6c00309b4473e8fd6330404469ef4c6cdecea44b91a0ffc3a96cf",
+          "bytes": 7054
+        },
+        {
+          "path": "kit/runtime/gauges.js",
+          "sha256": "4d2fc0905867fcbc004a9bf678f0414870bd1725ff6cdcbfe6177819ac6128a5",
+          "bytes": 51974
+        },
+        {
+          "path": "kit/runtime/gif.js",
+          "sha256": "1a4e879f2cbbb26faf9394906c7c3b76e8ad37ce308bd34d93e9300004f59856",
+          "bytes": 11660
+        },
+        {
+          "path": "kit/runtime/gif_drop.js",
+          "sha256": "e7f71c0e6f8c9512e0b25ad322889a1b237ea817ee901b7e092cc1d17324b813",
+          "bytes": 13121
+        },
+        {
+          "path": "kit/runtime/gmark.js",
+          "sha256": "fbff9bb3423dce3751ea3d74420f53e5276d0e6ab75491b677214521229f27a2",
+          "bytes": 2288
+        },
+        {
+          "path": "kit/runtime/hmi-text.js",
+          "sha256": "75d3be4c6725246578a617ced2feb879b0b50f0489ea010f8a627e8b8468d4c4",
+          "bytes": 1185
+        },
+        {
+          "path": "kit/runtime/hmi_widgets.js",
+          "sha256": "1b7dac45184a33b48e239d0ce92810afa9725ab6641f9bd685e3ae629965846c",
+          "bytes": 21314
+        },
+        {
+          "path": "kit/runtime/homewidget.js",
+          "sha256": "0f6087af8048f579d21c253ac4dcdf578e4a12b15c244601f139d21cf4690a7b",
+          "bytes": 5246
+        },
+        {
+          "path": "kit/runtime/hub.js",
+          "sha256": "38c47db9dcb589d863e8b72d3e4a35b661d9f805eefc8104263f55c8db0fb521",
+          "bytes": 13620
+        },
+        {
+          "path": "kit/runtime/hub_mgu.js",
+          "sha256": "e5fac13c5a0c4bf7938bef0078038ef0809504d2ae30d645d8cdfe453663fdc5",
+          "bytes": 464
+        },
+        {
+          "path": "kit/runtime/i18n.js",
+          "sha256": "388383d0e242b97bef981528834b3c9c3f5bfa58f85bb23f85a7b273bfba3cf0",
+          "bytes": 2104
+        },
+        {
+          "path": "kit/runtime/locale.json",
+          "sha256": "b586525235e983fc24c2db37853e1169a5777a5d16391e3bb160b3d7e3939d5f",
+          "bytes": 32
+        },
+        {
+          "path": "kit/runtime/locales/zh-CN.json",
+          "sha256": "4d7ebdadfeaf32b55710bc6cb516499303e27fb90b0ce4ad9113e82f2daf36ee",
+          "bytes": 48446
+        },
+        {
+          "path": "kit/runtime/locales/zh-CN.tsv",
+          "sha256": "a03a9ec4c05faaea013fbd17ebbac79bbfe7eb7884f487ba624cb6dc118094f0",
+          "bytes": 40719
+        },
+        {
+          "path": "kit/runtime/mgu.js",
+          "sha256": "4eca7a9268673de188bfe03013db8c3867e7fe9a05baf48becfccc6957d25c83",
+          "bytes": 59254
+        },
+        {
+          "path": "kit/runtime/pack.js",
+          "sha256": "7c9ae8dad66e003a4c21bb98b1d518f2192f3236969cd1471d536a58e4cefb5e",
+          "bytes": 3859
+        },
+        {
+          "path": "kit/runtime/parked.js",
+          "sha256": "db02c31ec97a654017abd462d8f8e1d516b2d1d1df7786ba961579986e74052f",
+          "bytes": 1605
+        },
+        {
+          "path": "kit/runtime/png.js",
+          "sha256": "2b4d6a69718d5f453dd5f80e7a7c32e9d1248a4084add8b913fb39ccadc55fc8",
+          "bytes": 3418
+        },
+        {
+          "path": "kit/runtime/record.js",
+          "sha256": "3e1274ec54b65ed3f6957a164f95eec4a0690caeec4f4c521b3dddd5470f58d1",
+          "bytes": 24460
+        },
+        {
+          "path": "kit/runtime/remotelog.js",
+          "sha256": "641eb2c12be235271c74748de53731bfe4efe62e80b89bb80e2a1685cff6a6d0",
+          "bytes": 31980
+        },
+        {
+          "path": "kit/runtime/renderd.js",
+          "sha256": "adc3ba1a68c73613a8750cac578bac91fb8f7700bb9e0d4db5902fc6a6e0be94",
+          "bytes": 27071
+        },
+        {
+          "path": "kit/runtime/ringlog.js",
+          "sha256": "8d592d35d37aa7293a363e9590bf5253dddc11fab70325d4cae0ce5c2c48b17b",
+          "bytes": 12999
+        },
+        {
+          "path": "kit/runtime/sheet.js",
+          "sha256": "42d02255f734eb4d098bc7059a1a850b13258868176de6355e0cf85469d25539",
+          "bytes": 13097
+        },
+        {
+          "path": "kit/runtime/signals.js",
+          "sha256": "8861ba07b5d848ff1eb92ed38e330925fa3a7c0fa53b5be939d8722b9ad9ad8d",
+          "bytes": 6041
+        },
+        {
+          "path": "kit/runtime/sim.js",
+          "sha256": "ca67ee1b575e5f6b03d3e319d0dacca14f055c37d9939c93c58df24380fdd41a",
+          "bytes": 3735
+        },
+        {
+          "path": "kit/runtime/themes.js",
+          "sha256": "22ff70c3c6e1b35307193df461764d5927259fb3c0a8fcd941bbc5944620a9b7",
+          "bytes": 3207
+        },
+        {
+          "path": "kit/runtime/uplink.js",
+          "sha256": "1f31dfb9bdc7344a3d3c2ed4480c6391d37edc7ff42087110b889433b5fc1dce",
+          "bytes": 3410
+        },
+        {
+          "path": "kit/runtime/widget_anim.js",
+          "sha256": "1e853e2d85b164fda0d1b0086b8401662a64ab5cb29d9bf625542b238c746b9e",
+          "bytes": 18457
+        },
+        {
+          "path": "kit/runtime/x25519.js",
+          "sha256": "55c052a14992f56a6cfa1e24c2cd796e3051743289b985f5a2cbb79e8455ee03",
+          "bytes": 3632
+        },
+        {
+          "path": "kit/tools/bake_arabic.py",
+          "sha256": "dd10de1b6bb977c16a9ed84d88f3f2fe2ca0c7d90cecf5cb04e5ae6e786a984e",
+          "bytes": 2864
+        },
+        {
+          "path": "kit/tools/bake_cjk.py",
+          "sha256": "5611e8bbbaf87e8b5f1986f3e68f4e93a4d6ce83f906003e6df690fce92d3b36",
+          "bytes": 3142
+        },
+        {
+          "path": "kit/tools/bake_fonts.py",
+          "sha256": "b052ae037ad8c75a9a456acd265798765e4cfbd481e5089b03c7748a193d41ef",
+          "bytes": 4310
+        },
+        {
+          "path": "kit/tools/build.py",
+          "sha256": "bc317a16b3748b02715a9be8b254b8d1d282226273be8d69b8e1587a6c44ad33",
+          "bytes": 51430
+        },
+        {
+          "path": "kit/tools/locale-revisions.json",
+          "sha256": "a00eb8f5fe13c560844671b44caa62e578847d539696acd03e2090d912fe8813",
+          "bytes": 13
+        },
+        {
+          "path": "kit/tools/localize.py",
+          "sha256": "36157ac4aefee1f0fad87146b655c9a8c36035da4de6b4e082dd2a165e017a67",
+          "bytes": 3453
+        },
+        {
+          "path": "kit/tools/oapgen/gen.js",
+          "sha256": "1b7d34749473469db28b77737dd1d9ab5ac0e430d7e747cbce16b78ee10ec3aa",
+          "bytes": 3030
+        },
+        {
+          "path": "kit/tools/pack_data.py",
+          "sha256": "c72a33d2a9987b31b33b0ce4cc6bef11e457693afb5213790a60871c953902b5",
+          "bytes": 3373
+        }
+      ],
+      "license": "MIT",
+      "author": "Aref",
+      "licenseFiles": [
+        "LICENSE",
+        "apps/aref_carlyrics/LICENSE",
+        "apps/aref_carlyrics/data/fonts/LICENSE-Inter.txt",
+        "apps/aref_carwatch/LICENSE",
+        "apps/aref_eta/LICENSE",
+        "apps/aref_eta/data/fonts/LICENSE-Barlow.txt",
+        "apps/aref_eta/data/fonts/LICENSE-Inter.txt",
+        "kit/LICENSE.idrive7-apps",
+        "kit/LICENSE.nickgcode"
+      ]
+    },
+    {
+      "provider": "pingu",
+      "repo": "pinguinooo/idrive7-apps",
+      "sha": "660d132592dd32afcca9ee9325d7e481bfd39f06",
+      "versions": {
+        "adam_carlogs": "0.2.0",
+        "adam-carlogs-d": "0.2.0"
+      },
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "60afa61cfb43678240e997848eed3f8634e5feeb805e1bbc8b307efd1d06eaae",
+          "bytes": 1273
+        },
+        {
+          "path": "README.md",
+          "sha256": "f89badee8c6171e11f57df5cd0d581f67e8402730bf707f5b1992ebe25924476",
+          "bytes": 8422
+        },
+        {
+          "path": "apps/adam_carlogs/CHANGELOG.md",
+          "sha256": "69461288500b3c1b961e79b97ab1cb64b544b423ee453694a0d11208c1cdd9f2",
+          "bytes": 2945
+        },
+        {
+          "path": "apps/adam_carlogs/LICENSE",
+          "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809",
+          "bytes": 35823
+        },
+        {
+          "path": "apps/adam_carlogs/NOTICE",
+          "sha256": "3f04af10dc01abc4385ee36ccbc086899d00ddc0a79c90183f48ebc2884c8ab8",
+          "bytes": 1828
+        },
+        {
+          "path": "apps/adam_carlogs/README.md",
+          "sha256": "ac691719eea1bfe6c2c18ea84e9173822e6a40c51771d5986d24fa4296e9029f",
+          "bytes": 6094
+        },
+        {
+          "path": "apps/adam_carlogs/app.json",
+          "sha256": "08bdc14a21b76972bddfea29791265febc0038ae7cfe62e9ed3d8812ad98ceb5",
+          "bytes": 581
+        },
+        {
+          "path": "apps/adam_carlogs/client.js",
+          "sha256": "47d99ab73425cf034201823e14a6dd0916635411f9b46fc06126076fa1b1c3ca",
+          "bytes": 3268
+        },
+        {
+          "path": "apps/adam_carlogs/icon.png",
+          "sha256": "6629c69d6018cf9a647b95fd431cd364094e69f83b4dae938997d0eeae2b7dfa",
+          "bytes": 16381
+        },
+        {
+          "path": "apps/adam_carlogs/main.js",
+          "sha256": "39294c97b9b3933db7423ba8ed481d410a6c8ea048378941d3e0734f115491b8",
+          "bytes": 2891
+        },
+        {
+          "path": "apps/adam_carlogs/page.js",
+          "sha256": "4d3fb4cb10faad4bd57b530fd66fdfc6f0844c6fbfec59e9d1737b56e7b2f796",
+          "bytes": 6237
+        },
+        {
+          "path": "apps/adam_carlogs/qr.js",
+          "sha256": "adeb9b9d6dc45e227ef220105b4de6dad4a21f43fdb5a17ef39ee553f720226a",
+          "bytes": 7532
+        },
+        {
+          "path": "kit/LICENSE",
+          "sha256": "141b1bba99355650dd5b85bf2c0cd9501e25c40ddb4d7bfb57cc0fa109f3917e",
+          "bytes": 1173
+        },
+        {
+          "path": "kit/NOTICE",
+          "sha256": "96959126bfea9bb9fadc18e5af438f79c3eba4039c0c88ba9a222185624ad343",
+          "bytes": 2000
+        },
+        {
+          "path": "kit/NOTICE.zh-CN.md",
+          "sha256": "55f32a452fa060caa0cd0cd6b2132f3fdd56e11a50fd1d6644ad09f27ee3d6a5",
+          "bytes": 1096
+        },
+        {
+          "path": "kit/platform/permissions.json",
+          "sha256": "785f1daecff7cfd3de09cc295e7becc6b05cba7356e3a0838840a5ffb8842992",
+          "bytes": 9360
+        },
+        {
+          "path": "kit/runtime/canvas.js",
+          "sha256": "f85a902e042bd608e7e2470370ce549c29a31b0a7273b6ebc376615141add310",
+          "bytes": 24860
+        },
+        {
+          "path": "kit/runtime/car.js",
+          "sha256": "675a0afb17784d4374baabbe53c09f1df065b83ef21b61cf8314d42093c56d4b",
+          "bytes": 12498
+        },
+        {
+          "path": "kit/runtime/condition.js",
+          "sha256": "81b7c7422ebda9233ec0d272143fc823a7a636a3867cad643fd65defe628b698",
+          "bytes": 5410
+        },
+        {
+          "path": "kit/runtime/credits.js",
+          "sha256": "05c8c88513ffc69da81cbecd4fb0f1684216127879a5cc28afeaeb302c6148e2",
+          "bytes": 539
+        },
+        {
+          "path": "kit/runtime/diag.js",
+          "sha256": "6ebde1f6f3efbf600f3d80957d2f3076b51a244b7d3b204b752cfef6fd4078cb",
+          "bytes": 14526
+        },
+        {
+          "path": "kit/runtime/dids.js",
+          "sha256": "adfd551974ca6a4717cbdfd79904a2b418bd6142c3fdcca78843e3c2b94c4291",
+          "bytes": 7179
+        },
+        {
+          "path": "kit/runtime/display.js",
+          "sha256": "fb26d5039dfbda194656582e8ee42b56fa7b789c2365c38d3778e57e0179088a",
+          "bytes": 55597
+        },
+        {
+          "path": "kit/runtime/ecus.js",
+          "sha256": "063fda9bf3f5b96470c351e818bee1927e32927f578e91bad7f27a7977e72984",
+          "bytes": 1278
+        },
+        {
+          "path": "kit/runtime/engine.js",
+          "sha256": "0ce8f0071cfd4c0985d9c8b8dcc25551a15549d25f638e6e05107e3ad0733053",
+          "bytes": 3811
+        },
+        {
+          "path": "kit/runtime/fonts.js",
+          "sha256": "93b37ff833d9a3a48fac6c53f3cf03d0b9fa26c79d9ce1c9afe544ee3ee18de8",
+          "bytes": 1788
+        },
+        {
+          "path": "kit/runtime/fonts/OFL-NotoSansSC.txt",
+          "sha256": "7accca2f29220c9ab44e4950799b821f36ebf5bbe6b5fb5342724b32228a8daf",
+          "bytes": 4480
+        },
+        {
+          "path": "kit/runtime/fonts/bold.json",
+          "sha256": "c8185d6874a4ca1f79ffc2b73434d40426381b4bbf395f6f49733bd7020d7e76",
+          "bytes": 101476
+        },
+        {
+          "path": "kit/runtime/fonts/cjk.json",
+          "sha256": "908e47ff4eb0f1029f20c20fda725a4ce1d4fdb265d8025bf202e030bbef303c",
+          "bytes": 470343
+        },
+        {
+          "path": "kit/runtime/fonts/gear.json",
+          "sha256": "d449f2afa02529e244a2499d294beb6ce20c887a56cb7ce8c9cf296413c6f592",
+          "bytes": 65999
+        },
+        {
+          "path": "kit/runtime/fonts/label.json",
+          "sha256": "4dd985232ef36675f30ec855e8c4d5e6db5d44c8a0e04d82d50adc56c9eaf4cf",
+          "bytes": 72561
+        },
+        {
+          "path": "kit/runtime/fonts/light.json",
+          "sha256": "961ac19e874ed013c4cdfaaf009e85977e47889cbf3d470901f3d33b4bf4e0df",
+          "bytes": 91880
+        },
+        {
+          "path": "kit/runtime/fonts/num.json",
+          "sha256": "02a02e0c8e8da9c7bed35d66fce8c993998adf93080050e47511b602dbbcf9fc",
+          "bytes": 110925
+        },
+        {
+          "path": "kit/runtime/gauges.js",
+          "sha256": "7c8dbe33124f3bbaec78add1de5d0bf6d8568e46323bcda42821dbc89b548304",
+          "bytes": 51786
+        },
+        {
+          "path": "kit/runtime/hmi-text.js",
+          "sha256": "75d3be4c6725246578a617ced2feb879b0b50f0489ea010f8a627e8b8468d4c4",
+          "bytes": 1185
+        },
+        {
+          "path": "kit/runtime/i18n.js",
+          "sha256": "81783be4b5a0cf5ceb4ca4f4b43dd83f47432b5c63f6761690379a14befd5fd9",
+          "bytes": 3604
+        },
+        {
+          "path": "kit/runtime/locale.json",
+          "sha256": "b586525235e983fc24c2db37853e1169a5777a5d16391e3bb160b3d7e3939d5f",
+          "bytes": 32
+        },
+        {
+          "path": "kit/runtime/locales/ru.json",
+          "sha256": "5a85359f5a44243224669a32f3ab9b95f4a90d76937c6ffb47bfbcc5e5c4f2ef",
+          "bytes": 125894
+        },
+        {
+          "path": "kit/runtime/locales/ru.tsv",
+          "sha256": "9cfbeb85ebd3b141f588d412330e174220304c43d07511b09fceeba9bc632cce",
+          "bytes": 113138
+        },
+        {
+          "path": "kit/runtime/locales/zh-CN.json",
+          "sha256": "927a61610fa0d78236277bc2a6038b8648410e48686aaf1c3994590c5dcbb01a",
+          "bytes": 60251
+        },
+        {
+          "path": "kit/runtime/locales/zh-CN.tsv",
+          "sha256": "932e16727d3786e2f062b995a6b6621326beb2508b9dd01593887207f54e1613",
+          "bytes": 51118
+        },
+        {
+          "path": "kit/runtime/mgu.js",
+          "sha256": "e57fde0ad2e36df40d7d2d12c5343e62f3b3f501b7f838ed88b6598bf7c92db5",
+          "bytes": 42616
+        },
+        {
+          "path": "kit/runtime/pack.js",
+          "sha256": "08c36d72336806ff05cd7830f5f4f8e43e4418c1701f089eb429c167a5265ca3",
+          "bytes": 3854
+        },
+        {
+          "path": "kit/runtime/parked.js",
+          "sha256": "db02c31ec97a654017abd462d8f8e1d516b2d1d1df7786ba961579986e74052f",
+          "bytes": 1605
+        },
+        {
+          "path": "kit/runtime/readonly-diag.js",
+          "sha256": "9e7e2bfa292384f86a3a603bcbdbd5a09cd9e56243f51d4a475c58ba3418d123",
+          "bytes": 9354
+        },
+        {
+          "path": "kit/runtime/record.js",
+          "sha256": "c50a25fe446f107d3f24ae460cf05072942e4d67792d974391f7fc1a7fdd4612",
+          "bytes": 19074
+        },
+        {
+          "path": "kit/runtime/renderd.js",
+          "sha256": "4debef2bb743f2dfcbd5946c8d7db53c50d8764221528f7fe8cbf866c9756e9c",
+          "bytes": 17438
+        },
+        {
+          "path": "kit/runtime/sgbd.js",
+          "sha256": "b84054f2aa9f1a403850ab9dc3e9f391123261920c49e5049b7cd5de7db888dd",
+          "bytes": 5563
+        },
+        {
+          "path": "kit/runtime/sheet.js",
+          "sha256": "3455e36114236447d21c90ed47638d779f1f46363e956b8a4ca6ebfaaf9c320e",
+          "bytes": 13157
+        },
+        {
+          "path": "kit/runtime/signals.js",
+          "sha256": "08feb0a987ddd00b48b373476a13dbfd43e1735042bc0057b34076aa1273dd3f",
+          "bytes": 5840
+        },
+        {
+          "path": "kit/runtime/sim.js",
+          "sha256": "339d1676b216e1b8823f732c0d805379d9151ff2f82da3cef3a8782f14258050",
+          "bytes": 3989
+        },
+        {
+          "path": "kit/runtime/text-layout.js",
+          "sha256": "a37035055df19afbf5f96788f8bee0ec188869d995be0da275b8b4aa3fda9649",
+          "bytes": 557
+        },
+        {
+          "path": "kit/runtime/themes.js",
+          "sha256": "22ff70c3c6e1b35307193df461764d5927259fb3c0a8fcd941bbc5944620a9b7",
+          "bytes": 3207
+        },
+        {
+          "path": "kit/tools/build.py",
+          "sha256": "ae412e8bd19b60f38508acf2d427e4bf034bb5b7d3a8bdd3a9bbc2d25714133c",
+          "bytes": 39116
+        },
+        {
+          "path": "kit/tools/locale-revisions.json",
+          "sha256": "04af9a60f7a961cecfbfcd73b4cc264bdc9ab84d61b8eed963ba449d23c06565",
+          "bytes": 23
+        },
+        {
+          "path": "kit/tools/localize.py",
+          "sha256": "83e757dad0b767c64bf1cb5b65fb9d4f9dfff6f598f6718a2708b8a2677e584a",
+          "bytes": 3775
+        },
+        {
+          "path": "kit/tools/oapgen/gen.js",
+          "sha256": "1b7d34749473469db28b77737dd1d9ab5ac0e430d7e747cbce16b78ee10ec3aa",
+          "bytes": 3030
+        },
+        {
+          "path": "kit/tools/pack_data.py",
+          "sha256": "aa918622062c0d3a2b78802c70e3431baa902f6b718da1c08991887aee588086",
+          "bytes": 3363
+        },
+        {
+          "path": "kit/tools/render_icons.py",
+          "sha256": "599900f9e2822b55a0bbb1087e2bd38312ab4635ce9a8a7f1d00198ed761cb2a",
+          "bytes": 6619
+        },
+        {
+          "path": "native/adam-carlogs-d/LICENSE",
+          "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809",
+          "bytes": 35823
+        },
+        {
+          "path": "native/adam-carlogs-d/README.md",
+          "sha256": "77d5893607edbe7ebff1b2b73cefa3b9fe2737dd3f22f25be2288fe5c54ad722",
+          "bytes": 6509
+        },
+        {
+          "path": "native/adam-carlogs-d/carlogs.js",
+          "sha256": "f0b5399ac8684f7f07eb1b996fa2ae5b175c039c5c2e4bd5073a97232dcc108f",
+          "bytes": 50649
+        },
+        {
+          "path": "native/adam-carlogs-d/carlogsd.js",
+          "sha256": "23d9f46294b6700145b0b37de593bb4050652a5bbdefc35f5c092dacdc8941e6",
+          "bytes": 10293
+        },
+        {
+          "path": "native/adam-carlogs-d/component.json",
+          "sha256": "c0e30ed1489bac043cc5c7ff7d672ccad270b72c1c92b6202eba5e7cadb45233",
+          "bytes": 1540
+        },
+        {
+          "path": "native/adam-carlogs-d/evidence.js",
+          "sha256": "3e86f9c5661065e430005ba8d629fb8bc0f01ad997576e398c22d5c133b4599f",
+          "bytes": 22270
+        },
+        {
+          "path": "native/adam-carlogs-d/remote.js",
+          "sha256": "60ce8fa776005bac0f0a6e4a244a42a37fff0a2e8779a6404fd6688190aed7d1",
+          "bytes": 30837
+        },
+        {
+          "path": "native/adam-carlogs-d/systemd/adam-carlogs-d.socket",
+          "sha256": "640167b59207cf89b8afcf2a8edf99bdf7c54517d7dd117e63bfe0378b7cbc41",
+          "bytes": 1327
+        },
+        {
+          "path": "native/adam-carlogs-d/systemd/adam-carlogs-d@.service",
+          "sha256": "bccc218a8e8e1c0ea255160fc5f57b34046d79c01692668ffa6d9d69ef426b27",
+          "bytes": 1214
+        },
+        {
+          "path": "native/adam-carlogs-d/ytd.js",
+          "sha256": "01156f37ef2a0269162da6331a622ede7fccda3c23f9b3bc3481e76c2a430d8e",
+          "bytes": 4078
+        }
+      ],
+      "license": "GPL-3.0-or-later",
+      "author": "pinguinooo",
+      "licenseFiles": [
+        "LICENSE",
+        "apps/adam_carlogs/LICENSE",
+        "apps/adam_carlogs/NOTICE",
+        "kit/LICENSE",
+        "kit/NOTICE",
+        "kit/NOTICE.zh-CN.md",
+        "native/adam-carlogs-d/LICENSE"
+      ]
+    },
+    {
+      "provider": "arcade",
+      "repo": "iAbadia/idrive-games",
+      "sha": "247324d718be76d5380ce148561676d495c61d26",
+      "versions": {
+        "iabadia_m_arcade": "0.1.3"
+      },
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "bytes": 35149
+        },
+        {
+          "path": "README.md",
+          "sha256": "a69a1a6027a055789fc134b7ffc967db42f26fdabcb850550376ff17009999ee",
+          "bytes": 3845
+        },
+        {
+          "path": "THIRD_PARTY.md",
+          "sha256": "90a96abeee896e8a53f60ce5e448652f98287607ef83e26d7f4a0d4c3d15630d",
+          "bytes": 1752
+        },
+        {
+          "path": "apps/iabadia_m_arcade/README.md",
+          "sha256": "747b663f98c7461532f3a2ee992d81563aa8d564923dee2db542f07b260fdfbb",
+          "bytes": 4510
+        },
+        {
+          "path": "apps/iabadia_m_arcade/assets/README.md",
+          "sha256": "61dba583a47e3b04e82c9ab2546e2e8700456aa77d17f5a5d1b242d9b5df363a",
+          "bytes": 1149
+        },
+        {
+          "path": "apps/iabadia_m_arcade/assets/games/2048.png",
+          "sha256": "123512c784360791a2bfd595a8eda0850dadc8edb91cfe5f1633a19c6a0c2d4b",
+          "bytes": 19951
+        },
+        {
+          "path": "apps/iabadia_m_arcade/assets/games/breakout.png",
+          "sha256": "c4261b31f4fad5de7bab1a7862efd00c0fd8f7c5111746bc8ed4536e5ebec5e7",
+          "bytes": 20466
+        },
+        {
+          "path": "apps/iabadia_m_arcade/assets/games/invaders.png",
+          "sha256": "566e3cf910618b6e9055ee36f1d8a2f3c80626182b547ae4556894474f82c18f",
+          "bytes": 20333
+        },
+        {
+          "path": "apps/iabadia_m_arcade/assets/games/minesweeper.png",
+          "sha256": "78f7bd4241605df363b864230054e3c2e3940d371f2d185bfabca4e5ee208d58",
+          "bytes": 23276
+        },
+        {
+          "path": "apps/iabadia_m_arcade/assets/games/snake.png",
+          "sha256": "5da9052d49255fca3c8b18a4351c51bdfd1f7eb31796578532c0208096c1e6a5",
+          "bytes": 22202
+        },
+        {
+          "path": "apps/iabadia_m_arcade/assets/games/tetris.png",
+          "sha256": "4e6a09c1636b541261eade610d86aea55337e170008b3ff8f8c7df73c7259f6f",
+          "bytes": 20904
+        },
+        {
+          "path": "apps/iabadia_m_arcade/assets/icon.png",
+          "sha256": "1b60bd8d38561ad711dc2383f092832c0b9ab9ac8ad0191fc42023bb59494434",
+          "bytes": 27986
+        },
+        {
+          "path": "apps/iabadia_m_arcade/iabadia_m_arcade@0.1.3/CHANGELOG.md",
+          "sha256": "a269f4c829add46f1458407e02296ea0eac26b61289eb87b133a346b2ebb8578",
+          "bytes": 689
+        },
+        {
+          "path": "apps/iabadia_m_arcade/iabadia_m_arcade@0.1.3/LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "bytes": 35149
+        },
+        {
+          "path": "apps/iabadia_m_arcade/iabadia_m_arcade@0.1.3/LICENSE-Inter.txt",
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+          "bytes": 4380
+        },
+        {
+          "path": "apps/iabadia_m_arcade/iabadia_m_arcade@0.1.3/LICENSE-kit.txt",
+          "sha256": "481b839c45d8426a0b561b5a4f8d7437dd22dc61e08c8a2817b16831fab1e86a",
+          "bytes": 1077
+        },
+        {
+          "path": "apps/iabadia_m_arcade/iabadia_m_arcade@0.1.3/config/base.json",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes": 3
+        },
+        {
+          "path": "apps/iabadia_m_arcade/iabadia_m_arcade@0.1.3/config/icons/2048.png",
+          "sha256": "123512c784360791a2bfd595a8eda0850dadc8edb91cfe5f1633a19c6a0c2d4b",
+          "bytes": 19951
+        },
+        {
+          "path": "apps/iabadia_m_arcade/iabadia_m_arcade@0.1.3/config/icons/breakout.png",
+          "sha256": "c4261b31f4fad5de7bab1a7862efd00c0fd8f7c5111746bc8ed4536e5ebec5e7",
+          "bytes": 20466
+        },
+        {
+          "path": "apps/iabadia_m_arcade/iabadia_m_arcade@0.1.3/config/icons/invaders.png",
+          "sha256": "566e3cf910618b6e9055ee36f1d8a2f3c80626182b547ae4556894474f82c18f",
+          "bytes": 20333
+        },
+        {
+          "path": "apps/iabadia_m_arcade/iabadia_m_arcade@0.1.3/config/icons/minesweeper.png",
+          "sha256": "78f7bd4241605df363b864230054e3c2e3940d371f2d185bfabca4e5ee208d58",
+          "bytes": 23276
+        },
+        {
+          "path": "apps/iabadia_m_arcade/iabadia_m_arcade@0.1.3/config/icons/snake.png",
+          "sha256": "5da9052d49255fca3c8b18a4351c51bdfd1f7eb31796578532c0208096c1e6a5",
+          "bytes": 22202
+        },
+        {
+          "path": "apps/iabadia_m_arcade/iabadia_m_arcade@0.1.3/config/icons/tetris.png",
+          "sha256": "4e6a09c1636b541261eade610d86aea55337e170008b3ff8f8c7df73c7259f6f",
+          "bytes": 20904
+        },
+        {
+          "path": "apps/iabadia_m_arcade/iabadia_m_arcade@0.1.3/manifest.json",
+          "sha256": "0c59e67f6530aab8bee1b2cd016812b212cd6d3c3ababfd15f5cfe9bff1c6d1f",
+          "bytes": 1887
+        },
+        {
+          "path": "apps/iabadia_m_arcade/iabadia_m_arcade@0.1.3/npm-shrinkwrap.json",
+          "sha256": "e46991e06931ca08ccd2f7bb72a2de66acaca35c75d36bc24cb7bdbf30422215",
+          "bytes": 121
+        },
+        {
+          "path": "apps/iabadia_m_arcade/iabadia_m_arcade@0.1.3/package.json",
+          "sha256": "747877e72c9f8a5ee5ffa93fe3431f3e3b541f530ee1158381dcd20d23e4b6fc",
+          "bytes": 1016
+        },
+        {
+          "path": "apps/iabadia_m_arcade/iabadia_m_arcade@0.1.3/permissions.json",
+          "sha256": "257629fa5f71297eead5af84ea2f2195fd77a2311a06bb6fe7761263d4e66a0b",
+          "bytes": 3115
+        },
+        {
+          "path": "apps/iabadia_m_arcade/iabadia_m_arcade@0.1.3/rhmiData/application.json",
+          "sha256": "b39e33f9a969dc9975567d1593ff2ef4e27ebfdf355d174df4022b9fc31dec1b",
+          "bytes": 1427
+        },
+        {
+          "path": "apps/iabadia_m_arcade/iabadia_m_arcade@0.1.3/rhmiData/uiDescriptions/ID7/application.xml",
+          "sha256": "ae5f0499090cab355aec5252a51cd836fa3d7b26db4fec8036ec0d208de2ca6e",
+          "bytes": 1572
+        },
+        {
+          "path": "apps/iabadia_m_arcade/iabadia_m_arcade@0.1.3/rhmiData/uiDescriptions/ID7/uiDescription.json",
+          "sha256": "0435df77ac61744af416b625b0ee278fa2ad0ac60f7683c61e6386dcd5e839b3",
+          "bytes": 4160
+        },
+        {
+          "path": "apps/iabadia_m_arcade/iabadia_m_arcade@0.1.3/rhmiData/variantGroups/Common/images/iabadia_m_arcade_icon.png",
+          "sha256": "1b60bd8d38561ad711dc2383f092832c0b9ab9ac8ad0191fc42023bb59494434",
+          "bytes": 27986
+        },
+        {
+          "path": "apps/iabadia_m_arcade/iabadia_m_arcade@0.1.3/rhmiData/variantGroups/Common/texts/en_GB.json",
+          "sha256": "3150f54013512be764e4a3420232b66a42d49e776b16063933580fc21845e0a0",
+          "bytes": 38
+        },
+        {
+          "path": "apps/iabadia_m_arcade/mgu-app.json",
+          "sha256": "5d485659140f0cf3455f6426d1fe8b672581ec88d00130fbec3e2f253861e21b",
+          "bytes": 1882
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/app.js",
+          "sha256": "dac9a76f1a0caaa4e7436b40a0e4d62577abed9406a619ddc052d3bdc84f43de",
+          "bytes": 15035
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/core_carousel.js",
+          "sha256": "43727c06c40f0be71a185b6bc895212b765b33ab6e383e00819888bde3d85fa9",
+          "bytes": 1218
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/core_input.js",
+          "sha256": "48fa2ee47f52e9a5aedc64c1e2fdd8428de246d222f27c77c5b4734409a0421f",
+          "bytes": 2078
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/core_registry.js",
+          "sha256": "77cce1e7734ef7dcbece0a5712e3efe7185f14984e2997d954a630b222cda0c7",
+          "bytes": 524
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/core_runtime.js",
+          "sha256": "131607c026fb39007bc0f82c9d1c84c54e99a060448b43fa7f7a912c46a38d46",
+          "bytes": 2911
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/core_saves.js",
+          "sha256": "d707e5e2329688cae9515041271847969b1f8d6b3001a8b204c55f0c8310e4de",
+          "bytes": 4893
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/core_scores.js",
+          "sha256": "1cd33bed91a8dd530020c1f692bfe7a7ce391f2d583365d945045bfe013f93e0",
+          "bytes": 2356
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/core_session.js",
+          "sha256": "fc5b0e046cbe2bd8df849c83088522053c1da0444bc40bde706adabf74c22179",
+          "bytes": 19099
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_2048_board.js",
+          "sha256": "a1d47bceaa0ee2f02f04fe882632b05c4dca026264e0a14578020f7b1a5e8805",
+          "bytes": 3064
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_2048_definition.js",
+          "sha256": "13150b11eef73163830b7b25324e7fb39b19e272d9e889a2812be40bb1706d75",
+          "bytes": 917
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_2048_model.js",
+          "sha256": "cf23400bf8edc2bc4f90a0b7d6252fa71bb9ce73520b795b417ecd295a9c52a8",
+          "bytes": 3453
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_2048_runtime.js",
+          "sha256": "65e88004f8914fd30a1ff3b73766df5f40c3bcae5a1c886e9b6cc7a752310b2f",
+          "bytes": 1596
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_breakout_board.js",
+          "sha256": "8d00552f2f5779b8b43a9182c80d4cb3f1e2ef58ed8f84478c85619da0c5f1a1",
+          "bytes": 2512
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_breakout_definition.js",
+          "sha256": "e462c27833147e9168b6fadef54acb39733b08a30c41c098dceaa40554cb551f",
+          "bytes": 1410
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_breakout_model.js",
+          "sha256": "bd850f2fbd890035aa0130b3c7976375803cc161ce83409e40930f584f4df03f",
+          "bytes": 5524
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_breakout_runtime.js",
+          "sha256": "4d91d096cfa8e4694baa23eea11c3bc354bb263741e2e3ccebd771e5c283dea9",
+          "bytes": 874
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_invaders_board.js",
+          "sha256": "0f22bbd11753e0ae1354a617f733f2dac40e4c7daab5013619ffc87b8a27609f",
+          "bytes": 3656
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_invaders_definition.js",
+          "sha256": "0dd5ea2db6d4151cd08c7b4a4b8e86f2258fc637d1b1b1ed3b9084ac99573c69",
+          "bytes": 1409
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_invaders_model.js",
+          "sha256": "d76d2960cdfd6c51bec17d8a0436181f81d9c68bd10ff3a048ae91b796d58379",
+          "bytes": 5623
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_invaders_runtime.js",
+          "sha256": "fe359c21e2e70b694ffd1e8efb69466c077de7409be5dfccfe3178fc36bd9f42",
+          "bytes": 874
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_minesweeper_board.js",
+          "sha256": "183eef320ad1ceda8c8f7a1349f2be326c8d04bcaf61a3f265e9983008bdfbcd",
+          "bytes": 3871
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_minesweeper_definition.js",
+          "sha256": "1f027432f976464ae289c11ddcd7ee066195dacc053c4b5d87aacf977e48e10c",
+          "bytes": 1466
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_minesweeper_model.js",
+          "sha256": "9d5472810ee867cf62501d32d14dc56ffd579e76cbab958bd86456d67738ecad",
+          "bytes": 4912
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_minesweeper_runtime.js",
+          "sha256": "92a1585c1b7c0b9bc46da02052b63e01c8afb3d3045fe5e8ab0382d3e0bfd510",
+          "bytes": 2316
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_snake_board.js",
+          "sha256": "f1d10c70d3a0fc593a726a26dc5b46e6b49607f0373e305d7524107895329331",
+          "bytes": 3271
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_snake_definition.js",
+          "sha256": "2af8e98443c2d239d06e02bbcb1918ee024138c2cf8d7ca3f8c01e4cf2804860",
+          "bytes": 1397
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_snake_model.js",
+          "sha256": "e5dcd0de640eadb9f603658834ed303c1243866f68123c6dcd24b206ae257112",
+          "bytes": 3093
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_snake_runtime.js",
+          "sha256": "bbc1c66d22dd8178bca5f7dfba780d509fb0a4b911d6d2edbdcc63d5347d99e7",
+          "bytes": 1796
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_tetris_board.js",
+          "sha256": "24a59daf295f177a8211eae5252095358cc093850514ed577d095575463e022d",
+          "bytes": 3174
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_tetris_definition.js",
+          "sha256": "f163b52d8f1ce8c70d38dbabc86dbc2917ac960ec54ec8f60790ed0bad92dac8",
+          "bytes": 1402
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_tetris_model.js",
+          "sha256": "51c72be817e7c0f9e26aab0ab59e2f1abe630d9d6bf9f5d5676427b911b1f7a5",
+          "bytes": 5206
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/games_tetris_runtime.js",
+          "sha256": "470fb05fcd780f564a87562d1c1e78298752295d818ff0573205ef184d9a96f9",
+          "bytes": 1436
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/kit_font_regular.js",
+          "sha256": "ae1cf3133495e3615979ee708af33d4d4123b52a3bfa99a2c14bb0d167520b64",
+          "bytes": 47828
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/kit_font_semibold.js",
+          "sha256": "d694ffce0e95c35d972da4b3321513ae36ee1bae8c31a5337585a45a3b425078",
+          "bytes": 119661
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/kit_kit_canvas.js",
+          "sha256": "3a5455b85e13ca7ed175c3a1b3da2699844fd69175d7084cddfa629fd0858715",
+          "bytes": 25359
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/kit_kit_fonts.js",
+          "sha256": "7873637e4cf57baada8d51d028ed3bdad3bc4782a573d74106204889f3a943c6",
+          "bytes": 956
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/kit_kit_record.js",
+          "sha256": "9991c297eeee245bc2e4403eb9ec4cb54dcc274117e589d3ab550834d0712cff",
+          "bytes": 18428
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/kit_mgu_render_client.js",
+          "sha256": "4c8206e0dcef0769e4da89659bd0842e7123d5fb8704ade539224a8c841ba258",
+          "bytes": 21380
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/ui_draw.js",
+          "sha256": "bc5e14097f4a1aa3f9ed16be48cf656e2dc2ea44add8745123e723c8399bb36b",
+          "bytes": 11103
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/ui_icons.js",
+          "sha256": "aeebe72d42a79ba819137da81ec3d4321ed1dec58be405d8eb3475b00ca4ba49",
+          "bytes": 665
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/ui_png.js",
+          "sha256": "7b9b65ad936127d54a3881e72de4ea7241d4da6dfe0a23d03bff9f368b07a858",
+          "bytes": 2924
+        },
+        {
+          "path": "apps/iabadia_m_arcade/package-src/ui_theme.js",
+          "sha256": "027ec10a53b7ca517a14f76ec5ec144e186372623a2dae5191e9ae9e27cad89d",
+          "bytes": 292
+        },
+        {
+          "path": "apps/iabadia_m_arcade/preview/carousel.gif",
+          "sha256": "ffbc05a16929a633f058adbe9a9672c7a4c8397cc73b859ffc46eadc8ac9ed2e",
+          "bytes": 456725
+        },
+        {
+          "path": "apps/iabadia_m_arcade/preview/game.png",
+          "sha256": "788998ccee5ec6173befc76ba13aeaa66da7c7b70523c49d42dc9d0e1fff59cf",
+          "bytes": 63406
+        },
+        {
+          "path": "apps/iabadia_m_arcade/preview/library.png",
+          "sha256": "2b9083af770c29a84af5c3fa4fbffb73a57c9e98c9439e051b021f0ad1a3b02c",
+          "bytes": 196828
+        },
+        {
+          "path": "apps/iabadia_m_arcade/preview/menu.png",
+          "sha256": "58da1ffb12979ee956f2ace4ff3657bdad3e31d268c04cfa12c6b51b59198996",
+          "bytes": 46323
+        },
+        {
+          "path": "apps/iabadia_m_arcade/release.json",
+          "sha256": "6da480e2d3de2950abb55488f07ae88197160b85280e42fcc09dfc1de8d69ff4",
+          "bytes": 138
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/app.js",
+          "sha256": "6dba3d01480005b4c088dbf6b328ba6693187ba5bb3e00b6240225203e75be55",
+          "bytes": 15035
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/core/carousel.js",
+          "sha256": "43727c06c40f0be71a185b6bc895212b765b33ab6e383e00819888bde3d85fa9",
+          "bytes": 1218
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/core/input.js",
+          "sha256": "48fa2ee47f52e9a5aedc64c1e2fdd8428de246d222f27c77c5b4734409a0421f",
+          "bytes": 2078
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/core/registry.js",
+          "sha256": "e4ca4cee45abf37b65176e93ac6519da43726d5ed23080ab19b1be380d8abe79",
+          "bytes": 530
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/core/runtime.js",
+          "sha256": "131607c026fb39007bc0f82c9d1c84c54e99a060448b43fa7f7a912c46a38d46",
+          "bytes": 2911
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/core/saves.js",
+          "sha256": "dfc3ddd201062d04bb89f993d906c0a42b4e9db86fc461b78ff052dbafdd5365",
+          "bytes": 4888
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/core/scores.js",
+          "sha256": "1cd33bed91a8dd530020c1f692bfe7a7ce391f2d583365d945045bfe013f93e0",
+          "bytes": 2356
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/core/session.js",
+          "sha256": "e61b81817d088d0c670c71b6d5e62dc0e9b7541e518003bdb64a89ef3fcdc443",
+          "bytes": 19074
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/2048/board.js",
+          "sha256": "db95dc7ed0e63e2cf353dd710171daa585bd1f841f64b183a610c13f8216f417",
+          "bytes": 3068
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/2048/definition.js",
+          "sha256": "f4c528f7f83d47bac4aa716c81046c7843f6b5449b4a138c74d7d8eb0471a955",
+          "bytes": 906
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/2048/model.js",
+          "sha256": "cf23400bf8edc2bc4f90a0b7d6252fa71bb9ce73520b795b417ecd295a9c52a8",
+          "bytes": 3453
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/2048/runtime.js",
+          "sha256": "10e45d512ed3e17229c155deef22dbbf1bc2d30ce1b22f73ca2f5bcfb01174ee",
+          "bytes": 1578
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/breakout/board.js",
+          "sha256": "07be65899c94d33c7aefce394b4327927c10740e379e9c58b990103454528ec3",
+          "bytes": 2501
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/breakout/definition.js",
+          "sha256": "a34f79a0f0864f88e19e74c3128fed98b74ee4e75e539ffed73f21eb42c27103",
+          "bytes": 1395
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/breakout/model.js",
+          "sha256": "bd850f2fbd890035aa0130b3c7976375803cc161ce83409e40930f584f4df03f",
+          "bytes": 5524
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/breakout/runtime.js",
+          "sha256": "9d78dcae1c88af4bbc76651e22d73cdc4ad6dfab5d861cdf338f3fc4396dd0e1",
+          "bytes": 848
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/invaders/board.js",
+          "sha256": "087447024f8eedfb62812b536c015a2653fd4f7d360c8de5c2197c99c39caf9c",
+          "bytes": 3645
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/invaders/definition.js",
+          "sha256": "1b7cb52aff0d5f3250bc356d5be9b6451182a2783333d34a6697c5c468fb4713",
+          "bytes": 1394
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/invaders/model.js",
+          "sha256": "d76d2960cdfd6c51bec17d8a0436181f81d9c68bd10ff3a048ae91b796d58379",
+          "bytes": 5623
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/invaders/runtime.js",
+          "sha256": "9d78dcae1c88af4bbc76651e22d73cdc4ad6dfab5d861cdf338f3fc4396dd0e1",
+          "bytes": 848
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/minesweeper/board.js",
+          "sha256": "f2d8e9cac0ed1c66c073d42b42e406cfe09566e47c32383a08bd86e34a46ea47",
+          "bytes": 3857
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/minesweeper/definition.js",
+          "sha256": "1929d2cd1af266d0838908c8082fb3883e248e412d606da79a877064a0d57b00",
+          "bytes": 1448
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/minesweeper/model.js",
+          "sha256": "9d5472810ee867cf62501d32d14dc56ffd579e76cbab958bd86456d67738ecad",
+          "bytes": 4912
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/minesweeper/runtime.js",
+          "sha256": "17e40e98f82a31b4f3cb1894779083c484e0b973c2c3cbedbec8ca963f848127",
+          "bytes": 2284
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/snake/board.js",
+          "sha256": "a5ed1b4debc0a1895d1d8e3acb7b8bd6317b11a6f3c9131cd142915c9ce46168",
+          "bytes": 3263
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/snake/definition.js",
+          "sha256": "50204527d6a6762820ccd4b7fff5f1a384c4b068523fcee146dffc3b20c1b02b",
+          "bytes": 1385
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/snake/model.js",
+          "sha256": "e5dcd0de640eadb9f603658834ed303c1243866f68123c6dcd24b206ae257112",
+          "bytes": 3093
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/snake/runtime.js",
+          "sha256": "ee07be96d6bd1bff11d3644ccd4a3eb0550d4dc25f763f20534e2056069f438b",
+          "bytes": 1776
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/tetris/board.js",
+          "sha256": "12dc74dd8338d4463f4b57e71b4774813b6b3cb9009b57b24acdb6b8f450dd47",
+          "bytes": 3165
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/tetris/definition.js",
+          "sha256": "33a4e8721b48446535c797ca0115a4234c1f4a5bce1d54df48a32809737df13b",
+          "bytes": 1389
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/tetris/model.js",
+          "sha256": "51c72be817e7c0f9e26aab0ab59e2f1abe630d9d6bf9f5d5676427b911b1f7a5",
+          "bytes": 5206
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/games/tetris/runtime.js",
+          "sha256": "4e789bb206baf03c2f39a58ca32914c00ae2ea4337616d04bdebb226c507fb59",
+          "bytes": 1414
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/kit/font_regular.js",
+          "sha256": "ae1cf3133495e3615979ee708af33d4d4123b52a3bfa99a2c14bb0d167520b64",
+          "bytes": 47828
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/kit/font_semibold.js",
+          "sha256": "d694ffce0e95c35d972da4b3321513ae36ee1bae8c31a5337585a45a3b425078",
+          "bytes": 119661
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/kit/kit_canvas.js",
+          "sha256": "6cbbccc5a6a96327501be0fbd82ace3160e7aec848cddf42d196b3d457b014fb",
+          "bytes": 25355
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/kit/kit_fonts.js",
+          "sha256": "6b0e4bec26982a168935e41d4d9e20f2bab85e931f1756218663ffa5b9141791",
+          "bytes": 948
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/kit/kit_record.js",
+          "sha256": "46c825bd308f6392d39b49aea844cc92a9bf1d09c5d83689aa33d712f1aaa287",
+          "bytes": 18420
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/kit/mgu_render_client.js",
+          "sha256": "4c8206e0dcef0769e4da89659bd0842e7123d5fb8704ade539224a8c841ba258",
+          "bytes": 21380
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/ui/draw.js",
+          "sha256": "4a170850d10e9d69e1ac9639a001f0a219f7220327fb625bdc9a49780ae6d154",
+          "bytes": 11102
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/ui/icons.js",
+          "sha256": "a5e8b33ee76b55921b7db283778d90e9d3411299e61bb299a0042994574c9f5b",
+          "bytes": 663
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/ui/png.js",
+          "sha256": "7b9b65ad936127d54a3881e72de4ea7241d4da6dfe0a23d03bff9f368b07a858",
+          "bytes": 2924
+        },
+        {
+          "path": "apps/iabadia_m_arcade/src/ui/theme.js",
+          "sha256": "027ec10a53b7ca517a14f76ec5ec144e186372623a2dae5191e9ae9e27cad89d",
+          "bytes": 292
+        },
+        {
+          "path": "apps/iabadia_m_arcade/tools/build.js",
+          "sha256": "bbd534174b86e4550efb6907b25a8e7dbe7b0421411ccf16fe576785d0082546",
+          "bytes": 5765
+        },
+        {
+          "path": "apps/iabadia_m_arcade/tools/carousel_media.js",
+          "sha256": "a0232ff93bcf77ebac7e71d3ea3e0742809d7bfa166b6a565951b5df4be093b7",
+          "bytes": 2110
+        },
+        {
+          "path": "apps/iabadia_m_arcade/tools/import_saves.js",
+          "sha256": "81dd7e8a29df87a5e1245686d5a651f69e830df4cfd2cc9fd701eeb7ecc0fc10",
+          "bytes": 5363
+        },
+        {
+          "path": "apps/iabadia_m_arcade/tools/preview.js",
+          "sha256": "94404e63db2dca09cdda9cda228292f806239fd364b423d083623402484f85af",
+          "bytes": 1306
+        },
+        {
+          "path": "apps/iabadia_m_arcade/tools/serve.js",
+          "sha256": "5de0cca2c8d11e1b1695607f749f598dccd3aa6ba7ad7de2e0736f49810c04ac",
+          "bytes": 5570
+        },
+        {
+          "path": "apps/iabadia_m_arcade/tools/test.js",
+          "sha256": "a617cff9cba3b3ab67f265fdda6a3be8f8dab1fc29b6241d3fca59239ed4bd20",
+          "bytes": 22741
+        },
+        {
+          "path": "apps/iabadia_m_arcade/tools/test_app.js",
+          "sha256": "c3f3fa53fec0ded14f22e7f6a25b81fffd81834b6467c3847596b28bf7f77551",
+          "bytes": 18603
+        },
+        {
+          "path": "tools/oap_link.js",
+          "sha256": "54f22cf5341e4edd2544ab633470a14e77e3cea16b77b574318fa0185af27d33",
+          "bytes": 38373
+        },
+        {
+          "path": "tools/oap_pack.js",
+          "sha256": "29764fc73ecc6ebc1726374cad11b6d6b35a856d960f4e03a886523ca927d041",
+          "bytes": 4351
+        }
+      ],
+      "license": "GPL-3.0-or-later",
+      "author": "iAbadia",
+      "licenseFiles": [
+        "LICENSE",
+        "apps/iabadia_m_arcade/iabadia_m_arcade@0.1.3/LICENSE",
+        "apps/iabadia_m_arcade/iabadia_m_arcade@0.1.3/LICENSE-Inter.txt",
+        "apps/iabadia_m_arcade/iabadia_m_arcade@0.1.3/LICENSE-kit.txt"
+      ]
+    },
+    {
+      "provider": "perea",
+      "repo": "alexpereap/pereaperformance-idrive7-apps",
+      "sha": "d78239a80e047dbdf02331c13efeae89b9d4b2f9",
+      "versions": {
+        "perea_mhd_flex": "1.6.0"
+      },
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "72479db7cc03773b84999663a6917a433fe35438b9a9ad77afe3c8eeca377a44",
+          "bytes": 1067
+        },
+        {
+          "path": "NOTICE.zh-CN.md",
+          "sha256": "788e04acd7d904d6adff05ac2798f91191173e608d76b820070450e107469bab",
+          "bytes": 1081
+        },
+        {
+          "path": "README.md",
+          "sha256": "c67478e5fd7c4faf3e4900055ebdec0133b4ff13c7bff778a56b3a7726fe4b47",
+          "bytes": 13146
+        },
+        {
+          "path": "THIRD_PARTY_NOTICES.md",
+          "sha256": "47cd9ff4321389ebaf1356f042fb93009b03c8d72c20e1f70730eed55fb845b0",
+          "bytes": 7449
+        },
+        {
+          "path": "apps/perea_mhd_flex/README.md",
+          "sha256": "d19740f7ab545eaa4f2a152175be0e71219a90604a0c97d9757895799498f5ac",
+          "bytes": 15456
+        },
+        {
+          "path": "apps/perea_mhd_flex/app.json",
+          "sha256": "7fa7f30ad64c45f78324c5f81f3e5ecfe40087f7c9394877610cd694475e9ac6",
+          "bytes": 3915
+        },
+        {
+          "path": "apps/perea_mhd_flex/calc.js",
+          "sha256": "123de031ab7c76751cfc95006084f5a1a3af7a409af964a99384e11949c66943",
+          "bytes": 3060
+        },
+        {
+          "path": "apps/perea_mhd_flex/icon.png",
+          "sha256": "e859b30abcd0b4014814eae806259a9bbe06af261262fd89dfd87fccdf550fe1",
+          "bytes": 2793
+        },
+        {
+          "path": "apps/perea_mhd_flex/logo.js",
+          "sha256": "8839c716df9cfc99aa846ef314aafdd39b89bd7d9b243858e5d16466d09f4b46",
+          "bytes": 20898
+        },
+        {
+          "path": "apps/perea_mhd_flex/main.js",
+          "sha256": "cfb5070cc8e887e8573a7592073d4c31fabaa9005d96abaabde5bfdebc9e5e6a",
+          "bytes": 10143
+        },
+        {
+          "path": "apps/perea_mhd_flex/poller.js",
+          "sha256": "97d75e918786403ebf40da66e39ed7835cb87a15f13bea3f445ab23da6375a40",
+          "bytes": 16457
+        },
+        {
+          "path": "apps/perea_mhd_flex/protocol.js",
+          "sha256": "6947afeb709a221fdb5e7b2afac72911ca9002dac47a540ea0e65a87a0db383d",
+          "bytes": 10268
+        },
+        {
+          "path": "apps/perea_mhd_flex/ui.js",
+          "sha256": "4cc7b98b5a60a5d4379741eb899629531f4fc2282c5079823e056678d9d4ff61",
+          "bytes": 12585
+        },
+        {
+          "path": "kit/localization/credit.ru.json",
+          "sha256": "656d45a268efe4ae518b331a15b31a7194264b027466b416a77cfbf412fb86b2",
+          "bytes": 448
+        },
+        {
+          "path": "kit/localization/credit.zh-CN.json",
+          "sha256": "c15e741d089c95575f0e8c4833489d6530980ced429672c9248ea8b6bc8fbd59",
+          "bytes": 576
+        },
+        {
+          "path": "kit/localization/fonts/OFL-NotoSansKR.txt",
+          "sha256": "77fe79c891328aee1528d3efa06f344798c180d0d4df0ea02efe243f63c865fe",
+          "bytes": 4236
+        },
+        {
+          "path": "kit/localization/fonts/cyrillic-ru.json",
+          "sha256": "c847f70baaa6b2f12df1e5acebab0227d97f46c76a09248e66b57ae5686d5758",
+          "bytes": 53292
+        },
+        {
+          "path": "kit/localization/fonts/korean.json",
+          "sha256": "ae4c3c2728fd414d5b001d3c413cbfc3c4cc0588f983bc82d6d038b574273dc9",
+          "bytes": 755507
+        },
+        {
+          "path": "kit/platform/permissions.id8.json",
+          "sha256": "a40377af1c2c490c4c2e1decd2436f91bb5f333053e3418c68dca9b886ddc4dc",
+          "bytes": 5873
+        },
+        {
+          "path": "kit/platform/permissions.json",
+          "sha256": "a03a2d7be452e89f9ce5361820361dded34ef36aa1e4a5afda95a4a1b1e26b01",
+          "bytes": 9142
+        },
+        {
+          "path": "kit/runtime/canvas.js",
+          "sha256": "5ba26f725e46ef5bf4b47308f40365791d44b59e7d8424b43e1024514f0dfcc8",
+          "bytes": 27276
+        },
+        {
+          "path": "kit/runtime/car.js",
+          "sha256": "f98472cfdc0f8f652321b7485fb2c30a8a82c389ee92a678dbce6974c1ae58fb",
+          "bytes": 13723
+        },
+        {
+          "path": "kit/runtime/credits.js",
+          "sha256": "6074066bc6ae85794db9b844322264ad8aa73b89c850f6b03a3ee57c57d95084",
+          "bytes": 529
+        },
+        {
+          "path": "kit/runtime/diag.js",
+          "sha256": "337bec1fed75f5216de2a3ef1fbe5cbb1e183b152a8071142a1009441bcd7cba",
+          "bytes": 10668
+        },
+        {
+          "path": "kit/runtime/dids.js",
+          "sha256": "cf6ae106099e64863a7806ad1db36cdd24f161c03a4d97fba1aa2d5b630c73f4",
+          "bytes": 7048
+        },
+        {
+          "path": "kit/runtime/display.js",
+          "sha256": "973d1817a9660c4a067c0f07e4b1a537ae80c12cc20c1446aac9cab753fc0746",
+          "bytes": 62076
+        },
+        {
+          "path": "kit/runtime/fonts.js",
+          "sha256": "827ed39e59e5f30cb189eeb655f2a0eb3205e96655a40d60a8b126016632e68c",
+          "bytes": 2915
+        },
+        {
+          "path": "kit/runtime/fonts/OFL-NotoSansSC.txt",
+          "sha256": "babcfe66c8a098b2fa279bc724a3a342f8124f77ce18941fbcc1bbb39823cded",
+          "bytes": 4387
+        },
+        {
+          "path": "kit/runtime/fonts/UFL-Ubuntu.txt",
+          "sha256": "2f0015108d68627bd788d313f529c21ff4da2c2c42a5e1f3883acc83480f9002",
+          "bytes": 4673
+        },
+        {
+          "path": "kit/runtime/fonts/bold.json",
+          "sha256": "c8185d6874a4ca1f79ffc2b73434d40426381b4bbf395f6f49733bd7020d7e76",
+          "bytes": 101476
+        },
+        {
+          "path": "kit/runtime/fonts/cjk.json",
+          "sha256": "03fa9b07f63f101cd799b05e373fe0458044b37cef6a6888e9347257ad7fb141",
+          "bytes": 168896
+        },
+        {
+          "path": "kit/runtime/fonts/label.json",
+          "sha256": "4dd985232ef36675f30ec855e8c4d5e6db5d44c8a0e04d82d50adc56c9eaf4cf",
+          "bytes": 72561
+        },
+        {
+          "path": "kit/runtime/fonts/num.json",
+          "sha256": "02a02e0c8e8da9c7bed35d66fce8c993998adf93080050e47511b602dbbcf9fc",
+          "bytes": 110925
+        },
+        {
+          "path": "kit/runtime/gauges.js",
+          "sha256": "3c437a2188a663ac232ea13f5cd426eb6eef60797c78293f7b614f48a934f70c",
+          "bytes": 52707
+        },
+        {
+          "path": "kit/runtime/hmi-text.js",
+          "sha256": "74d96fd26ec53f4dc55fd36e079901ed03994794c8b31ae37e93e095092814e0",
+          "bytes": 1163
+        },
+        {
+          "path": "kit/runtime/hud_claim.js",
+          "sha256": "02eb68db41e97662c972af90b30fe6d02d8e1d23e29e96250a093c3dcb7b33df",
+          "bytes": 5426
+        },
+        {
+          "path": "kit/runtime/i18n.js",
+          "sha256": "0600bbd7946fc5cda8155702c63d0a2c9c4422541daca4d353b52fe95a0b7768",
+          "bytes": 3756
+        },
+        {
+          "path": "kit/runtime/locale.json",
+          "sha256": "c37863ed4336c34a3868d150767644841256ee3ad6fc3dad6e223bcb5913f7e7",
+          "bytes": 31
+        },
+        {
+          "path": "kit/runtime/locales/ko.json",
+          "sha256": "9103759754ceae6bc8fe32a773ac6a0d6968b5b6343a9d711c5af10bf0b69bda",
+          "bytes": 5233
+        },
+        {
+          "path": "kit/runtime/locales/ko.tsv",
+          "sha256": "a5cd70d50ff221b4268b9d51ccc51badce3755c9c87db017e33eb19ba38ac7a4",
+          "bytes": 4037
+        },
+        {
+          "path": "kit/runtime/locales/ru.json",
+          "sha256": "27cf079aee3a79c2b4f4c167c877b8e787d955b5863fd5a2f38d2a7969226b20",
+          "bytes": 6398
+        },
+        {
+          "path": "kit/runtime/locales/ru.tsv",
+          "sha256": "27bdcec37655879b17f07e99efa48837e110e36c9f6defc45787c1b322bc50cb",
+          "bytes": 5308
+        },
+        {
+          "path": "kit/runtime/locales/zh-CN.json",
+          "sha256": "c9b0f68e2e83e4177304299fb10f66f45d4bfbef07054e89a6dfd3144e2b0118",
+          "bytes": 4508
+        },
+        {
+          "path": "kit/runtime/locales/zh-CN.tsv",
+          "sha256": "b65bb2e31ecace2e2615494ccb877311d351cd8375d536cffead80fcef812269",
+          "bytes": 3473
+        },
+        {
+          "path": "kit/runtime/mgu.js",
+          "sha256": "5e3e73e9c8a2f139e6c230e6b5c529966b90c83a17400d4134c64882415de944",
+          "bytes": 57944
+        },
+        {
+          "path": "kit/runtime/pack.js",
+          "sha256": "25e8270eb6b67045d8d9bbc225f6877dc54f9078036742e5adca687e1cf040c2",
+          "bytes": 3758
+        },
+        {
+          "path": "kit/runtime/readonly-diag.js",
+          "sha256": "e46d9e54020b7111d38447f8b58dd8af51777f04524d0051893e7e5aa658f733",
+          "bytes": 9183
+        },
+        {
+          "path": "kit/runtime/record.js",
+          "sha256": "c0764f55676a99e33a614780ffb972c37371331b69e17e9200e6df627d107b31",
+          "bytes": 18706
+        },
+        {
+          "path": "kit/runtime/renderd.js",
+          "sha256": "ee676f3796aefd8fbe0188c5bb9c5e47322a70da5789f503ad41045ea9a66991",
+          "bytes": 19289
+        },
+        {
+          "path": "kit/runtime/sheet.js",
+          "sha256": "342b93b9e3fdb3ad1864467109714356a0c1ad18d3e1e3a2b09876bd859e96d6",
+          "bytes": 14607
+        },
+        {
+          "path": "kit/runtime/signals.js",
+          "sha256": "a4c109bc97296771dc27cd15516871479c184a4c866560a86b743389174914a8",
+          "bytes": 10064
+        },
+        {
+          "path": "kit/runtime/sim.js",
+          "sha256": "b7d1ee492c017223e1f0726a69af0d8cff1aa44ae10557e2effae1e3249fa2d9",
+          "bytes": 3920
+        },
+        {
+          "path": "kit/runtime/themes.js",
+          "sha256": "c24c641a0e82c4b9bc1ba91ebc2916044de9e160e40d0cf888943fc12d80fa58",
+          "bytes": 3158
+        },
+        {
+          "path": "kit/tools/bake_cjk.py",
+          "sha256": "eb6cd6cc1570e7c251839332d483ec1ac99c11d665e8f7d310890d680aba4c06",
+          "bytes": 2656
+        },
+        {
+          "path": "kit/tools/bake_cyrillic.py",
+          "sha256": "0f2f1dabdb7c2abd2084c2cc4bc00e1df17519098d040776182c391db70dc05b",
+          "bytes": 1974
+        },
+        {
+          "path": "kit/tools/bake_fonts.py",
+          "sha256": "cd486a1a00b386f94c7670c009ae369888e7af1b20fa60ccdba9380b0d3db376",
+          "bytes": 3512
+        },
+        {
+          "path": "kit/tools/bake_korean.py",
+          "sha256": "8aedf34da14a943e02028bb16986ad31c45898231f25aca675274f40366c19d8",
+          "bytes": 3309
+        },
+        {
+          "path": "kit/tools/build.py",
+          "sha256": "edc0679d8a973ae213dd9473e8eab62610a5011d6abe8a4bf48dc95e8ad1490a",
+          "bytes": 53901
+        },
+        {
+          "path": "kit/tools/emu.js",
+          "sha256": "fbc760e5dcffe191ea6e577102d0c31212e15d8364f10ccbbb5acd7df2151cd5",
+          "bytes": 44861
+        },
+        {
+          "path": "kit/tools/extract_sdk.js",
+          "sha256": "9b609e2467cef6809042c71d4f3f1fdaf32fc2e5307165d397546167c21bfb2a",
+          "bytes": 7008
+        },
+        {
+          "path": "kit/tools/hu-stub.js",
+          "sha256": "e167fc462483fc5088c232eae7a8edc2f367f5a77c543a39fccdc0b25a673545",
+          "bytes": 25165
+        },
+        {
+          "path": "kit/tools/locale-revisions.json",
+          "sha256": "275fbdda863102757448ebf386560ae1c9b6c788e51447174d626601f668293a",
+          "bytes": 31
+        },
+        {
+          "path": "kit/tools/localize.py",
+          "sha256": "3da5941a9b05f0f0318bdd48c7595dcac5b8145c24c3afc73a0a828d30910d34",
+          "bytes": 3933
+        },
+        {
+          "path": "kit/tools/make_icon.js",
+          "sha256": "8fe3c6dfbb267ebd688355ce315e6a1cfecc81e8e4f94d1a6186ea8a3bce484e",
+          "bytes": 5323
+        },
+        {
+          "path": "kit/tools/make_logo.py",
+          "sha256": "365617e2f639c816ac3cbd192eb7086814d33df624628e9eac1bb9044e523673",
+          "bytes": 4379
+        },
+        {
+          "path": "kit/tools/oapgen/gen.js",
+          "sha256": "03353755765fd356df9b22b5042e5cb2227e057bcc933713b2c16147684bae1a",
+          "bytes": 2966
+        },
+        {
+          "path": "kit/tools/pack_data.py",
+          "sha256": "f0795f6170588a11efb2db504bd6cee6fb58a5aefd689d05d926583eff05e0ce",
+          "bytes": 3280
+        },
+        {
+          "path": "kit/tools/preview.js",
+          "sha256": "2e04e0f5be025ee6f1eb462e452a60743fedf0ebd0b7f80282c733a882f31edc",
+          "bytes": 3766
+        },
+        {
+          "path": "kit/tools/prune_locales.py",
+          "sha256": "859aff11bc431701cb744e75f9f78106a3bfbbeb680fba9067017a9aedb3291e",
+          "bytes": 4202
+        },
+        {
+          "path": "kit/tools/snapshots/perea_cluster_themes/ID7.application.xml",
+          "sha256": "999e5f5c586f36c0245d889eefeb0e2a07c266080f6707e1715d5360dc177ac6",
+          "bytes": 4688
+        },
+        {
+          "path": "kit/tools/snapshots/perea_cluster_themes/ID7.uiDescription.json",
+          "sha256": "5ee7d803c9fe7d9c93855acc60b507a20ef71bd7e12b50fc5e09b1a673109a8e",
+          "bytes": 54201
+        },
+        {
+          "path": "kit/tools/snapshots/perea_cluster_themes/manifest.ID7.json",
+          "sha256": "e494cb8a155a2ea9081783a7dbb57f8a13d957adf70d6a276b615bdc49018d25",
+          "bytes": 5721
+        },
+        {
+          "path": "kit/tools/snapshots/perea_cluster_themes/strings.en.json",
+          "sha256": "6676a47e921164f55e6acad8b20f00c347bd583fb892bac7498b8fd30e7c3f2f",
+          "bytes": 21440
+        },
+        {
+          "path": "kit/tools/snapshots/perea_mhd_flex/ID7.application.xml",
+          "sha256": "22b161d110e67076fc63170747f86852e5b15b44e4cfe421b7ab20dcae644f23",
+          "bytes": 2003
+        },
+        {
+          "path": "kit/tools/snapshots/perea_mhd_flex/ID7.uiDescription.json",
+          "sha256": "e53cc38c2608019ca60933b261110e4bdab640a2cc201f08d09e456925078c08",
+          "bytes": 34259
+        },
+        {
+          "path": "kit/tools/snapshots/perea_mhd_flex/manifest.ID7.json",
+          "sha256": "a7b1c93879691eec316704b726d911b37a3ee28ab0c9904e84149ab5bbadfdd6",
+          "bytes": 4027
+        },
+        {
+          "path": "kit/tools/snapshots/perea_mhd_flex/strings.en.json",
+          "sha256": "eda44886628b6bf15aa77e4240e3115a530b8d309a4e9c991a415dfb826063aa",
+          "bytes": 16128
+        },
+        {
+          "path": "kit/tools/sync_locales.py",
+          "sha256": "c30d62973c1afcaeab86b063f50a6eeb194a97c24a27a0eaa3b6426ee97991c4",
+          "bytes": 1862
+        },
+        {
+          "path": "kit/tools/test_build.py",
+          "sha256": "c0861402a718371ef44491f1457765bb9012e5809f5b708c9d705b945ef63b96",
+          "bytes": 12990
+        },
+        {
+          "path": "kit/tools/test_cluster_themes.js",
+          "sha256": "8e360b87558cf82c1de725abe6a7b23496c112b466042e843489bf4d41b382e9",
+          "bytes": 8990
+        },
+        {
+          "path": "kit/tools/test_fit_to_unit.py",
+          "sha256": "ecf30d69bdf5e0ecdac9bb134affbf76654d35a1025b03abc03fa4e47fc0be8a",
+          "bytes": 8225
+        },
+        {
+          "path": "kit/tools/test_locales.js",
+          "sha256": "d0c701f4cf6a540877a5086b46266207b9d7cdcf09385b646110b8e7ecc22b2e",
+          "bytes": 5144
+        },
+        {
+          "path": "kit/tools/test_mhd_flex.js",
+          "sha256": "1c524d9f1cdc4ebce251e588e271c8b122c1cbfad9f847d99376495488133aa1",
+          "bytes": 43439
+        },
+        {
+          "path": "kit/tools/test_runtime.js",
+          "sha256": "ca524dd9472994bd50fcc8a7107b7ef7738640ef80bc6264ccc5cdd524ab0aa0",
+          "bytes": 26782
+        },
+        {
+          "path": "kit/tools/test_start.js",
+          "sha256": "530772d386cb5c51244212fa2636aa00c71c095aed5f00bc234a18dfa220656e",
+          "bytes": 14192
+        }
+      ],
+      "license": "MIT",
+      "author": "Alex Perea",
+      "licenseFiles": [
+        "LICENSE",
+        "NOTICE.zh-CN.md"
+      ]
+    }
+  ],
+  "localDisplayLayer": {
+    "path": "tools/community/utility",
+    "cyrillicAtlasSource": "tools/source-apps/localization/assets/bimmer-kit/cyrillic-ru.json",
+    "cyrillicAtlasSha256": "5484bb2bb189db6a32db2c9f269c42ff0b12ff011a46bf4c57e4dbb0a5e93381",
+    "fontLicense": "Ubuntu Font Licence 1.0; tools/community/utility/fonts/LICENSE-UbuntuFont.txt",
+    "literalContent": "Car Lyrics literal text and textWidth bypass translation; known UI labels localized at generated call sites; small-word/unit substitution limited to Car Care"
+  }
+}

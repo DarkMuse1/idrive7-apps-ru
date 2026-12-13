@@ -1,0 +1,35 @@
+--- upstream/package-src/app.js
++++ localized/package-src/app.js
+@@ -8,6 +8,7 @@
+ const { RenderClient } = require('./kit_mgu_render_client.js');
+ const kit = require('./kit_kit_record.js');
+ const { draw, WIDTH, HEIGHT } = require('./ui_draw.js');
++const utilityLanguage = require('./utility_language.js');
+ const STATE = 'ST_OnlineApps_MArcade';
+ const STATES = [STATE, STATE + '_Game', STATE + '_Menu', STATE + '_Detail'];
+ const { loadIcons } = require('./ui_icons.js');
+@@ -44,6 +45,7 @@
+             change: () => this.render(),
+             exit: () => this.exitApp(),
+         });
++        utilityLanguage.install(() => this.render(), logger);
+         this.gpu = new RenderClient('iabadia_m_arcade', logger, {
+             kit,
+             mode: 'embed',
+@@ -98,7 +100,7 @@
+                     .then(() => this.initialize())
+                     .catch((e) => this.startupFailure('initialize', e));
+         });
+-        this.on('shutdown', () => this.shutdown());
++        this.on('shutdown', () => { utilityLanguage.shutdown(); this.shutdown(); });
+         this.on('error', (e) => logger.warn('M Arcade: ' + e.message));
+         this.on('entryPointExecute', (uuid) => this.open(uuid));
+         this.on('changeVisibility', (e) => {
+@@ -246,6 +248,7 @@
+             });
+     }
+     status(text) {
++        text = utilityLanguage.t(text);
+         return Promise.resolve().then(() => {
+             const c = this.rhmiApplication &&
+                 this.rhmiApplication.getByName('gameStatus');

@@ -12,6 +12,27 @@
 - Информация об аккумуляторах и работе гибридной системы.
 - Предупреждения о дорожных камерах и другие приложения.
 
+Дополнительный набор расширяет каталог мониторингом головного устройства, выгрузкой
+журналов на телефон, личной историей обслуживания, журналом поездок и ошибок,
+показаниями DPF, новыми виджетами приборной панели и музыкальными приложениями.
+
+## Браузер и мультимедиа
+
+Для AirPlay, браузера, видео, домашних камер и стриминга игр добавьте в **MGU Store**
+ещё один источник: **Настройки → Добавить источник**, затем укажите адрес:
+
+```text
+https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/main/community-media/catalog.json
+```
+
+Основной источник `DarkMuse1/idrive7-apps-ru` оставьте подключённым. Необходимые службы
+Магазин устанавливает вместе с выбранным приложением. Особенности подключения,
+требования к аккаунтам и совместимость указаны в описаниях приложений.
+
+Некоторые новые приложения пока имеют ограниченную проверку на автомобилях. Это
+отмечено в карточках; наличие приложения в каталоге не означает поддержку любого ГУ
+или оснащения. Браузер, видео и игры предназначены для использования на стоянке.
+
 ## Язык и совместимость
 
 В каталоге доступны приложения с русским интерфейсом. В приложениях с автоматическим выбором языка он меняется вслед за языком головного устройства. Если нужный перевод отсутствует, используется английский.
@@ -27,3 +48,12 @@
 В каталоге представлены работы [cauliflowermossgrape](https://github.com/cauliflowermossgrape/idrive7-apps), [IterioDev](https://github.com/IterioDev/car-apps), [bimmer-lab](https://github.com/bimmer-lab/apps), [eroobeeroo](https://github.com/eroobeeroo/idrive7-cluster-info), [skalitov-bit](https://github.com/skalitov-bit/bmwcaminfo) и [Evan](https://github.com/evangoyuk/mgu-store-apps).
 
 Русская локализация — **DarkMuse1**. Авторские уведомления и условия использования приведены в файлах соответствующих приложений.
+
+Авторы дополнительного набора: [hexlay](https://github.com/hexlay),
+[Aref Ahmad](https://github.com/arefahmad), [pinguinooo](https://github.com/pinguinooo),
+[NamelsMissing](https://github.com/NamelsMissing), [chyiz](https://github.com/chyiz),
+[iAbadia](https://github.com/iAbadia), [Alex Perea](https://github.com/alexpereap),
+[h4m4d](https://github.com/noth4m4d), [pllanaio](https://github.com/pllanaio),
+[JustAnotherPU](https://github.com/JustAnotherPU) и [istt1899](https://github.com/istt1899).
+Сведения об исходных версиях, авторские лицензии и изменения локализации находятся
+рядом с соответствующим пакетом в `third_party/community`.

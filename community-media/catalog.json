@@ -1,0 +1,422 @@
+{
+  "schema": 2,
+  "title": "Дополнительные медиа — Easy Bimmer",
+  "version": "1.10.0",
+  "components": [
+    {
+      "id": "apm_airplay",
+      "kind": "app",
+      "title": "AirPlay — экран iPhone",
+      "description": "Повтор экрана iPhone на центральном дисплее. По умолчанию только на стоянке; звук через Bluetooth BMW. Отключите CarPlay, подключитесь к Wi-Fi машины и выберите повтор экрана.",
+      "author": "h4m4d",
+      "version": "1.0.6",
+      "artifact": {
+        "name": "apm_airplay@1.0.6.tgz",
+        "size": 937776,
+        "sha256": "cdd17ea8795b1273c7200432639018f5e82ea2e756162420b2ea6a905064c4b0",
+        "url": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/v1.10.0/third_party/community/media/packages/apm_airplay@1.0.6.tgz"
+      },
+      "requires": {
+        "mgu-deploy": "0.7.0",
+        "airplay-rx": "1.0.0",
+        "mgu-render": "0.6.11"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ]
+    },
+    {
+      "id": "airplay-rx",
+      "kind": "tool",
+      "title": "Приёмник AirPlay",
+      "description": "Служба AirPlay для приложения h4m4d. Принимает изображение, пока открыто приложение; звук остаётся на Bluetooth. GPL-3.0-or-later / UxPlay.",
+      "author": "h4m4d",
+      "version": "1.0.0",
+      "artifact": {
+        "name": "airplay-rx@1.0.0.tgz",
+        "size": 3313575,
+        "sha256": "b4ada38b813ee1e4f489583eb569d540db294ae2f466b30142136717aab5b36c",
+        "url": "https://github.com/noth4m4d/mgu-hamadstools/releases/download/catalog/airplay-rx%401.0.0.tgz"
+      },
+      "requires": {
+        "mgu-deploy": "0.7.0"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ],
+      "optional": true
+    },
+    {
+      "id": "mgu_browser",
+      "kind": "app",
+      "version": "0.16.1",
+      "title": "Браузер MGU",
+      "description": "Chromium с вкладками, закладками, клавиатурой, управлением iDrive и с телефона. Требует отдельный движок ~181 МБ и не менее 2 ГиБ свободного места для установки. Widevine не входит; защищённые сервисы не гарантированы.",
+      "mguHmi": [
+        "ID7"
+      ],
+      "uninstallable": true,
+      "requires": {
+        "mgu-browser": "0.16.1",
+        "mgu-browser-engine": "0.1.0",
+        "mgu-uplink": "0.7.3",
+        "mgu-render": "0.6.11",
+        "mgu-deploy": "0.7.17"
+      },
+      "artifact": {
+        "name": "mgu_browser@0.16.1.tgz",
+        "size": 1183533,
+        "sha256": "d9b8fe9d79b828ab568482ddbf2b4cb8d2c5eb69b78fd1b486ff77806799af0e",
+        "url": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/v1.10.0/third_party/community/media/packages/mgu_browser@0.16.1.tgz"
+      },
+      "author": "pllanaio"
+    },
+    {
+      "id": "mgu-browser",
+      "kind": "tool",
+      "version": "0.16.1",
+      "title": "Служба браузера MGU",
+      "mguHmi": [
+        "ID7"
+      ],
+      "artifact": {
+        "name": "mgu-browser@0.16.1.tgz",
+        "size": 406404,
+        "sha256": "dac91634fe5ff877913b66add4205895a86f90800d48e8a9897c6cd75cf157aa",
+        "url": "https://github.com/pllanaio/mgu-browser/releases/download/v0.16.1/mgu-browser%400.16.1.tgz"
+      },
+      "requires": {
+        "mgu-browser-engine": "0.1.0",
+        "mgu-uplink": "0.7.3",
+        "mgu-deploy": "0.7.17"
+      },
+      "uninstallable": true,
+      "author": "pllanaio",
+      "description": "Штатная служба pllanaio для браузера MGU: сеть, управление и звук. Использует отдельный Chromium; не заменяет штатные программы BMW."
+    },
+    {
+      "id": "mgu-browser-engine",
+      "kind": "tool",
+      "version": "0.1.0",
+      "title": "Движок Chromium для MGU",
+      "mguHmi": [
+        "ID7"
+      ],
+      "artifact": {
+        "name": "mgu-browser-engine@0.1.0.tgz",
+        "size": 181048639,
+        "sha256": "0b6a73c964354214262d01f2d9bec2d0ab253cac8d27de04708912e804ef0874",
+        "url": "https://github.com/pllanaio/mgu-browser/releases/download/v0.10.0/mgu-browser-engine%400.1.0.tgz"
+      },
+      "requires": {
+        "mgu-deploy": "0.7.17"
+      },
+      "uninstallable": true,
+      "author": "pllanaio / Chromium contributors",
+      "description": "Отдельный движок Chromium. Загрузка ~181 МБ; перед установкой автор рекомендует не менее 2 ГиБ свободного места. DRM-модуль Widevine не входит."
+    },
+    {
+      "id": "jap_waze_cluster",
+      "kind": "app",
+      "title": "Waze HUD и карта на приборах",
+      "description": "Карта CarPlay/Android Auto на приборной панели и стрелки Waze на HUD. Несовместимо с обычным Waze on cluster: остаётся выключенным до его удаления; удаление требует вашего подтверждения. Поддержка зависит от прошивки.",
+      "version": "1.0.2",
+      "artifact": {
+        "name": "jap_waze_cluster@1.0.2.tgz",
+        "size": 60725,
+        "sha256": "c6b323797620d0c31fbc53dab0649dc6e31bb6c977943387960b1c4e10f283c7",
+        "url": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/v1.10.0/third_party/community/media/packages/jap_waze_cluster@1.0.2.tgz"
+      },
+      "build": "unit",
+      "requires": {
+        "jap-waze-on-cluster": "1.1.1"
+      },
+      "mguHmi": [
+        "ID7"
+      ],
+      "uninstallable": true,
+      "author": "JustAnotherPU"
+    },
+    {
+      "id": "jap-waze-on-cluster",
+      "kind": "tool",
+      "title": "Служба Waze HUD",
+      "description": "Обратимые патчи CarPlay/Android Auto и вывод карты/стрелок. Штатная защита запрещает запуск рядом с waze-on-cluster. Не удаляет прежнее приложение без явного подтверждения в Waze HUD.",
+      "version": "1.2.0",
+      "artifact": {
+        "name": "jap-waze-on-cluster@1.2.0.tgz",
+        "size": 2590020,
+        "sha256": "4dcf84662057a4b137427b5bbfd8f437faf715c270562113b03effb61fe7cfb6",
+        "url": "https://github.com/JustAnotherPU/waze-hud/releases/download/jap-waze-on-cluster%401.2.0/jap-waze-on-cluster%401.2.0.tgz"
+      },
+      "requires": {
+        "mgu-deploy": "0.7.11",
+        "cluster-render": "0.3.7"
+      },
+      "mguHmi": [
+        "ID7"
+      ],
+      "uninstallable": true,
+      "author": "JustAnotherPU"
+    },
+    {
+      "id": "jap_ridetube",
+      "kind": "app",
+      "title": "RideTube — YouTube",
+      "description": "Неофициальный YouTube: поиск, подписки, история и плейлисты. Звук через медиаплеер BMW, видео по умолчанию только на стоянке. Общая служба с VK Видео и RUTUBE; отдельный сервер входа не требуется.",
+      "version": "0.4.1",
+      "artifact": {
+        "name": "jap_ridetube@0.4.1.tgz",
+        "size": 3255874,
+        "sha256": "93b2137c27a1267f4bc7e6f1bef235ecac7123dc383f4dd0420f94c5be17c1d0",
+        "url": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/v1.10.0/third_party/community/media/packages/jap_ridetube@0.4.1.tgz"
+      },
+      "requires": {
+        "jap-ridetube-d": "0.4.7",
+        "mgu-render": "0.6.11",
+        "mgu-inputgate": "1.0.0",
+        "mgu-deploy": "0.7.11"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ],
+      "author": "JustAnotherPU / istt1899"
+    },
+    {
+      "id": "marku_vk_video",
+      "kind": "app",
+      "title": "VK Видео",
+      "version": "0.1.8",
+      "description": "Поиск и просмотр VK Видео с входом через телефон. Общая актуальная служба с RideTube и RUTUBE; аккаунты изолированы. Видео по умолчанию только на стоянке.",
+      "artifact": {
+        "name": "marku_vk_video@0.1.8.tgz",
+        "size": 1155733,
+        "sha256": "8f98dc8bd5dcd530f8918358a5792a0b449739666220d6c800e1c130e0944eff",
+        "url": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/v1.10.0/third_party/community/media/packages/marku_vk_video@0.1.8.tgz"
+      },
+      "requires": {
+        "jap-ridetube-d": "0.4.7",
+        "mgu-deploy": "0.7.11",
+        "mgu-render": "0.6.11",
+        "mgu-inputgate": "1.0.0"
+      },
+      "mguHmi": [
+        "ID7"
+      ],
+      "uninstallable": true,
+      "author": "istt1899 / JustAnotherPU"
+    },
+    {
+      "id": "marku_rutube",
+      "kind": "app",
+      "title": "RUTUBE",
+      "version": "0.1.8",
+      "description": "Поиск и просмотр RUTUBE с входом через телефон. Общая актуальная служба с RideTube и VK Видео; аккаунты изолированы. Видео по умолчанию только на стоянке.",
+      "artifact": {
+        "name": "marku_rutube@0.1.8.tgz",
+        "size": 1155301,
+        "sha256": "d7a74824327369597b12da4695e1f65e359f4890b1cd5f44631045a6a101de01",
+        "url": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/v1.10.0/third_party/community/media/packages/marku_rutube@0.1.8.tgz"
+      },
+      "requires": {
+        "jap-ridetube-d": "0.4.7",
+        "mgu-deploy": "0.7.11",
+        "mgu-render": "0.6.11",
+        "mgu-inputgate": "1.0.0"
+      },
+      "mguHmi": [
+        "ID7"
+      ],
+      "uninstallable": true,
+      "author": "istt1899 / JustAnotherPU"
+    },
+    {
+      "id": "jap-ridetube-d",
+      "kind": "tool",
+      "title": "Общая служба видео",
+      "version": "0.4.7",
+      "description": "Актуальная единая служба RideTube, VK Видео и RUTUBE. Изолированные аккаунты, общая маршрутизация и воспроизведение. Не устанавливайте параллельно старые одноимённые службы из других форков.",
+      "requires": {
+        "mgu-deploy": "0.7.11",
+        "mgu-python": "1.0.2",
+        "jap-node22": "22.23.4",
+        "mgu-render": "0.6.11",
+        "mgu-uplink": "0.7.3",
+        "cluster-render": "0.4.0"
+      },
+      "artifact": {
+        "name": "jap-ridetube-d@0.4.7.tgz",
+        "size": 10695578,
+        "sha256": "298ffc2a0aedff378509a2e449af7de5d72d70b645018a023d8cb760ebd77c97",
+        "url": "https://github.com/istt1899/x3/releases/download/media-preview-0.4.7/jap-ridetube-d@0.4.7.tgz"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ],
+      "author": "istt1899 / JustAnotherPU"
+    },
+    {
+      "id": "marku_x3_home",
+      "kind": "app",
+      "version": "0.2.0",
+      "title": "X3 ↔ Дом",
+      "description": "Ручной запуск разрешённых сцен Home Assistant и отправка выбранных данных машины. Требует ваш Home Assistant и настройку связки. Автоматического запуска по геозоне нет.",
+      "requires": {
+        "marku-home-bridge": "0.1.0",
+        "mgu-deploy": "0.7.11"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ],
+      "artifact": {
+        "name": "marku_x3_home@0.2.0.tgz",
+        "size": 1124664,
+        "sha256": "d1eb12bd531a216ed984764be930521c9728907a4e6182da53836f82588c970b",
+        "url": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/v1.10.0/third_party/community/media/packages/marku_x3_home@0.2.0.tgz"
+      },
+      "author": "istt1899"
+    },
+    {
+      "id": "marku-home-bridge",
+      "kind": "tool",
+      "version": "0.1.0",
+      "title": "Связь X3 ↔ Дом",
+      "description": "Локальная служба Home Assistant с перечнем разрешённых действий. Токен хранится на ГУ; приложение не может вызывать произвольные сервисы.",
+      "requires": {
+        "jap-node22": "22.23.4",
+        "mgu-deploy": "0.7.11",
+        "mgu-uplink": "0.7.3"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ],
+      "artifact": {
+        "name": "marku-home-bridge@0.1.0.tgz",
+        "size": 17858,
+        "sha256": "4c7cd6ac623ba374b29bda9aa78a2f205263324b9880b39f5b3621830948f508",
+        "url": "https://github.com/istt1899/x3/releases/download/marku-home-bridge@0.1.0/marku-home-bridge@0.1.0.tgz"
+      },
+      "internet": true,
+      "uids": [
+        5000
+      ],
+      "author": "istt1899"
+    },
+    {
+      "id": "jap_ridewatch",
+      "kind": "app",
+      "title": "RideWatch — домашние камеры",
+      "description": "Домашние камеры и события на экране BMW. Нужен ваш отдельный Linux-сервер RideWatch с FFmpeg, камеры и защищённое сетевое соединение. По умолчанию изображение только на стоянке.",
+      "author": "JustAnotherPU",
+      "version": "0.3.2",
+      "artifact": {
+        "name": "jap_ridewatch@0.3.2.tgz",
+        "size": 1085042,
+        "sha256": "af64d50ddace9e9624f8631b29f9fa75ce9786455ec47b8ca4c8d5bb3d0d07a0",
+        "url": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/v1.10.0/third_party/community/media/packages/jap_ridewatch@0.3.2.tgz"
+      },
+      "requires": {
+        "jap-ridewatch": "0.3.2",
+        "mgu-render": "0.6.8"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ]
+    },
+    {
+      "id": "jap-ridewatch",
+      "kind": "tool",
+      "title": "Служба RideWatch",
+      "description": "Приём видеопотока и событий с вашего сервера RideWatch. Использует Node.js 22 и локальный SOCKS5/VPN. Не подключается к камерам без вашего сервера и настроек.",
+      "author": "JustAnotherPU",
+      "version": "0.3.2",
+      "artifact": {
+        "name": "jap-ridewatch@0.3.2.tgz",
+        "size": 387348,
+        "sha256": "be1111a4ade9e183d2b8e5221f84fb49d24e8aa49ecc56eb0a687dcb0a531515",
+        "url": "https://github.com/JustAnotherPU/ridewatch/releases/download/catalog/jap-ridewatch@0.3.2.tgz"
+      },
+      "requires": {
+        "mgu-deploy": "0.7.0",
+        "jap-node22": "22.23.4"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ]
+    },
+    {
+      "id": "jap_moonride",
+      "kind": "app",
+      "title": "Moonride — трансляция с ПК",
+      "description": "Moonlight-трансляция игр и экрана с вашего ПК с Sunshine/Apollo/Vibepollo. Нужны сопряжение и сеть; игры не входят. USB-геймпад, сенсор и iDrive. По умолчанию только на стоянке.",
+      "author": "JustAnotherPU",
+      "version": "0.3.4",
+      "artifact": {
+        "name": "jap_moonride@0.3.4.tgz",
+        "size": 1108255,
+        "sha256": "05fe2b719ebd32988ef7ac13c0c2ef6026a811ea5a950bc7067d2a3ca6b4aba7",
+        "url": "https://raw.githubusercontent.com/DarkMuse1/idrive7-apps-ru/v1.10.0/third_party/community/media/packages/jap_moonride@0.3.4.tgz"
+      },
+      "requires": {
+        "jap-moonride": "0.3.4",
+        "mgu-render": "0.6.8"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ]
+    },
+    {
+      "id": "jap-moonride",
+      "kind": "tool",
+      "title": "Служба Moonride",
+      "description": "Сопряжение с вашим ПК, передача видео/звука и USB-геймпада. Использует отдельный Node.js 22. Настройки и протокол автора сохранены.",
+      "author": "JustAnotherPU",
+      "version": "0.3.4",
+      "artifact": {
+        "name": "jap-moonride@0.3.4.tgz",
+        "size": 588700,
+        "sha256": "ef426b9b367c170becf76899306d584d899e34be4ef879aee71de04898dd24fb",
+        "url": "https://github.com/JustAnotherPU/moonride/releases/download/catalog/jap-moonride@0.3.4.tgz"
+      },
+      "requires": {
+        "mgu-deploy": "0.7.0",
+        "jap-node22": "22.23.4"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ]
+    },
+    {
+      "id": "jap-node22",
+      "kind": "tool",
+      "title": "Node.js 22 для медиа-служб",
+      "description": "Отдельный Node.js 22.23.4 для служб Moonride, RideWatch и видео. Не заменяет системный Node.js BMW; запускается службами по абсолютному пути.",
+      "author": "JustAnotherPU / Node.js contributors",
+      "version": "22.23.4",
+      "artifact": {
+        "name": "jap-node22@22.23.4.tgz",
+        "size": 49203293,
+        "sha256": "c62a8e2a3803b858b4d1020cb19746c8bd9ae8b753145f80c5adf7d781692743",
+        "url": "https://github.com/JustAnotherPU/mgu-apps/releases/download/catalog/jap-node22@22.23.4.tgz"
+      },
+      "requires": {
+        "mgu-deploy": "0.7.0"
+      },
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ],
+      "optional": true
+    }
+  ]
+}

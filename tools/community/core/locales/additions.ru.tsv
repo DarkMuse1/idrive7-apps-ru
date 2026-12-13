@@ -1,0 +1,483 @@
+System Monitor	Монитор системы
+Colour theme	Цветовая тема
+Group processes by app	Группировать процессы по приложениям
+Update every	Период обновления
+Overview	Обзор
+Processes	Процессы
+Processor	Процессор
+Memory in use	Занято памяти
+Memory	Память
+iDrive apps	Приложения iDrive
+and MainApp	и MainApp
+Other programs	Другие программы
+Available	Доступно
+Using the most memory	Наибольшее потребление памяти
+Collecting...	Сбор данных...
+Collecting	Сбор данных
+not reported	нет данных
+no swap	без подкачки
+now	сейчас
+minutes	минут
+cores	ядер
+processes	процессов
+process	процесс
+Command	Команда
+Resident memory	Резидентная память
+Virtual memory	Виртуальная память
+Threads	Потоки
+State	Состояние
+Uptime	Время работы
+Read only	Только чтение
+Next page	Следующая страница
+DPF Monitor	Монитор DPF
+Soot mass	Масса сажи
+Ash mass	Масса золы
+Regeneration	Регенерация
+Regeneration history	История регенераций
+Last regeneration	Последняя регенерация
+Distance since regeneration	Пробег после регенерации
+Exhaust temperature	Температура выхлопа
+Differential pressure	Перепад давления
+Back pressure	Противодавление
+DPF pressure	Давление DPF
+Soot	Сажа
+Ash	Зола
+History	История
+Full screen	Полный экран
+Renderer	Рендерер
+Screen layout	Режим экрана
+Software	Программный
+Standard	Стандартный
+Ice White	Ледяной белый
+M Red	Красный M
+M Tricolour	Триколор M
+Night Amber	Ночной янтарный
+Equalizer	Эквалайзер
+Equalizer DSP	Эквалайзер DSP
+Ansicht wechseln	Сменить вид
+Automatisch	Автоматически
+Bildschirm	Экран
+Bypass EIN	Включить обход
+DSP EIN	Включить DSP
+DSP-Parameter	Параметры DSP
+Darstellung	Отображение
+Einstellungen	Настройки
+Farbschema	Цветовая тема
+Profil bearbeiten	Изменить профиль
+Regler wählen	Выбрать регулятор
+Vollbild	Полный экран
+Werte lesen	Прочитать значения
+Übernehmen	Применить
+Verbunden	Подключено
+Nicht verbunden	Нет подключения
+Aktiv	Активен
+Inaktiv	Неактивен
+Speichern	Сохранить
+Laden	Загрузить
+Zurück	Назад
+Zurücksetzen	Сбросить
+Frequenz	Частота
+Verstärkung	Усиление
+Bandbreite	Полоса
+Ein	Вкл.
+Aus	Выкл.
+Klang	Звук
+Höhen	Высокие
+Bässe	Низкие
+Lautstärke	Громкость
+Profil	Профиль
+Profile	Профили
+Preset	Пресет
+Presets	Пресеты
+Playback mode	Режим воспроизведения
+Playback sync rate	Период синхронизации
+Online Mode (Default)	Онлайн (по умолчанию)
+Demo Mode (Offline)	Демонстрация (без сети)
+Ask Copilot	Спросить помощника
+Connect	Подключить
+Connection	Подключение
+Disconnect	Отключить
+Library	Медиатека
+Now Playing	Сейчас играет
+Devices	Устройства
+Albums	Альбомы
+Artists	Исполнители
+Playlists	Плейлисты
+Tracks	Треки
+Search	Поиск
+Play	Воспроизвести
+Pause	Пауза
+Shuffle	Перемешать
+Repeat	Повтор
+Previous	Назад
+Next	Далее
+No playback	Нет воспроизведения
+Open Spotify on your phone	Откройте Spotify на телефоне
+Scan QR code	Сканируйте QR-код
+Scan to connect	Сканируйте для подключения
+Not connected	Не подключено
+Connected	Подключено
+Waiting for connection	Ожидание подключения
+Your car	Ваш автомобиль
+Live data	Текущие данные
+Vehicle data	Данные автомобиля
+Fault memory	Память ошибок
+Service	Обслуживание
+Warnings	Предупреждения
+Ask a question	Задайте вопрос
+Type a question or tap a preset below...	Введите вопрос или выберите готовый ниже...
+Thinking...	Обработка...
+Send	Отправить
+Clear	Очистить
+API key	Ключ API
+Settings	Настройки
+Diagnostics	Диагностика
+Phone	Телефон
+GIF Home	GIF на главном экране
+Animation	Анимация
+Animation speed	Скорость анимации
+App display mode	Режим отображения
+Animated BMW logo	Анимированный логотип BMW
+Custom GIF only	Только свой GIF
+Custom if available	Свой GIF, если добавлен
+Extended edge compensation	Расширенная компенсация краёв
+Fill / crop edges	Заполнить / обрезать края
+Full picture / bars	Всё изображение / поля
+GPU renderer (experimental)	GPU-рендерер (экспериментально)
+Half speed	Половина скорости
+1.5x speed	Скорость 1,5×
+Home widget brightness	Яркость виджета
+Legacy brightness compensation	Прежняя компенсация яркости
+Native BMW display (recommended)	Штатный экран BMW (рекомендуется)
+Native widget background	Штатный фон виджета
+Next item / IP	Следующий пункт / IP
+Normal	Обычная
+Original GIF colours	Исходные цвета GIF
+Original colours, native background off	Исходные цвета, штатный фон выключен
+Page	Страница
+Pause animation	Приостановить анимацию
+Picture fit	Масштаб изображения
+Pixel art: Midnight Run	Пиксельная анимация: Ночная поездка
+Pixel art: Neon Garage	Пиксельная анимация: Неоновый гараж
+Pixel drift: Night City BMW	Пиксельный дрифт: Ночной город BMW
+Pixel drive: Sunset	Пиксельная поездка: Закат
+Select	Выбрать
+Widget refresh rate	Частота обновления виджета
+Library empty	Медиатека пуста
+Upload GIF	Загрузить GIF
+Groups	Группы
+Playlist	Плейлист
+Delete	Удалить
+Cluster+ Status	Состояние Cluster+
+General	Общие
+Cluster	Приборная панель
+Alerts	Предупреждения
+Live Telemetry & Diagnostics	Телеметрия и диагностика
+Enable Cluster+	Включить Cluster+
+Display target	Экран вывода
+Cluster + HUD	Приборная панель + HUD
+Cluster only	Только приборная панель
+HUD only	Только HUD
+Units system	Система единиц
+Auto (follow car)	Авто (как в автомобиле)
+Metric (km/h, L/100km, kWh/100km, degC, bar)	Метрическая (км/ч, л/100 км, кВт·ч/100 км, °C, бар)
+UK (mph, MPG UK, mi/kWh, degC, psi)	Британская (мили/ч, MPG UK, мили/кВт·ч, °C, psi)
+US (mph, MPG, mi/kWh, degF, psi)	Американская (мили/ч, MPG, мили/кВт·ч, °F, psi)
+Temperature unit	Единицы температуры
+Celsius	Цельсий
+Fahrenheit	Фаренгейт
+Electric efficiency unit	Единицы расхода электроэнергии
+Fuel efficiency unit	Единицы расхода топлива
+Boost & pressure unit	Единицы наддува и давления
+Warm oil threshold	Порог прогрева масла
+Vehicle type	Тип автомобиля
+Auto (detect PHEV / ICE)	Авто (определить PHEV / ДВС)
+Petrol / Diesel (ICE)	Бензин / дизель (ДВС)
+Plug-in Hybrid (530e / 330e / 45e)	Заряжаемый гибрид (530e / 330e / 45e)
+Demo data	Демонстрационные данные
+Demo ICE (B48 / B58)	Демо ДВС (B48 / B58)
+Demo PHEV (530e)	Демо PHEV (530e)
+Demo PHEV Charging	Демо зарядки PHEV
+Auto (when off car)	Авто (вне автомобиля)
+Tire pressure, temp & slow-leak alerts	Давление, температура и утечки шин
+Powertrain thermal alerts (GBX/Oil/Cool/HV)	Температурные предупреждения (КПП/масло/ОЖ/ВВБ)
+12V battery & charging fault alerts	Предупреждения АКБ 12 В и зарядки
+Downhill brake heat alert	Предупреждение перегрева тормозов на спуске
+Cold engine high-RPM warning	Высокие обороты непрогретого двигателя
+Active Alert Preview	Предпросмотр предупреждения
+Cluster display mode	Режим приборной панели
+Center Map Area Only (keeps stock BC widgets)	Только область карты (штатные виджеты БК)
+Full Cluster (all overlays + right widgets)	Вся панель (наложения и правые виджеты)
+Engine & Gearbox Temperatures	Температуры двигателя и КПП
+Bottom-left temperatures	Температуры слева внизу
+Oil + Coolant	Масло + ОЖ
+Oil + Gearbox oil	Масло двигателя + КПП
+Cabin temperature (left of ambient)	Температура салона (слева от наружной)
+Bottom-right indicator	Индикатор справа внизу
+Auto (12V % / 12V V / IAT)	Авто (АКБ 12 В % / напряжение / впуск)
+12V Battery %	Заряд АКБ 12 В, %
+12V battery %	Заряд АКБ 12 В, %
+12V battery voltage	Напряжение АКБ 12 В
+Intake air temp	Температура воздуха на впуске
+Current gear (1-8 in D)	Текущая передача (1–8 в D)
+Current gear (D1-D8)	Текущая передача (D1–D8)
+Next to D (bottom bar)	Рядом с D (нижняя полоса)
+Below speed	Под скоростью
+HV battery % (bottom corner)	Заряд ВВБ, % (нижний угол)
+HV battery % on gauge (PHEV)	Заряд ВВБ, % на шкале (PHEV)
+Engine battery-charge bar (PHEV)	Шкала зарядки от двигателя (PHEV)
+Friction brake indicator	Индикатор фрикционного торможения
+Segments + bar / g	Сегменты + полоса / g
+Segments only	Только сегменты
+Cluster readout X offset	Сдвиг показаний панели по X
+Cluster readout Y offset	Сдвиг показаний панели по Y
+Gauge border alignment grid	Сетка совмещения границ приборов
+Backdrop Calibration	Калибровка фона
+Active Edge: Outer Right	Активный край: внешний правый
+Active Control Point	Активная опорная точка
+Previous Point	Предыдущая точка
+Next Point	Следующая точка
+Add Control Point	Добавить опорную точку
+Remove Selected Point	Удалить выбранную точку
+Step Size: 5 px	Шаг: 5 пикселей
+Move Left (X -5)	Влево (X −5)
+Move Right (X +5)	Вправо (X +5)
+Move Up (Y -5)	Вверх (Y −5)
+Move Down (Y +5)	Вниз (Y +5)
+Reset to Default Curves	Вернуть исходные кривые
+Save Calibration to File	Сохранить калибровку в файл
+Saved File	Сохранённый файл
+Right Widget Order	Порядок правых виджетов
+Widget Order	Порядок виджетов
+Position 1	Позиция 1
+Position 2	Позиция 2
+Position 3	Позиция 3
+Position 4	Позиция 4
+Move Selected Up	Переместить выбранное вверх
+Move Selected Down	Переместить выбранное вниз
+Reset to Default Order	Вернуть исходный порядок
+Right widget: Efficiency & trip	Правый виджет: расход и поездка
+Right widget: Media playback	Правый виджет: воспроизведение
+Right widget: Performance & gearbox	Правый виджет: динамика и КПП
+Right widget: Vehicle health & tires	Правый виджет: автомобиль и шины
+Media widget: Show album name	Медиа: показывать название альбома
+HUD horizontal offset	Сдвиг HUD по горизонтали
+HUD vertical offset	Сдвиг HUD по вертикали
+HUD Line 1 (top)	Строка HUD 1 (верхняя)
+HUD Line 2 (middle)	Строка HUD 2 (средняя)
+HUD Line 3 (bottom)	Строка HUD 3 (нижняя)
+Below speed Line 1 (top)	Под скоростью, строка 1 (верхняя)
+Below speed Line 2 (bottom)	Под скоростью, строка 2 (нижняя)
+Efficiency + Gear	Расход + передача
+Efficiency / Charging kW	Расход / зарядка, кВт
+Efficiency (mi/kWh or MPG)	Экономичность (мили/кВт·ч или MPG)
+Power / Boost + Gear	Мощность / наддув + передача
+Power / RPM & Boost	Мощность / обороты и наддув
+Oil + Coolant temp	Температуры масла + ОЖ
+HV Battery %	Заряд ВВБ, %
+HV Battery % + Oil temp	Заряд ВВБ, % + температура масла
+HV battery temp	Температура ВВБ
+Gearbox oil temp	Температура масла КПП
+Friction brake bar	Шкала фрикционного торможения
+HUD during navigation	HUD во время навигации
+Hide HUD metrics during entire active route	Скрывать показатели HUD на всём маршруте
+Draw HUD nav + yield during lane / mini-map	Навигация HUD с приоритетом полос / мини-карты
+Draw HUD nav + yield for intersection mini-map	Навигация HUD с приоритетом мини-карты перекрёстка
+Always draw HUD nav + metrics (never yield)	Всегда показывать навигацию и показатели HUD
+HUD road & hazard alerts	Дорожные предупреждения HUD
+Show road alerts & yield for BMW warnings	Показывать дорожные предупреждения, приоритет BMW
+Yield HUD to BMW for all road alerts	Приоритет BMW для всех дорожных предупреждений
+Off (collision warnings still yield)	Выкл. (предупреждения столкновения имеют приоритет)
+Lead-car headway (HUD)	Дистанция до автомобиля впереди (HUD)
+Time + distance + closing speed	Время + расстояние + скорость сближения
+Time + distance only	Только время + расстояние
+Lead-car headway	Дистанция до автомобиля впереди
+Right Widget (Media & BC Button)	Правый виджет (медиа и кнопка БК)
+Powertrain & Instant Efficiency	Силовой агрегат и мгновенный расход
+Gearbox & Friction Brake	КПП и фрикционные тормоза
+HV Battery (Charge / Power / Temp)	ВВБ (заряд / мощность / температура)
+Plug-In Charging & Finish Prognosis	Зарядка и прогноз завершения
+Cluster & HUD Renderer	Рендерер приборной панели и HUD
+HUD Navigation & Mini-Map Detector	Навигация HUD и обнаружение мини-карты
+HUD Road Alerts & Auto-Yield Log	Дорожные предупреждения HUD и журнал приоритета
+HUD Lead-Car Headway (GapVehicleAhead)	Дистанция до автомобиля впереди на HUD
+Brake ECU (DSC 0x29 Hydraulic & Regen)	Блок тормозов (DSC 0x29, гидравлика и рекуперация)
+Read-Only UDS & Aux Telemetry	Чтение UDS и дополнительная телеметрия
+Read UDS Sensors Now	Прочитать датчики UDS
+Record 30s Brake & HUD Nav Probe	Записать 30 с тормозов и навигации HUD
+Parametrischer EQ · 15 Bänder	Параметрический EQ · 15 полос
+Glocke	Пиковый
+Glocke (Peak)	Пиковый фильтр
+Low Shelf	Низкочастотная полка
+High Shelf	Высокочастотная полка
+Gain	Усиление
+Headroom	Запас
+Headroom auto	Автозапас
+EQ-Kurve	Кривая EQ
+Band zurücksetzen	Сбросить полосу
+Alle Bänder 0 dB	Все полосы 0 дБ
+Band	Полоса
+Einrichten	Настройка
+Diagnose	Диагностика
+DSP übernehmen	Применить DSP
+DSP-Dienst nicht verfügbar · MGU Store-Abhängigkeit prüfen	Служба DSP недоступна · проверьте зависимость в Магазине
+DSP-Dienst nicht verfügbar	Служба DSP недоступна
+DSP OFFLINE	DSP недоступен
+BMW-Klang	Звук BMW
+BMW Klang	Звук BMW
+Nicht eingerichtet	Не настроено
+Neu verbinden	Переподключить
+Erkennung starten	Начать определение
+Erkennung läuft	Идёт определение
+Auswerten	Оценить
+Speichern	Сохранить
+Abbrechen	Отменить
+Verwerfen	Отбросить
+Bass	Низкие частоты
+Balance	Баланс
+Fader	Фейдер
+Anwenden	Применить
+Filtertyp	Тип фильтра
+Frequenz	Частота
+Q-Faktor	Добротность
+CarPlay Live EQ	Эквалайзер CarPlay
+CarPlay-EQ aktivieren	Включить эквалайзер CarPlay
+CarPlay-EQ deaktivieren	Выключить эквалайзер CarPlay
+Kein Profil gespeichert	Нет сохранённого профиля
+Profilname	Имя профиля
+Profil löschen	Удалить профиль
+Home / Preview	Главная / предпросмотр
+Single GIF	Один GIF
+Phone Connection	Подключение телефона
+Playback	Воспроизведение
+Next GIF	Следующий GIF
+Pause playback	Приостановить воспроизведение
+Resume playback	Продолжить воспроизведение
+Tap to open	Нажмите, чтобы открыть
+HTTP server	HTTP-сервер
+Network bridge	Сетевой мост
+Selected IP / Port	Выбранный IP / порт
+QR session	QR-сеанс
+Phone connection	Подключение телефона
+Expired / inactive	Истёк / неактивен
+Not verified	Не проверено
+Not listening	Не запущен
+Last request	Последний запрос
+Phone request not received	Запрос телефона не получен
+Last error	Последняя ошибка
+Scan with iPhone Camera	Сканируйте камерой iPhone
+Scan to download diagnostic JSON	Сканируйте для загрузки диагностического JSON
+Next item moves through the library. Select plays the highlighted GIF.	Следующий пункт — перемещение. Выбор — воспроизведение GIF.
+Headroom aus	Запас выключен
+BASS, HÖHEN UND VERTEILUNG	НИЗКИЕ, ВЫСОКИЕ И БАЛАНС
+Auswahl auf Mitte	Выбранное в центр
+Profilname bearbeiten	Изменить имя профиля
+Zeichen wählen	Выбрать символ
+Name speichern	Сохранить имя
+DSP-Profil löschen	Удалить DSP-профиль
+SCHNELL ZU DEINEM SOUND	БЫСТРАЯ НАСТРОЙКА ЗВУКА
+DSP-Bänder auf 0 dB	Полосы DSP в 0 дБ
+Tiefe Frequenzen anheben	Поднять низкие частоты
+Mitten und Sprachverständlichkeit	Средние частоты и разборчивость речи
+7 DSP-Bänder gespeichert	Сохранены 7 полос DSP
+Bisheriges BMW-Profil vorhanden	Есть прежний профиль BMW
+Freier Speicherplatz	Свободное место
+Vorschau laden	Загрузить для просмотра
+Auswahl speichern	Сохранить выбранное
+Vorbereiteten Klang übernehmen	Применить подготовленный звук
+Erkannt · bitte prüfen	Определено · проверьте
+Ausgang	Выход
+Fahrzeug-EQ	Эквалайзер автомобиля
+Nicht bewegte Regler bleiben unverändert.	Нетронутые регуляторы не изменятся.
+BMW-Audiowerte werden beobachtet	Отслеживаются параметры звука BMW
+Regler bewegt	регуляторов изменено
+Öffne jetzt das BMW-Menü Klang (Lautstärke nicht ändern) und stelle nacheinander:	Откройте меню звука BMW (громкость не меняйте) и последовательно настройте:
+Bass ganz nach links und ganz nach rechts, danach Höhen, Balance und Fader genauso.	Бас до упора влево и вправо, затем так же высокие, баланс и фейдер.
+Die App darf dabei im Hintergrund sein. Danach zurückkehren und auswerten.	Приложение может быть в фоне. Затем вернитесь и оцените результат.
+Automatisch einrichten	Автоматическая настройка
+1 · Erkennung starten.	1 · Начните определение.
+2 · Im BMW-Menü Klang Bass ganz nach links und ganz nach rechts stellen.	2 · В меню звука BMW переместите бас до упора влево и вправо.
+3 · Danach Höhen, Balance und Fader genauso (nur, was dein BMW anbietet).	3 · Так же высокие, баланс и фейдер (доступные в вашем BMW).
+4 · Zurück in die App und auswerten. Es wird nur gelesen, nichts geschrieben.	4 · Вернитесь и оцените результат. Только чтение, без записи.
+Die DSP-Bänder und der CarPlay-EQ brauchen diese Einrichtung nicht.	Полосам DSP и эквалайзеру CarPlay эта настройка не нужна.
+DSP-Dienst 0.3.2 fehlt	Нет службы DSP 0.3.2
+Wird umgeschaltet …	Переключение…
+Startet …	Запуск…
+Wartet auf Neustart	Ожидание перезапуска
+Filter in CarPlay	Фильтр в CarPlay
+Geladen	Загружен
+Nicht geladen	Не загружен
+DSP aktiv	DSP активен
+keine Wiedergabe	нет воспроизведения
+Rechenzeit je Block	Время обработки блока
+Übernommen / abgelehnt	Принято / отклонено
+SO FUNKTIONIERT ES	КАК ЭТО РАБОТАЕТ
+Wie bei Waze: Beim Start wird der Filter vor CarPlay	Как в Waze: при запуске фильтр подключается перед CarPlay
+eingebunden und bleibt, bis du ihn ausschaltest.	и остаётся активным до выключения.
+Nur Ein/Aus startet CarPlay einmal neu (ca. 10 s).	Только включение и выключение перезапускают CarPlay (около 10 с).
+DSP EIN, BYPASS und alle Bänder wirken sofort.	DSP, обход и все полосы применяются сразу.
+Telefon, Siri und Navi bleiben unberührt; bei einem	Телефон, Siri и навигация не затрагиваются; при сбое
+CarPlay-Absturz schaltet sich der Filter selbst aus.	CarPlay фильтр автоматически отключается.
+Zum Bestätigen tippen	Нажмите для подтверждения
+CarPlay-EQ ausschalten	Выключить эквалайзер CarPlay
+CarPlay-EQ einschalten	Включить эквалайзер CarPlay
+Jetzt aktivieren	Активировать сейчас
+Status lesen	Прочитать состояние
+Nur im Stand	Только на стоянке
+VERBINDUNG & WERTE	ПОДКЛЮЧЕНИЕ И ЗНАЧЕНИЯ
+Verbunden · Filter an	Подключено · фильтр включён
+Verbunden · Bypass	Подключено · обход
+Nicht verfügbar	Недоступно
+PCM jetzt	PCM сейчас
+Kein PCM festgestellt	PCM не обнаружен
+PCM-Frames gesamt	Всего кадров PCM
+Dienst zu alt	Служба устарела
+Radio / Bluetooth	Радио / Bluetooth
+Nicht angebunden	Не подключено
+LETZTE MELDUNGEN	ПОСЛЕДНИЕ СООБЩЕНИЯ
+Keine Fehler gemeldet	Нет сообщений об ошибках
+Rücklesen bestätigt den Zahlenwert.	Обратное чтение подтверждает числовое значение.
+Die hörbare Wirkung wird im Fahrzeug geprüft.	Изменение звука проверяется в автомобиле.
+Diagnose exportieren	Экспорт диагностики
+Entwurf verwerfen	Отбросить изменения
+Export: equalizer-diagnostics.json im App-Datenordner	Экспорт: equalizer-diagnostics.json в папке данных приложения
+DSP LIVE	DSP активен
+DSP BEREIT	DSP готов
+CARPLAY AUS	CARPLAY выключен
+BMW AUDIO	ЗВУК BMW
+BMW OFFLINE	BMW недоступен
+Since last regen	После регенерации
+Time since regen	Время после регенерации
+Distance since last	Пробег после последней
+Hours since last	Часов после последней
+DSP EIN	DSP вкл.
+BYPASS EIN	Обход вкл.
+Play	Слушать
+Your Playlists	Ваши плейлисты
+Liked Songs	Любимые треки
+Answer	Ответ
+Topics	Темы
+Data Check	Проверка данных
+Connect your phone	Подключите телефон
+Set from your phone	Настройка с телефона
+Scan with your phone	Сканируйте телефоном
+Choose Gemini (free), Claude,	Выберите Gemini, Claude,
+OpenAI, Groq or OpenRouter.	OpenAI, Groq или OpenRouter.
+Pairing code	Код привязки
+Model	Модель
+Country	Страна
+not set	не задано
+Answer language	Язык ответов
+AI model	Модель ИИ
+English	Английский
+default	по умолчанию
+AI connection	Подключение ИИ
+Connected to	Подключено к
+Phone page	Страница телефона
+Open this car on your phone	Откройте автомобиль на телефоне
+Back to settings	Назад к настройкам
+Show phone QR	Показать QR телефона
+Change these on the phone page.	Измените это на странице телефона.
+Disconnect or change the AI key on your phone.	Отключение и смена ключа ИИ — на телефоне.
+Edit car profile, switch AI model or disconnect.	Профиль, модель ИИ и отключение — на телефоне.
+In the phone app, use Scan car QR.	В приложении телефона выберите сканирование QR автомобиля.

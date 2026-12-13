@@ -1,0 +1,1993 @@
+{
+  "schema": 1,
+  "providers": [
+    {
+      "provider": "hexlay-custom",
+      "repository": "https://github.com/hexlay/idrive7-custom-apps.git",
+      "commit": "190168b5c6b6d1ef4c8ed7d566c3fda9abc0fe01",
+      "apps": [
+        "spotify",
+        "m_copilot"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809",
+          "mode": "100644"
+        },
+        {
+          "path": "LICENSE.MIT",
+          "sha256": "141b1bba99355650dd5b85bf2c0cd9501e25c40ddb4d7bfb57cc0fa109f3917e",
+          "mode": "100644"
+        },
+        {
+          "path": "README.md",
+          "sha256": "7b61cdd57a2399ec3e0789cfdb3a1c79b8336a48f26a94562baaa02a7b77a274",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/m_copilot/ai.js",
+          "sha256": "954613d3f1610a553f9371e4466040ef811bc86a959efcf373b495804522b0f9",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/m_copilot/app.json",
+          "sha256": "3943504cb9640788dd66dd98ba1edef390d80ba81a6987293a7169e5637ecf54",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/m_copilot/car_signals.js",
+          "sha256": "58ff5215722975eb5a8def18543ee97d698473e39c0eb19e868b3aecfb09655c",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/m_copilot/cloud_pair.js",
+          "sha256": "d646d563f65b1a9ca85cf779e7c1392a5ec7d5a3d9f695f56fd624ef28a014c9",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/m_copilot/dtc_db.pack",
+          "sha256": "206da522f83c48539eb9ac0ee02d7c859a7080b0b1c50cf76df05451a3930c55",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/m_copilot/dtc_text.js",
+          "sha256": "478c06b315175e526846e797f5424196b45c3839b93a82071487911f9723f7e8",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/m_copilot/engine_snapshot.js",
+          "sha256": "8637b2f898a007a3e3a4149fd02ab4e04d3b8455968b177782b30049aa598ebc",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/m_copilot/icon.png",
+          "sha256": "886356a7110724cae40039e51226177f53c1c37b76bab92e86ac1305db09aa9e",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/m_copilot/known_texts.js",
+          "sha256": "08b50ae7b1c97380ce7f5383719b47a3ef1c6fa5e0e02d444ef90281be7fa14c",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/m_copilot/main.js",
+          "sha256": "6d2ba82a1a1c738af7788b67b9089aed9479f1a2dda27ee39107e1b8b8c687df",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/m_copilot/vehicle.js",
+          "sha256": "17c7dc70049f6af7e9296df0e56912fc7348508eda72f975fe95ad2e870b6be8",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/spotify/api.js",
+          "sha256": "281154fa2209d0de00f33c6341c372c62f0ad96f35add7d97154ee6845b439f5",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/spotify/app.json",
+          "sha256": "c418d2f0cf114c6bbc6b5528b840188911ddec7b1417db8b3737f7288f8ecbf9",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/spotify/art.js",
+          "sha256": "9a2180e83f30e084e18cf5da9bd9027400fb6610f47a3a950d4f72d7944129dc",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/spotify/cloud_pair.js",
+          "sha256": "5bf0e3fee9fd8d9863b55b73b8f292d64a047191578e73b2b6ff991309010b0a",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/spotify/icon.png",
+          "sha256": "7e7e06848570f5ae181d497ee276a92e636ec4c7129228b52525503a6a2869c9",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/spotify/jpeg.js",
+          "sha256": "f6c9f3c4633bfe7ad26c424baae4867f9a635df29a9e9d28c15e418dd0123e33",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/spotify/main.js",
+          "sha256": "b4821dd836353dfa842c1c5672a69b763f59264e6df7436d7ac6a35ef052263f",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/localization/credit.zh-CN.json",
+          "sha256": "b48b58c7ba10d2c4b288945cb90adc0d16426bc44290f69895c4d4e1f7e38645",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/platform/permissions.json",
+          "sha256": "785f1daecff7cfd3de09cc295e7becc6b05cba7356e3a0838840a5ffb8842992",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/canvas.js",
+          "sha256": "2b63d5ded57085baa714ac649f9e0b02bfac4f6e09a0fd4dbcb1edaf292ff328",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/car.js",
+          "sha256": "49eecabb1159080afac9e65e0912c0420e774e7ad531ffc5ed4eed0e72d302f7",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/certs.js",
+          "sha256": "508ed088ca95de30cb4c60449cdb2d5220b381e04a8451c2be846545935866a2",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/cloud_pair.js",
+          "sha256": "e1a4468c6ff6d1e0b82da1f66b48b3dbc77a997ad1db8dcb04e881596f777517",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/credits.js",
+          "sha256": "67251bffe1f361880a2904671f605abc13b48893e801fe731e8c6fb12b5ccb1e",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/diag.js",
+          "sha256": "f0de694923b72cc150d43fb8cf2cc967aaaf9dd171ee49d8ad568bb0dfda103c",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/dids.js",
+          "sha256": "adfd551974ca6a4717cbdfd79904a2b418bd6142c3fdcca78843e3c2b94c4291",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/display.js",
+          "sha256": "bc7203809fbf238b122e0f7f32cdc59ec9fed7d8c7a235ca6f7887be2477809e",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/ecus.js",
+          "sha256": "063fda9bf3f5b96470c351e818bee1927e32927f578e91bad7f27a7977e72984",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts.js",
+          "sha256": "8569ef95729768f904ce1fa2a255f45a11ca57d28923f4fbc5f12a21cff4493d",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/OFL-NotoSansGeorgian.txt",
+          "sha256": "2c9d69cc13d29394783a99d12a823fd6bc4b2069e6ce795a5515ae187e858da7",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/OFL-NotoSansSC.txt",
+          "sha256": "7accca2f29220c9ab44e4950799b821f36ebf5bbe6b5fb5342724b32228a8daf",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/bold-ka.json",
+          "sha256": "f8e686f543c212ea6b57e3ee4ad1438a3e0a8e71ee32db5b9830378ffe334c28",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/bold.json",
+          "sha256": "c8185d6874a4ca1f79ffc2b73434d40426381b4bbf395f6f49733bd7020d7e76",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/cjk.json",
+          "sha256": "908e47ff4eb0f1029f20c20fda725a4ce1d4fdb265d8025bf202e030bbef303c",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/gear.json",
+          "sha256": "d449f2afa02529e244a2499d294beb6ce20c887a56cb7ce8c9cf296413c6f592",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/label-ka.json",
+          "sha256": "c3efa8588e800028ba7c9a061e9d08d78b404b38dc915034d2cb1937f77f58d8",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/label.json",
+          "sha256": "4dd985232ef36675f30ec855e8c4d5e6db5d44c8a0e04d82d50adc56c9eaf4cf",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/light.json",
+          "sha256": "961ac19e874ed013c4cdfaaf009e85977e47889cbf3d470901f3d33b4bf4e0df",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/num.json",
+          "sha256": "02a02e0c8e8da9c7bed35d66fce8c993998adf93080050e47511b602dbbcf9fc",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/gauges.js",
+          "sha256": "9e73776fd5b34b4b612bdd5630cd9e4abbe2f617ae5d989d7125d75dca92e09c",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/hmi-text.js",
+          "sha256": "75d3be4c6725246578a617ced2feb879b0b50f0489ea010f8a627e8b8468d4c4",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/i18n.js",
+          "sha256": "388383d0e242b97bef981528834b3c9c3f5bfa58f85bb23f85a7b273bfba3cf0",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/link_crypto.js",
+          "sha256": "34e39c8caca5e3ba0a698c7adfe3a83691f8d38891d3f39a5190bc8e1b09ab24",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/locale.json",
+          "sha256": "b586525235e983fc24c2db37853e1169a5777a5d16391e3bb160b3d7e3939d5f",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/locales/zh-CN.json",
+          "sha256": "1741e200a71b56b2e63799b0dac5c05b6ece95d8e4266770b9eaf0602d6969bf",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/locales/zh-CN.tsv",
+          "sha256": "932e16727d3786e2f062b995a6b6621326beb2508b9dd01593887207f54e1613",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/mgu.js",
+          "sha256": "4b217ee9e506b946c9db41c11064fff67d843e1d323379e8835450a7a32051e9",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/pack.js",
+          "sha256": "08c36d72336806ff05cd7830f5f4f8e43e4418c1701f089eb429c167a5265ca3",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/panel.js",
+          "sha256": "f2bd0dabfc4375ccc7ebd2af780632971eb291b77102a8a46012477735329838",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/qrcodegen.js",
+          "sha256": "f28b2e07e73296a48d70d9a2609f0af4a4571ba7be921f6f9900e4a876011853",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/record.js",
+          "sha256": "db7cedcf5b53e0bfc212e43635ce9bbe747fa908d4c4e81e8152fea15e63b275",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/relay_stream.js",
+          "sha256": "5823707243b39da9289e35af7b3f5c4dfd18c83a4ad1fba2c556a2d1f2b44dd7",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/renderd.js",
+          "sha256": "badee8d778162949b5763fb9d785e433aff8bdd3c5ca52d7ea5462f1fcee7d54",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/scene.js",
+          "sha256": "9494ae24b5c694d7870c2146b3e66a286542bd25b27014c2509872a5bac90194",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/sheet.js",
+          "sha256": "b6bc260e201c8c84b7d7cb22af2c9e06bc2adacce3069bce9204fccb7f909b26",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/signals.js",
+          "sha256": "7f23094df3ff2de08fa4f91d129ffb368bf2bc666316eb597f01b042aecad5af",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/sim.js",
+          "sha256": "339d1676b216e1b8823f732c0d805379d9151ff2f82da3cef3a8782f14258050",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/themes.js",
+          "sha256": "05062c579f23b4490bbbd92c7515d4a2c33fc30243d305fa1791b2c0d12a9cb1",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/tls_dates.js",
+          "sha256": "05cb98bf4d1e91e29784360c46f87b4fd10596f771705c66e156725b546d3b5f",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/uplink.js",
+          "sha256": "6b0cd993cd1f809bcf97d2f5eea73bbfa354b95db6506ebe766c76373f4e136d",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/write_whole.js",
+          "sha256": "b93f25bc7f89af80b7c9dae2f1a7ce4656e2a7a5e41071885524005781d92c9a",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/bake_cjk.py",
+          "sha256": "78804ca2cf0b48dba8b7500c164f7fce981465cabf86f4b96fc766d13cd86815",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/bake_fonts.py",
+          "sha256": "684b4097134027dd7b985c346acb26cdf2f7d54ff36f48585766bacecafbc983",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/bake_georgian.py",
+          "sha256": "c6ea5de6c1c0ba52e89e2d3dcb803670c82daed0b887675775b481b7e06cd199",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/build.py",
+          "sha256": "07296e05ab3f4abd62eac95d673ba42fd72fa38ddbc9d4306f521c3a7351387a",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/bump_version.py",
+          "sha256": "eb8e449d702730abd4a1520284bf33a512729ebeb7a745905e21c1a61d44b34a",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/check_signals.py",
+          "sha256": "929424a233fa295687f06bc763c5ca6805d4ca6e490627b703a02a611339b9cf",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/dtc_csv.py",
+          "sha256": "495d4179abc95aab54c9928781439e4c4680eb7254bc3cafd12b33e1e7b63698",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/dtc_tables.py",
+          "sha256": "f52fac6510fa5723869ea35c91cea4cc6fbf5f67ba3896a44b6003015add64b5",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/dtc_texts.py",
+          "sha256": "d34832d12c34a0f8df4c1fea33c46c908aaad72a389273c4ea02f1afa3442ec3",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/emu-car.js",
+          "sha256": "994b0d7e5fba504c42cbe5474bab0714ba41418162bb3e2556b5e061c3d81849",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/emu.js",
+          "sha256": "8c285f8c494760ecd4fc2eaf776fadcde91854bca4f0f9b2cfe242e50040abf9",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/extract_sdk.js",
+          "sha256": "d649774d9017fae927959f3d15f4e6158a2a00796faa6475af03136926d46931",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/german_words.txt",
+          "sha256": "e32697db101fae49947877e30537aa5c32591934d28f54172fc10d86983d9335",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/hu-stub.js",
+          "sha256": "40c8d3ba9e2197f1071a08efc455220ca9b866000b035943d70bb2a1d9c6b448",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/locale-revisions.json",
+          "sha256": "72c10ca3b8677b9ceddf73567cb67f72fbad113416d4906fd42e747491c38010",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/localize.py",
+          "sha256": "456820ca99bce27ec9136c3b6238ff215cfc02d36be4d4645c58a267fc9b95a0",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/make_gif.sh",
+          "sha256": "258d9237c8d56939b2760e5275cefc4c22269dde906d28a726792f25a987a2b0",
+          "mode": "100755"
+        },
+        {
+          "path": "kit/tools/make_icon.js",
+          "sha256": "ac431aa5ff29a4e75d57e8723b1a56d82cb362f6cd4b5c6234346249f1baadb9",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/make_kit.py",
+          "sha256": "c5723497c2f2fd88cb29cd02d6cb54cae266ff48aa8653a811db865d09b3d1f1",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/oapgen/gen.js",
+          "sha256": "1b7d34749473469db28b77737dd1d9ab5ac0e430d7e747cbce16b78ee10ec3aa",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/pack_data.py",
+          "sha256": "aa918622062c0d3a2b78802c70e3431baa902f6b718da1c08991887aee588086",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/pack_sli.py",
+          "sha256": "5300afbc35d4a638ac09f18e6e46978822fef0bed9de6dfbf836f2ead92bc896",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/preview.js",
+          "sha256": "45c063993054cf89fd8354587193be9b0a508b1cc4c4a7b606eef62d96a9fcd0",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/psdz_scan.py",
+          "sha256": "f6245debefdbcd3778acafa32dcc4d410a8b51f687f3bbd803717dc18c7be0cd",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/qrlog_decode.py",
+          "sha256": "ac17cbbc5afd9ede5afd984cb7a64d4fe2a251ee4a41aad59cf3236ee2585788",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/sigdoc.py",
+          "sha256": "b8fbc5fc46e63c226cdfc1c1c86f4e5b4101fdb5e55ca377db44e53ae1bebac8",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/sli_diff.py",
+          "sha256": "57d3cd2e936cb360833ee93fd4441269393a1738d457f0eb649305a6a2d8c909",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/sync_zh.py",
+          "sha256": "3f7129f708cc73a246a18bd51679129a3e7280512d5a25c5192d55e819f6b00a",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/test_afterglow.js",
+          "sha256": "8a08d7d65f6e2a0c27b294e5952f72d5ed77efb0a3072637f054081cfe34cfa2",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/test_carlink.js",
+          "sha256": "7b939ef4673b5fb29a156f039a71c3cd3686e68536c8ea4268e0be5e2153af41",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/test_copilot_cancel.js",
+          "sha256": "9c73c8eb8b0faf818e204f3535fbf9fe671a9d64e9658812b85233ca05ccbec7",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/test_copilot_engines.js",
+          "sha256": "fe2994ec6fa24c16cdc4b79fb0dd924730287e96307d7d63120674be377566c6",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/test_copilot_signals.js",
+          "sha256": "c840e28f1258abd01f9ff6a86b308988109b8d5e901b904ed125ce8807178932",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/test_diag_options.js",
+          "sha256": "dafb48bea5c40051344adcc81ce83b9c5a8775f512b7ea455115a2aac03e25f6",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/test_pack_sli.py",
+          "sha256": "f2809f0382c10e70ad6aab064b74b6df18028fcede32cbed17e67c8c1ae674a1",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/test_speed_limit.js",
+          "sha256": "a4181389bb62eb8bb1b0e6ff64742ac06634b6dc939b8b114f4d43a0a07be4b6",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/test_speed_limit_outputs.js",
+          "sha256": "cf9abb1216861e0db726091e970e9912708a976a49d65f6141e68d2c90e1e40c",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/test_speed_limit_power.js",
+          "sha256": "e71939138e3879e55ac39299ec5c72037afaa19f0fa8581066fb9c08e215c3f7",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/test_speed_limit_tools.py",
+          "sha256": "28ae89a5104a3c5351bd7f495358f85910649463b428a57271db6539e8729580",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/test_spotify.js",
+          "sha256": "55cc3579617b8dc5a2c843bc8b08446b76e23bba84b82d58246a0ce703549a5d",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/test_spotify_auth.js",
+          "sha256": "ca35e0d952a74738f1c0f0f4163cea427d170604c7f7aa891292ae8d06d1eb64",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/test_zh.js",
+          "sha256": "b6c1ece9b98e41bfaaeaa4525e4c41049d47686357f440a0de630146c6e9ef08",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/test_zh.py",
+          "sha256": "c25b464cc1688a1dd841acaf6a7c0d423cfcb0937039e94a39d3a3d63bce1665",
+          "mode": "100644"
+        },
+        {
+          "path": "package.json",
+          "sha256": "b1f10b9b05d19c65db171d87a5756a193a51311983fa88a77f28178342be375a",
+          "mode": "100644"
+        }
+      ]
+    },
+    {
+      "provider": "hexlay-monitor",
+      "repository": "https://github.com/hexlay/idrive7-system-monitor.git",
+      "commit": "145ca1f72b1e3e13ea9b2fb33ab3300700378077",
+      "apps": [
+        "sys_monitor"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "mode": "100644"
+        },
+        {
+          "path": "LICENSE.MIT",
+          "sha256": "7c813412dcaf1b9d18c28ca6b6199c4349e15e35beca44ab6cab8e4413fe0aa6",
+          "mode": "100644"
+        },
+        {
+          "path": "README.md",
+          "sha256": "12a843b9acace1b7db5c5092f4ee2ba3fcdc73f83b9d752a9ac398336f911ce3",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/sys_monitor/app.json",
+          "sha256": "8e30f155deb3424a4db3ecb8b24360cdbc715953b956b7a38063dce8f7d78cdf",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/sys_monitor/main.js",
+          "sha256": "b8643f47e22473333f1b69247aca5e9192e8acee0f3330f0f4afde409c1f157f",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/sys_monitor/procs.js",
+          "sha256": "7886e83a78a4edec860d467a702fb457236f31ac701a2daba3d1353786257a70",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/sys_monitor/sample.js",
+          "sha256": "cd587abfe68a97016fd1096130c863451e09c0cc98027eca3afca54303b686f6",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/localization/credit.zh-CN.json",
+          "sha256": "c15e741d089c95575f0e8c4833489d6530980ced429672c9248ea8b6bc8fbd59",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/platform/permissions.json",
+          "sha256": "a03a2d7be452e89f9ce5361820361dded34ef36aa1e4a5afda95a4a1b1e26b01",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/canvas.js",
+          "sha256": "efa4d890e8f883e092f82907f27913b8ca405a3614f376db26956c2ed00a88e5",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/car.js",
+          "sha256": "e0d0d582eb2c35c2af7f22d0e79aaae4aa67f85e1ba80a88f8951dbd2e81f31b",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/certs.js",
+          "sha256": "c0c8fb43653fadcf21d4ce9bbd5c09d4271b069ce60f4776f98feaf5090c0f41",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/credits.js",
+          "sha256": "74cb6154b98a5476d3147c5083642eac033cfbdf797a7a3f70ed7d7ce0b00e6b",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/diag.js",
+          "sha256": "e703ae550dd8e9588f51d55ffb0c958c7e396db25abc41066bc5ca64c2c1ab18",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/dids.js",
+          "sha256": "cf6ae106099e64863a7806ad1db36cdd24f161c03a4d97fba1aa2d5b630c73f4",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/display.js",
+          "sha256": "bc48cc25151dbb2711878fe7c978ca1f14fbf00927d8d980827a8a967a1312af",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/ecus.js",
+          "sha256": "f5ec3dbdece067f7eaa0080479dfde0d25b8a882f657df8b6f58f46f8622e149",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts.js",
+          "sha256": "4d6f26794d7d0659e86705253e2776b35b111ebe0b245ff594848e3405e94cbe",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/OFL-NotoSansGeorgian.txt",
+          "sha256": "8c02263c5d73d40544f9ed91e30c4e947407057a3cc430d7b786189aeceff6df",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/OFL-NotoSansSC.txt",
+          "sha256": "babcfe66c8a098b2fa279bc724a3a342f8124f77ce18941fbcc1bbb39823cded",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/bold-ka.json",
+          "sha256": "be2d9faa76007be8f3482fd24aa3055e3ed480e8fc2202a3c8ebb336837461d9",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/bold.json",
+          "sha256": "c8185d6874a4ca1f79ffc2b73434d40426381b4bbf395f6f49733bd7020d7e76",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/cjk.json",
+          "sha256": "09a1c479f656d642a912d5d1f40e31a318eb87817bfe0d91cdeaab9a833d9631",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/gear.json",
+          "sha256": "d449f2afa02529e244a2499d294beb6ce20c887a56cb7ce8c9cf296413c6f592",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/label-ka.json",
+          "sha256": "f9c0d65cf9cfff0be0a0b35ef905305082986c5111b336cbcd3cfd5272f09f94",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/label.json",
+          "sha256": "4dd985232ef36675f30ec855e8c4d5e6db5d44c8a0e04d82d50adc56c9eaf4cf",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/light.json",
+          "sha256": "961ac19e874ed013c4cdfaaf009e85977e47889cbf3d470901f3d33b4bf4e0df",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/num.json",
+          "sha256": "02a02e0c8e8da9c7bed35d66fce8c993998adf93080050e47511b602dbbcf9fc",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/gauges.js",
+          "sha256": "7977ea902b6615aec92c36be69dddab6b9605884602cbdd55125f25896a0e3d3",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/hmi-text.js",
+          "sha256": "74d96fd26ec53f4dc55fd36e079901ed03994794c8b31ae37e93e095092814e0",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/i18n.js",
+          "sha256": "0d6cb10328ed455b6635c09517093f6c42a2c2f57dd2ca71f3be9fc1c9095be2",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/locale.json",
+          "sha256": "c37863ed4336c34a3868d150767644841256ee3ad6fc3dad6e223bcb5913f7e7",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/locales/zh-CN.json",
+          "sha256": "ad89e0e69601f9e62f4a374e9b430dae165bb9c7e82b9526c35b02b8ca558453",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/locales/zh-CN.tsv",
+          "sha256": "504a3fd2282c07d9c64ad9546c92499db20fe21e2dc6d2949f9a320207b338d9",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/mgu.js",
+          "sha256": "d617509109dab3e48cf9fc2eea1caf62ccef4276c17d15ccbe1d772146f1348b",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/open-entry.js",
+          "sha256": "1c46da1d690d32928e6f9c156b4005ac3a46afffa58af86104b48f8817450ccf",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/pack.js",
+          "sha256": "25e8270eb6b67045d8d9bbc225f6877dc54f9078036742e5adca687e1cf040c2",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/panel.js",
+          "sha256": "e8470ce765f53b9f1d0c8e50cafb021a2786353ef76ea8e57c64c25b9e133a1f",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/qrcodegen.js",
+          "sha256": "68a09ec3aeee8d7115d0cdc615f2006b4fd8636e28442f316ea89b6e626f3916",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/record.js",
+          "sha256": "a278a94188ba8a2bab947335610467a40e2b34c776b98164389adcd5009f84d0",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/renderd.js",
+          "sha256": "d70bc205f6bb169478ac95ae44e958d743b52ee4838a1e263cb37941da7052b6",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/sheet.js",
+          "sha256": "39d297a72852df84f8e7f8ba76506f81ba43bb6c000c0938110c069872e01d34",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/signals.js",
+          "sha256": "8e67117ae7c5994e3650a867fe6829bb2c0f32492eab80815f621e502464a2e6",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/sim.js",
+          "sha256": "b7d1ee492c017223e1f0726a69af0d8cff1aa44ae10557e2effae1e3249fa2d9",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/themes.js",
+          "sha256": "c24c641a0e82c4b9bc1ba91ebc2916044de9e160e40d0cf888943fc12d80fa58",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/tls_dates.js",
+          "sha256": "cc806e4715faefa825e5ce255750c50e64f4989d3c51e89b75d622b2a9c471e9",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/uplink.js",
+          "sha256": "830d1eabac5d074a6dbf57a2e97644101b6e6dfa400a21bf2d7375a7961ecde0",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/write_whole.js",
+          "sha256": "839b2314745a826f11969b4dbf4baadbbac8c2096c447b3943c50472bf4fe15f",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/bake_cjk.py",
+          "sha256": "cfd34e37b46f94fa81e79e704a0bf2eca38465575c30dfa9002aa04acf09640b",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/bake_fonts.py",
+          "sha256": "1ecffd243b8696a58d6a1070b063c423df631343921aad4a6cd0c065cba798c5",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/bake_georgian.py",
+          "sha256": "69307cbec50dd9f1ed94e1d1ccf219878069838e2c63bcb35f40b3f07a7bef33",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/build.py",
+          "sha256": "89d39a6f90102c66fdfc7bbf0389962a83e8b79ffb557469cb90eb61a2620fec",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/check_signals.py",
+          "sha256": "9ece2986bae4f0b5a9668c01fb7da049269f8c9418969ba111bc96b8977af5a0",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/emu-car.js",
+          "sha256": "8473931502704a9c9a21ab6c75e0556c26c93de7fd13750a4155885872363c2f",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/emu.js",
+          "sha256": "9eb6d8ec86361954ab929eca3807f99feb7c794327e01bb6aacf2157729d6f18",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/extract_sdk.js",
+          "sha256": "9b609e2467cef6809042c71d4f3f1fdaf32fc2e5307165d397546167c21bfb2a",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/hu-stub.js",
+          "sha256": "f628434f3c808fecd2f05f481968f80db3dd2a22e1e136e17df10f723b0a48d6",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/locale-revisions.json",
+          "sha256": "20ebbfca338321cf3d35877d32ae7fca392cfc6d9d7fea79a04b8403e3381112",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/localize.py",
+          "sha256": "de9c88378ad782d4cffd33206ef448de05876ceb56400b1fb1b86db1d8c4d148",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/make_gif.sh",
+          "sha256": "032ac0e98ef95f06f25997978b61ea57eee60c5521c79ad2a802882123c0f060",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/make_icon.js",
+          "sha256": "052861654276d2fad155f84c1557370e73cad83a0e064ccfc2f4f0f9a461c4ea",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/make_kit.py",
+          "sha256": "321f8d720003e0722e4c050fcb54fa6c912fa34cd7c28d0146714a4eb9ecd8b4",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/oapgen/gen.js",
+          "sha256": "03353755765fd356df9b22b5042e5cb2227e057bcc933713b2c16147684bae1a",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/pack_data.py",
+          "sha256": "f0795f6170588a11efb2db504bd6cee6fb58a5aefd689d05d926583eff05e0ce",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/preview.js",
+          "sha256": "f5f5b0216f33f5cafc9bdb117b3d308e0d9c9740503e9bc701e49ba730768c72",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/sigdoc.py",
+          "sha256": "69d883bf916d1d91ab48b2a04112b1151974f96893dba6594a6c5d630bd1dc1b",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/sync_zh.py",
+          "sha256": "2cc1856a686aa44c640481ec6227d633a93a93ff8763d63e629caa9b2ab83b5f",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/test_diag_options.js",
+          "sha256": "bac859ab88a979fc9c14e1aac6322f0e840c95bb2ba77b237f96b10461b60cfa",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/test_monitor_entry.js",
+          "sha256": "7cd98ffe9403f65a69f070b44be90f291009c5fa7c21bbf273b4c320e182b2ef",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/test_sys_monitor.js",
+          "sha256": "b62bb0e61e079f74d4c291f871664b37a078c28e28da63a30fa59ceab44e6f27",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/test_sys_monitor_layout.js",
+          "sha256": "d7de761e8de000f2b1a58b8099da14617f6f66e5519db3019de11026ba6fe646",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/test_zh.js",
+          "sha256": "0f448bc1d6da10b9cd6c7d47e6f24deda7d99076e27ceb191f3213cc4c779db3",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/test_zh.py",
+          "sha256": "08c4f6ebda91490d0ec85c6602ba1cbbe9daebf630b0eb18786a8e99dc2ca300",
+          "mode": "100644"
+        },
+        {
+          "path": "package.json",
+          "sha256": "3426ee2037647f7c43bf4c1be5b6b25572740ad90fe16768646fd0a100cc8683",
+          "mode": "100644"
+        }
+      ]
+    },
+    {
+      "provider": "namelsmissing",
+      "repository": "https://github.com/NamelsMissing/mgu-apps.git",
+      "commit": "fddd8eec5461a5f477766e3144e6f7384df64114",
+      "apps": [
+        "dpf_monitor",
+        "equalizer",
+        "gif_home"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809",
+          "mode": "100644"
+        },
+        {
+          "path": "README.md",
+          "sha256": "76375014d0f8fc55bf4790f20a321e1eb6ed6a44c328fcd51ccffbb07f6f8d85",
+          "mode": "100644"
+        },
+        {
+          "path": "THIRD_PARTY_NOTICES.md",
+          "sha256": "41f731c3192719ceb19b18fa0ace99941e943c81d4ba3b8044203e0b56785fb2",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/dpf_monitor/DDE_D83BX7C0.md",
+          "sha256": "f6906557f90f2edb9632cc47945dd8d44ff6c43570b90960a32651143d720ddd",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/dpf_monitor/README.md",
+          "sha256": "6a52f5e2ca4a526baf22a132a81c25ba58023e7d6873ff7cd50f8c3afdf87c17",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/dpf_monitor/app.json",
+          "sha256": "6167b732e08e34b1cf7f23241e9cea8c0740eb2e64f7fca3a6eb86b3ccefd78f",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/dpf_monitor/dpf-dids.js",
+          "sha256": "d1d2c0e1db3bbcddc0f99d7ceec2431e3878b3486be627ee54e71691eca6c7f5",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/dpf_monitor/icon.png",
+          "sha256": "84a7bc10ca85b76f988f5e40a661aba8a4cd1bbd3ac3996981d709e498ec2c64",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/dpf_monitor/icon.svg",
+          "sha256": "c6305311c0e4776b589a0280650de968717acd46bdce32787ca109069c8f709e",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/dpf_monitor/main.js",
+          "sha256": "7b5675ec1fde741a2862d5e4253d384aceef2b9347da3d9462574839d445e1d5",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/equalizer/README.md",
+          "sha256": "f597b38766b22aa96f0fec1d07f86ba12935509730091a639706767ca8e49459",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/equalizer/app.json",
+          "sha256": "e14f3ae304970fd127070fc0d151145153214325999689702decb77d69e42076",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/equalizer/audio.js",
+          "sha256": "d9704db875578cd604a7bfcfaed3e1ece31e6f3be13d398f8a9330b0eec04b52",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/equalizer/controls.js",
+          "sha256": "f6e911caa2b1980154a66a840b23f5668ef9422fef6e3409e57327ea4842e6d0",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/equalizer/glyphs.js",
+          "sha256": "ced7bc19d9d9382524d7c4de05585928f1198c7fa7e91cd6657f951ae822a446",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/equalizer/icon.png",
+          "sha256": "e9b974d5cc7d73aa3ef7de8dc68ff1de7b052f412a48b48b264f68e5f9759e31",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/equalizer/icon.svg",
+          "sha256": "9f16e570d635adc157d493938f51bafe4f32a32c8bddcfac348628c85b81f95f",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/equalizer/main.js",
+          "sha256": "f27a58cb5bdfac3eca19182eb7f41a6b5f806ba7722ad0298d3733449dcd1fb5",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/equalizer/route.js",
+          "sha256": "e6c487e05d59cb3b4ae588f737946a9c7d75984d1f9ca1c68b3fedc6e5faccda",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/equalizer/storage.js",
+          "sha256": "d50cd489903e7040c2e9d86705f715b2e2e1032b021c6aa16f70a5497fba41b2",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/equalizer/view.js",
+          "sha256": "343345ec7c42769fca9da9f099f40fac910c589514a91f96a994a1414d4be522",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/gif_home/LICENSE",
+          "sha256": "ba71bb22186b5dbdbcf6bb95ca1a4cc0736821efa1f059188891aa2d0fbd3f69",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/gif_home/PRUEFBERICHT.md",
+          "sha256": "f7398fad79836a733446c370b3f05824db1993b2d6287b43241c463e5f5acde6",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/gif_home/README.md",
+          "sha256": "46a5a1e29cb4ca5671d8136cfa1352318cadee13012d7a6c7d8f3afa8b2dc590",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/gif_home/app.json",
+          "sha256": "6f6175d8d7df2e83a1456266d6704a81e1cebf32d333f27e94093ad0f00cf173",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/gif_home/diagnostics.js",
+          "sha256": "cff736bd73d40926f4a083a6df7c316a7b79a3ad0b3da555a85973ae1ad931b7",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/gif_home/gif.js",
+          "sha256": "0860c7370d7e03c158d6b9d91c3b8aacee87bfa9d983ad5c0e8c06853ba21280",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/gif_home/library.js",
+          "sha256": "a7fb843b105b493539d6c218205ad880388ef1822261572e2c83f355971b2ce6",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/gif_home/main.js",
+          "sha256": "bd31d135fd695b65816c7acf8cac4b007c57ffd628fc87c4a1d3062ad4c62066",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/gif_home/phone_page.js",
+          "sha256": "7b722bfbaf7a28a156373087f02569f3d4d2b94ce4325ca903ecb4e85205a464",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/gif_home/playback.js",
+          "sha256": "e469f6a9cfcc3f45b1f6b85722be917632106bb13f9de81c27e337a29f07853a",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/gif_home/qr_vendor.js",
+          "sha256": "55427af126a7fd46b83b7a9557b7ad6a48850b31f2b4a1b32e2289e376dc80b4",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/gif_home/resources/demo.json",
+          "sha256": "42144164de2b7f2a811f73ddfb4757e8a00abb2b03187479305fe3f40b6f020e",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/gif_home/resources/drift_city.json",
+          "sha256": "901a4c86472458d5458b9a43a11da8c393bcccadce6bce091bcd89ba7f7e91e4",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/gif_home/resources/garage_nights.json",
+          "sha256": "4e449df82d06dd3c85e35831fa95dfc9f5cdde7de73734c7131025d65c548d3a",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/gif_home/resources/sunset_drive.json",
+          "sha256": "00f8c0bfbab268d435143b233a450e0a126f92ee31ca70bef9f816fb30801566",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/gif_home/resources/tunnel_run.json",
+          "sha256": "9229eba675bde76a51bdc4847ba1f7c9f21ecb223777b8d2c9c50c3c27cd132d",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/gif_home/upload.js",
+          "sha256": "49c6dfb508af899276939ebb4b920bb7c0f9f4912a5b0801a708b2a514f2e814",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/gif_home/widget_tone.js",
+          "sha256": "a39a8f22cbe6d059c32c78bef8b6b1b390ba8aec310d22a40e7376b9209b7b76",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/ALSA_ROUTE_PROBE.md",
+          "sha256": "bc25a1d83746a1566895b5cccb542befb8ee964651a1c7fd5f9cb6a979f9f2cc",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/CARPLAY_LIVE_DSP.md",
+          "sha256": "e9d81648dfd5cac2cf8156897ffea62b3d77d44e0cc14ad7bc12d66a9b64e6b4",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/CINEMO_ELF_FINDINGS.md",
+          "sha256": "1daca03089c88eea3af2d575d07f57557f9d6a2a9fc13fccfda1d6a64b205784",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/README.md",
+          "sha256": "a7ab4ceb15ce676b26f5bd8ad3677d1861be47f4f20ecf2b023e6d316f5bbac6",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/alsa_route_probe.c",
+          "sha256": "d5b6964eb1c2db1d33adcab32ab2f220e54ba5e00aefcb9af364f964f0b12595",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/alsa_route_probe.h",
+          "sha256": "8fb4240b2ea44d2c97d4d3afe8ee4e8d2497778daf78888548568ad58494a407",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/bench_eq_dsp.c",
+          "sha256": "6528668cdce75056f286c8b8e2d749bf8f91e6b3b1757b1aa8b0db116ca77697",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/carplay_format_probe.c",
+          "sha256": "7fd39c2310bf578264c832c0705926ad87babe97614327fe8a767d2712b778c3",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/carplay_live_filter.c",
+          "sha256": "4b1a0e11c7fea9562854f27452697e37fbdff27262020c05d63ca5dbc9ecd6b3",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/carplay_live_filter.h",
+          "sha256": "37beced48a55331ca6fe50a1517fccbd90e9c4a0b50200ef67f99f7ac0b5afe7",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/eq_dsp.c",
+          "sha256": "63b362b717331668ddd69e70a5394f4ab535766553aead964b1f5247719738ed",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/eq_dsp.h",
+          "sha256": "03dd5f6fd5974a78955cb6f505b37ce23e9e0fdab9d1ae27f972d5479ea254cc",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/eq_snapshot.c",
+          "sha256": "5e898543fb7c080515e0e2d6640b5f4bc2dcc6029ca4051d4f54f84612742702",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/eq_snapshot.h",
+          "sha256": "672425859a270cb9c1c7eb18112b27414d8963e17efb7474a694787583851a15",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/fake_alsa_backend.c",
+          "sha256": "954512b9f356b21d5dd067f2cc6f4d82cd2d5c70f56cee5c7a7825c570bbafbc",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/fake_alsa_live.c",
+          "sha256": "f8150a146653c749ca8ca41bab0bd53077be78dc82945100b27b90551f219852",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/mgu_abi/README.md",
+          "sha256": "752634e51d7a60c62a4385feec68cc10b2c88496690d393eb8b6ba5af7746191",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/mgu_abi/build.sh",
+          "sha256": "c45fdb306bb7e62e207856f501f6b9fb8bf5a94587f7b54ba2d8112daa406451",
+          "mode": "100755"
+        },
+        {
+          "path": "experiments/carplay_alsa/mgu_abi/check_mgu_abi.py",
+          "sha256": "29b7949e2e7a17c0b4b34d79f069330252f298437fef172e75485af10a219d18",
+          "mode": "100755"
+        },
+        {
+          "path": "experiments/carplay_alsa/mgu_abi/glibc_2.2.5.map",
+          "sha256": "756cf39b301ffd8e127ca682f577f08f44985072a5f99589f2ea39e22374faf6",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/mgu_abi/stub_libdl.c",
+          "sha256": "149730b20f0fc448c754afc3c55ef3fc5c0b55fb39c9442cbe83018f5c01dbdb",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/mgu_abi/stub_libm.c",
+          "sha256": "d2d6902c3d61ddbe7e395db8080380d56aff29a3d019a437b141685e86e7c1f6",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/mgu_abi/stub_libpthread.c",
+          "sha256": "2c80adf241c80407595df1dfe38f4f8d2333f68e76d8d9ff7d53aecf6435a4cc",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/mix_ring.c",
+          "sha256": "70412473b197e396330c345546af5b0ac8c7fce2ae17cd575fb49fc4f0ba4a1c",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/mix_ring.h",
+          "sha256": "bcb91a537708b301083e31928d303b9bbbdc204f55f19ecfb9156614273d41c2",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/test_alsa_route_probe.c",
+          "sha256": "4671ed2c213c7c1ae61e483cf27d77a280d58e227779f10925e46638de0573d1",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/test_carplay_bridge.c",
+          "sha256": "9268c88055a711302a99ed49fc5cb4e9b528ee3e0f5c49b2ee9e91965de1edc4",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/test_carplay_format_probe.c",
+          "sha256": "8366635291cc826b3651de05be31283be01d6044b411ed51ca22d6ed82ddf7c3",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/test_carplay_live.c",
+          "sha256": "6f69245e46c7413c9f32b08e46afdf5eba12ef7530ad97e9591380745f36a4fa",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/test_carplay_mix.c",
+          "sha256": "5b5bb69bb73a4a152a2829933dd31691ce38f09a5c968796d2d4c43e193ef549",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/test_eq_dsp.c",
+          "sha256": "b3a7e106f78aa0e1a3539a72eebcb6d6244cce91ba05d0de671f4aebc8f7b9a7",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/test_eq_snapshot.c",
+          "sha256": "3e395de46de3f9552e73201e3301ae336b9d0ab224ecbfa85612796659c953ac",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/carplay_alsa/test_mix_ring.c",
+          "sha256": "e530917207a907284a8719d4daad4cdf5e41c27f2ec57579bc05010913e91be5",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/platform/permissions.json",
+          "sha256": "785f1daecff7cfd3de09cc295e7becc6b05cba7356e3a0838840a5ffb8842992",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/canvas.js",
+          "sha256": "1c80c84c448ab17548303b0aaee932dc2e3ba4d287033dbb4b8d79988ecac7e2",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/car.js",
+          "sha256": "82a494d67057b0ffd6fc9c9560be4fd176347f1783e12c1532b48f0ca5503210",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/credits.js",
+          "sha256": "67251bffe1f361880a2904671f605abc13b48893e801fe731e8c6fb12b5ccb1e",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/diag.js",
+          "sha256": "b535e3a3abfdedbd0a4a36a4953871271271bbdd25f3cec274b295232ae53025",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/dids.js",
+          "sha256": "f46becf3cfee3d8fd5a94c88d06002ecb5f3ca9684373e6dcc060a3f82ac3d0e",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/display.js",
+          "sha256": "d685327513bee6629873c307d234a08b39f8f3c6806d25dd49c072ff2b2c8177",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/dsp-client.js",
+          "sha256": "727b528b59986cf66065bf3cf1548bbcb6ccb4e96151f1a1980649ae02234440",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts.js",
+          "sha256": "3fa06f017ef563f7ac93bbbb153328abde466cff5577c0487494a73c50d0e515",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/bold.json",
+          "sha256": "c8185d6874a4ca1f79ffc2b73434d40426381b4bbf395f6f49733bd7020d7e76",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/gear.json",
+          "sha256": "d449f2afa02529e244a2499d294beb6ce20c887a56cb7ce8c9cf296413c6f592",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/label.json",
+          "sha256": "4dd985232ef36675f30ec855e8c4d5e6db5d44c8a0e04d82d50adc56c9eaf4cf",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/light.json",
+          "sha256": "961ac19e874ed013c4cdfaaf009e85977e47889cbf3d470901f3d33b4bf4e0df",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/fonts/num.json",
+          "sha256": "02a02e0c8e8da9c7bed35d66fce8c993998adf93080050e47511b602dbbcf9fc",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/gauges.js",
+          "sha256": "19ce0bbe5e6cd852eef19b829138ff116e57e3f399c04b1a2bae44bb87ed2d33",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/hmi-text.js",
+          "sha256": "75d3be4c6725246578a617ced2feb879b0b50f0489ea010f8a627e8b8468d4c4",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/i18n.js",
+          "sha256": "388383d0e242b97bef981528834b3c9c3f5bfa58f85bb23f85a7b273bfba3cf0",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/locale.json",
+          "sha256": "b586525235e983fc24c2db37853e1169a5777a5d16391e3bb160b3d7e3939d5f",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/mgu.js",
+          "sha256": "336a4bd9b673ad96515a4d2c03c820a73a0bccb6f38fd37e233e231049c3cf70",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/pack.js",
+          "sha256": "08c36d72336806ff05cd7830f5f4f8e43e4418c1701f089eb429c167a5265ca3",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/parked.js",
+          "sha256": "db02c31ec97a654017abd462d8f8e1d516b2d1d1df7786ba961579986e74052f",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/record.js",
+          "sha256": "3df9020d304330ae12eac8ceb37f1ead7720ee231dc45abc2782808741472d93",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/renderd.js",
+          "sha256": "7738b88dc4232dea4553c3e828c98fa22826e469751f77e1770c9c396d4dab78",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/sheet.js",
+          "sha256": "34a8da6aa87250126c0c7d1ea85e4d5b88eca9a641ce31f6a591399a309db9a9",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/signals.js",
+          "sha256": "08feb0a987ddd00b48b373476a13dbfd43e1735042bc0057b34076aa1273dd3f",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/sim.js",
+          "sha256": "ca67ee1b575e5f6b03d3e319d0dacca14f055c37d9939c93c58df24380fdd41a",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/text-layout.js",
+          "sha256": "a37035055df19afbf5f96788f8bee0ec188869d995be0da275b8b4aa3fda9649",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/runtime/themes.js",
+          "sha256": "22ff70c3c6e1b35307193df461764d5927259fb3c0a8fcd941bbc5944620a9b7",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/build.py",
+          "sha256": "897a3b1f0faf9605df9da1ed5ded19e7c10e4dd256b425a42eb6e978103a6ad5",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/check_signals.py",
+          "sha256": "929424a233fa295687f06bc763c5ca6805d4ca6e490627b703a02a611339b9cf",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/emu.js",
+          "sha256": "7a39ddbe85c89970099aefb9c91fcaeee9b8ea4dccd14d47ca3f13c5e133257d",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/extract_sdk.js",
+          "sha256": "d649774d9017fae927959f3d15f4e6158a2a00796faa6475af03136926d46931",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/hu-stub.js",
+          "sha256": "d5bd737d1ec20edec90c4f97ff4ab0a5072d6d657d8def08650fcd0702a01a22",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/locale-revisions.json",
+          "sha256": "72c10ca3b8677b9ceddf73567cb67f72fbad113416d4906fd42e747491c38010",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/localize.py",
+          "sha256": "e9cad03e94af139f76b5b86746e368cdbaea30cc06ed773c95ab5eb7c66e8dc7",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/make_icon.js",
+          "sha256": "27ee0d01cff8b30f66ed82be10b0674b5360548f42f472f11b9255e5e1dff2fe",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/oapgen/gen.js",
+          "sha256": "1b7d34749473469db28b77737dd1d9ab5ac0e430d7e747cbce16b78ee10ec3aa",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/pack_data.py",
+          "sha256": "aa918622062c0d3a2b78802c70e3431baa902f6b718da1c08991887aee588086",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/package_light_show.py",
+          "sha256": "5d8e1efcf16fde3460ee6a8464274f805cbfa16b6267f573a8c58c98f79477c2",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/preview.js",
+          "sha256": "19d9af1b3d3f975ef4031cc0f20c159e140f297ee34fdba6e2325e66632d29de",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/sigdoc.py",
+          "sha256": "b8fbc5fc46e63c226cdfc1c1c86f4e5b4101fdb5e55ca377db44e53ae1bebac8",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/test_equalizer.js",
+          "sha256": "81c33db08e2b98e3d2d200658568fdd8446bd4ab5385db544a2df8ffc7fb0141",
+          "mode": "100644"
+        },
+        {
+          "path": "kit/tools/test_equalizer_ui.js",
+          "sha256": "c59cf37ef7ce3c9f0aee7a7755a16554c15471ddb5cf85572fef5c3ff374ca70",
+          "mode": "100644"
+        },
+        {
+          "path": "native/equalizer-dsp/README.md",
+          "sha256": "f9f1c5718969da3b3cb4553ec3283a19527786b7cfd98b7a805d97af5be9e5aa",
+          "mode": "100644"
+        },
+        {
+          "path": "native/equalizer-dsp/build_carplay_filter.sh",
+          "sha256": "7095aaede26eae702deb224cbbf37df4626f642e35bbc427f0917b6aaaed4185",
+          "mode": "100755"
+        },
+        {
+          "path": "native/equalizer-dsp/carplay-dropin.conf",
+          "sha256": "0bad42933e57d788141c2fe58151160eff43eb15be6919c29ac89d433420efc5",
+          "mode": "100644"
+        },
+        {
+          "path": "native/equalizer-dsp/carplay.js",
+          "sha256": "8ea9bfda78db2203160db879b49c5e28556c15a110997ca2937b70b05e274ecf",
+          "mode": "100644"
+        },
+        {
+          "path": "native/equalizer-dsp/component.json",
+          "sha256": "5ea576198e9707157e26be0e6ffd1c6a0ba47f48e9bc95061820f7bc162bd3c8",
+          "mode": "100644"
+        },
+        {
+          "path": "native/equalizer-dsp/core.js",
+          "sha256": "7c9c645c8b42cd40f059cd00c37144a8eb06e0d63f4ce98ee26fd80a5f29a8e1",
+          "mode": "100644"
+        },
+        {
+          "path": "native/equalizer-dsp/libmgu_cp_live.so",
+          "sha256": "ba0e37aff65701a438c4d2cf2813d97269380154f95fd0ec926abc8f1c466757",
+          "mode": "100755"
+        },
+        {
+          "path": "native/equalizer-dsp/libmgu_cp_live.sources",
+          "sha256": "b1385e162ab5dd3a0375cdb1129fb7427e725073c725bef4dc0276cbe7ef7d60",
+          "mode": "100644"
+        },
+        {
+          "path": "native/equalizer-dsp/mgu-equalizer-carplay-boot.service",
+          "sha256": "4627e9adde4bebedcd5052ed5fcc07fbfb4c80aaee91533203ed8fb591b3ba61",
+          "mode": "100644"
+        },
+        {
+          "path": "native/equalizer-dsp/mgu-equalizer-dsp",
+          "sha256": "497bab10550fed7c9833a20d6343aec05fbf8abfd5df003f500cafa4ad0d1844",
+          "mode": "100755"
+        },
+        {
+          "path": "native/equalizer-dsp/mgu-equalizer-dsp.service",
+          "sha256": "b565ebc96ac2ef77e02bdcc19fb84b35002e6ee7417c944b515c7d4ecfe3a165",
+          "mode": "100644"
+        },
+        {
+          "path": "native/equalizer-dsp/mix.js",
+          "sha256": "7b2f506edeb1ff5c7f9fcc6508e0918d14aba9fa20e8f2c716255164d65d5008",
+          "mode": "100644"
+        },
+        {
+          "path": "native/equalizer-dsp/probe.js",
+          "sha256": "d875f2e8c63e52365f5cccd3ecffce0d536dd3a0fa8e96b6e63acd2dfd94b618",
+          "mode": "100644"
+        },
+        {
+          "path": "native/equalizer-dsp/server.js",
+          "sha256": "09a09498f618a4ee98888373b4cdbddbc7b23df47186df654bdd9031804a3097",
+          "mode": "100644"
+        },
+        {
+          "path": "native/equalizer-dsp/snapshot.js",
+          "sha256": "a04fd9e2a679e428bee601852c95c6bb6144b7eca7e1a7802b13f4e41d3c1a51",
+          "mode": "100644"
+        },
+        {
+          "path": "native/gif-net/component.json",
+          "sha256": "b3447a4b9742ebe8dd96c24dcc7388c5143fab811423eb6936f17be7501d849d",
+          "mode": "100644"
+        },
+        {
+          "path": "native/gif-net/firewall.js",
+          "sha256": "243206e3c627447ae46bed660c9a3ae6cea825fcec1a2288ecfd4815f223e3da",
+          "mode": "100644"
+        },
+        {
+          "path": "native/gif-net/mgu-gif-net",
+          "sha256": "2844ace6876452d427a6494471655ab5e329ca275b4196756af8ffe87e14ed10",
+          "mode": "100755"
+        },
+        {
+          "path": "native/gif-net/mgu-gif-net.service",
+          "sha256": "8d796695d458c43ce9ebefd778021ca99d5aab1f8afa555525749ed9c0d604db",
+          "mode": "100644"
+        },
+        {
+          "path": "native/gif-net/server.js",
+          "sha256": "17a57ced927fc66c77b610c8f6935b9847723dd032cdb358e6012188f1825a95",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/dpf-monitor-dids.test.js",
+          "sha256": "edd1fdc6549571cb5a8c2d8cbdc8ab18ae20c8741a75ba591487b4d4319de263",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/equalizer_carplay.test.js",
+          "sha256": "5f0d067732603828a210a716a42f9c29563196a24537b4795e94c23d88d5b1e4",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/equalizer_client_math.test.js",
+          "sha256": "d57801bd397427940b4b728c3a8e6405fda27baad4e4435d2f616e1440c11e13",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/equalizer_dsp.test.js",
+          "sha256": "6a8780dfa647507e703dac8189da72afd7964a9034deaf17d4e7186f5ddac1b1",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/equalizer_mix.test.js",
+          "sha256": "0577a25b72d99bcd1198d2dd34830cf6e254248dd9d4a2e92a73a3c88f463fa6",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/equalizer_node8_smoke.js",
+          "sha256": "505d1ac0de955f38c8d33746d1f86e896f6f6ee933a9dcc4e11bdbfa29533b8b",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/equalizer_snapshot.test.js",
+          "sha256": "620a013faa5f997e38372f2af73a804741775492658041c0b53ba5836c77eb45",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/equalizer_store.test.py",
+          "sha256": "3615f0b3be71dd959df1ea06ec58f7e93b057e7aaec85955619b049843f18918",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/equalizer_video_pipe.test.js",
+          "sha256": "23dc41419f118b102b5c437b612dcf805ae24d80757776617550a1389dcc3f87",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/gif_home_library.test.js",
+          "sha256": "cbe7c9e46b2fcbea3235b06340ca968e17b26c97705fa03c6262dba567bc384f",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/gif_home_network.test.js",
+          "sha256": "b33254775afaf02c279fe4f00be12650096689168d21650e24b571db8c5a3ab4",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/gif_home_widget_tone.test.js",
+          "sha256": "93f00603f03d3f4e6bcc927b89c502534524a43a4e13100b8a27e5986174f4ab",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_gif_home_widget.py",
+          "sha256": "4a1b71b498e1df8bca62cb746ddad1de031b18d98a32bd36bcedec8d413addcb",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/build_gif_home.py",
+          "sha256": "d59232a4bb1bb83d30dd1c6323305cbfa8447a3456f4cfb9b0aa3af4c9ebb050",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/build_store_app.py",
+          "sha256": "2d3801786bf6bd94a5db6a99c6f58ad28b956576b169a7c2df77e5b5ae10bf29",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/build_wheelheat_autostart.py",
+          "sha256": "78e263c721ace06385a7e543b72576e148fccff87090dcbb9d9cd7fa596eb26f",
+          "mode": "100644"
+        }
+      ]
+    },
+    {
+      "provider": "cluster-plus",
+      "repository": "https://github.com/chyiz/idrive7-cluster-plus.git",
+      "commit": "33b33a50ac627bb351b2ffdfea5b3fadb7651733",
+      "apps": [
+        "cluster_metrics"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809",
+          "mode": "100644"
+        },
+        {
+          "path": "README.md",
+          "sha256": "5d5d5d2183178eebfac2b31b34f4768ff8399b4e89e1ac798746453179e84b61",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/cluster_metrics/app.json",
+          "sha256": "687441bcbe3ef3c90a64cc0659319216063463c44ea87d9307ffc519c47a72ac",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/cluster_metrics/bmw_font.js",
+          "sha256": "557e32425fc74952c6f672588ab78d52680657c2a49ebcbf9edebb5ca88f1b2a",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/cluster_metrics/car_schematic.js",
+          "sha256": "d9201530b9b9274d2c8b33a0007956e0f2be1124d37ee19b6600500735ce9afe",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/cluster_metrics/cjk_gothic.pack",
+          "sha256": "4846227aacb63ffd077fb87e92798211a0a52a0ac6e10995092ea61eb616716c",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/cluster_metrics/efficiency.js",
+          "sha256": "244ab95c8fa2e575f1ac90a9ddc4ab52eac4d43e800111af2b7e98f13f4b3347",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/cluster_metrics/hud_alert_tracker.js",
+          "sha256": "5f6daa9fe4ecca341d84e39a927844fa426bf9450f7acc6292d92016185f105c",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/cluster_metrics/hud_nav_renderer.js",
+          "sha256": "55aa755845827f274ab1c01272d3f564326a16a79ee06f24898fc79950e49cb2",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/cluster_metrics/icon.png",
+          "sha256": "518204a130ebce094cb9109e12288d35bde2c7cdcc1973f4b9a37700f3a5ea0f",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/cluster_metrics/image_decode.js",
+          "sha256": "b25471f1c226344f607cd74fc04be8063ea98f5687fc7d6cbf578a8ec9258eb4",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/cluster_metrics/latin_auto.pack",
+          "sha256": "ce33db6486777e5babd9e9a4d32a155494276d85936c09cc980817d35534a009",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/cluster_metrics/main.js",
+          "sha256": "bd35bc5721aaddc4cf0418f1691ba6e3c34cd9afb3d07e70dfe924bf92bb64df",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/cluster_metrics/media_tracker.js",
+          "sha256": "adad3d048d412214f6f843e030ff0397f6551e5c294b75d9a18b80f3b54ce0d7",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/cluster_metrics/nav_tracker.js",
+          "sha256": "cb817cfcaf47c2b0beac8bc1d2dcc33f6f5bccd6a56dd0b00850844285f5c6b3",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/cluster_metrics/overlay_renderer.js",
+          "sha256": "da53f66abf1a1b187ce56c2f9082487bf1f3cc52edb22bb4f5ce61640a5c1b66",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/cluster_metrics/signals.js",
+          "sha256": "c63a1603c98af64fb43739869662a8ba7820dc75f9afb557d5dd41aae74e7be8",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/cluster_metrics/units.js",
+          "sha256": "19abc458ec69ff6344f100dafe4152a529f2554659a54948b3dba860c6d73d69",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/cluster_metrics/vehicle_profile.js",
+          "sha256": "8fed4516222ddabe5f17e5ca18bc9dd2f6b50e9f2ba556a28530b43e64fe7600",
+          "mode": "100644"
+        },
+        {
+          "path": "bench/build-assets.js",
+          "sha256": "48e948e055a49fc3b0b63809fdcd3f1233b001548a2da1cb862e95eb359f93ef",
+          "mode": "100644"
+        },
+        {
+          "path": "bench/run-app.js",
+          "sha256": "452fb2516055edceb8eb0aad5f9dabc2533094eba89d5e3cd8595038692a68bb",
+          "mode": "100644"
+        },
+        {
+          "path": "bench/server.js",
+          "sha256": "5fdd75405ea1a2b1aef30bd589b0f25d926af022fa55c174d92b6640ef49cba2",
+          "mode": "100644"
+        },
+        {
+          "path": "bench/ui.html",
+          "sha256": "016e30756deeece72a77a750f16e49428bf94591328aaf1589653d9a4009c0bb",
+          "mode": "100644"
+        },
+        {
+          "path": "package-lock.json",
+          "sha256": "e7ee9744e6218c3f24481abe4300df3f7fdaefc2c752be8e8974fb70761d03f8",
+          "mode": "100644"
+        },
+        {
+          "path": "package.json",
+          "sha256": "fb66de0c14e352f3eeebb27b882ac5aea469f6a8850e3a0acbff4c73feb364d1",
+          "mode": "100644"
+        },
+        {
+          "path": "scripts/configure-cluster-slot.sh",
+          "sha256": "c594d39664926b7f2eecfa669919d29c2cf8abc4f154ef29ad92a01e5f3384df",
+          "mode": "100755"
+        },
+        {
+          "path": "scripts/mgu_build.py",
+          "sha256": "02ab70946c3571841e0a5736bb452507b7636fd45a236bec300bee39ef86a082",
+          "mode": "100755"
+        },
+        {
+          "path": "shared/visible.js",
+          "sha256": "bb410139b80437673410de237d944827d106c2917cf55ecf329fefa81ba72392",
+          "mode": "100644"
+        },
+        {
+          "path": "test/run_tests.js",
+          "sha256": "45854f8492a181c5507a455bdbc64516cd8d4c31ddda3f619104d3ca6388beee",
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/deps.lock.json",
+          "sha256": "de2d44c1d45ec5f8491c84a74e3f29b3748118cd078274652c986b2f60b3f80c",
+          "mode": "100644"
+        }
+      ]
+    }
+  ],
+  "clusterDependencies": {
+    "schema": 1,
+    "vendor": {
+      "path": "vendor/cauliflowermossgrape-idrive7-apps",
+      "repo": "chyiz/cauliflowermossgrape-idrive7-apps",
+      "commit": "be45253514e286e5ee1bd20cf5f05d567b857217",
+      "files": {
+        "apps/redline/cluster_render_client.js": "ae2fa272377ac4b3647a40339b2a1f48576ab7e1648cbde855a13bcc0d9ada1c",
+        "apps/redline/hud-nav.js": "966f28154a05082d783fe5825f636808f5ed4bcc435c86d6e80047996d0a1c92",
+        "apps/redline/nav.js": "ba6f863466963018a1e5f6c8817e932fff52b5c401f78ab276dc082be07ca2ee",
+        "kit/platform/permissions.json": "a03a2d7be452e89f9ce5361820361dded34ef36aa1e4a5afda95a4a1b1e26b01",
+        "kit/runtime/canvas.js": "a8c85d27f1362ea78f59104462f79baa4a3abba3efc65189b96d712f36e0bd1c",
+        "kit/runtime/car.js": "fe8df26763c7a99ab61d236d8cd4ad0cd86d2f96251055f3dcf85ec1c27b18bc",
+        "kit/runtime/carclock.js": "69a68cfa639f7c65e5b5451164389c77ec6aa096c0b06d51ec4a20e131b30a6a",
+        "kit/runtime/credits.js": "6074066bc6ae85794db9b844322264ad8aa73b89c850f6b03a3ee57c57d95084",
+        "kit/runtime/diag.js": "543f2b8bf1c6ec3148ad163d8715903d6d8a333540c466ec25f6a61bf57c3ade",
+        "kit/runtime/dids.js": "67cf03af1e81caf77e623096809575185974fb3b805607977ab7a70990738f79",
+        "kit/runtime/display.js": "0825d49e667cb16bebf65afdc4e5746530c44c95f725eaeb37207b73a233ebc9",
+        "kit/runtime/drivelog.js": "f1007e57106ddd6b3312b229b1168471b3b0e6fd8744e834bd51647a90880621",
+        "kit/runtime/ecus.js": "f5ec3dbdece067f7eaa0080479dfde0d25b8a882f657df8b6f58f46f8622e149",
+        "kit/runtime/engine.js": "539bcf87566e092c173d1fd503b0f35807bdb78bc6a050ad2aff0b517d1447dd",
+        "kit/runtime/fonts.js": "04fd4a26cbe7ed21a225fd00dce868b539d9835d1a59e1c5ab5c7f8e5c0ca4c9",
+        "kit/runtime/fonts/LICENSE-NotoSansCJK.txt": "9b65a86e6774f2d789ad2e92d95f700ec3fba4fe7ad6bd67af64e24e6a4a6bd1",
+        "kit/runtime/fonts/LICENSE-UbuntuFont.txt": "2c2c5a1354129b7ad8781ebdf188cd41715dd07a0d714b1406054f7fd3b9d350",
+        "kit/runtime/fonts/OFL-NotoSansSC.txt": "babcfe66c8a098b2fa279bc724a3a342f8124f77ce18941fbcc1bbb39823cded",
+        "kit/runtime/fonts/bold.json": "c8185d6874a4ca1f79ffc2b73434d40426381b4bbf395f6f49733bd7020d7e76",
+        "kit/runtime/fonts/cjk.json": "7524b8d67aecb1c3b4375665c79da48ade0f79c6fa761881552a47c0f77dc35a",
+        "kit/runtime/fonts/gear.json": "d449f2afa02529e244a2499d294beb6ce20c887a56cb7ce8c9cf296413c6f592",
+        "kit/runtime/fonts/label.json": "4dd985232ef36675f30ec855e8c4d5e6db5d44c8a0e04d82d50adc56c9eaf4cf",
+        "kit/runtime/fonts/light.json": "961ac19e874ed013c4cdfaaf009e85977e47889cbf3d470901f3d33b4bf4e0df",
+        "kit/runtime/fonts/num.json": "02a02e0c8e8da9c7bed35d66fce8c993998adf93080050e47511b602dbbcf9fc",
+        "kit/runtime/gauges.js": "465081fe9680df8b045a501606da5e2181326d14a54b15d2546d9fd3fc6d9d88",
+        "kit/runtime/hmi-text.js": "74d96fd26ec53f4dc55fd36e079901ed03994794c8b31ae37e93e095092814e0",
+        "kit/runtime/hud_claim.js": "b1e6fca2b597ec65d207fa13e9f10a4f4a4885f9e7bce3de6531fc27bf66119d",
+        "kit/runtime/i18n.js": "fcfdd998c5ce5b19b893d97b25a8a465449fefc3cb1957a2101252887e722601",
+        "kit/runtime/kitpages.js": "e7b442df3a715ca8e72984bae7c26136bb5766a43d575e8314da138233be5228",
+        "kit/runtime/locale.json": "c37863ed4336c34a3868d150767644841256ee3ad6fc3dad6e223bcb5913f7e7",
+        "kit/runtime/mgu.js": "532ac48fbfb5e2b3842067ba5588b5a92a41878711c4c413f93a0ac304086b88",
+        "kit/runtime/pack.js": "25e8270eb6b67045d8d9bbc225f6877dc54f9078036742e5adca687e1cf040c2",
+        "kit/runtime/panic.js": "2e499c182f620530913fc86c71b2dadb3796cfcc3950aa0264e00c79df0f9b48",
+        "kit/runtime/parked.js": "43f5517ad9badb0d23a11bb59a9c4501482891a23443861e3f5bdd10d1dcab57",
+        "kit/runtime/qr.js": "6781160f9991c3b41704d556d158ca69340958cd736daf7bbb66f5a32097d72f",
+        "kit/runtime/qrlog-dict-1.txt": "c2adfd7a6ac8f213b61da821e22c44fa76ad1493c73514c6f381cc9c44557cf4",
+        "kit/runtime/qrlog.js": "7ef0539dc689f152d15e6456e1224892f538e8b1a488a5b75305134fdbe51ca5",
+        "kit/runtime/readonly-diag.js": "8882a628ee5ab8040fda02b759beafc134eaa7a973ddd3d6ae5e6b5a8d640059",
+        "kit/runtime/record.js": "395d0008598efca4a138828dde931f8a6487c165013a5ef0f1e0301e30ae84ca",
+        "kit/runtime/renderd.js": "cc26528239f79f31db6240270f2c355fc7efb5f7c583eeaa0062f3fadd5755d7",
+        "kit/runtime/run_timer.js": "c168a0999cfdff407896649673e68bc14757749bcdf09da90386f0471183658e",
+        "kit/runtime/safeboot.js": "4b800a25e23e50c49b8e41dc73b16c0f2da4b6965836d966f894acaf862d4c68",
+        "kit/runtime/sgbd.js": "799b35e09d558be20fa4fd6bacab0b6fd102fe49aaf34ae81dbadd7fcabfa37e",
+        "kit/runtime/sheet.js": "dfcf0b9cb5503f326fef5bc8445f571942904f17a4528482a8930c26b5008e27",
+        "kit/runtime/signals.js": "e0c083a494af5bb15b5b9785e5d1cca0ffa863bc25d3eba991b7ec2160b67599",
+        "kit/runtime/sim.js": "b7d1ee492c017223e1f0726a69af0d8cff1aa44ae10557e2effae1e3249fa2d9",
+        "kit/runtime/text-layout.js": "0a36ff6e5b4d882a28d0689e0c110f007a53babc1fe9198be822823423d534d6",
+        "kit/runtime/themes.js": "c24c641a0e82c4b9bc1ba91ebc2916044de9e160e40d0cf888943fc12d80fa58",
+        "kit/runtime/twin_dme.js": "88d4bfcc537b5ac783f3c676995133a311f631ea020f5a068acb2aa10a2bfdac",
+        "kit/tools/build.py": "3e3cadfc0060ca315ca8caa373c3a2670d52ff0cc07d341a383db35d36390c97",
+        "kit/tools/locale-revisions.json": "d0281b6f9798124f481497e0a4d2c4d676719970d8d512568b831826c0e60b7c",
+        "kit/tools/localize.py": "dfa923ce486c5d12245e72b52642a5babbeb546fae1cb649007b502caebbb992",
+        "kit/tools/make_icon.js": "4c53934cb8738a3fc8d0dbbfac353196aa275a532f6c470ea58f84238c362f05",
+        "kit/tools/oapgen/gen.js": "03353755765fd356df9b22b5042e5cb2227e057bcc933713b2c16147684bae1a",
+        "kit/tools/pack_data.py": "f0795f6170588a11efb2db504bd6cee6fb58a5aefd689d05d926583eff05e0ce"
+      }
+    },
+    "npm": {
+      "jpeg-js": {
+        "version": "0.4.4",
+        "tarball": "https://registry.npmjs.org/jpeg-js/-/jpeg-js-0.4.4.tgz",
+        "integrity": "sha512-WZzeDOEtTOBK4Mdsar0IqEU5sMr3vSV2RqkAIzUEV2BHnUfKGyswWFPFwK5EeDo93K3FohSHbLAjj0s1Wzd+dg==",
+        "files": {
+          "lib/decoder.js": "a3f175fd6f62d142aad94d3bd90f3a30be4e076baf9b6a6fa31c8e84d9d4aa9f"
+        }
+      }
+    }
+  },
+  "scope": "Selected pinned upstream sources and licensed runtime/build dependencies. Two native component manifests only add license/notices packaging; all other originally imported files remain byte-identical. No SDK or donor.",
+  "localPackagingChanges": [
+    {
+      "provider": "namelsmissing",
+      "path": "native/equalizer-dsp/component.json",
+      "upstreamSha256": "5ea576198e9707157e26be0e6ffd1c6a0ba47f48e9bc95061820f7bc162bd3c8",
+      "localSha256": "d24d33540cb84a31f4fad59674d16f45dd85a1e8bd066e7c2c45077d7730c152",
+      "change": "Packaging only: append LICENSE and THIRD_PARTY_NOTICES.md to installed files. Native code, ELF, service units and enable/restart/dropin policy unchanged."
+    },
+    {
+      "provider": "namelsmissing",
+      "path": "native/gif-net/component.json",
+      "upstreamSha256": "b3447a4b9742ebe8dd96c24dcc7388c5143fab811423eb6936f17be7501d849d",
+      "localSha256": "1b661e3dc41661c1e28c1c295139e884df023863a9754c8a7808b5526085aa98",
+      "change": "Packaging only: append LICENSE and THIRD_PARTY_NOTICES.md to installed files. Native code, ELF, service units and enable/restart/dropin policy unchanged."
+    }
+  ],
+  "licenseFacts": {
+    "hexlay-custom": "GPL-3.0-or-later; author README; MIT kit notices preserved.",
+    "hexlay-monitor": "GPL-3.0-or-later; author README; MIT kit notices preserved.",
+    "namelsmissing": "GPL-3.0-only for original author code; full MIT kit text in THIRD_PARTY_NOTICES.md; app package metadata corrected during build.",
+    "cluster-plus": "GPL-3.0 as declared by author README/LICENSE; bundled vendor kit MIT, cluster helper MPL-2.0 notices retained in source; jpeg-js and fonts retain their licenses."
+  },
+  "additionalPinnedVendorFiles": [
+    {
+      "path": "cluster-plus/vendor/cauliflowermossgrape-idrive7-apps/LICENSE",
+      "repository": "https://github.com/chyiz/cauliflowermossgrape-idrive7-apps",
+      "commit": "be45253514e286e5ee1bd20cf5f05d567b857217",
+      "sha256": "7c813412dcaf1b9d18c28ca6b6199c4349e15e35beca44ab6cab8e4413fe0aa6"
+    },
+    {
+      "path": "cluster-plus/vendor/cauliflowermossgrape-idrive7-apps/kit/tools/hu-stub.js",
+      "repository": "https://github.com/chyiz/cauliflowermossgrape-idrive7-apps",
+      "commit": "be45253514e286e5ee1bd20cf5f05d567b857217",
+      "sha256": "d8dfdb3ccb72a79e0465dc09d435b28f48bd9297e54b5b71f2130f0c01117052"
+    },
+    {
+      "path": "cluster-plus/node_modules/jpeg-js/LICENSE",
+      "url": "https://registry.npmjs.org/jpeg-js/-/jpeg-js-0.4.4.tgz",
+      "integrity": "sha512-WZzeDOEtTOBK4Mdsar0IqEU5sMr3vSV2RqkAIzUEV2BHnUfKGyswWFPFwK5EeDo93K3FohSHbLAjj0s1Wzd+dg==",
+      "sha256": "c0a8512eabe960492fefd4f287523eb3b5ca1518ca37ef0ec83344cd7f089cb8"
+    }
+  ],
+  "localDisplayLayer": {
+    "path": "tools/community/core",
+    "scope": "Generated display strings, font selection, translated ellipsis fitting, Spotify exact lookup plus literal external-content boundaries for tracks/playlists/artists/albums/devices/account; automatic HU-language subscription through existing tools/auto-language. Original vehicle/telemetry/network/service code is preserved. Full licenses included in installable source packages.",
+    "cyrillicAtlasSource": "tools/source-apps/localization/assets/bimmer-kit/cyrillic-ru.json",
+    "cyrillicAtlasSha256": "5484bb2bb189db6a32db2c9f269c42ff0b12ff011a46bf4c57e4dbb0a5e93381",
+    "fontLicense": "Ubuntu Font Licence 1.0; fonts/LICENSE-UbuntuFont.txt"
+  }
+}

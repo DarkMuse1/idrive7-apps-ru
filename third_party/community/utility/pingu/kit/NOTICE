@@ -1,0 +1,24 @@
+The files under kit/ are a copy of part of https://github.com/cauliflowermossgrape/idrive7-apps
+at commit 10b0433220428cbe4bb247892ee94315a5695b4b, under its MIT licence (kit/LICENSE, which also credits
+the Chinese translation; its attribution note is kept as kit/NOTICE.zh-CN.md), with the modifications listed
+below, some adapted from later upstream commits (91a8036, 91c682b, f9b9ca9, 183ff79, 744d226, 613e839). The
+copied files are
+kit/runtime/ (all of it), kit/platform/permissions.json, kit/tools/build.py, kit/tools/pack_data.py,
+kit/tools/localize.py, kit/tools/locale-revisions.json, kit/tools/oapgen/ and kit/tools/render_icons.py.
+
+Modified by Adam (github.com/pinguinooo); every other copied file is upstream's, byte for byte:
+- kit/tools/build.py, 2026-11: two added lines, an app.json "mguAppStartType" goes to the package's package.json.
+  2026-12: fit_to_unit, adapted from upstream 91c682b and f9b9ca9 (what the head unit's interface catalog lacks
+  is left out of the manifest).
+- kit/runtime/diag.js, 2026-12: the sleep guard, rewritten from upstream 91a8036, with a monotonic clock and a
+  full grace after the ignition goes off.
+- kit/runtime/condition.js, 2026-12: new, adapted from upstream 91a8036.
+- kit/runtime/car.js, 2026-12: the demo feed runs only while demo data is on (from upstream 613e839); conditionOf
+  comes from condition.js.
+- kit/runtime/display.js and kit/runtime/renderd.js, 2026-12: an app in front without the controller connects to
+  the renderer again, and its touch claims are sent again when the renderer connects or shows it (from upstream
+  183ff79 and 744d226).
+The font atlases in kit/runtime/fonts/ are rendered from the Ubuntu font family; cjk.json is rendered from
+Noto Sans SC (SIL Open Font License 1.1, kit/runtime/fonts/OFL-NotoSansSC.txt).
+No BMW code or SDK is included: the head unit supplies its own oap-sdk when it builds the app.
+kit/icons/adam_shiftlights.svg is this repo's own work, under the root LICENSE.

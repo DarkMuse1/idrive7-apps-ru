@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Car Logs' helper, one process per connection of the Car Logs app (adam-carlogs-d.socket starts it): it collects the
+# logs, serves the file once and exits. No [Install], no Restart=: it runs only while the app's connection is open.
+[Unit]
+Description=adam-carlogs-d: Car Logs helper for one connection (%i)
+RequiresMountsFor=/var/opt
+# The finished instance is forgotten at once (failed ones too): nothing piles up per connection.
+CollectMode=inactive-or-failed
+
+[Service]
+# root: the protected logs, nft for the one firewall rule, and the file handed to the app's uid.
+User=root
+# %i, not %I: the escaped instance keeps its dashes (<n>-<pid>-<uid>, the caller's uid last).
+ExecStart=/usr/bin/node /var/opt/adam-carlogs-d/current/carlogsd.js %i
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+NoNewPrivileges=yes
+# SIGTERM: the rule removed and the file deleted, then the exit; the collector and the server go with the unit.
+TimeoutStopSec=5
+# 1, not 0: with a pipe core_pattern the kernel skips the core only at 1, so the crash handler never sees the helper
+# (mgu-deploy adds the same drop-in to every tool unit).
+LimitCORE=1

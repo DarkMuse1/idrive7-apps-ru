@@ -1,0 +1,6 @@
+# Keep source snapshots, author notices and package bytes exact on every platform.
+* -text
+# The supplemental HTTPS catalog fetches these packages directly and verifies SHA-256.
+# They are not needed in the main repository's source-build archive.
+*.tgz binary export-ignore
+*.mgu binary export-ignore

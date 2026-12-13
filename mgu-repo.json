@@ -90,6 +90,36 @@
           "title": "SpeedCAM — звуковой сервис"
         }
       }
+    },
+    {
+      "id": "mgu-equalizer-dsp",
+      "path": "third_party/community/core/namelsmissing/native/equalizer-dsp",
+      "mguHmi": [
+        "ID7"
+      ],
+      "uninstallable": true,
+      "description": "Обработка CarPlay/PCM для эквалайзера NamelsMissing.",
+      "texts": {
+        "ru": {
+          "title": "Служба эквалайзера DSP",
+          "description": "Обработка CarPlay/PCM для эквалайзера NamelsMissing."
+        }
+      }
+    },
+    {
+      "id": "mgu-gif-net",
+      "path": "third_party/community/core/namelsmissing/native/gif-net",
+      "mguHmi": [
+        "ID7"
+      ],
+      "uninstallable": true,
+      "description": "Доступ телефона к GIF Home через локальную сеть автомобиля; автор NamelsMissing.",
+      "texts": {
+        "ru": {
+          "title": "Сеть GIF Home",
+          "description": "Доступ телефона к GIF Home через локальную сеть автомобиля; автор NamelsMissing."
+        }
+      }
     }
   ],
   "components": [
@@ -301,12 +331,17 @@
       "path": "third_party/evangoyuk-exhaust",
       "manifest": "app.json",
       "icon": "icon.png",
-      "mguHmi": ["ID7"],
+      "mguHmi": [
+        "ID7"
+      ],
       "build": {
         "python": "third_party/evangoyuk-exhaust/build.py",
         "sdk": "oap-sdk",
         "output": "dist/{id}@{version}.tgz",
-        "shared": ["tools/auto-language", "oap-sdk"]
+        "shared": [
+          "tools/auto-language",
+          "oap-sdk"
+        ]
       }
     },
     {
@@ -338,6 +373,523 @@
         "mgu-inputgate": "1.1.0",
         "bmwcaminfo-voice": "0.1.53",
         "mgu-updater": "0.8.40"
+      }
+    },
+    {
+      "id": "aref_carcare",
+      "kind": "app",
+      "path": "third_party/community/utility/aref/apps/aref_carcare",
+      "manifest": "app.json",
+      "icon": "icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0"
+      },
+      "texts": {
+        "ru": {
+          "title": "Обслуживание",
+          "description": "История и напоминания об обслуживании автомобиля. Автор: Aref."
+        }
+      },
+      "build": {
+        "python": "tools/community/utility/build.py",
+        "args": [
+          "{id}"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "third_party/community/utility/aref/kit",
+          "tools/community/utility",
+          "tools/auto-language",
+          "tools/source-apps/localization/assets/bimmer-kit/cyrillic-ru.json",
+          "tools/community/utility/fonts/LICENSE-UbuntuFont.txt",
+          "oap-sdk",
+          "third_party/community/utility/aref/LICENSE"
+        ]
+      }
+    },
+    {
+      "id": "aref_carwatch",
+      "kind": "app",
+      "path": "third_party/community/utility/aref/apps/aref_carwatch",
+      "manifest": "app.json",
+      "icon": "icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0"
+      },
+      "texts": {
+        "ru": {
+          "title": "Контроль автомобиля",
+          "description": "Пропуски зажигания, ошибки и журнал поездок в одном приложении. Автор: Aref."
+        }
+      },
+      "build": {
+        "python": "tools/community/utility/build.py",
+        "args": [
+          "{id}"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "third_party/community/utility/aref/kit",
+          "tools/community/utility",
+          "tools/auto-language",
+          "tools/source-apps/localization/assets/bimmer-kit/cyrillic-ru.json",
+          "tools/community/utility/fonts/LICENSE-UbuntuFont.txt",
+          "oap-sdk",
+          "third_party/community/utility/aref/LICENSE"
+        ]
+      }
+    },
+    {
+      "id": "aref_eta",
+      "kind": "app",
+      "path": "third_party/community/utility/aref/apps/aref_eta",
+      "manifest": "app.json",
+      "icon": "icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0",
+        "cluster-render": "0.8.0"
+      },
+      "texts": {
+        "ru": {
+          "title": "Время прибытия",
+          "description": "Время прибытия и оставшийся путь Apple Maps из CarPlay на приборной панели. Автор: Aref."
+        }
+      },
+      "build": {
+        "python": "tools/community/utility/build.py",
+        "args": [
+          "{id}"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "third_party/community/utility/aref/kit",
+          "tools/community/utility",
+          "tools/auto-language",
+          "tools/source-apps/localization/assets/bimmer-kit/cyrillic-ru.json",
+          "tools/community/utility/fonts/LICENSE-UbuntuFont.txt",
+          "oap-sdk",
+          "third_party/community/utility/aref/LICENSE",
+          "third_party/community/utility/aref/apps/aref_carlyrics"
+        ]
+      }
+    },
+    {
+      "id": "aref_carlyrics",
+      "kind": "app",
+      "path": "third_party/community/utility/aref/apps/aref_carlyrics",
+      "manifest": "app.json",
+      "icon": "icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0",
+        "cluster-render": "0.8.0"
+      },
+      "texts": {
+        "ru": {
+          "title": "Текст песни",
+          "description": "Текст текущей песни с синхронизацией и обложкой. Нужен Интернет через Магазин. Автор: Aref."
+        }
+      },
+      "build": {
+        "python": "tools/community/utility/build.py",
+        "args": [
+          "{id}"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "third_party/community/utility/aref/kit",
+          "tools/community/utility",
+          "tools/auto-language",
+          "tools/source-apps/localization/assets/bimmer-kit/cyrillic-ru.json",
+          "tools/community/utility/fonts/LICENSE-UbuntuFont.txt",
+          "oap-sdk",
+          "third_party/community/utility/aref/LICENSE"
+        ]
+      }
+    },
+    {
+      "id": "adam_carlogs",
+      "kind": "app",
+      "path": "third_party/community/utility/pingu/apps/adam_carlogs",
+      "manifest": "app.json",
+      "icon": "icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0",
+        "adam-carlogs-d": "0.2.0"
+      },
+      "texts": {
+        "ru": {
+          "title": "Журналы автомобиля",
+          "description": "Сбор диагностических журналов в архив и передача на телефон через точку доступа автомобиля. Автор: pinguinooo."
+        }
+      },
+      "build": {
+        "python": "tools/community/utility/build.py",
+        "args": [
+          "{id}"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "third_party/community/utility/pingu/kit",
+          "tools/community/utility",
+          "tools/auto-language",
+          "tools/source-apps/localization/assets/bimmer-kit/cyrillic-ru.json",
+          "tools/community/utility/fonts/LICENSE-UbuntuFont.txt",
+          "oap-sdk",
+          "third_party/community/utility/pingu/LICENSE"
+        ]
+      }
+    },
+    {
+      "id": "perea_mhd_flex",
+      "kind": "app",
+      "path": "third_party/community/utility/perea/apps/perea_mhd_flex",
+      "manifest": "app.json",
+      "icon": "icon.png",
+      "mguHmi": [
+        "ID7",
+        "ID8"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0"
+      },
+      "texts": {
+        "ru": {
+          "title": "Состав топлива",
+          "description": "Просмотр содержания этанола и расчёт заправки. Совместимость датчиков и MHD зависит от автомобиля. Автор: Alex Perea."
+        }
+      },
+      "build": {
+        "python": "tools/community/utility/build.py",
+        "args": [
+          "{id}"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "third_party/community/utility/perea/kit",
+          "tools/community/utility",
+          "tools/auto-language",
+          "tools/source-apps/localization/assets/bimmer-kit/cyrillic-ru.json",
+          "tools/community/utility/fonts/LICENSE-UbuntuFont.txt",
+          "oap-sdk",
+          "third_party/community/utility/perea/LICENSE",
+          "third_party/community/utility/perea/NOTICE.zh-CN.md",
+          "third_party/community/utility/perea/THIRD_PARTY_NOTICES.md"
+        ]
+      }
+    },
+    {
+      "id": "adam-carlogs-d",
+      "kind": "tool",
+      "path": "third_party/community/utility/pingu/native/adam-carlogs-d",
+      "texts": {
+        "ru": {
+          "title": "Служба журналов автомобиля",
+          "description": "Сбор журналов только для Car Logs. Запускается по запросу приложения; автор: pinguinooo."
+        }
+      }
+    },
+    {
+      "id": "iabadia_m_arcade",
+      "kind": "app",
+      "path": "tools/community/utility/arcade-package",
+      "build": "unit",
+      "icon": "assets/icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "mgu-render": "0.6.9"
+      },
+      "texts": {
+        "ru": {
+          "title": "M Arcade",
+          "description": "Шесть игр для использования на стоянке; автоматическая блокировка в движении не реализована автором. Автор: iAbadia."
+        }
+      }
+    },
+    {
+      "id": "sys_monitor",
+      "kind": "app",
+      "path": "third_party/community/core/hexlay-monitor/apps/sys_monitor",
+      "manifest": "app.json",
+      "icon": "icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0"
+      },
+      "description": "Загрузка процессора, память и процессы ГУ. Только чтение; автор hexlay.",
+      "texts": {
+        "ru": {
+          "title": "Монитор системы",
+          "description": "Загрузка процессора, память и процессы ГУ. Только чтение; автор hexlay."
+        }
+      },
+      "build": {
+        "python": "tools/community/core/build.py",
+        "args": [
+          "{id}",
+          "--language",
+          "auto"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "tools/community/core",
+          "tools/auto-language",
+          "third_party/community/core/hexlay-monitor",
+          "oap-sdk"
+        ]
+      }
+    },
+    {
+      "id": "dpf_monitor",
+      "kind": "app",
+      "path": "third_party/community/core/namelsmissing/apps/dpf_monitor",
+      "manifest": "app.json",
+      "icon": "icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.6",
+        "mgu-inputgate": "1.0.0"
+      },
+      "description": "Сажа, зола и данные DPF. Расшифровка подтверждена автором для B47D83BX7C0; остальные двигатели могут показывать неполные данные.",
+      "texts": {
+        "ru": {
+          "title": "Монитор DPF",
+          "description": "Сажа, зола и данные DPF. Расшифровка подтверждена автором для B47D83BX7C0; остальные двигатели могут показывать неполные данные."
+        }
+      },
+      "build": {
+        "python": "tools/community/core/build.py",
+        "args": [
+          "{id}",
+          "--language",
+          "auto"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "tools/community/core",
+          "tools/auto-language",
+          "third_party/community/core/namelsmissing",
+          "oap-sdk"
+        ]
+      }
+    },
+    {
+      "id": "equalizer",
+      "kind": "app",
+      "path": "third_party/community/core/namelsmissing/apps/equalizer",
+      "manifest": "app.json",
+      "icon": "icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.6",
+        "mgu-inputgate": "1.0.0",
+        "mgu-equalizer-dsp": "0.4.2"
+      },
+      "description": "15-полосный эквалайзер CarPlay/PCM. Требует службу DSP; не обрабатывает радио и Bluetooth. Автор NamelsMissing.",
+      "texts": {
+        "ru": {
+          "title": "Эквалайзер DSP",
+          "description": "15-полосный эквалайзер CarPlay/PCM. Требует службу DSP; не обрабатывает радио и Bluetooth. Автор NamelsMissing."
+        }
+      },
+      "build": {
+        "python": "tools/community/core/build.py",
+        "args": [
+          "{id}",
+          "--language",
+          "auto"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "tools/community/core",
+          "tools/auto-language",
+          "third_party/community/core/namelsmissing",
+          "oap-sdk"
+        ]
+      }
+    },
+    {
+      "id": "gif_home",
+      "kind": "app",
+      "path": "third_party/community/core/namelsmissing/apps/gif_home",
+      "manifest": "app.json",
+      "icon": "icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "mgu-gif-net": "0.1.0"
+      },
+      "description": "Анимированный виджет BMW, библиотека GIF и загрузка с телефона по локальной сети. Автор NamelsMissing.",
+      "texts": {
+        "ru": {
+          "title": "GIF на главном экране",
+          "description": "Анимированный виджет BMW, библиотека GIF и загрузка с телефона по локальной сети. Автор NamelsMissing."
+        }
+      },
+      "build": {
+        "python": "tools/community/core/build.py",
+        "args": [
+          "{id}",
+          "--language",
+          "auto"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "tools/community/core",
+          "tools/auto-language",
+          "third_party/community/core/namelsmissing",
+          "oap-sdk"
+        ]
+      }
+    },
+    {
+      "id": "spotify",
+      "kind": "app",
+      "path": "third_party/community/core/hexlay-custom/apps/spotify",
+      "manifest": "app.json",
+      "icon": "icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0"
+      },
+      "description": "Пульт Spotify Connect для существующего устройства воспроизведения. Нужны Spotify Premium и интернет. Автор hexlay.",
+      "texts": {
+        "ru": {
+          "title": "Spotify Connect",
+          "description": "Пульт Spotify Connect для существующего устройства воспроизведения. Нужны Spotify Premium и интернет. Автор hexlay."
+        }
+      },
+      "build": {
+        "python": "tools/community/core/build.py",
+        "args": [
+          "{id}",
+          "--language",
+          "auto"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "tools/community/core",
+          "tools/auto-language",
+          "third_party/community/core/hexlay-custom",
+          "oap-sdk"
+        ]
+      }
+    },
+    {
+      "id": "m_copilot",
+      "kind": "app",
+      "path": "third_party/community/core/hexlay-custom/apps/m_copilot",
+      "manifest": "app.json",
+      "icon": "icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0"
+      },
+      "description": "ИИ-помощник с чтением данных автомобиля. Нужны собственный ключ API и интернет; по запросу данные передаются выбранному провайдеру. Автор hexlay.",
+      "texts": {
+        "ru": {
+          "title": "M-Copilot",
+          "description": "ИИ-помощник с чтением данных автомобиля. Нужны собственный ключ API и интернет; по запросу данные передаются выбранному провайдеру. Автор hexlay."
+        }
+      },
+      "build": {
+        "python": "tools/community/core/build.py",
+        "args": [
+          "{id}",
+          "--language",
+          "auto"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "tools/community/core",
+          "tools/auto-language",
+          "third_party/community/core/hexlay-custom",
+          "oap-sdk"
+        ]
+      }
+    },
+    {
+      "id": "cluster_metrics",
+      "kind": "app",
+      "path": "third_party/community/core/cluster-plus/apps/cluster_metrics",
+      "manifest": "app.json",
+      "icon": "icon.png",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "cluster-render": "0.4.0"
+      },
+      "description": "Дополнительная телеметрия панели и HUD. Разработка продолжается; автор chyiz проверял только G30 530e ID7. Не используйте одновременно с другими наложениями на те же области.",
+      "texts": {
+        "ru": {
+          "title": "Cluster+",
+          "description": "Дополнительная телеметрия панели и HUD. Разработка продолжается; автор chyiz проверял только G30 530e ID7. Не используйте одновременно с другими наложениями на те же области."
+        }
+      },
+      "build": {
+        "python": "tools/community/core/build.py",
+        "args": [
+          "{id}",
+          "--language",
+          "auto"
+        ],
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "tools/community/core",
+          "tools/auto-language",
+          "third_party/community/core/cluster-plus",
+          "oap-sdk"
+        ]
       }
     }
   ]

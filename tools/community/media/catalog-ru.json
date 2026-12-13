@@ -1,0 +1,92 @@
+{
+  "apm_airplay": {
+    "title": "AirPlay — экран iPhone",
+    "author": "h4m4d",
+    "description": "Повтор экрана iPhone на центральном дисплее. По умолчанию только на стоянке; звук через Bluetooth BMW. Отключите CarPlay, подключитесь к Wi-Fi машины и выберите повтор экрана."
+  },
+  "airplay-rx": {
+    "title": "Приёмник AirPlay",
+    "author": "h4m4d",
+    "description": "Служба AirPlay для приложения h4m4d. Принимает изображение, пока открыто приложение; звук остаётся на Bluetooth. GPL-3.0-or-later / UxPlay."
+  },
+  "mgu_browser": {
+    "title": "Браузер MGU",
+    "author": "pllanaio",
+    "description": "Chromium с вкладками, закладками, клавиатурой, управлением iDrive и с телефона. Требует отдельный движок ~181 МБ и не менее 2 ГиБ свободного места для установки. Widevine не входит; защищённые сервисы не гарантированы."
+  },
+  "mgu-browser": {
+    "title": "Служба браузера MGU",
+    "author": "pllanaio",
+    "description": "Штатная служба pllanaio для браузера MGU: сеть, управление и звук. Использует отдельный Chromium; не заменяет штатные программы BMW."
+  },
+  "mgu-browser-engine": {
+    "title": "Движок Chromium для MGU",
+    "author": "pllanaio / Chromium contributors",
+    "description": "Отдельный движок Chromium. Загрузка ~181 МБ; перед установкой автор рекомендует не менее 2 ГиБ свободного места. DRM-модуль Widevine не входит."
+  },
+  "jap_waze_cluster": {
+    "title": "Waze HUD и карта на приборах",
+    "author": "JustAnotherPU",
+    "description": "Карта CarPlay/Android Auto на приборной панели и стрелки Waze на HUD. Несовместимо с обычным Waze on cluster: остаётся выключенным до его удаления; удаление требует вашего подтверждения. Поддержка зависит от прошивки."
+  },
+  "jap-waze-on-cluster": {
+    "title": "Служба Waze HUD",
+    "author": "JustAnotherPU",
+    "description": "Обратимые патчи CarPlay/Android Auto и вывод карты/стрелок. Штатная защита запрещает запуск рядом с waze-on-cluster. Не удаляет прежнее приложение без явного подтверждения в Waze HUD."
+  },
+  "jap_ridetube": {
+    "title": "RideTube — YouTube",
+    "author": "JustAnotherPU / istt1899",
+    "description": "Неофициальный YouTube: поиск, подписки, история и плейлисты. Звук через медиаплеер BMW, видео по умолчанию только на стоянке. Общая служба с VK Видео и RUTUBE; отдельный сервер входа не требуется."
+  },
+  "marku_vk_video": {
+    "title": "VK Видео",
+    "author": "istt1899 / JustAnotherPU",
+    "description": "Поиск и просмотр VK Видео с входом через телефон. Общая актуальная служба с RideTube и RUTUBE; аккаунты изолированы. Видео по умолчанию только на стоянке."
+  },
+  "marku_rutube": {
+    "title": "RUTUBE",
+    "author": "istt1899 / JustAnotherPU",
+    "description": "Поиск и просмотр RUTUBE с входом через телефон. Общая актуальная служба с RideTube и VK Видео; аккаунты изолированы. Видео по умолчанию только на стоянке."
+  },
+  "jap-ridetube-d": {
+    "title": "Общая служба видео",
+    "author": "istt1899 / JustAnotherPU",
+    "description": "Актуальная единая служба RideTube, VK Видео и RUTUBE. Изолированные аккаунты, общая маршрутизация и воспроизведение. Не устанавливайте параллельно старые одноимённые службы из других форков."
+  },
+  "marku_x3_home": {
+    "title": "X3 ↔ Дом",
+    "author": "istt1899",
+    "description": "Ручной запуск разрешённых сцен Home Assistant и отправка выбранных данных машины. Требует ваш Home Assistant и настройку связки. Автоматического запуска по геозоне нет."
+  },
+  "marku-home-bridge": {
+    "title": "Связь X3 ↔ Дом",
+    "author": "istt1899",
+    "description": "Локальная служба Home Assistant с перечнем разрешённых действий. Токен хранится на ГУ; приложение не может вызывать произвольные сервисы."
+  },
+  "jap_ridewatch": {
+    "title": "RideWatch — домашние камеры",
+    "author": "JustAnotherPU",
+    "description": "Домашние камеры и события на экране BMW. Нужен ваш отдельный Linux-сервер RideWatch с FFmpeg, камеры и защищённое сетевое соединение. По умолчанию изображение только на стоянке."
+  },
+  "jap-ridewatch": {
+    "title": "Служба RideWatch",
+    "author": "JustAnotherPU",
+    "description": "Приём видеопотока и событий с вашего сервера RideWatch. Использует Node.js 22 и локальный SOCKS5/VPN. Не подключается к камерам без вашего сервера и настроек."
+  },
+  "jap_moonride": {
+    "title": "Moonride — трансляция с ПК",
+    "author": "JustAnotherPU",
+    "description": "Moonlight-трансляция игр и экрана с вашего ПК с Sunshine/Apollo/Vibepollo. Нужны сопряжение и сеть; игры не входят. USB-геймпад, сенсор и iDrive. По умолчанию только на стоянке."
+  },
+  "jap-moonride": {
+    "title": "Служба Moonride",
+    "author": "JustAnotherPU",
+    "description": "Сопряжение с вашим ПК, передача видео/звука и USB-геймпада. Использует отдельный Node.js 22. Настройки и протокол автора сохранены."
+  },
+  "jap-node22": {
+    "title": "Node.js 22 для медиа-служб",
+    "author": "JustAnotherPU / Node.js contributors",
+    "description": "Отдельный Node.js 22.23.4 для служб Moonride, RideWatch и видео. Не заменяет системный Node.js BMW; запускается службами по абсолютному пути."
+  }
+}
