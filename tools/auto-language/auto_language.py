@@ -35,10 +35,18 @@ def patch_i18n(text):
         if text.count(old) != 1:
             raise ValueError('Unsupported author i18n source: ' + old[:60])
         text = text.replace(old, new, 1)
-    replace('const dict = locale.strings || {};', 'const dict = Object.assign({}, locale.strings || {});')
-    replace("const language = locale.language || 'en';", "let language = locale.language || 'en';")
-    has_localized_values = 'const localizedValues = new Set(Object.values(dict));' in text
-    if has_localized_values:
+    # Independent provider kits still use const, while newer author kits have
+    # mutable language state and expose dict through a getter. Keep both forms
+    # supported without modifying any author's source kit.
+    dict_declaration = 'let' if 'let dict = locale.strings || {};' in text else 'const'
+    replace(dict_declaration + ' dict = locale.strings || {};', dict_declaration + ' dict = Object.assign({}, locale.strings || {});')
+    if "const language = locale.language || 'en';" in text:
+        replace("const language = locale.language || 'en';", "let language = locale.language || 'en';")
+    elif text.count("let language = locale.language || 'en';") != 1:
+        raise ValueError('Unsupported author language state')
+    has_localized_values = ('const localizedValues = new Set(Object.values(dict));' in text or
+                            'let localizedValues = new Set(Object.values(dict));' in text)
+    if 'const localizedValues = new Set(Object.values(dict));' in text:
         replace('const localizedValues = new Set(Object.values(dict));', 'let localizedValues = new Set(Object.values(dict));')
     replace('const phrases = Object.keys(dict)', 'let phrases = Object.keys(dict)')
     replace('const pattern = ', 'let pattern = ')

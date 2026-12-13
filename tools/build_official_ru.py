@@ -20,6 +20,11 @@ def main():
     localize.package_version=lambda version,language:version
     official.SDK=args.sdk
     official.DIST=args.dist
+    if args.language == 'auto':
+        # The catalog's multilingual overlay owns language subscriptions and
+        # complete RU/EN/KO/ZH resources. Do not initialize a second, partial
+        # author HMI locale table before applying that overlay to the stage.
+        official.discover_hmi_locales=lambda:{}
     official.build(args.app,'en' if args.language == 'auto' else 'ru',preview_only=args.preview_only)
     if args.language == 'auto':
         sys.path.insert(0,str(ROOT/'tools/auto-language'))

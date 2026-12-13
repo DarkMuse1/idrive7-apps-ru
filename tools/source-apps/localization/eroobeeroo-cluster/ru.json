@@ -3186,5 +3186,17 @@
   "no Waze on cluster status": "нет состояния Waze",
   "folder": "папка",
   "assumed: none known": "предположительно: тип не определён",
-  "readings": "показатели"
+  "readings": "показатели",
+  "Following distance (car ahead)": "Дистанция до автомобиля впереди",
+  "Panel: fourth item": "Панель: четвёртый показатель",
+  "Following distance: its own widget": "Дистанция: отдельный виджет",
+  "On the HUD": "На проекционном дисплее",
+  "On the HUD and where the map is": "На проекционном дисплее и поверх карты",
+  "Following distance widget: closing speed": "Виджет дистанции: скорость сближения",
+  "GAP": "ДИСТ.",
+  "GAP s": "ДИСТ. с",
+  "GAP ft": "ДИСТ. фут",
+  "GAP m": "ДИСТ. м",
+  "following distance": "дистанция",
+  "car radar": "радар автомобиля"
 }
