@@ -1,0 +1,43 @@
+{
+  "id": "easy_bimmer_media",
+  "title": "Additional apps",
+  "description": "Add the additional apps catalog to MGU Store.",
+  "texts": {
+    "ru": {
+      "title": "Дополнительные приложения",
+      "description": "Подключение каталога мультимедийных приложений к Магазину."
+    }
+  },
+  "version": "1.0.0",
+  "vendor": "Easy Bimmer",
+  "loggingId": "EBMC",
+  "iconGlyph": "grid",
+  "autostart": false,
+  "mguHmi": [
+    "ID7"
+  ],
+  "requires": {
+    "easy-bimmer-catalog-helper": "1.0.0",
+    "idrive7-renderd": "2.1.15",
+    "mgu-inputgate": "1.1.0"
+  },
+  "signals": {},
+  "screens": [
+    {
+      "name": "MAIN",
+      "kind": "canvas",
+      "title": "Additional apps",
+      "buttons": [
+        [
+          "BTN_CONNECT",
+          "Connect catalog"
+        ],
+        [
+          "BTN_STATUS",
+          "Refresh status"
+        ]
+      ]
+    }
+  ],
+  "settings": []
+}

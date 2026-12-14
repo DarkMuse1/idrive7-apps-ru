@@ -31,10 +31,16 @@
       ]
     },
     "exclude": [
-      "mgu_unified"
+      "mgu_unified",
+      "easy_bimmer_media"
     ]
   },
   "tools": [
+    {
+      "id": "easy-bimmer-catalog-helper",
+      "path": "tools/media-catalog-helper",
+      "mguHmi": ["ID7"]
+    },
     {
       "id": "idrive7-renderd",
       "path": "kit/renderd/prebuilt",
@@ -123,6 +129,33 @@
     }
   ],
   "components": [
+    {
+      "id": "easy_bimmer_media",
+      "kind": "app",
+      "path": "apps/easy_bimmer_media",
+      "manifest": "app.json",
+      "icon": "icon.png",
+      "mguHmi": ["ID7"],
+      "build": {
+        "python": "tools/media-catalog-app/build.py",
+        "sdk": "oap-sdk",
+        "output": "dist/{id}@{version}.tgz",
+        "shared": [
+          "tools/media-catalog-app",
+          "tools/auto-language",
+          "kit/runtime",
+          "kit/platform",
+          "kit/localization",
+          "kit/tools/build.py",
+          "kit/tools/pack_data.py",
+          "kit/tools/localize.py",
+          "kit/tools/oapgen",
+          "kit/tools/locale-revisions.json",
+          "LICENSE",
+          "oap-sdk"
+        ]
+      }
+    },
     {
       "manifest": "app.json",
       "icon": "icon.png",

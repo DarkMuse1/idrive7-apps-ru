@@ -1,0 +1,54 @@
+{
+  "id": "easy-bimmer-catalog-helper",
+  "kind": "tool",
+  "version": "1.0.0",
+  "title": "Easy Bimmer media catalogue connector",
+  "description": "Connects the fixed Easy Bimmer media catalogue only when the companion application asks after a user click.",
+  "author": "Easy Bimmer contributors",
+  "license": "MIT",
+  "mguHmi": [
+    "ID7"
+  ],
+  "requires": {
+    "mgu-python": "1.0.2",
+    "mgu-updater": "0.8.85"
+  },
+  "optional": true,
+  "uninstallable": true,
+  "files": [
+    {
+      "path": "helper.py",
+      "mode": "0644"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "0644"
+    },
+    {
+      "path": "README.txt",
+      "mode": "0644"
+    }
+  ],
+  "units": [
+    {
+      "name": "easy-bimmer-catalog-helper.service",
+      "from": "units/easy-bimmer-catalog-helper.service"
+    }
+  ],
+  "enable": [
+    {
+      "unit": "easy-bimmer-catalog-helper.service",
+      "target": "multi-user.target"
+    }
+  ],
+  "recmgr": [],
+  "restart": [
+    "easy-bimmer-catalog-helper.service"
+  ],
+  "texts": {
+    "ru": {
+      "title": "Подключение медиа-каталога",
+      "description": "Служебный помощник приложения „Дополнительные приложения“."
+    }
+  }
+}

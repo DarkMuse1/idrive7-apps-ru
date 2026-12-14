@@ -1,0 +1,21 @@
+[Unit]
+Description=Easy Bimmer media catalogue connector
+After=mgu-updater.service
+
+[Service]
+Type=simple
+User=root
+ExecStart=/var/opt/mgu-python/current/bin/python3 -I -B /var/opt/easy-bimmer-catalog-helper/current/helper.py
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=5
+KillMode=control-group
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+RestrictAddressFamilies=AF_UNIX
+
+[Install]
+WantedBy=multi-user.target
