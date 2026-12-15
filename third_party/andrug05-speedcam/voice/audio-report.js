@@ -39,6 +39,8 @@ async function collect(d,request,options){
   lastAlsaProbe:fields(d.alsa.last,['at','kind','ok','error','audibleConfirmed']),
   lastOverlayProbe:fields(d.overlay&&d.overlay.last,['at','backend','kind','sourceID','sinkID','accepted','error','cleanupError','carplayRoutePreserved','routeInterruptionObserved','outputMechanism','probeProfile','stream']),
   lastConverterProbe:d.overlay&&d.overlay.lastConverter||null};
+ const storage=report.mapStorage;
+ const quotas=storage&&storage.processId?require('./map-quotas').collect(storage.processId):null;
  const exec=o.exec||cp.execFile,bin=path.join(o.root||'/var/opt/bmwcaminfo-voice/current','alsa-probe');
  report.alsa=await helper(exec,bin,'--check');
  report.overlay=await helper(exec,bin,'--check-overlay');
@@ -64,6 +66,7 @@ async function collect(d,request,options){
   return {searchRule:'One writable /dev/* mount directly under /media',candidates:mountedUsb(raw,o.mediaRoot),
    mounts:raw.split('\n').filter(line=>/^\/dev\//.test(line)||/\s\/(?:media|mnt|run\/media)\//.test(line)).slice(0,64)};
  });
+ if(quotas)storage.quotas=await quotas;
  return report;
 }
 async function writeReport(folder,name,data){

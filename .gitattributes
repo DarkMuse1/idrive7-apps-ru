@@ -13,3 +13,15 @@
 *.otf binary
 *.pack binary
 kit/renderd/prebuilt/mgu-renderd binary
+
+# Keep the Store's fallback source archive within 64 MiB. Only omit
+# large assets of components that support fetching by path at a pinned
+# commit. All assets remain tracked for component downloads and clones.
+apps/mgu_unified/freedoom1.wad export-ignore
+apps/mgu_unified/dtc_db.pack export-ignore
+apps/mgu_unified/doom.wasm export-ignore
+apps/dtc_scanner/dtc_db.pack export-ignore
+third_party/community/core/hexlay-custom/apps/m_copilot/dtc_db.pack export-ignore
+third_party/community/core/cluster-plus/apps/cluster_metrics/cjk_gothic.pack export-ignore
+kit/localization/diagnostic-full.ru.json export-ignore
+kit/localization/diagnostic-full.zh-CN.json export-ignore

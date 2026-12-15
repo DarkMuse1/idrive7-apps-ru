@@ -318,5 +318,124 @@
     "modelId": "eleven_v4",
     "durationSeconds": 2.0906666666666665,
     "sha256": "48849754b0eca972f57bc15fee1dd8e2f78b44d4127fd2e550d8b9773bbee817"
+  },
+  "de-camera-500.m4a": {
+    "text": "Achtung, Blitzer voraus.",
+    "provider": "Microsoft Edge TTS",
+    "voiceId": "de-DE-KatjaNeural",
+    "durationSeconds": 2.8986666666666667,
+    "sha256": "fa53595c32e1c4b282067c3b5d0e15378af355c27395b8d85d4e835325e9b581"
+  },
+  "de-camera-200.m4a": {
+    "text": "Blitzer in zweihundert Metern.",
+    "provider": "Microsoft Edge TTS",
+    "voiceId": "de-DE-KatjaNeural",
+    "durationSeconds": 3.1426666666666665,
+    "sha256": "30d1510817788b908dbafd4aac9b9b482a066e943d61a695b66c8329980bc023"
+  },
+  "de-strelka.m4a": {
+    "text": "Strelka-Blitzer voraus.",
+    "provider": "Microsoft Edge TTS",
+    "voiceId": "de-DE-KatjaNeural",
+    "durationSeconds": 2.6586666666666665,
+    "sha256": "12558349ff1a401e156ccbfb9e10630454af6d464cb9abb71b11ce1e0212431e"
+  },
+  "de-strelka-200.m4a": {
+    "text": "Strelka-Blitzer in zweihundert Metern.",
+    "provider": "Microsoft Edge TTS",
+    "voiceId": "de-DE-KatjaNeural",
+    "durationSeconds": 3.6426666666666665,
+    "sha256": "b1cc1aaf36632eb9a219f5f5fcf7b8781f5a2bcc9b3e9a3fdf458f015efb476d"
+  },
+  "de-avtodoria.m4a": {
+    "text": "Avtodoria-Kamera voraus.",
+    "provider": "Microsoft Edge TTS",
+    "voiceId": "de-DE-KatjaNeural",
+    "durationSeconds": 2.9466666666666668,
+    "sha256": "ac5773425a8983f7c26948e492eafcea17ebcd936ff105c22d5f0745cc7dcd6f"
+  },
+  "de-avtodoria-200.m4a": {
+    "text": "Avtodoria-Kamera in zweihundert Metern.",
+    "provider": "Microsoft Edge TTS",
+    "voiceId": "de-DE-KatjaNeural",
+    "durationSeconds": 3.9426666666666668,
+    "sha256": "b2d9d17baaa8e645ec4a7a69cbc9eff7629038ce7a4c41e19f96d6fba9ab59cc"
+  },
+  "de-avtodoria-average.m4a": {
+    "text": "Abschnittskontrolle durch Avtodoria voraus.",
+    "provider": "Microsoft Edge TTS",
+    "voiceId": "de-DE-KatjaNeural",
+    "durationSeconds": 3.8426666666666667,
+    "sha256": "8b85033557580339d2a681c5c68c925b99e432901b8308bb17427c58b6ea5921"
+  },
+  "de-avtodoria-average-200.m4a": {
+    "text": "Avtodoria-Abschnittskontrolle in zweihundert Metern.",
+    "provider": "Microsoft Edge TTS",
+    "voiceId": "de-DE-KatjaNeural",
+    "durationSeconds": 4.442666666666667,
+    "sha256": "3fa625a37008b500419329ef301cd8ca26765f358f7306fb9db359f6f65cd22f"
+  },
+  "de-dps-post.m4a": {
+    "text": "Polizeikontrolle voraus.",
+    "provider": "Microsoft Edge TTS",
+    "voiceId": "de-DE-KatjaNeural",
+    "durationSeconds": 2.8026666666666666,
+    "sha256": "405a72900c49f23a4a156d3d751d38cc9314b3f0972b26f33349bba35ffe5b05"
+  },
+  "de-dps-post-200.m4a": {
+    "text": "Polizeikontrolle in zweihundert Metern.",
+    "provider": "Microsoft Edge TTS",
+    "voiceId": "de-DE-KatjaNeural",
+    "durationSeconds": 3.8426666666666667,
+    "sha256": "a4d32138e61888a28555a0eddbef59adafcfa72f67da3210ea0ed25f7a5aa2a0"
+  },
+  "de-dps-stationary.m4a": {
+    "text": "Feste Polizeikontrollstelle voraus.",
+    "provider": "Microsoft Edge TTS",
+    "voiceId": "de-DE-KatjaNeural",
+    "durationSeconds": 3.6426666666666665,
+    "sha256": "aeec3dac7c50c738845b32932745a90090a193e5b37768e4b5a09280fb4f3eba"
+  },
+  "de-dps-stationary-200.m4a": {
+    "text": "Feste Polizeikontrollstelle in zweihundert Metern.",
+    "provider": "Microsoft Edge TTS",
+    "voiceId": "de-DE-KatjaNeural",
+    "durationSeconds": 4.442666666666667,
+    "sha256": "0e00f06da83813c357503254bbbb5348b8ccef2579ddea535226b22a7016a2c7"
+  },
+  "de-average-end.m4a": {
+    "text": "Ende der Abschnittskontrolle.",
+    "provider": "Microsoft Edge TTS",
+    "voiceId": "de-DE-KatjaNeural",
+    "durationSeconds": 2.7066666666666666,
+    "sha256": "a285b9e6fbd9f9aa0b7948f66ed96c49a4d6a029c2aae5fc3d0f73b37c17ed2e"
+  },
+  "de-school.m4a": {
+    "text": "Schule oder gefährlicher Fußgängerüberweg voraus.",
+    "provider": "Microsoft Edge TTS",
+    "voiceId": "de-DE-KatjaNeural",
+    "durationSeconds": 4.542666666666666,
+    "sha256": "4e29c7cb297375f651c697b8d61b4ab335e5e1ef1555da8855e13b6fa4aa395e"
+  },
+  "de-school-200.m4a": {
+    "text": "Schule oder gefährlicher Fußgängerüberweg in zweihundert Metern.",
+    "provider": "Microsoft Edge TTS",
+    "voiceId": "de-DE-KatjaNeural",
+    "durationSeconds": 5.342666666666666,
+    "sha256": "c055918a78b10ded3464726f9efbb360714ebdeb0a51172c0eebe30eda92a139"
+  },
+  "de-speed-bump.m4a": {
+    "text": "Bodenschwelle voraus.",
+    "provider": "Microsoft Edge TTS",
+    "voiceId": "de-DE-KatjaNeural",
+    "durationSeconds": 2.3946666666666667,
+    "sha256": "77233ce2963cf2f40a623250b36b934320392d807fb73c570064d8cfba49f550"
+  },
+  "de-speed-bump-200.m4a": {
+    "text": "Bodenschwelle in zweihundert Metern.",
+    "provider": "Microsoft Edge TTS",
+    "voiceId": "de-DE-KatjaNeural",
+    "durationSeconds": 3.4426666666666668,
+    "sha256": "3ca140052891a3190aaa0125f9bd50eb5910f95d965d1d58ca2bcc1614789c3a"
   }
 }

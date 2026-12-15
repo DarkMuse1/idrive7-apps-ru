@@ -69,6 +69,9 @@ def main():
     parser.add_argument('--sdk', default=str(ROOT / 'oap-sdk'))
     parser.add_argument('--dist')
     args = parser.parse_args()
+    for asset in ('freedoom1.wad', 'doom.wasm', 'dtc_db.pack'):
+        if not (ROOT / 'apps' / args.app / asset).is_file():
+            raise SystemExit('Missing ' + asset + '. Refresh this source and retry with the latest MGU Updater.')
     dist = Path(args.dist or (author.PREVIEW_DIST if args.preview_only else author.DIST)).resolve()
     dist.mkdir(parents=True, exist_ok=True)
     mode = 'preview'

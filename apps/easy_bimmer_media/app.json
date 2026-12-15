@@ -8,7 +8,7 @@
       "description": "Подключение каталога мультимедийных приложений к Магазину."
     }
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "vendor": "Easy Bimmer",
   "loggingId": "EBMC",
   "iconGlyph": "grid",

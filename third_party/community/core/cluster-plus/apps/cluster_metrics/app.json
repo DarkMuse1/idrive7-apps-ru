@@ -2,28 +2,19 @@
   "id": "cluster_metrics",
   "title": "Cluster+",
   "description": "Stock+ instrument cluster & HUD overlay for BMW iDrive 7: live efficiency & power, active gear, cabin & powertrain temps, HV battery %, hydraulic brake & charging bars, Media/Efficiency/Performance/Health widgets, and HUD navigation",
-  "version": "0.9.14",
+  "version": "0.9.20",
   "autostart": true,
   "license": "GPL-3.0-only",
   "vendor": "chyiz",
-  "vendorFiles": {
-    "cluster_render_client.js": "apps/redline/cluster_render_client.js",
-    "redline_hud_nav.js": "apps/redline/hud-nav.js",
-    "redline_nav.js": "apps/redline/nav.js"
-  },
-  "npmFiles": {
-    "jpeg_decoder.js": "jpeg-js/lib/decoder.js"
-  },
   "bundleNotices": [
     "Cluster+ - GNU General Public License v3.0 (GPL-3.0, see LICENSE).",
     "Copyright (c) 2026 chyiz (https://github.com/chyiz)",
     "",
     "Bundled runtime dependencies retain their upstream licenses:",
-    "- kit/*, redline_hud_nav.js, redline_nav.js: MIT License (cauliflowermossgrape/idrive7-apps)",
-    "- cluster_render_client.js: MPL-2.0, Copyright (C) 2026 Robert Nisipeanu",
-    "- jpeg_decoder.js (jpeg-js 0.4.4): Apache-2.0 / BSD-3-Clause",
-    "- kit/fonts/{bold,gear,label,light,num}.json: Ubuntu Font Licence 1.0 (LICENSE-UbuntuFont.txt)",
-    "- latin_auto.pack, kit/fonts/cjk.json & cjk_gothic.pack: Noto Sans & Noto Sans CJK (SC/JP/TC/KR), SIL Open Font License 1.1 (LICENSE-NotoSansCJK.txt)"
+    "- lib/upstream/{readonly-diag,dids,diag,condition,redline_hud_nav,redline_nav}.js: MIT License (cauliflowermossgrape/idrive7-apps)",
+    "- lib/upstream/cluster_render_client.js: MPL-2.0, Copyright (C) 2026 Robert Nisipeanu",
+    "- lib/upstream/jpeg_decoder.js (jpeg-js 0.4.4): BSD-3-Clause (Copyright (c) 2014 Eugene Ware)",
+    "- latin_auto.pack & cjk_gothic.pack: Noto Sans & Noto Sans CJK (SC/JP/TC/KR), SIL Open Font License 1.1"
   ],
   "repoTitle": "GitHub Repository",
   "repoLink": "github.com/chyiz/mgu-apps",
@@ -100,7 +91,8 @@
     },
     "de.bmw.infrastructure.VehicleCondition": {
       "_optional": "pause UDS polling when car is locked & asleep",
-      "VehicleCondition": "s"
+      "VehicleCondition": "s",
+      "vehicleConditionNoCrc": "s"
     },
     "de.bmw.infotainment.navigation.guiding.Guidance": {
       "_optional": "read BMW navigation route state, turns, lanes, traffic & intersection state for HUD navigation",
@@ -110,7 +102,8 @@
       "conclusiveDart": "rs",
       "currentLaneGuiding": "rs",
       "nextIntersection": "rs",
-      "currentTrafficSituation": "rs"
+      "currentTrafficSituation": "rs",
+      "nextDestinationInfo": "rs"
     },
     "de.bmw.infotainment.navigation.guiding.GuidanceEventList": {
       "_optional": "read turn-by-turn maneuvers for HUD navigation re-rendering",
@@ -196,9 +189,15 @@
       "current": "rs"
     },
     "de.bmw.infotainment.hmi.hmicontext.HMIContext": {
-      "_optional": "active CID HMI timezone enum fallback for charging finish time",
+      "_optional": "active CID HMI display language and timezone enum",
       "_instances": "HMI_CID",
-      "currentTimeZone": "rs"
+      "currentTimeZone": "rs",
+      "currentDisplayLanguage": "rs"
+    },
+    "de.bmw.infotainment.hmi.hmicontext2.HMIContext2": {
+      "_optional": "secondary HMI context display language enum",
+      "_instances": "1",
+      "currentDisplayLanguage": "rs"
     },
     "de.bmw.infotainment.hmi.hmimediastate.HmiMediaState": {
       "_optional": "active media title, artist, playback position, active source menu, and JPEG/PNG album art across CarPlay/Bluetooth/USB/Radio",
@@ -283,7 +282,8 @@
     "de.bmw.infotainment.navigation.trafficwidget.TrafficWidget": {
       "_optional": "per-section route traffic flow spans for proportional HUD traffic ribbon",
       "_instances": "Main_Instance",
-      "trafficLineForActiveGuidedRoute": "rs"
+      "trafficLineForActiveGuidedRoute": "rs",
+      "trafficWidgetPanel": "rs"
     },
     "de.bmw.infotainment.navigation.foresight.connected.ConnectedForesight": {
       "_optional": "connected road condition hazard broadcasts for HUD auto-yield and logging",
@@ -300,7 +300,7 @@
       "functionalLibraryData": "rs"
     },
     "de.bmw.infotainment.connectivity.telephony.ConnectivityAggregator": {
-      "_optional": "incoming call state so the HUD yields cleanly to BMW's call card",
+      "_optional": "call state so the HUD and optional cluster call-yield release cleanly for BMW's call card",
       "aggregatedCallState": "rs"
     },
     "com.harman.infotainment.systemfunctions.tasu.tasu.InternalTasu": {
@@ -362,6 +362,7 @@
       "settings": [
         "enabled",
         "displayTarget",
+        "language",
         "unitSystem",
         "tempUnit",
         "evEffUnit",
@@ -383,6 +384,9 @@
         "alertElectrical",
         "alertBrakes",
         "alertColdRpm",
+        "oilWarnC",
+        "coolantWarnC",
+        "gearboxWarnC",
         [
           "tworow",
           "ALERT_PREVIEW_STATUS",
@@ -452,6 +456,8 @@
       "repoLink": false,
       "settings": [
         "clusterSlotMode",
+        "clusterLayout",
+        "clusterCallYield",
         "widgetMedia",
         "mediaShowAlbum",
         "widgetEfficiency",
@@ -646,6 +652,11 @@
         ],
         [
           "tworow",
+          "DIAG_LANG",
+          "Display Language"
+        ],
+        [
+          "tworow",
           "DIAG_RENDER",
           "Cluster & HUD Renderer"
         ],
@@ -735,6 +746,30 @@
       ]
     },
     {
+      "key": "language",
+      "label": "Language",
+      "type": "choice",
+      "default": "auto",
+      "options": [
+        [
+          "auto",
+          "Auto (follow iDrive)"
+        ],
+        [
+          "en",
+          "English"
+        ],
+        [
+          "es",
+          "Spanish"
+        ],
+        [
+          "zh-CN",
+          "Chinese (Simplified)"
+        ]
+      ]
+    },
+    {
       "key": "clusterSlotMode",
       "label": "Cluster display mode",
       "type": "choice",
@@ -750,6 +785,32 @@
           "Center Map Area Only (keeps stock BC widgets)"
         ]
       ]
+    },
+    {
+      "key": "clusterLayout",
+      "label": "Cluster layout",
+      "type": "choice",
+      "default": "auto",
+      "options": [
+        [
+          "auto",
+          "Automatic (detect M cluster)"
+        ],
+        [
+          "standard",
+          "Standard BMW cluster"
+        ],
+        [
+          "m_compat",
+          "M Sport / M cluster"
+        ]
+      ]
+    },
+    {
+      "key": "clusterCallYield",
+      "label": "Hide cluster overlay during phone calls",
+      "type": "bool",
+      "default": false
     },
     {
       "key": "widgetMedia",
@@ -978,7 +1039,7 @@
     },
     {
       "key": "cabinTempDisplay",
-      "label": "Cabin temperature (left of ambient)",
+      "label": "Cabin temperature",
       "type": "bool",
       "default": true
     },
@@ -1305,6 +1366,56 @@
         75,
         80,
         85
+      ]
+    },
+    {
+      "key": "oilWarnC",
+      "label": "Oil warning temperature",
+      "type": "number",
+      "unit": "degC",
+      "default": 118,
+      "steps": [
+        105,
+        110,
+        115,
+        118,
+        120,
+        125,
+        130,
+        135
+      ]
+    },
+    {
+      "key": "coolantWarnC",
+      "label": "Coolant warning temperature",
+      "type": "number",
+      "unit": "degC",
+      "default": 108,
+      "steps": [
+        95,
+        100,
+        105,
+        108,
+        110,
+        115,
+        120
+      ]
+    },
+    {
+      "key": "gearboxWarnC",
+      "label": "Gearbox warning temperature",
+      "type": "number",
+      "unit": "degC",
+      "default": 105,
+      "steps": [
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125
       ]
     },
     {

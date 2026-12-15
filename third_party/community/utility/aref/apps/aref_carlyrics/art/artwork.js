@@ -220,6 +220,18 @@ class Artwork {
         this.want = { k: null, since: 0 };
         this.ver = 0;                // bumped whenever a cover becomes ready (the screen uploads it once)
         if (this.opts.dir) { try { require('fs').mkdirSync(this.opts.dir); } catch (e) { /* there */ } }
+        // (Dec 15) an app with quickOnly kept block-average (1/8 size) pixels as covers until now: those go, once
+        if (this.opts.dir && this.opts.quickOnly) {
+            const fs = require('fs'), path = require('path'), mark = path.join(this.opts.dir, '.kept-v2');
+            if (!fs.existsSync(mark)) {
+                let k = 0;
+                try { fs.readdirSync(this.opts.dir).forEach((x) => { if (/\.rgba\.z$/.test(x)) { try { fs.unlinkSync(path.join(this.opts.dir, x)); k++; } catch (e) { /* */ } } }); } catch (e) { /* */ }
+                try { fs.writeFileSync(mark, '1'); } catch (e) { /* */ }
+                this.log.info('artwork: ' + k + ' kept covers made from block averages removed (blurry)');
+            }
+        }
+        // the decoder process started early (its start is the only slow part), not at the first skip
+        if (this.opts.offload) { const t = setTimeout(() => this._child(), 4000); if (t.unref) t.unref(); }
     }
 
     static key(track) { return norm(track.title) + '|' + norm(track.artist) + '|' + norm(track.album); }
@@ -310,7 +322,7 @@ class Artwork {
         // the homelab's pack first: both apps (Car Lyrics, ETA Bar) get it the same, while each app's own cache may hold an
         // older iTunes pick (Dec 2, Aref: ETA's music widget showed other covers than Car Lyrics)
         for (const g of [fAlt, f]) {
-            const v = g && this._raw(g);
+            const v = g && await this._rawAsync(g);
             if (v) { v.src = 'disk'; this.log.info('artwork: decoded cover' + (g === f ? '' : ' from the pack') + ' in ' + (Date.now() - t0) + ' ms'); return v; }
         }
         // the car's own copy of the phone's artwork (offline; the file can come a moment after the metadata)
@@ -320,8 +332,8 @@ class Artwork {
         if (car && car.skipped) return null;
         if (car) return car;
         // the homelab's pack keeps covers by title and artist only (no album): that file too
-        if (f && !fs.existsSync(f) && fAlt && fs.existsSync(fAlt)) { try { const buf = fs.readFileSync(fAlt); await this._quick(track, buf, 'disk'); const v = this.fromJpeg(buf, f); v.src = 'disk'; this.log.info('artwork: from the pack in ' + (Date.now() - t0) + ' ms'); return v; } catch (e) { /* unreadable */ } }
-        if (f) { try { const buf = fs.readFileSync(f); await this._quick(track, buf, 'disk'); const v = this.fromJpeg(buf, f); v.src = 'disk'; this.log.info('artwork: from disk in ' + (Date.now() - t0) + ' ms'); return v; } catch (e) { /* not cached */ } }
+        if (f && !fs.existsSync(f) && fAlt && fs.existsSync(fAlt)) { try { const buf = fs.readFileSync(fAlt); const cur = this.cache.get(Artwork.key(track)); const v = (await this._both(track, buf, f, 'disk', !(cur && cur.state === 'ready'))) || (await this._quick(track, buf, 'disk'), await this._decode(buf, { f: f, reuse: this._soft(track) })); v.src = 'disk'; this.log.info('artwork: from the pack in ' + (Date.now() - t0) + ' ms'); return v; } catch (e) { /* unreadable */ } }
+        if (f) { try { const buf = fs.readFileSync(f); const cur = this.cache.get(Artwork.key(track)); const v = (await this._both(track, buf, f, 'disk', !(cur && cur.state === 'ready'))) || (await this._quick(track, buf, 'disk'), await this._decode(buf, { f: f, reuse: this._soft(track) })); v.src = 'disk'; this.log.info('artwork: from disk in ' + (Date.now() - t0) + ' ms'); return v; } catch (e) { /* not cached */ } }
         const term = [LyricsLib.baseTitle(track.title), String(track.artist || '').split(/,|&/)[0]].join(' ');
         const q = querystring.stringify({ term: term, media: 'music', entity: 'song', limit: 10 });
         const r = await this.request('GET', 'itunes.apple.com', '/search?' + q, { Accept: 'application/json' });
@@ -343,8 +355,8 @@ class Artwork {
         const t1 = Date.now(), u = url.parse(sized(best.artworkUrl100, this.opts.px));
         const img = await this.request('GET', u.hostname, u.path, {});
         if (img.status !== 200) throw new Error('artwork HTTP ' + img.status);
-        await this._quick(track, img.body, 'itunes');
-        const t2 = Date.now(), v = this.fromJpeg(img.body, f);
+        const t2 = Date.now(), cur = this.cache.get(Artwork.key(track));
+        const v = (await this._both(track, img.body, f, 'itunes', !(cur && cur.state === 'ready'))) || (await this._quick(track, img.body, 'itunes'), await this._decode(img.body, { f: f, reuse: this._soft(track) }));
         v.src = 'itunes';
         if (f) this._save(f, img.body);
         this.log.info('artwork: ready in ' + (Date.now() - t0) + ' ms (search ' + (t1 - t0) + ', image ' + (t2 - t1) + ', decode ' + (Date.now() - t2) + ')');
@@ -422,16 +434,23 @@ class Artwork {
                     // a soft cover first (Dec 6: each 8x8 block's average, ~2.3x faster to decode than the whole JPEG),
                     // shown at once; the sharp one replaces it a moment later, as BMW's widget shows its cover in ~1 s
                     const k = Artwork.key(track), cur = this.cache.get(k);
-                    if (this.opts.quick !== false && !(cur && cur.state === 'ready' && cur.src === 'car' && !cur.soft)) {
+                    const both = await this._both(track, buf, f, 'car', !(cur && cur.state === 'ready' && cur.src === 'car' && !cur.soft), { carPath: track.cover, carMtime: st.mtime.getTime() });
+                    if (both) {
+                        both.src = 'car'; both.carPath = track.cover; both.carMtime = st.mtime.getTime();
+                        if (f) this._save(f, buf);
+                        this.log.info('artwork: from the car in ' + (Date.now() - t0) + ' ms (decoder process)');
+                        return both;
+                    }
+                    if (this.opts.quick !== false && !this._quickOnly() && !(cur && cur.state === 'ready' && cur.src === 'car' && !cur.soft)) {
                         try {
-                            const q = this.quickFromJpeg(buf);
+                            const q = await this._decode(buf, { dcOnly: true });
                             q.src = 'car'; q.soft = true; q.carPath = track.cover; q.carMtime = st.mtime.getTime();
                             this._put(k, q);
                             this.log.info('artwork: quick cover from the car in ' + (Date.now() - t0) + ' ms');
-                            await new Promise((ok) => setTimeout(ok, 40));      // (the app draws it before the full decode)
+                            await new Promise((ok) => setTimeout(ok, this._wait(40)));      // (the app draws it before the full decode; Car Lyrics: after a flip)
                         } catch (e) { /* the full decode below */ }
                     }
-                    const v = this.fromJpeg(buf, f);
+                    const v = await this._decode(buf, { f: f, reuse: this._soft(track) });
                     v.src = 'car'; v.carPath = track.cover; v.carMtime = st.mtime.getTime();
                     if (f) this._save(f, buf);
                     this.log.info('artwork: from the car in ' + (Date.now() - t0) + ' ms');
@@ -452,8 +471,12 @@ class Artwork {
     _raw(f) {
         const fs = require('fs'), n = this.opts.px;
         try {
-            const px = require('zlib').inflateSync(fs.readFileSync(f.replace(/\.jpg$/, '.' + n + '.rgba.z')));
-            if (px.length === n * n * 4) return this.fromPixels(new Uint8Array(px.buffer, px.byteOffset, px.length));
+            const t0 = Date.now(), px = require('zlib').inflateSync(fs.readFileSync(f.replace(/\.jpg$/, '.' + n + '.rgba.z')));
+            if (px.length === n * n * 4) {
+                const t1 = Date.now(), e = this.fromPixels(new Uint8Array(px.buffer, px.byteOffset, px.length));
+                this.log.info('artwork timing: kept pixels, read and unpack ' + (t1 - t0) + ' ms' + (this.opts.blur ? ', backdrops ' + (Date.now() - t1) + ' ms' : ''));
+                return e;
+            }
         } catch (e) { /* not kept */ }
         return null;
     }
@@ -491,31 +514,181 @@ class Artwork {
 
     /** The entry made from JPEG bytes (also for tests); f: the song's cover file, to keep the decoded pixels beside. */
     /** The soft cover shown at once while the full decode runs (any source: the disk, the pack, iTunes; Dec 6). */
+    /**
+     * With the decoder process: the soft and the sharp picture asked for at once, and the soft one shown only when the
+     * sharp one is still over 250 ms behind it (Dec 15, Aref: on a skip the cover was blurry "for a good second or two",
+     * then the page loaded in again: most skips now go straight to sharp, and when the soft one did show, the sharp one
+     * keeps its page). null without the process (the caller does it the old way).
+     */
+    async _both(track, buf, f, src, canQuick, extra) {
+        if (!this.opts.offload || this._off === false || this._quickOnly() || !this._child()) return null;
+        const k = Artwork.key(track);
+        const qP = canQuick && this.opts.quick !== false ? this._decode(buf, { dcOnly: true }).catch(() => null) : Promise.resolve(null);
+        let v = null;
+        const vP = this._decode(buf, { f: f }).then((x) => (v = x));
+        vP.catch(() => {});
+        const q = await qP;
+        if (q && !v) {
+            await Promise.race([vP.catch(() => {}), new Promise((ok) => setTimeout(ok, 250))]);
+            const cur = this.cache.get(k);
+            if (!v && (!this.want || this.want.k === k) && !(cur && cur.state === 'ready')) {
+                Object.assign(q, extra || {}); q.src = src; q.soft = true;
+                this._put(k, q);
+                this.log.info('artwork: quick cover (' + src + ')');
+            }
+        }
+        await vP;
+        const soft = this._soft(track);
+        if (soft && soft.blur && v.blur) { v.blur = soft.blur; v.blur2 = soft.blur2; v.blobs = soft.blobs; }
+        return v;
+    }
+
+    /** The song's soft (quick) entry, if that's what it shows now. */
+    _soft(track) { const e = this.cache.get(Artwork.key(track)); return e && e.state === 'ready' && e.soft ? e : null; }
+
     async _quick(track, buf, src) {
-        if (this.opts.quick === false) return;
+        if (this.opts.quick === false || this._quickOnly()) return;
         const k = Artwork.key(track), cur = this.cache.get(k);
         if (cur && cur.state === 'ready') return;
         try {
-            const q = this.quickFromJpeg(buf);
+            const q = await this._decode(buf, { dcOnly: true });
             q.src = src; q.soft = true;
             this._put(k, q);
-            await new Promise((ok) => setTimeout(ok, 40));      // (the app draws it before the full decode)
+            await new Promise((ok) => setTimeout(ok, this._wait(40)));      // (the app draws it before the full decode; Car Lyrics: after a flip)
         } catch (e) { /* the full decode */ }
     }
 
     /** A soft cover from the JPEG's block averages (1/8 of its size), scaled up smoothly: shown while the full decode runs. */
     quickFromJpeg(buf) {
+        const t0 = Date.now();
         const im = this.decode(buf, { useTArray: true, formatAsRGBA: true, dcOnly: true, maxResolutionInMP: 4, maxMemoryUsageInMB: 48 });
-        const n = this.opts.px, sq = squareResample(im.data, im.width, im.height, n, Math.round(n * ART_R));
-        return this.fromPixels(sq.px, sq.avg);
+        const t1 = Date.now(), n = this.opts.px, sq = squareResample(im.data, im.width, im.height, n, Math.round(n * ART_R));
+        const t2 = Date.now(), e = this.fromPixels(sq.px, sq.avg);
+        this._timing('soft', buf.length, im, t1 - t0, t2 - t1, Date.now() - t2);
+        return e;
+    }
+    /**
+     * One line per cover made (Dec 15, Aref: what in a cover costs the car its time): the JPEG's size and pixels, and
+     * the ms of each step on the app's thread: decode, the square (resize and corners), the page backdrops.
+     * The colour blobs come later: their own line.
+     */
+    _timing(kind, bytes, im, dec, sq, bg) {
+        this.log.info('artwork timing: ' + kind + ', jpeg ' + Math.round(bytes / 1024) + ' KB ' + (im ? im.width + 'x' + im.height : '') +
+            ', decode ' + dec + ' ms, square ' + sq + ' ms' + (this.opts.blur ? ', backdrops ' + bg + ' ms' : ''));
     }
 
-    fromJpeg(buf, f) {
+    /**
+     * opts.offload (Car Lyrics, Dec 15): the decode, the page backdrops and the colour blobs in decode_child.js, a process
+     * of its own, so the screen never stops for them (a full decode was 0.4-0.9 s of the app's one thread on the car:
+     * the lyrics and the flip froze while a cover loaded). Started at its first job; 3 stops: done here from then on.
+     */
+    _child() {
+        if (!this.opts.offload || this._off === false) return null;
+        if (this._off) return this._off;
+        try {
+            const ch = require('child_process').fork(require('path').join(__dirname, 'decode_child.js'), [], { stdio: ['ignore', 'pipe', 'pipe', 'ipc'], execArgv: ['--max_old_space_size=64'] });
+            const off = { ch: ch, jobs: new Map(), buf: Buffer.alloc(0), seq: 0 };
+            ch.stdout.on('data', (d) => {
+                off.buf = off.buf.length ? Buffer.concat([off.buf, d]) : d;
+                while (off.buf.length >= 4) {
+                    const total = off.buf.readUInt32LE(0);
+                    if (off.buf.length < 4 + total) break;
+                    const fr = off.buf.slice(4, 4 + total);
+                    off.buf = off.buf.slice(4 + total);
+                    const hl = fr.readUInt32LE(0), head = JSON.parse(fr.slice(4, 4 + hl).toString('utf8'));
+                    let o = 4 + hl;
+                    const parts = (head.sizes || []).map((n) => { const v = new Uint8Array(fr.buffer, fr.byteOffset + o, n); o += n; return v; });
+                    const j = off.jobs.get(head.id);
+                    if (!j) continue;
+                    off.jobs.delete(head.id); clearTimeout(j.t);
+                    if (head.ok) j.ok({ head: head, parts: parts }); else j.no(new Error(head.error || 'decode failed'));
+                }
+            });
+            ch.stderr.on('data', () => {});
+            const gone = () => {
+                if (this._off !== off) return;
+                this._off = null;
+                off.jobs.forEach((j) => { clearTimeout(j.t); j.no(new Error('the decoder process stopped')); });
+                off.jobs.clear();
+                this._offFails = (this._offFails || 0) + 1;
+                if (this._offFails >= 3) { this._off = false; this.log.warn('artwork: the decoder process stopped 3 times: decoding here from now on'); }
+            };
+            ch.on('exit', gone); ch.on('error', gone);
+            this._off = off;
+            this.log.info('artwork: decoder process started');
+            return off;
+        } catch (e) { this._off = false; this.log.warn('artwork: no decoder process (' + e.message + '): decoding here'); return null; }
+    }
+    _job(msg) {
+        const off = this._child();
+        if (!off) return Promise.reject(new Error('no decoder process'));
+        const id = ++off.seq;
+        msg.id = id;
+        return new Promise((ok, no) => {
+            const t = setTimeout(() => { off.jobs.delete(id); no(new Error('the decoder process took over 6 s')); }, 6000);
+            off.jobs.set(id, { ok: ok, no: no, t: t });
+            try { off.ch.send(msg); } catch (e) { clearTimeout(t); off.jobs.delete(id); no(e); }
+        });
+    }
+    /** An entry from the process's answer; backdrops and blobs from reuse (the same song's soft picture) when it sent none. */
+    _entryOf(r, reuse) {
+        const px = r.parts[0], n = r.head.n;
+        let avg = r.head.avg;
+        if (!avg) { let a = 0, g = 0, b = 0, k = 0; for (let i = 0; i < px.length; i += 64) { a += px[i]; g += px[i + 1]; b += px[i + 2]; k++; } avg = [a / k, g / k, b / k].map(Math.round); }
+        const e = { state: 'ready', at: Date.now(), cover: px, n: n, tint: avg };
+        if (this.opts.blur) {
+            if (r.parts.length > 1) { e.blur = r.parts[1]; e.blur2 = r.parts[2]; e.blobs = r.parts.slice(3); }
+            else if (reuse && reuse.blur) { e.blur = reuse.blur; e.blur2 = reuse.blur2; e.blobs = reuse.blobs; }
+            else return this.fromPixels(px, avg);
+        }
+        return e;
+    }
+    /**
+     * A JPEG's entry (o.dcOnly: the quick soft one; o.f: keep its decoded pixels; o.reuse: the same song's soft entry,
+     * whose backdrops and blobs the sharp one keeps: the page doesn't change under it, only the cover sharpens), in the
+     * decoder process when there is one, else here as before.
+     */
+    async _decode(buf, o) {
+        o = o || {};
+        const reuse = o.reuse && o.reuse.blur ? o.reuse : null;
+        if (this.opts.offload && this._off !== false && !this._quickOnly()) {
+            try {
+                const r = await this._job({ b64: buf.toString('base64'), n: this.opts.px, r: ART_R, dcOnly: !!o.dcOnly, blur: !!this.opts.blur && !reuse });
+                const e = this._entryOf(r, reuse);
+                if (o.f && !o.dcOnly && this.opts.keepRaw !== false) this._saveRaw(o.f, e.cover);
+                return e;
+            } catch (err) { this.log.warn('artwork: ' + err.message + ': decoding here'); }
+        }
+        if (o.dcOnly) return this.quickFromJpeg(buf);
+        return this.fromJpeg(buf, o.f, reuse);
+    }
+    /** Kept decoded pixels (.rgba.z) for f, in the decoder process when there is one; null when none are kept. */
+    async _rawAsync(f) {
+        const raw = f.replace(/\.jpg$/, '.' + this.opts.px + '.rgba.z');
+        if (this.opts.offload && this._off !== false) {
+            if (!require('fs').existsSync(raw)) return null;
+            try { return this._entryOf(await this._job({ raw: raw, n: this.opts.px, blur: !!this.opts.blur })); } catch (e) { /* here, below */ }
+        }
+        return this._raw(f);
+    }
+
+    /** opts.quickOnly: true, or a function (ETA Bar: while the cluster draws its covers itself, Dec 15). */
+    _quickOnly() { const q = this.opts.quickOnly; return typeof q === 'function' ? !!q() : !!q; }
+    /** ms to wait before slow work: until opts.waitUntil() (Car Lyrics: a flip's end, Dec 15), at least min. */
+    _wait(min) { const u = this.opts.waitUntil ? Number(this.opts.waitUntil()) || 0 : 0; return Math.max(min, u - Date.now()); }
+
+    fromJpeg(buf, f, reuse) {
         // opts.quickOnly (Cabin Light's album colours): the block averages are plenty, ~2.3x less work than a full decode
-        const im = this.decode(buf, { useTArray: true, formatAsRGBA: true, dcOnly: !!this.opts.quickOnly, maxResolutionInMP: 4, maxMemoryUsageInMB: 48 });
-        const n = this.opts.px, sq = squareResample(im.data, im.width, im.height, n, Math.round(n * ART_R));
-        if (f && this.opts.keepRaw !== false) this._saveRaw(f, sq.px);
-        return this.fromPixels(sq.px, sq.avg);
+        const dc = this._quickOnly(), t0 = Date.now();
+        const im = this.decode(buf, { useTArray: true, formatAsRGBA: true, dcOnly: dc, maxResolutionInMP: 4, maxMemoryUsageInMB: 48 });
+        const t1 = Date.now(), n = this.opts.px, sq = squareResample(im.data, im.width, im.height, n, Math.round(n * ART_R));
+        // (never the block averages as the song's kept pixels: Dec 15, Aref: ETA Bar's backdrop "way too blurry". A
+        // quickOnly decode was kept as the cover, and every later draw of that song read the 1/8-size picture back)
+        if (f && this.opts.keepRaw !== false && !dc) this._saveRaw(f, sq.px);
+        const t2 = Date.now(), e = this.fromPixels(sq.px, sq.avg, reuse);
+        if (dc) e.lowRes = true;
+        this._timing(dc ? 'block averages only' : reuse && reuse.blur ? 'sharp (page kept)' : 'full', buf.length, im, t1 - t0, t2 - t1, Date.now() - t2);
+        return e;
     }
 
     /** The decoded pixels kept beside the song's .jpg (compressed in the background), within the own-files budget. */
@@ -528,17 +701,22 @@ class Artwork {
     }
 
     /** The entry made from the cover's pixels (opts.px square, RGBA). */
-    fromPixels(px, avg) {
+    /** reuse: the same song's soft entry: its backdrops and blobs kept (the page stays, only the cover sharpens, and
+     *  the two backdrops and the blobs aren't made again on the app's one thread, Dec 15). */
+    fromPixels(px, avg, reuse) {
         const n = this.opts.px;
         if (!avg) { let r = 0, g = 0, b = 0, k = 0; for (let i = 0; i < px.length; i += 64) { r += px[i]; g += px[i + 1]; b += px[i + 2]; k++; } avg = [r / k, g / k, b / k].map(Math.round); }
         const sq = { px: px, avg: avg };
         const e = { state: 'ready', at: Date.now(), cover: sq.px, n: n, tint: sq.avg };
-        if (this.opts.blur) {
+        if (this.opts.blur && reuse && reuse.blur) {
+            e.blur = reuse.blur; e.blur2 = reuse.blur2; e.blobs = reuse.blobs;
+            if (!e.blobs) setTimeout(() => { e.blobs = reuse.blobs || blobs(sq.px, n); }, this._wait(0));
+        } else if (this.opts.blur) {
             e.blur = backdrop(sq.px, n, BG_W, BG_H); e.blur2 = backdrop(sq.px, n, BG_W, BG_H, true);
             // the colour blobs (Flow) a moment later: the cover and its background show first (Dec 7: they cost about as
             // much as the two backdrops together, before anything showed)
             e.blobs = null;
-            setImmediate(() => { e.blobs = blobs(sq.px, n); });
+            setTimeout(() => { const t = Date.now(); e.blobs = blobs(sq.px, n); this.log.info('artwork timing: colour blobs ' + (Date.now() - t) + ' ms'); }, this._wait(0));   // (Car Lyrics: after a running flip)
         }
         return e;
     }

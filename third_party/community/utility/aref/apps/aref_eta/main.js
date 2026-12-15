@@ -231,7 +231,8 @@ mgu.run({
                 const edge = (k, d) => EDGE[ctx.settings.get('music_edge_' + k)] || EDGE[d];
                 strip.slot.setLook({ top: edge('top', 'soft'), bottom: edge('bottom', 'fade'), left: edge('left', 'soft'), right: edge('right', 'soft'),
                     opacity: (Number(ctx.settings.get('music_opacity')) || 100) / 100, blur: ({ none: 0, soft: 6, medium: 12, strong: 22 })[ctx.settings.get('music_blur') || 'medium'] || 0,
-                    crop: ctx.settings.get('music_crop') === 'none' ? 1 : 0.9 });   // the art's top-left 90 %: the explicit badge's corner off
+                    crop: ctx.settings.get('music_crop') === 'none' ? 1 : 0.9,
+                    wax: ({ off: 0, light: 0.6, bmw: 1, strong: 1.6 })[ctx.settings.get('music_wax') || 'off'] || 0 });   // (Dec 15: BMW's glossy coat)   // the art's top-left 90 %: the explicit badge's corner off
                 if (kind === 'music' && !np) {          // started on first use: it subscribes to a lot
                     np = new NP.NowPlaying(ctx.signals, log, NP_IFACES);
                     np.start().catch((e) => log.warn('nowplaying: ' + e.message));
@@ -239,6 +240,11 @@ mgu.run({
                     if (np.onChange) np.onChange(() => { if (!skip.at || Date.now() - skip.at > 1500) skip.at = Date.now(); clearTimeout(slotSoon); slotSoon = setTimeout(slotTick, 30); });
                     const net = http.client(ctx.dataDir);
                     artwork = new ART.Artwork((m, h, p, hd) => net.request(m, h, p, hd), log, undefined, { px: 300, blur: false, cache: 6, dir: path.join(ctx.dataDir, 'covers'),
+                        // (Dec 15) while the cluster draws the cover and backdrop itself, the decode here is only for the HUD
+                        // card's 50 px cover: block averages are plenty (a full decode was 0.4-0.9 s a song on the hub)
+                        // (only for the song the cluster shows natively now, Dec 15: a song drawn by us, its cover from the pack
+                        // or iTunes, got the 1/8-size picture as its backdrop: "way too blurry")
+                        quickOnly: () => { const t = np && np.track(); return !!(strip.slot && strip.cr && strip.cr.jpegBackdrops && !strip.slot.nativeOff && t && strip.slot.nativeBgFor === t.title); },
                         // the car's cover file the moment it's this song's: the cluster tool decodes and shows it (Slot.showCarCover)
                         // true: cover and backdrop both shown natively, so artwork.js holds its own decode back (fast skips stay smooth)
                         onCarFile: (t, file) => {
@@ -317,6 +323,7 @@ mgu.run({
                 if (!hudCard) hudCard = new (require('./hudcard').HudCard)(strip.cr, note2, strip.fonts);
                 // Settings > "HUD test grid": a numbered grid over the whole HUD for 30 s (then the setting turns itself off)
                 if (ctx.settings.get('hud_grid') === true) { ctx.settings.set('hud_grid', false); hudCard.grid(30000); }
+                if (ctx.settings.get('cluster_grid') === true) { ctx.settings.set('cluster_grid', false); if (strip.slot) strip.slot.grid(60000); }
                 const fresh = Date.now() - (strip.mapOnHudAt || 0) < 3000;
                 const on = ctx.settings.get('hud_card') !== false && strip.cfg.on && !!strip.cfg.mapHudPrev && !!strip.mapOnHud && fresh;
                 hudCard.update(on, { music: ctx.settings.get('hud_card_music') === false ? null : strip.hudMusic, parts: strip.hudParts }, hudPlace());

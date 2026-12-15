@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "apps": {
+    "path": "apps/*",
+    "manifest": "app.json",
+    "icon": "icon.png",
+    "mguHmi": ["ID7"],
+    "requires": {
+      "cluster-render": "0.4.0"
+    },
+    "build": {
+      "python": "scripts/mgu_build.py",
+      "args": ["--omit-sdk", "{id}"],
+      "output": "dist/{id}@{version}.tgz",
+      "shared": [
+        "scripts/permissions.json",
+        "scripts/oapgen",
+        "LICENSE"
+      ]
+    }
+  }
+}

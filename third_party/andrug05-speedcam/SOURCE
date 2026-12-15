@@ -1,20 +1,20 @@
 Upstream: https://github.com/skalitov-bit/bmwcaminfo
-Release: aurelm_speed_camera_warning@0.9.111
-Commit: 48ac7e87a9388edde2fd1e2d028860f30d4cbc30
-SpeedCAM 0.9.111 and voice service bmwcaminfo-voice 0.1.53, by andrug05.
+Release: aurelm_speed_camera_warning@0.9.118
+Commit: 3f54bfa0b893ba32d57e204d212c2480e428fae5
+SpeedCAM 0.9.118 and voice service bmwcaminfo-voice 0.1.56, by andrug05.
 Author notices, camera databases and all kit files are preserved.
-Localization only: HU display language automatically selects the author's Russian/English
+Localization only: HU display language automatically selects the author's Russian, English or German
 presentation and voice language, including changes while running. Unsupported HU languages
 fall back to English. The initial language prompt is replaced by automatic selection.
 The app is repacked with two read/subscribe-only HMI language declarations.
-The manual language tile is removed from the author's new settings-panel.js; other settings are unchanged.
+The manual language tile is removed from the author's settings-panel.js. Other settings are unchanged.
 
-Original author app: 12281816 bytes, sha256 f314d0371c9d887ebad59d3526baecd200a119808d56fbeb9e70ab5181d92da1
-Original voice service: 21234878 bytes, sha256 df54641398b4794fe8ea8f0cbb867ed167c5819b73c334cbf9783880ac81fb71
+Original author app: 12326822 bytes, sha256 48afcc8d9e28509f8405d17ac9e5649923e761cdfb20235ac6fc40673033d829
+Original voice service: 29209891 bytes, sha256 30c2f663a70d9c8c5e94ec934f5fcc4a9bafbef518bf4a239442d070717c571b
 The voice service is unpacked byte for byte, component file hashes are checked.
 Corresponding PulseAudio source: PulseAudio_Corresponding_Source.zip from the author's same release,
 36634358 bytes, sha256 13ea5dd4911e4e6c345f722b66b237cc15ca2a09acfa6ed69d21c0e491a69ce2.
-Source download: https://github.com/skalitov-bit/bmwcaminfo/releases/download/aurelm_speed_camera_warning%400.9.111/PulseAudio_Corresponding_Source.zip
+Source download: https://github.com/skalitov-bit/bmwcaminfo/releases/download/aurelm_speed_camera_warning%400.9.118/PulseAudio_Corresponding_Source.zip
 
-app/*.tgz and voice/ stay export-ignore to keep the Store repository tarball below 64 MiB;
-mgu-updater 0.8.40+ reads those component files directly.
+MGU Updater 0.8.40+ reads app/*.tgz directly from the pinned commit.
+The voice service stays in the archive because direct downloads are limited to 400 files.

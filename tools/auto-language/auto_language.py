@@ -318,6 +318,21 @@ def configure_author_stage(author, app, spec, locale_overlay=None, font_sources=
     """Finish an English author build as one multilingual install package."""
     stage = Path(author.DIST) / app
     languages = collect_languages(author.KIT, locale_overlay)
+    # Redline uses "Close" for spacing. Keep the dialog's Close button distinct.
+    if app == 'redline':
+        for setting in spec.get('settings', []):
+            if setting.get('key') != 'hudIndGap':
+                continue
+            for option in setting.get('options', []):
+                if option == ['close', 'Close']:
+                    option[1] = 'Narrow'
+                    script = stage / 'source/javascript/app.js'
+                    src = script.read_bytes()
+                    if src.count(b"['close', 'Close']") == 1:
+                        script.write_bytes(src.replace(b"['close', 'Close']", b"['close', 'Narrow']"))
+                    for lang, label in [('ru', 'Узко'), ('zh-CN', '窄'), ('ko', '좁게')]:
+                        if lang in languages:
+                            languages[lang]['Narrow'] = label
     for language, text in spec.get('texts', {}).items():
         if language in languages and isinstance(text, dict):
             if isinstance(text.get('title'), str):

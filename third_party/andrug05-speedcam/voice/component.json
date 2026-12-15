@@ -1,7 +1,7 @@
 {
   "id": "bmwcaminfo-voice",
   "kind": "tool",
-  "version": "0.1.53",
+  "version": "0.1.56",
   "title": "BMW Camera Voice Service",
   "description": "ALSA voice and beeper mixer, M4A compatibility mode, experimental private PulseAudio + Overlay",
   "enable": [
@@ -38,12 +38,12 @@
     {
       "path": "voice.js",
       "mode": "0644",
-      "sha256": "18fa0752c8bea47f5322979b3703093a7f63364e335049bd95c5001c1aa765ca"
+      "sha256": "733c4dc3248af47a7aa2cbf7bb6839f981d410ebb162718d12b949178ec9e979"
     },
     {
       "path": "audio-manifest.json",
       "mode": "0644",
-      "sha256": "dcc60b8ae20cc6214445c49b6ea331d7b055c76a9ef77aed071b03caf7034720"
+      "sha256": "3c4e1fe96a8180476eb7e84c20defeccc200e21332668a05c9eaed5fda0be37a"
     },
     {
       "path": "audio/avtodoria-200.m4a",
@@ -88,7 +88,7 @@
     {
       "path": "volume-manifest.json",
       "mode": "0644",
-      "sha256": "fd11da4be2ebec542b3f5097b2619f1b0ae30c11f0c2edd6c8280e6270bd8588"
+      "sha256": "3bc4726acf999471c4cd5a41acb8cf20789a196ab6f4fc5375a66a35a1cfb960"
     },
     {
       "path": "audio/volume-10/strelka.m4a",
@@ -713,7 +713,7 @@
     {
       "path": "pcm-manifest.json",
       "mode": "0644",
-      "sha256": "73c02153548d581475615418c997e2c04470e7bc58bc6a4bbf27bc38422ef9e5"
+      "sha256": "4d8ee31a62560caea4bb977b6241916ceccb2febb847b9e3dbffe341f43ab75e"
     },
     {
       "path": "pcm/average-end.pcm",
@@ -868,7 +868,7 @@
     {
       "path": "audio-report.js",
       "mode": "0644",
-      "sha256": "42220280631565d6cea301336a965fa66d5e5983db3defc404ab597d1bf5f4c8"
+      "sha256": "71322a1112fbd5735649dde3ed8e7eaadac202cb6fc0f16cd5ce9ede50f86dce"
     },
     {
       "path": "converter-output.js",
@@ -878,7 +878,7 @@
     {
       "path": "report-share.js",
       "mode": "0644",
-      "sha256": "9d11dc8bb26f45e172c703441506dd3f910b3974646b886757ade3587322b429"
+      "sha256": "32fa7499a924df9cd32362a47bc311060f8a42ba1f52d7127f2da8dc96f5a0b8"
     },
     {
       "path": "report-network.js",
@@ -1973,7 +1973,7 @@
     {
       "path": "speech-language.js",
       "mode": "0644",
-      "sha256": "4f391d41e8e343787602eb042ec4363b07f3a1abd498e3812db6e8e25cdea665"
+      "sha256": "ac0bf8f73061030d5dd74d45e7fcb7e372e3e8addad99da027f5f4e2eba82ac2"
     },
     {
       "path": "diagnostics/en-both.m4a",
@@ -2916,14 +2916,969 @@
       "sha256": "da61d2c487941f8c88b9115ab933df138df6f2d966e505e1b890b0557040a669"
     },
     {
+      "path": "map-quota",
+      "mode": "0755",
+      "sha256": "2bead623559b5b47dffdcd765659ab2e4b753e51cb15014b81c18f2122613f09"
+    },
+    {
+      "path": "map-quotas.js",
+      "mode": "0644",
+      "sha256": "091f48460deb548d89dcf78f897582ece253417f4ba643d4999ea4b2955f5a09"
+    },
+    {
+      "path": "map-write-test.js",
+      "mode": "0644",
+      "sha256": "e5436671ffd687f104195c714c9ba4378422c503426b94c1c11afb450d17d14f"
+    },
+    {
       "path": "hdd-mounts.js",
       "mode": "0644",
-      "sha256": "c4e072cf18ad33bec87ec5bfe03922085d47b2ab89df7da3c34405095c28f9ec"
+      "sha256": "2f72b38e38e675a5eabc976fc90ddfabb4926d5d60bfaf35d7290df9603a2adf"
     },
     {
       "path": "map-storage-helper.js",
       "mode": "0644",
       "sha256": "b7f8e4571039cfd7ed8a3828d43d88380574c1f749c8f70a34b3cd380b8cced0"
+    },
+    {
+      "path": "audio/de-camera-500.m4a",
+      "mode": "0644",
+      "sha256": "fa53595c32e1c4b282067c3b5d0e15378af355c27395b8d85d4e835325e9b581"
+    },
+    {
+      "path": "pcm/de-camera-500.pcm",
+      "mode": "0644",
+      "sha256": "b49a9d68d42a7905b2285ec2624225512f80e1154d0486eb2dde3d38b876e44f"
+    },
+    {
+      "path": "audio/volume-10/de-camera-500.m4a",
+      "mode": "0644",
+      "sha256": "f2b92ffcec573868aa44babc5ab1d1d2f0eb6198abcbc0d38851fe7f5dee45c8"
+    },
+    {
+      "path": "audio/volume-20/de-camera-500.m4a",
+      "mode": "0644",
+      "sha256": "d7a43a170f84ed92749233c3fb1441fa5713cb55152d6ad1f437ed349ed49c31"
+    },
+    {
+      "path": "audio/volume-30/de-camera-500.m4a",
+      "mode": "0644",
+      "sha256": "eb563ccdbd712afdb83f6d7a7a8701eff4de89ff231601992c1d0ad4b8421db0"
+    },
+    {
+      "path": "audio/volume-40/de-camera-500.m4a",
+      "mode": "0644",
+      "sha256": "18fa5c41ab8ce416d0822dce6c91a28a7fdd17b2128aba2eeab113a723f813b4"
+    },
+    {
+      "path": "audio/volume-50/de-camera-500.m4a",
+      "mode": "0644",
+      "sha256": "481663bcb926a01fb5eeb435569f9f8f5bde115fa9fae5eda42308ef23c6d1f9"
+    },
+    {
+      "path": "audio/volume-60/de-camera-500.m4a",
+      "mode": "0644",
+      "sha256": "229277736c4edd961a4e331f44e6843642f4f0f38fe4fa47165d690c14f2007e"
+    },
+    {
+      "path": "audio/volume-70/de-camera-500.m4a",
+      "mode": "0644",
+      "sha256": "e3330dcb554e80ad5ab692a6184b041b4c617467f3e6dfdd5c2a0437719c92f5"
+    },
+    {
+      "path": "audio/volume-80/de-camera-500.m4a",
+      "mode": "0644",
+      "sha256": "967c0b59dae91dd13000c3f20abca1cc7a48ec5658948e389f01332d14311359"
+    },
+    {
+      "path": "audio/volume-90/de-camera-500.m4a",
+      "mode": "0644",
+      "sha256": "250184132becdafc24eb080ae9d4b4f5d0b8773ca8560fd6d25ea218e4679426"
+    },
+    {
+      "path": "audio/de-camera-200.m4a",
+      "mode": "0644",
+      "sha256": "30d1510817788b908dbafd4aac9b9b482a066e943d61a695b66c8329980bc023"
+    },
+    {
+      "path": "pcm/de-camera-200.pcm",
+      "mode": "0644",
+      "sha256": "adc981d6b5c1a6917216aa3cd2ee3ac1067187d5c7dd47f6b65034678bcaee57"
+    },
+    {
+      "path": "audio/volume-10/de-camera-200.m4a",
+      "mode": "0644",
+      "sha256": "2f8ac0a4d78f1f95148ed9eefec9f6d7456204bd64d8a89c7604925944866218"
+    },
+    {
+      "path": "audio/volume-20/de-camera-200.m4a",
+      "mode": "0644",
+      "sha256": "d6548ee285256913107dab421fcfa439ab165119e90a9c77476a5961ce2971b9"
+    },
+    {
+      "path": "audio/volume-30/de-camera-200.m4a",
+      "mode": "0644",
+      "sha256": "ddc8447931520a63c874b874c4443cf26ac3f6b4af1956772c3cd70fa64049f1"
+    },
+    {
+      "path": "audio/volume-40/de-camera-200.m4a",
+      "mode": "0644",
+      "sha256": "2a9e3e1afa1f8a899f8a1a8631ffb47f0f32294bc7438cdba1bc54c60d58b4fb"
+    },
+    {
+      "path": "audio/volume-50/de-camera-200.m4a",
+      "mode": "0644",
+      "sha256": "2439bcf7679309bda2177149291ad37ebd70d833473dbb60793580113c986eae"
+    },
+    {
+      "path": "audio/volume-60/de-camera-200.m4a",
+      "mode": "0644",
+      "sha256": "5b07e2d1c3c61a64005c63e6435bde2ee3631884c161bf0cbdc5b1bd9037c944"
+    },
+    {
+      "path": "audio/volume-70/de-camera-200.m4a",
+      "mode": "0644",
+      "sha256": "62489176d338a3592ea1a5a21847ff5527534b6c58df6e77b24561fb86e10fb8"
+    },
+    {
+      "path": "audio/volume-80/de-camera-200.m4a",
+      "mode": "0644",
+      "sha256": "f80c2864d7df6a0871658da2abce2df9dddf5fe0959f254a05692761dc142799"
+    },
+    {
+      "path": "audio/volume-90/de-camera-200.m4a",
+      "mode": "0644",
+      "sha256": "141978574b4d58e1cd379eb2147470b1d62db13a4c2792591900dbbdac4469a8"
+    },
+    {
+      "path": "audio/de-strelka.m4a",
+      "mode": "0644",
+      "sha256": "12558349ff1a401e156ccbfb9e10630454af6d464cb9abb71b11ce1e0212431e"
+    },
+    {
+      "path": "pcm/de-strelka.pcm",
+      "mode": "0644",
+      "sha256": "413905afe415a903e066ea61d6563e4856ca4e663279c9535697d615e81ce4a5"
+    },
+    {
+      "path": "audio/volume-10/de-strelka.m4a",
+      "mode": "0644",
+      "sha256": "54cba5698c49ac16d079e08184af19ecb8e750e8f0f86730d251f4ede5b8a73e"
+    },
+    {
+      "path": "audio/volume-20/de-strelka.m4a",
+      "mode": "0644",
+      "sha256": "e6decbf3dde318ec43b4314ad049c8e00a14707f75c40cdd1aa7ea6bcc7002cf"
+    },
+    {
+      "path": "audio/volume-30/de-strelka.m4a",
+      "mode": "0644",
+      "sha256": "17654b47888e841360931f70f53141d56f0e301588fe719a0d2dafb46fdcd6ca"
+    },
+    {
+      "path": "audio/volume-40/de-strelka.m4a",
+      "mode": "0644",
+      "sha256": "3719b188181e946856658c10fecbb656a4fc76f9e50cbe7bab7028587f6619c6"
+    },
+    {
+      "path": "audio/volume-50/de-strelka.m4a",
+      "mode": "0644",
+      "sha256": "55cca5045de3a8e0dae265fcd306f7aea4c4ef7566b19af2c653e67c2db5597f"
+    },
+    {
+      "path": "audio/volume-60/de-strelka.m4a",
+      "mode": "0644",
+      "sha256": "003be024ac6994002529c431a256c6ced679ea138c5e12bd70c9a1fe2a880f7b"
+    },
+    {
+      "path": "audio/volume-70/de-strelka.m4a",
+      "mode": "0644",
+      "sha256": "22e21235a36939609ae3a5731444c00262f1fbb5732f4d745a19d966fa3d6f91"
+    },
+    {
+      "path": "audio/volume-80/de-strelka.m4a",
+      "mode": "0644",
+      "sha256": "9d6cd476221b7d1fdb6abcd7a448231b96bdca12f5efeb02f8ed5b6ee928fc74"
+    },
+    {
+      "path": "audio/volume-90/de-strelka.m4a",
+      "mode": "0644",
+      "sha256": "afe4afacf93900df9a6b951456c477198d2596ae3f7d34f0ba34469fb133e39a"
+    },
+    {
+      "path": "audio/de-strelka-200.m4a",
+      "mode": "0644",
+      "sha256": "b1cc1aaf36632eb9a219f5f5fcf7b8781f5a2bcc9b3e9a3fdf458f015efb476d"
+    },
+    {
+      "path": "pcm/de-strelka-200.pcm",
+      "mode": "0644",
+      "sha256": "48724840b498d6b3b429850c0b5eaa611afc558197834555b3acd81249602710"
+    },
+    {
+      "path": "audio/volume-10/de-strelka-200.m4a",
+      "mode": "0644",
+      "sha256": "00dd8479ca1ff2a28df09840b0f9fb880ccf1ea2fe343143959114a7b4d55d7b"
+    },
+    {
+      "path": "audio/volume-20/de-strelka-200.m4a",
+      "mode": "0644",
+      "sha256": "6ab86ae1f3c966772173800f4f8b3ae841032f5b2ea18105ab61b57281543d8d"
+    },
+    {
+      "path": "audio/volume-30/de-strelka-200.m4a",
+      "mode": "0644",
+      "sha256": "2eeb4f7840dd47dfc2381a2dc2b6309235bbc0d8a93c006f6b8fe31ac100b734"
+    },
+    {
+      "path": "audio/volume-40/de-strelka-200.m4a",
+      "mode": "0644",
+      "sha256": "f42e30850261fe30d1aae3ad82cde46e8408d2c52573e361f85f1c8b5ad372ee"
+    },
+    {
+      "path": "audio/volume-50/de-strelka-200.m4a",
+      "mode": "0644",
+      "sha256": "fc306444493a5ac5623eee69e839ddc511b0e6845ad4811d04376549b1e9ec94"
+    },
+    {
+      "path": "audio/volume-60/de-strelka-200.m4a",
+      "mode": "0644",
+      "sha256": "f572555edb310ca2adf6a0cd8eedfb1c5b77f6ee82bba9d9cc7966b1a51532e9"
+    },
+    {
+      "path": "audio/volume-70/de-strelka-200.m4a",
+      "mode": "0644",
+      "sha256": "b5690ce98384106ab3f5cd464f4b770e82fab08ef37313b820da36f080a62f1c"
+    },
+    {
+      "path": "audio/volume-80/de-strelka-200.m4a",
+      "mode": "0644",
+      "sha256": "fe20d30259e5517ce22417aa64068fa89023e8172a0b8aba72ae21c1bc8f44d6"
+    },
+    {
+      "path": "audio/volume-90/de-strelka-200.m4a",
+      "mode": "0644",
+      "sha256": "b3a4aed31b6208b09948ebcfba3fc12643275460cee93cfcfbf8a967c58c7d99"
+    },
+    {
+      "path": "audio/de-avtodoria.m4a",
+      "mode": "0644",
+      "sha256": "ac5773425a8983f7c26948e492eafcea17ebcd936ff105c22d5f0745cc7dcd6f"
+    },
+    {
+      "path": "pcm/de-avtodoria.pcm",
+      "mode": "0644",
+      "sha256": "3e55dabb207d48ec888bae33b12ffd2a5c0e8f71c2e464abc48b06ae757cce09"
+    },
+    {
+      "path": "audio/volume-10/de-avtodoria.m4a",
+      "mode": "0644",
+      "sha256": "06117f7dc838638a5fd2dbc131c7cf7988af5a3ea451938174f36905884052bb"
+    },
+    {
+      "path": "audio/volume-20/de-avtodoria.m4a",
+      "mode": "0644",
+      "sha256": "0cc6a52135b200c1a379af1b9e42272e499818f3bfe48cb98a7e9cee7249f263"
+    },
+    {
+      "path": "audio/volume-30/de-avtodoria.m4a",
+      "mode": "0644",
+      "sha256": "e6425d72bf07ecd7ad31fe05a897221eda8b42c60b12e3497a93b67c67102b83"
+    },
+    {
+      "path": "audio/volume-40/de-avtodoria.m4a",
+      "mode": "0644",
+      "sha256": "7142f78c747d1e9cf1f013e1d9270f734c4c61c0faee98742dcb440b8720907e"
+    },
+    {
+      "path": "audio/volume-50/de-avtodoria.m4a",
+      "mode": "0644",
+      "sha256": "36b90b24fe4faadbc08cbfbf57e00093ed6f48c1f3c79e2f041f5dddbd2ca3b9"
+    },
+    {
+      "path": "audio/volume-60/de-avtodoria.m4a",
+      "mode": "0644",
+      "sha256": "4ca7237660d4681ec0ddfc5d44eba80c752fedbfa21bcd8ddc979488c8928ba9"
+    },
+    {
+      "path": "audio/volume-70/de-avtodoria.m4a",
+      "mode": "0644",
+      "sha256": "7b270afddb0edf2df4b5ce77242b3188fb5acf7860dbd277c63a7a4e364502b7"
+    },
+    {
+      "path": "audio/volume-80/de-avtodoria.m4a",
+      "mode": "0644",
+      "sha256": "5b521897399531f229435f7bbd987fe24c3c3b2619f90165c7ef563e3ac877db"
+    },
+    {
+      "path": "audio/volume-90/de-avtodoria.m4a",
+      "mode": "0644",
+      "sha256": "74cd51a0221e8c6f5ba1e248c3a5e6d612e7ca1b371a21e1a34d0b19012d061b"
+    },
+    {
+      "path": "audio/de-avtodoria-200.m4a",
+      "mode": "0644",
+      "sha256": "b2d9d17baaa8e645ec4a7a69cbc9eff7629038ce7a4c41e19f96d6fba9ab59cc"
+    },
+    {
+      "path": "pcm/de-avtodoria-200.pcm",
+      "mode": "0644",
+      "sha256": "1015a1503e06546010e65b163636a5adb22588c3c2e0ac6dabad71ce03e71bf8"
+    },
+    {
+      "path": "audio/volume-10/de-avtodoria-200.m4a",
+      "mode": "0644",
+      "sha256": "66b9992cd268bb586dcd84f7f17e7591fd74170a1c36992a91319fdb0f06f3d5"
+    },
+    {
+      "path": "audio/volume-20/de-avtodoria-200.m4a",
+      "mode": "0644",
+      "sha256": "3a080ab9248341b69eeec7c294d8884acb025bc37bd8b3b94641681e13a69c7b"
+    },
+    {
+      "path": "audio/volume-30/de-avtodoria-200.m4a",
+      "mode": "0644",
+      "sha256": "32a09c4faaba572935696df5ecdfc3624ec212f868b436edce264c27d17534a6"
+    },
+    {
+      "path": "audio/volume-40/de-avtodoria-200.m4a",
+      "mode": "0644",
+      "sha256": "840bda22326672e845f7e19cef67c7f231742e24fe1237837ae5d6951c358ce9"
+    },
+    {
+      "path": "audio/volume-50/de-avtodoria-200.m4a",
+      "mode": "0644",
+      "sha256": "f529e8b22a42729278597130e058b96fd23f679f3f20689dfcf3ae39f746b097"
+    },
+    {
+      "path": "audio/volume-60/de-avtodoria-200.m4a",
+      "mode": "0644",
+      "sha256": "2dc6f6c6e86a15c500613bc4291b0d50a59dcc5df3a5e083aa4fdab9a5105591"
+    },
+    {
+      "path": "audio/volume-70/de-avtodoria-200.m4a",
+      "mode": "0644",
+      "sha256": "68b9aecee194d3de66b2e74f5797fd23943731978aa5b1daca7cef882cde76e4"
+    },
+    {
+      "path": "audio/volume-80/de-avtodoria-200.m4a",
+      "mode": "0644",
+      "sha256": "84e0801d49960926b698d83569c38b0ba53ddf687d46988ef2c070f48d4c84cb"
+    },
+    {
+      "path": "audio/volume-90/de-avtodoria-200.m4a",
+      "mode": "0644",
+      "sha256": "fc10839fb7a43a9fd5a09d8de641020900c404493291eedbc954a418ffab5b60"
+    },
+    {
+      "path": "audio/de-avtodoria-average.m4a",
+      "mode": "0644",
+      "sha256": "8b85033557580339d2a681c5c68c925b99e432901b8308bb17427c58b6ea5921"
+    },
+    {
+      "path": "pcm/de-avtodoria-average.pcm",
+      "mode": "0644",
+      "sha256": "54b2ebfbdf49199a7aa9247b4cc1b1d12f07b3fa0e6100083b3162759bd8ca8d"
+    },
+    {
+      "path": "audio/volume-10/de-avtodoria-average.m4a",
+      "mode": "0644",
+      "sha256": "7abc9af0408a56124dafe32ac5d00d6b464ecb0957279bd4c193334fe9f19daf"
+    },
+    {
+      "path": "audio/volume-20/de-avtodoria-average.m4a",
+      "mode": "0644",
+      "sha256": "bdb80bf4d57de2d21c0daf9335a25e5f9c5af96bc353a68bdf37fba02cbcedc8"
+    },
+    {
+      "path": "audio/volume-30/de-avtodoria-average.m4a",
+      "mode": "0644",
+      "sha256": "da71809fb07bce6ed7bde2ede4b1f67436ca8c279c3d82be1b7d8d9956453b6d"
+    },
+    {
+      "path": "audio/volume-40/de-avtodoria-average.m4a",
+      "mode": "0644",
+      "sha256": "685f4135367002efa271f8ba5e3dc0dd4a40f59363bab5e5d0f458ce9f783bff"
+    },
+    {
+      "path": "audio/volume-50/de-avtodoria-average.m4a",
+      "mode": "0644",
+      "sha256": "5164a882394f568da1e9f63502a6c5e30dd9b207295a003a46cca8628d6619ff"
+    },
+    {
+      "path": "audio/volume-60/de-avtodoria-average.m4a",
+      "mode": "0644",
+      "sha256": "90b972ef1d727f6ce13895bfd9214ec18f7dac75c2f59ba128cf6ed8f045fc03"
+    },
+    {
+      "path": "audio/volume-70/de-avtodoria-average.m4a",
+      "mode": "0644",
+      "sha256": "f9dd88300470106c49a6752ab04abe03fba90512cda075564b3273c54c29a3b9"
+    },
+    {
+      "path": "audio/volume-80/de-avtodoria-average.m4a",
+      "mode": "0644",
+      "sha256": "27e785356b167eb1c520c8fd745e7f8d1c65dced7e3fe033d9c7b8e650b405e6"
+    },
+    {
+      "path": "audio/volume-90/de-avtodoria-average.m4a",
+      "mode": "0644",
+      "sha256": "b5ac46a9d057f86509bf8f9a12fea1a317fa17609c1172ec80465ce926992726"
+    },
+    {
+      "path": "audio/de-avtodoria-average-200.m4a",
+      "mode": "0644",
+      "sha256": "3fa625a37008b500419329ef301cd8ca26765f358f7306fb9db359f6f65cd22f"
+    },
+    {
+      "path": "pcm/de-avtodoria-average-200.pcm",
+      "mode": "0644",
+      "sha256": "2fdd2b026491f053117b92354bf7f41553db77f986ad56f8bdc62bdceeaa1a30"
+    },
+    {
+      "path": "audio/volume-10/de-avtodoria-average-200.m4a",
+      "mode": "0644",
+      "sha256": "e3c9c89c0fd625222403aab9950934e2413fecb8f5de709c6aeae6545525ff6e"
+    },
+    {
+      "path": "audio/volume-20/de-avtodoria-average-200.m4a",
+      "mode": "0644",
+      "sha256": "3a5936bcff03c68355a49a2349fc9a0ac9f1fa5ab4c0b2dfde08538ea02e625c"
+    },
+    {
+      "path": "audio/volume-30/de-avtodoria-average-200.m4a",
+      "mode": "0644",
+      "sha256": "d26d3d8fcb8ae66935e59e3f74ff943268bce6999a3a0d62531c99b535121156"
+    },
+    {
+      "path": "audio/volume-40/de-avtodoria-average-200.m4a",
+      "mode": "0644",
+      "sha256": "96b6bf76e0e4ef93536defeb11bcb05100338d4b2fdc7e9e4d551df9437575df"
+    },
+    {
+      "path": "audio/volume-50/de-avtodoria-average-200.m4a",
+      "mode": "0644",
+      "sha256": "fb99d56ca75287b6482cee975a548c708c49ea5e62efdc2439bbed74ebb6867d"
+    },
+    {
+      "path": "audio/volume-60/de-avtodoria-average-200.m4a",
+      "mode": "0644",
+      "sha256": "2aa8bc61b3116dab4ad4fd7d5e619ff9409af6867e0491bc91bc5ecfa8f35c1f"
+    },
+    {
+      "path": "audio/volume-70/de-avtodoria-average-200.m4a",
+      "mode": "0644",
+      "sha256": "f993e66bf585f90f36bf2550d26c434419ca3438f9cc5b819a2355aa6530d443"
+    },
+    {
+      "path": "audio/volume-80/de-avtodoria-average-200.m4a",
+      "mode": "0644",
+      "sha256": "f286a42bda180bafd22cc4f081e7c3872cd1d7513f620a48beac4d219ce094f0"
+    },
+    {
+      "path": "audio/volume-90/de-avtodoria-average-200.m4a",
+      "mode": "0644",
+      "sha256": "7399d4b1f718a131f35546ba75b4f0e4c84d1135e41a91d753fdd3620a4b1f58"
+    },
+    {
+      "path": "audio/de-dps-post.m4a",
+      "mode": "0644",
+      "sha256": "405a72900c49f23a4a156d3d751d38cc9314b3f0972b26f33349bba35ffe5b05"
+    },
+    {
+      "path": "pcm/de-dps-post.pcm",
+      "mode": "0644",
+      "sha256": "eff831f667ca9e13c7526373ff02d055ade11abbca6c5816649d405e585ba191"
+    },
+    {
+      "path": "audio/volume-10/de-dps-post.m4a",
+      "mode": "0644",
+      "sha256": "5de3afcda4c2708dc623ac1a6324b9403c6ddad27136d50dbb0a9b44b369b8e1"
+    },
+    {
+      "path": "audio/volume-20/de-dps-post.m4a",
+      "mode": "0644",
+      "sha256": "5ed590df085ed41c0fe6654b401756ad8fb264ca5eac920489243430ed911454"
+    },
+    {
+      "path": "audio/volume-30/de-dps-post.m4a",
+      "mode": "0644",
+      "sha256": "67bd7eaec00bc634e9c9dd4ab57240b3acf81600be3ecfbd6d7b1244c7bdac4c"
+    },
+    {
+      "path": "audio/volume-40/de-dps-post.m4a",
+      "mode": "0644",
+      "sha256": "e306f3748c86c2e2eb41099858fd24016cf3887bdae0082f947761a7375f5d45"
+    },
+    {
+      "path": "audio/volume-50/de-dps-post.m4a",
+      "mode": "0644",
+      "sha256": "626ee94d8576d0bc3185966e5dee23c2213ad4c25e2aad849a8a5c13aba266ea"
+    },
+    {
+      "path": "audio/volume-60/de-dps-post.m4a",
+      "mode": "0644",
+      "sha256": "fe889049b47dd1a88d1d8f854d0e4b420bf32300dc515d873b4b5a97976a4a55"
+    },
+    {
+      "path": "audio/volume-70/de-dps-post.m4a",
+      "mode": "0644",
+      "sha256": "912084300ea6a0b1da435804c7dad6de8e92c0becdffdc48f937f571d0dc26e1"
+    },
+    {
+      "path": "audio/volume-80/de-dps-post.m4a",
+      "mode": "0644",
+      "sha256": "20a07181d3dda42e65b10007194e9d46823869dc8a9674a15209c13670eafc94"
+    },
+    {
+      "path": "audio/volume-90/de-dps-post.m4a",
+      "mode": "0644",
+      "sha256": "8fc25465af20879e35025c8d6524ead0189cbbc66c4513d17840145f5fb76a6b"
+    },
+    {
+      "path": "audio/de-dps-post-200.m4a",
+      "mode": "0644",
+      "sha256": "a4d32138e61888a28555a0eddbef59adafcfa72f67da3210ea0ed25f7a5aa2a0"
+    },
+    {
+      "path": "pcm/de-dps-post-200.pcm",
+      "mode": "0644",
+      "sha256": "09b99190dd9fa9f71faca01756cb149d8bd1cf2479c3a66ffb7005e58cabe6d2"
+    },
+    {
+      "path": "audio/volume-10/de-dps-post-200.m4a",
+      "mode": "0644",
+      "sha256": "aa604ccc0e7eb3747c4165f81778ce8ab72dcc55aa81a65d4fd29a146ad52cdc"
+    },
+    {
+      "path": "audio/volume-20/de-dps-post-200.m4a",
+      "mode": "0644",
+      "sha256": "de171ea47522bb442035f50ba11ee160af8cc4350c4728f72f3492c104b98b5a"
+    },
+    {
+      "path": "audio/volume-30/de-dps-post-200.m4a",
+      "mode": "0644",
+      "sha256": "3ff000a8ccd13a9ce9652ab308e116a8574bd3ed5e069ce69cf564f240a59bd5"
+    },
+    {
+      "path": "audio/volume-40/de-dps-post-200.m4a",
+      "mode": "0644",
+      "sha256": "19c3f2cfde4f117d8a6d3b8f8fdb514a274b2f7a7578b5d7c5aa8c971f17dc68"
+    },
+    {
+      "path": "audio/volume-50/de-dps-post-200.m4a",
+      "mode": "0644",
+      "sha256": "74977ae0f2379cbb63ba238871509ca1aa3b76cf113c0108e8daef5035b0ae5e"
+    },
+    {
+      "path": "audio/volume-60/de-dps-post-200.m4a",
+      "mode": "0644",
+      "sha256": "5eeb8abf4978fac2ba56c0e63a08604dd69160d0583c7640c1c72b7a96a564f3"
+    },
+    {
+      "path": "audio/volume-70/de-dps-post-200.m4a",
+      "mode": "0644",
+      "sha256": "ab205652ceefafc170ad3746fa5e2fad62cc9dcdf70e694147805b219a2e0dec"
+    },
+    {
+      "path": "audio/volume-80/de-dps-post-200.m4a",
+      "mode": "0644",
+      "sha256": "5f1bfa958b14b3554ec67f7e8ef53dd22cad6ff619a81eb9bf3c0951e6deb972"
+    },
+    {
+      "path": "audio/volume-90/de-dps-post-200.m4a",
+      "mode": "0644",
+      "sha256": "7582e65294797e7451c3f0ddaef62631875c39e008962cc5efae94750d1ee64e"
+    },
+    {
+      "path": "audio/de-dps-stationary.m4a",
+      "mode": "0644",
+      "sha256": "aeec3dac7c50c738845b32932745a90090a193e5b37768e4b5a09280fb4f3eba"
+    },
+    {
+      "path": "pcm/de-dps-stationary.pcm",
+      "mode": "0644",
+      "sha256": "3879f020a2bcc18dd849eca5bcc64cab4a525f56aa6985f381e58946543c134f"
+    },
+    {
+      "path": "audio/volume-10/de-dps-stationary.m4a",
+      "mode": "0644",
+      "sha256": "6f543e725a3a54c3b2209e7ab6a5f3e838260a8be63bfd1999610c8f26b32bb8"
+    },
+    {
+      "path": "audio/volume-20/de-dps-stationary.m4a",
+      "mode": "0644",
+      "sha256": "ec59049ab90f75341bbe170d1ec111c77eb3061bb330810be65530df856d181f"
+    },
+    {
+      "path": "audio/volume-30/de-dps-stationary.m4a",
+      "mode": "0644",
+      "sha256": "d734361b69aa7c38bb5266809481a829e94ca1b4a5ffdb7000078fb306c2fa27"
+    },
+    {
+      "path": "audio/volume-40/de-dps-stationary.m4a",
+      "mode": "0644",
+      "sha256": "3030f6c2307a96bd4ed6d4fb44c57783264e53eb11c75b579c2c36b00c032c32"
+    },
+    {
+      "path": "audio/volume-50/de-dps-stationary.m4a",
+      "mode": "0644",
+      "sha256": "baaaaec17ad79f93feeed128ecc52fa5ab09af391cc5ec7b8882001676a6206e"
+    },
+    {
+      "path": "audio/volume-60/de-dps-stationary.m4a",
+      "mode": "0644",
+      "sha256": "a5629f43b869e00c11976fb160e698a61821456eaac69f259c45b277578accac"
+    },
+    {
+      "path": "audio/volume-70/de-dps-stationary.m4a",
+      "mode": "0644",
+      "sha256": "23ec6b73e6d6d1fbc6a67150459a9f98daecce21a35427ff6d58e3d5f17faa61"
+    },
+    {
+      "path": "audio/volume-80/de-dps-stationary.m4a",
+      "mode": "0644",
+      "sha256": "07c82ffb45ef6f86e5d5744c8b8148b15988f54d156702907c299a4e077482c1"
+    },
+    {
+      "path": "audio/volume-90/de-dps-stationary.m4a",
+      "mode": "0644",
+      "sha256": "be227c3e374c8e5448d69d422a9a90ddde040ad3bdd076d361161335833d18a1"
+    },
+    {
+      "path": "audio/de-dps-stationary-200.m4a",
+      "mode": "0644",
+      "sha256": "0e00f06da83813c357503254bbbb5348b8ccef2579ddea535226b22a7016a2c7"
+    },
+    {
+      "path": "pcm/de-dps-stationary-200.pcm",
+      "mode": "0644",
+      "sha256": "bf550e0b44b4063d01b705e9aedbfc6c9538aa9890ee7eefaf5f0eb95dd2faeb"
+    },
+    {
+      "path": "audio/volume-10/de-dps-stationary-200.m4a",
+      "mode": "0644",
+      "sha256": "0e3f963e47ed76171a78d0975aaf5329428ee3f0e8758c575f82a913746b291e"
+    },
+    {
+      "path": "audio/volume-20/de-dps-stationary-200.m4a",
+      "mode": "0644",
+      "sha256": "2c73d0cb2417ffcbe587039803d34ee8fd716fd3d23232b1b75da3f209722d0f"
+    },
+    {
+      "path": "audio/volume-30/de-dps-stationary-200.m4a",
+      "mode": "0644",
+      "sha256": "7e631a34ab2e5943f7c0fe36c8d55962583c23060c8d9270a61f53b613163f4f"
+    },
+    {
+      "path": "audio/volume-40/de-dps-stationary-200.m4a",
+      "mode": "0644",
+      "sha256": "567a609c20e04aa34341f26e125f28c245690b4942aacffa09799a0ec605ddad"
+    },
+    {
+      "path": "audio/volume-50/de-dps-stationary-200.m4a",
+      "mode": "0644",
+      "sha256": "2cc841fccaec2e5a0890a0526b57cd5112ed7864cfc27b1da2c84448f4764adb"
+    },
+    {
+      "path": "audio/volume-60/de-dps-stationary-200.m4a",
+      "mode": "0644",
+      "sha256": "a8ef27147842965d8eb1fb4066cf6b9defea3ead926aad78a043475292f76739"
+    },
+    {
+      "path": "audio/volume-70/de-dps-stationary-200.m4a",
+      "mode": "0644",
+      "sha256": "98f67c1992dc30a9a43d59b09cc752d0df354dd112179326907177a8c0afc62e"
+    },
+    {
+      "path": "audio/volume-80/de-dps-stationary-200.m4a",
+      "mode": "0644",
+      "sha256": "a9fa329eae31bbd2a6be16ec3018bb19082b8dfe6a0591fb6c2a38f626c3086b"
+    },
+    {
+      "path": "audio/volume-90/de-dps-stationary-200.m4a",
+      "mode": "0644",
+      "sha256": "382265f2bcae1de2809cd6e1f856ae800b7f2aa82a7c3a1140ef3058b41a20d1"
+    },
+    {
+      "path": "audio/de-average-end.m4a",
+      "mode": "0644",
+      "sha256": "a285b9e6fbd9f9aa0b7948f66ed96c49a4d6a029c2aae5fc3d0f73b37c17ed2e"
+    },
+    {
+      "path": "pcm/de-average-end.pcm",
+      "mode": "0644",
+      "sha256": "0483e68f4cd0d675c98459b052f6777cb03498702301c09991624ab52c0b1d92"
+    },
+    {
+      "path": "audio/volume-10/de-average-end.m4a",
+      "mode": "0644",
+      "sha256": "dda17f79927826ed4f20958beb95640e98e372cb71a85ab0018f45881d2a349d"
+    },
+    {
+      "path": "audio/volume-20/de-average-end.m4a",
+      "mode": "0644",
+      "sha256": "f5d7d76d7b9628e540cdf0c6faf23ee4eb279ef07b166aa80d681ea503051d84"
+    },
+    {
+      "path": "audio/volume-30/de-average-end.m4a",
+      "mode": "0644",
+      "sha256": "883d9285b889bd3c7b62476942f189ae118e29162631e40271b60967a94a395b"
+    },
+    {
+      "path": "audio/volume-40/de-average-end.m4a",
+      "mode": "0644",
+      "sha256": "dc11c260baccd725512b331b0238ecd9af90a73b0909b7c80a5562ff46f72968"
+    },
+    {
+      "path": "audio/volume-50/de-average-end.m4a",
+      "mode": "0644",
+      "sha256": "907293df928f39a19bcb3733f641276bcd4240c1ff29b54ef470a749a8ec3628"
+    },
+    {
+      "path": "audio/volume-60/de-average-end.m4a",
+      "mode": "0644",
+      "sha256": "36f37f01c45eaad25c489037b740ad28aef782789eb26e4083796b38843e9280"
+    },
+    {
+      "path": "audio/volume-70/de-average-end.m4a",
+      "mode": "0644",
+      "sha256": "0bfa5403662d9356ea288cd5544b66eb6feeb513aaf2edd7c2df1da697420ef7"
+    },
+    {
+      "path": "audio/volume-80/de-average-end.m4a",
+      "mode": "0644",
+      "sha256": "7ee80a75013b769d9b52cd1eaa354b4fc0de60f1d73aaf9c94094b805a04b994"
+    },
+    {
+      "path": "audio/volume-90/de-average-end.m4a",
+      "mode": "0644",
+      "sha256": "03c4802e113ed0bb0190c93a056974323605664767835f52962da79d15b2668c"
+    },
+    {
+      "path": "audio/de-school.m4a",
+      "mode": "0644",
+      "sha256": "4e29c7cb297375f651c697b8d61b4ab335e5e1ef1555da8855e13b6fa4aa395e"
+    },
+    {
+      "path": "pcm/de-school.pcm",
+      "mode": "0644",
+      "sha256": "cf131217c5ff983b341d561eda75d8af0a8b052b5d892511385f720606e73e94"
+    },
+    {
+      "path": "audio/volume-10/de-school.m4a",
+      "mode": "0644",
+      "sha256": "a328f3bfea65fba3b71bf822d0bbeaa96190858c065c24266787209af2c3ad54"
+    },
+    {
+      "path": "audio/volume-20/de-school.m4a",
+      "mode": "0644",
+      "sha256": "00d590ca23b60639f8d85664489fdc42b11d9a6260418db07d3c30767af1a256"
+    },
+    {
+      "path": "audio/volume-30/de-school.m4a",
+      "mode": "0644",
+      "sha256": "edd7e16c3e3769861d8c392f1c4e1caed0603407fa6548d1f640301f939aa376"
+    },
+    {
+      "path": "audio/volume-40/de-school.m4a",
+      "mode": "0644",
+      "sha256": "1c28cd9038b32658f307c1f974303ffad22ab0bfb16b912dc8b7c5fb10bc1d7d"
+    },
+    {
+      "path": "audio/volume-50/de-school.m4a",
+      "mode": "0644",
+      "sha256": "096b8cd6e01c1a2eb1bfa7e26422210bf4fcff92f5101544ec1510d424a49e4b"
+    },
+    {
+      "path": "audio/volume-60/de-school.m4a",
+      "mode": "0644",
+      "sha256": "d5ca2fdf16ba48a37a9e46c27762f7894ae1997c9af5dd74dfe14faacb762b8e"
+    },
+    {
+      "path": "audio/volume-70/de-school.m4a",
+      "mode": "0644",
+      "sha256": "83117e6067264296dd501d1fa8aa2cbad7d799b0b84ac221430a259a866bcdc2"
+    },
+    {
+      "path": "audio/volume-80/de-school.m4a",
+      "mode": "0644",
+      "sha256": "a5a0e8917462b78e317414c1b0940f55c78e2e8b3046a799a176d79dc527551e"
+    },
+    {
+      "path": "audio/volume-90/de-school.m4a",
+      "mode": "0644",
+      "sha256": "f0b267b7a44129a7229a501a9a8e6c5de27ef4b29ae8a5c02fa7daa60ca48b60"
+    },
+    {
+      "path": "audio/de-school-200.m4a",
+      "mode": "0644",
+      "sha256": "c055918a78b10ded3464726f9efbb360714ebdeb0a51172c0eebe30eda92a139"
+    },
+    {
+      "path": "pcm/de-school-200.pcm",
+      "mode": "0644",
+      "sha256": "ebe09f283c6ee4b5338eeb3b80c70b65cdfd353f0e0a3f6b858ef202f12c43d9"
+    },
+    {
+      "path": "audio/volume-10/de-school-200.m4a",
+      "mode": "0644",
+      "sha256": "cc1b19d7d5447fba409e5380f14630e1aceccbfb6353e4151dce54235e66c5cd"
+    },
+    {
+      "path": "audio/volume-20/de-school-200.m4a",
+      "mode": "0644",
+      "sha256": "2717f0eeb93682dc8daa7e115ed1c61888fce258b7d61452446cb4daaf6a4604"
+    },
+    {
+      "path": "audio/volume-30/de-school-200.m4a",
+      "mode": "0644",
+      "sha256": "6a19556d8b60396b4014382a876a3e88b7abe704e18f2216aff06727d572998b"
+    },
+    {
+      "path": "audio/volume-40/de-school-200.m4a",
+      "mode": "0644",
+      "sha256": "8785b12ce0bf7a439dbb3789585d0d74d4d452ebcefc83207661f7cf2e6bccb0"
+    },
+    {
+      "path": "audio/volume-50/de-school-200.m4a",
+      "mode": "0644",
+      "sha256": "c39348788f87c6aac5ea1a0e9df48fde6fe3c318fa2b3124be0ac65aee83ae70"
+    },
+    {
+      "path": "audio/volume-60/de-school-200.m4a",
+      "mode": "0644",
+      "sha256": "b3148d39447a50d67c70fc5de279cf1206f43e33577776913869bc6eec9e0fbc"
+    },
+    {
+      "path": "audio/volume-70/de-school-200.m4a",
+      "mode": "0644",
+      "sha256": "6c4510103e7badd1425e6b05a1261bbc26476bb1ada60fbba1e456101e7c3395"
+    },
+    {
+      "path": "audio/volume-80/de-school-200.m4a",
+      "mode": "0644",
+      "sha256": "567c1a0323a809feaa1e116785a226427f1e5453ca3e98d90b4bdcf8ff061874"
+    },
+    {
+      "path": "audio/volume-90/de-school-200.m4a",
+      "mode": "0644",
+      "sha256": "bf8bff472a60ed71296823fa132dae9b713dd7e819638bcc9fc62481ce042dca"
+    },
+    {
+      "path": "audio/de-speed-bump.m4a",
+      "mode": "0644",
+      "sha256": "77233ce2963cf2f40a623250b36b934320392d807fb73c570064d8cfba49f550"
+    },
+    {
+      "path": "pcm/de-speed-bump.pcm",
+      "mode": "0644",
+      "sha256": "784562598ab29fdecb6d64a843f9ce15fa0c867c9595c29b2e5fbbb0503417d0"
+    },
+    {
+      "path": "audio/volume-10/de-speed-bump.m4a",
+      "mode": "0644",
+      "sha256": "62562bf2ca891b749f64146b5a1952b050122201866537afd9a956f286f6948c"
+    },
+    {
+      "path": "audio/volume-20/de-speed-bump.m4a",
+      "mode": "0644",
+      "sha256": "d1c5686deaebdfe7c3557102e7130273fdd43a14d447b505226223105f939a90"
+    },
+    {
+      "path": "audio/volume-30/de-speed-bump.m4a",
+      "mode": "0644",
+      "sha256": "703971e4defe5398c737f071ffa401f0e7455421da3264414e8f661ef40cb4f4"
+    },
+    {
+      "path": "audio/volume-40/de-speed-bump.m4a",
+      "mode": "0644",
+      "sha256": "53cea984324c9609734209d35a09a425207305a3044154a1123832c351849ca2"
+    },
+    {
+      "path": "audio/volume-50/de-speed-bump.m4a",
+      "mode": "0644",
+      "sha256": "0899450c98618288d54f52b19afef1c57a193a0687019200e5a8882fa3527cd4"
+    },
+    {
+      "path": "audio/volume-60/de-speed-bump.m4a",
+      "mode": "0644",
+      "sha256": "6f6654cecacb4bd2260e28ded615ccdb510f73644c9d64094c8264dff4e108c2"
+    },
+    {
+      "path": "audio/volume-70/de-speed-bump.m4a",
+      "mode": "0644",
+      "sha256": "22ee2f38b37165e90a4fbbbbcff85da3e56f727da00e18258a19acc1f4a0a4a0"
+    },
+    {
+      "path": "audio/volume-80/de-speed-bump.m4a",
+      "mode": "0644",
+      "sha256": "fcadb22f65fd3920a34850fb2d6d699774540110e47d6f0bda25e543f774c6ce"
+    },
+    {
+      "path": "audio/volume-90/de-speed-bump.m4a",
+      "mode": "0644",
+      "sha256": "c15d6952503a4268419211848207a6c34773fb026dab1b8b64b0ff17e29dd17c"
+    },
+    {
+      "path": "audio/de-speed-bump-200.m4a",
+      "mode": "0644",
+      "sha256": "3ca140052891a3190aaa0125f9bd50eb5910f95d965d1d58ca2bcc1614789c3a"
+    },
+    {
+      "path": "pcm/de-speed-bump-200.pcm",
+      "mode": "0644",
+      "sha256": "9ceeed9357941fcfe3835cd5eaa05b372ce393ee5707ad9f911c9310352cb2e5"
+    },
+    {
+      "path": "audio/volume-10/de-speed-bump-200.m4a",
+      "mode": "0644",
+      "sha256": "0f114a43b12897f14dd4048b763e56e4ac1a341da60a3037596be85edfc7b1ba"
+    },
+    {
+      "path": "audio/volume-20/de-speed-bump-200.m4a",
+      "mode": "0644",
+      "sha256": "c4105fdec8c6837f78ce2c6d07210774afe264193b29c35473af291e041e42e6"
+    },
+    {
+      "path": "audio/volume-30/de-speed-bump-200.m4a",
+      "mode": "0644",
+      "sha256": "4abd17c68e42ea7ca149fa74c2ebe12d2760204d6d669c339f643a684db5f384"
+    },
+    {
+      "path": "audio/volume-40/de-speed-bump-200.m4a",
+      "mode": "0644",
+      "sha256": "ededad7faa5bbfca40e705706de3f1a8ccd9bd3528fa1938300743bbc1030e2c"
+    },
+    {
+      "path": "audio/volume-50/de-speed-bump-200.m4a",
+      "mode": "0644",
+      "sha256": "4db803954f064f674a8d76d73a2f5d94f428e654860c97a7948f78985ef58e3a"
+    },
+    {
+      "path": "audio/volume-60/de-speed-bump-200.m4a",
+      "mode": "0644",
+      "sha256": "664c70a61954c5a3ab3cccf03c62c0b7d5f933a444220ca090eb5d0a113e8799"
+    },
+    {
+      "path": "audio/volume-70/de-speed-bump-200.m4a",
+      "mode": "0644",
+      "sha256": "feb51ac63aedef0fa8c70d89a7c0dad346472df1c8869067503a806aa6d7920c"
+    },
+    {
+      "path": "audio/volume-80/de-speed-bump-200.m4a",
+      "mode": "0644",
+      "sha256": "fe827dca97637e91546271d8c38762190503e15e4fc986cd8b79a81fb59db5d0"
+    },
+    {
+      "path": "audio/volume-90/de-speed-bump-200.m4a",
+      "mode": "0644",
+      "sha256": "b3e21bdc9575eac1f2f607c18dc8d2654d42a665d2a1765a9f492aad8f774899"
+    },
+    {
+      "path": "diagnostics/de-both.m4a",
+      "mode": "0644",
+      "sha256": "8732c6e5e92dce00ee1844216e5923f50744660bb1ca17fc9df34ba497ffe46d"
     }
   ],
   "units": [

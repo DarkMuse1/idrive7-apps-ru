@@ -54,9 +54,22 @@ class ReportShare {
      if(req.method==='GET')res.on('finish',()=>{s.downloads++;});
      return end(200,s.body,'application/json; charset=utf-8');
     }
-    if(req.url!==base)return end(404,'Not found');
+   if(req.url!==base)return end(404,'Not found');
+   const german=request&&request.language==='de';
     let html='<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SpeedCAM — отчёт</title><style>body{background:#080808;color:white;font:20px system-ui;max-width:580px;margin:60px auto;padding:24px}a{display:block;background:#cf2336;color:white;padding:22px;text-align:center;border-radius:8px}p{line-height:1.5}</style><h1>SpeedCAM</h1><h2>Диагностический отчёт</h2><p>'+(this.o.simulated?'Эмулятор: демонстрационные данные, не диагностика автомобиля.':'Снимок аудиодиагностики и GPS. Раздел GPS содержит координаты. Передайте скачанный JSON-файл для анализа.')+'</p><a href="'+base+'report.json" download>Скачать отчёт JSON</a><p>Ссылка временная. После отключения передачи в инженерном меню она перестанет работать.</p></html>';
     if(english){const labels={"lang=\"ru\"": "lang=\"en\"", "SpeedCAM — отчёт": "SpeedCAM — report", "Диагностический отчёт": "Diagnostic report", "Эмулятор: демонстрационные данные, не диагностика автомобиля.": "Emulator: sample data, not vehicle diagnostics.", "Снимок аудиодиагностики и GPS. Раздел GPS содержит координаты. Передайте скачанный JSON-файл для анализа.": "Audio and GPS diagnostics. The GPS section contains coordinates. Share the downloaded JSON file for analysis.", "Скачать отчёт JSON": "Download JSON report", "Ссылка временная. После отключения передачи в инженерном меню она перестанет работать.": "This link is temporary. It will stop working when sharing is disabled in the engineering menu."};Object.keys(labels).forEach(k=>{html=html.split(k).join(labels[k]);});}
+    if(german){
+     const labels={
+      'lang="ru"':'lang="de"',
+      'SpeedCAM — отчёт':'SpeedCAM — Bericht',
+      'Диагностический отчёт':'Diagnosebericht',
+      'Эмулятор: демонстрационные данные, не диагностика автомобиля.':'Emulator mit Beispieldaten. Keine Fahrzeugdiagnose.',
+      'Снимок аудиодиагностики и GPS. Раздел GPS содержит координаты. Передайте скачанный JSON-файл для анализа.':'Audio- und GPS-Diagnose. Der GPS-Abschnitt enthält Koordinaten. Geben Sie die heruntergeladene JSON-Datei zur Analyse weiter.',
+      'Скачать отчёт JSON':'JSON-Bericht herunterladen',
+      'Ссылка временная. После отключения передачи в инженерном меню она перестанет работать.':'Dieser Link ist vorübergehend gültig. Er verfällt, sobald Sie die Freigabe im Technikmenü beenden.'
+     };
+     Object.keys(labels).forEach(k=>{html=html.split(k).join(labels[k]);});
+    }
     return end(200,html,'text/html; charset=utf-8');
    });
    s.server.timeout=5000;s.server.maxConnections=4;

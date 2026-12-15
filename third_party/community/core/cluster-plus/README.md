@@ -133,32 +133,38 @@ Cluster+ detects them automatically on next start and displays `Font: BMW TTF` i
 <summary><strong>Development, Local Simulator &amp; Tests</strong></summary>
 
 ```sh
-git submodule update --init --recursive
-npm ci
-python3 vendor/cauliflowermossgrape-idrive7-apps/kit/tools/build.py --stub-sdk cluster_metrics
-node test/run_tests.js
+npm run build
+npm test
 node bench/server.js
 # Open http://localhost:8078
 ```
 
-To build a head-unit package without the stub SDK:
+To build a head-unit package without the stub SDK (completely offline, zero submodules or `npm ci` required):
 
 ```sh
 python3 scripts/mgu_build.py --omit-sdk cluster_metrics
 ```
 
-After updating the `vendor/cauliflowermossgrape-idrive7-apps` submodule or `package-lock.json`, refresh the pinned on-unit build manifest:
+To check or cherry-pick updates for the small verbatim upstream modules tracked in `upstream.json`:
 
 ```sh
-npm run update-lock
+python3 scripts/upstream.py verify
+python3 scripts/upstream.py check
 ```
 
 </details>
 
 ---
 
-## License
+## Credits & License
 
-Licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE).
+- **Simplified Chinese translation**: [@JackieZ123430](https://github.com/JackieZ123430) ([#3](https://github.com/chyiz/idrive7-cluster-plus/pull/3))
+- **Referenced projects & ecosystem**:
+  - [cauliflowermossgrape/idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps)
+  - [robertnisipeanu/idrive-apps](https://github.com/robertnisipeanu/idrive-apps) &amp; [robertnisipeanu/mgu-store](https://github.com/robertnisipeanu/mgu-store)
+  - [Hyperionism/idrive7-cockpit-plus](https://github.com/Hyperionism/idrive7-cockpit-plus)
+  - [eroobeeroo/idrive7-cluster-info](https://github.com/eroobeeroo/idrive7-cluster-info)
+  - [sergshamiryan/mgu-gear-cluster](https://github.com/sergshamiryan/mgu-gear-cluster)
+  - [jpeg-js/jpeg-js](https://github.com/jpeg-js/jpeg-js) &amp; Google Noto Sans / Noto Sans CJK (SIL OFL 1.1)
 
-External build-time dependencies (`vendor/cauliflowermossgrape-idrive7-apps` submodule and `jpeg-js` via npm) retain their respective upstream licenses when bundled into release packages.
+Licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE). Vendored modules and bundled fonts retain their respective upstream licenses; see `upstream.json` and the packaged `NOTICE` file.

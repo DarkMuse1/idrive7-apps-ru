@@ -4,12 +4,12 @@
     {
       "provider": "aref",
       "repo": "arefahmad/idrive7-apps",
-      "sha": "7c1024e74d2632c528d89879fd2e5a4ab75aa943",
+      "sha": "272d51896947a669427063b09b31c0cbba136105",
       "versions": {
         "aref_carcare": "0.2.10",
         "aref_carwatch": "0.1.10",
-        "aref_eta": "1.39.10",
-        "aref_carlyrics": "0.25.5"
+        "aref_eta": "1.39.17",
+        "aref_carlyrics": "0.25.16"
       },
       "files": [
         {
@@ -59,13 +59,18 @@
         },
         {
           "path": "apps/aref_carlyrics/app.json",
-          "sha256": "1f9211c6fcc27c2ba546924df7657a573cd20e76ad8342c868b3d51c726e3293",
-          "bytes": 8771
+          "sha256": "cf6918ff8cbf5eb35b71889c705210f1d390baa0ecc01a0593cd8b615b39f197",
+          "bytes": 8772
         },
         {
           "path": "apps/aref_carlyrics/art/artwork.js",
-          "sha256": "350e477132762d7544477cba8345496ea46cd87b1008763907f961e0895f04cc",
-          "bytes": 36761
+          "sha256": "50757e7cb5e1af0d9d2c5b3c690f54cdf708e05337066190c3b56e29747b0d0f",
+          "bytes": 49169
+        },
+        {
+          "path": "apps/aref_carlyrics/art/decode_child.js",
+          "sha256": "fd5e92e8709a4ad0e2a99cd72f163db7b0208e5bb2abff35adb0fd75da296f94",
+          "bytes": 2883
         },
         {
           "path": "apps/aref_carlyrics/car/nowplaying.js",
@@ -94,8 +99,8 @@
         },
         {
           "path": "apps/aref_carlyrics/main.js",
-          "sha256": "97fb26cdaf54b69301227c8359ffb20500cbc8099df71278ef236a355d031d47",
-          "bytes": 90576
+          "sha256": "eaac95e32201364b5e3145af50bbda7509bda57a54e3787c9770a7256ef528e3",
+          "bytes": 103252
         },
         {
           "path": "apps/aref_carlyrics/net/http.js",
@@ -204,8 +209,8 @@
         },
         {
           "path": "apps/aref_eta/app.json",
-          "sha256": "f95d7fc1ff76bc1a34bc3e484f04a77cb45079d5b06f29180d36725eaaf55df4",
-          "bytes": 16767
+          "sha256": "da2549c8d3edc522a72bc23d1a7e4974bc36a000476903cc0d08139f0bc0a520",
+          "bytes": 17390
         },
         {
           "path": "apps/aref_eta/data/fonts/LICENSE-Barlow.txt",
@@ -269,8 +274,8 @@
         },
         {
           "path": "apps/aref_eta/eta/slot.js",
-          "sha256": "c4a98fb5a03b2ef28b55e32c9a76f73cb5f9b20a1c9b6939ec5fd4a641a44aef",
-          "bytes": 39644
+          "sha256": "37d0a9ce15f1a43a199c07b2fc482b0c086ac136f22f4f663ecc5cb0c6eecc83",
+          "bytes": 46062
         },
         {
           "path": "apps/aref_eta/eta/strip.js",
@@ -284,8 +289,8 @@
         },
         {
           "path": "apps/aref_eta/main.js",
-          "sha256": "619fe1c23ba07bfa8596f7a264af86733b370a04c224ce660f55ae660b93d64a",
-          "bytes": 41058
+          "sha256": "773c3cd5c017ce6117b0a5cd0afb9db21370af61007ec9b05c6ac2a559091804",
+          "bytes": 42042
         },
         {
           "path": "kit/LICENSE.idrive7-apps",
@@ -454,8 +459,8 @@
         },
         {
           "path": "kit/runtime/hub.js",
-          "sha256": "38c47db9dcb589d863e8b72d3e4a35b661d9f805eefc8104263f55c8db0fb521",
-          "bytes": 13620
+          "sha256": "41be48b58729ad0d7c5aed084d84615977d8c4460c384c11346e9a2c749f737f",
+          "bytes": 14579
         },
         {
           "path": "kit/runtime/hub_mgu.js",
@@ -484,8 +489,8 @@
         },
         {
           "path": "kit/runtime/mgu.js",
-          "sha256": "4eca7a9268673de188bfe03013db8c3867e7fe9a05baf48becfccc6957d25c83",
-          "bytes": 59254
+          "sha256": "5a6c65844ce1fc506053e26ffb3118a40df8e9897d1c7763a52ffe3d658787c1",
+          "bytes": 59530
         },
         {
           "path": "kit/runtime/pack.js",

@@ -22,6 +22,10 @@ const { listSheet } = require('./sheet');
 const KIT = __dirname;
 const JS = path.resolve(KIT, '..');                 // javascript/: the hub's app.js, kit/, and one folder per app
 const START_MS = 5000;                              // an app's start() waited for at most this long (the others go on)
+// Right after the head unit boots (uptime under BOOT_S), the apps that aren't needed at once wait until it settles
+// (Dec 14: Car Hub started all five within 9 s while BMW was booting at load 14; Car Watch took 4.3 s, Cabin Light 2.6)
+const BOOT_S = 120, LATE_APPS = ['aref_ambient'], LATE_GAP_MS = 4000;   // (not Car Watch: cold-start misfires are the ones that matter)
+const uptimeS = () => { try { return parseFloat(require('fs').readFileSync('/proc/uptime', 'utf8')); } catch (e) { return 1e9; } };
 
 let loading = null;                                 // the app whose main.js is being required (hub_mgu.js reads it)
 const registered = {};                              // id -> the object it passed to mgu.run
@@ -219,6 +223,12 @@ async function start(ctx, apps, opts) {
 
     // each app: its main.js, then its start() with its own context (one at a time, START_MS each at most)
     for (const m of mods) {
+        // (just booted: the later apps wait for the boot to settle, a few seconds apart)
+        if (LATE_APPS.indexOf(m.id) >= 0) {
+            const up = uptimeS();
+            if (up < BOOT_S) { log.info('hub: ' + m.id + ' waits ' + Math.round(BOOT_S - up) + ' s for the head unit to settle'); await new Promise((ok) => setTimeout(ok, (BOOT_S - up) * 1000)); }
+            await new Promise((ok) => setTimeout(ok, LATE_GAP_MS));
+        }
         try {
             loading = m.id;
             require(path.join(JS, m.id, 'main.js'));

@@ -15,6 +15,12 @@ def main():
     parser.add_argument('--sdk',default=str(ROOT/'oap-sdk'))
     parser.add_argument('--dist',default=str(ROOT/'dist'))
     args=parser.parse_args()
+    if args.app == 'dtc_scanner':
+        required = ('apps/dtc_scanner/dtc_db.pack', 'kit/localization/diagnostic-full.ru.json',
+                    'kit/localization/diagnostic-full.zh-CN.json')
+        for asset in required:
+            if not (ROOT/asset).is_file():
+                raise SystemExit('Missing ' + asset + '. Refresh this source and retry with the latest MGU Updater.')
     # The source catalog requires x.y.z and the exact dist/<id>@<version>.tgz path.
     # Translation, application code, runtime and RHMI generation remain upstream's.
     localize.package_version=lambda version,language:version

@@ -2399,8 +2399,8 @@ target only: no actual value	только цель: факт не отвечае
 no outside air pressure	нет атмосферного давления
 engine unit: no outside air pressure	блок двигателя: нет атмосферного давления
 tyre temperature unit unknown	единица температуры шин неизвестна
-parked - live diagnostics paused	???????: live-??????????? ?? ?????
-car not in use - live diagnostics paused	?? ????????????: live-??????????? ?? ?????
+parked - live diagnostics paused	На стоянке — диагностика приостановлена
+car not in use - live diagnostics paused	Машина не используется — диагностика приостановлена
 Auto (from the car)	Авто (по данным автомобиля)
 Torque gauge max (kgm only)	Максимум шкалы момента (только kgm)
 G-force circle: swap accel / brake (brake on top)	Круг перегрузки: торможение сверху
@@ -3436,3 +3436,398 @@ Electric and Hybrid	Электро и Гибрид
 Electric only	Только Электро
 Hybrid only	Только Гибрид
 Gear (display data)	Передача (данные приборной панели)
+Turn glow and door red on both strips of a door line (G26: slower blink)	Свечение поворотов и красная дверь на обеих полосах линии двери (G26: мигание медленнее)
+Stealth: headlights dark while parked (only for use on private property)	Скрытность: фары не светят на стоянке (только на частной территории)
+Stealth minutes	Минуты скрытности
+1 min	1 мин
+5 min	5 мин
+10 min	10 мин
+Plausibility checks	Проверки правдоподобия
+Signal Hunter tab (developer)	Вкладка Signal Hunter (для разработчиков)
+Signal Hunter: label	Signal Hunter: подпись
+Signal Hunter: window length	Signal Hunter: длина окна
+Sequence starting...	Последовательность запускается...
+Sequence on	Последовательность идёт
+Sequence done (	Последовательность завершена (
+Sequence stopped: refused (	Последовательность остановлена: отказ (
+Sequence stopped	Последовательность остановлена
+Sequence done	Последовательность завершена
+Stealth starting...	Скрытность запускается...
+Stealth stopped: refused (	Скрытность остановлена: отказ (
+Stealth on: headlights dark	Скрытность включена: фары не светят
+Stealth done (	Скрытность завершена (
+Stealth stopped	Скрытность остановлена
+Footwell driver front	Ноги: водитель, передняя
+Footwell driver rear	Ноги: водитель, задняя
+Footwell passenger front	Ноги: пассажир, передняя
+Footwell passenger rear	Ноги: пассажир, задняя
+Driver front door line	Передняя дверь водителя: полоса
+Driver front door decor	Передняя дверь водителя: декор
+Driver front door handle	Передняя дверь водителя: ручка
+Driver front door pocket	Передняя дверь водителя: карман
+Driver rear door line	Задняя дверь водителя: полоса
+Driver rear door decor	Задняя дверь водителя: декор
+Driver rear door pocket	Задняя дверь водителя: карман
+Passenger front door line	Передняя дверь пассажира: полоса
+Passenger front door decor	Передняя дверь пассажира: декор
+Passenger front door handle	Передняя дверь пассажира: ручка
+Passenger front door pocket	Передняя дверь пассажира: карман
+Passenger rear door line	Задняя дверь пассажира: полоса
+Passenger rear door decor	Задняя дверь пассажира: декор
+Passenger rear door pocket	Задняя дверь пассажира: карман
+Dash line driver	Панель: полоса, водитель
+Dash decor driver	Панель: декор, водитель
+Dash line centre	Панель: полоса, центр
+Dash decor centre	Панель: декор, центр
+Dash line passenger	Панель: полоса, пассажир
+Dash decor passenger	Панель: декор, пассажир
+Driver seat back	Спинка сиденья водителя
+Passenger seat back	Спинка сиденья пассажира
+Centre stack tray	Лоток центральной консоли
+Console tray	Лоток консоли
+Gear selector left	Селектор передач: слева
+Gear selector right	Селектор передач: справа
+Driver rear door handle	Задняя дверь водителя: ручка
+Passenger rear door handle	Задняя дверь пассажира: ручка
+Console line driver front	Консоль: полоса, водитель спереди
+Console line driver rear	Консоль: полоса, водитель сзади
+Console line passenger front	Консоль: полоса, пассажир спереди
+Console line passenger rear	Консоль: полоса, пассажир сзади
+Console decor driver front	Консоль: декор, водитель спереди
+Console decor driver rear	Консоль: декор, водитель сзади
+Console decor passenger front	Консоль: декор, пассажир спереди
+Console decor passenger rear	Консоль: декор, пассажир сзади
+Driver seat back, 2nd row	Спинка сиденья водителя, 2-й ряд
+Passenger seat back, 2nd row	Спинка сиденья пассажира, 2-й ряд
+Sunroof front left	Люк: передний левый
+Sunroof front left rear	Люк: передний левый, задний
+Sunroof front right	Люк: передний правый
+Sunroof front right rear	Люк: передний правый, задний
+Sunroof rear left	Люк: задний левый
+Sunroof rear left rear	Люк: задний левый, задний
+Sunroof rear right	Люк: задний правый
+Sunroof rear right rear	Люк: задний правый, задний
+Light blade left	Световая полоса слева
+Light blade right	Световая полоса справа
+Cupholder front	Подстаканник спереди
+Cupholder rear	Подстаканник сзади
+Driver front door line 2	Передняя дверь водителя: полоса 2
+Driver rear door line 2	Задняя дверь водителя: полоса 2
+Passenger front door line 2	Передняя дверь пассажира: полоса 2
+Passenger rear door line 2	Задняя дверь пассажира: полоса 2
+Driver	Водитель
+Passenger	Пассажир
+Console backlit decor	Декор консоли с подсветкой
+Blind	Заблокировано
+Stopped by Stop all	Остановлено кнопкой «Остановить всё»
+Sequencer	Секвенсор
+Stealth	Скрытность
+Dash and door lines	Панель и полосы дверей
+Lever start: On	Запуск рычагом: вкл
+Lever start: Off	Запуск рычагом: выкл
+Cornering left	Поворотный свет слева
+Cornering right	Поворотный свет справа
+Front fog	Передний противотуманный
+Indicator left	Указатель слева
+Indicator right	Указатель справа
+Parking left	Габарит слева
+Parking right	Габарит справа
+Brake	Тормоз
+Reverse	Задний ход
+Rear fog	Задний противотуманный
+Welcome	Приветствие
+Left right	Слева направо
+Pulse	Пульс
+Rear only	Только сзади
+Hazard style	Стиль аварийки
+Playing on the car	Идёт на автомобиле
+Preview	Предпросмотр
+Parked only, 30 s at most a press.	Только на стоянке, не более 30 с за нажатие.
+Stealth on	Скрытность включена
+Stealth preview	Предпросмотр скрытности
+Not possible on this car	На этом автомобиле невозможно
+Possible on this car	На этом автомобиле возможно
+What goes dark	Что гаснет
+What stays on	Что остаётся включённым
+When it ends	Когда заканчивается
+Afterwards	После этого
+The car standing still (sequence)	Автомобиль стоит (последовательность)
+Stealth switched on in the settings	Скрытность включена в настройках
+The car standing still (Stealth)	Автомобиль стоит (скрытность)
+Effect:	Эффект:
+Signal Hunter: show noisy values	Signal Hunter: показывать шумные значения
+Signal Hunter: play speed	Signal Hunter: скорость воспроизведения
+Mark before	Отметить до
+Save window	Сохранить окно
+Next window	Следующее окно
+Label it	Подписать
+Pause	Пауза
+Before and now	До и сейчас
+Changed since the app started	Изменилось с запуска приложения
+Waiting for the car to send something.	Ожидание данных от автомобиля.
+Moving right now	Меняется прямо сейчас
+All quiet. Do something in the car.	Всё тихо. Сделайте что-нибудь в машине.
+No changes in the last 30 s	Нет изменений за последние 30 с
+Changes a second	Изменений в секунду
+Found so far (	Найдено пока (
+Your labels	Ваши подписи
+Nothing labelled yet.	Подписей пока нет.
+Saved windows (	Сохранённые окна (
+None yet.	Пока нет.
+Press Save window right after	Нажмите «Сохранить окно» сразу после
+Next window picks another	Следующее окно выберет другое
+Playback	Воспроизведение
+This window could not be read.	Это окно не удалось прочитать.
+How the Signal Hunter tab works	Как работает вкладка Signal Hunter
+Mark before, do one thing, read what changed.	Отметьте «до», сделайте одно действие, прочтите, что изменилось.
+Noise is learned and hidden.	Шум запоминается и скрывается.
+Widget redraws	Перерисовок виджета
+Widget picture	Картинка виджета
+Bank 1: ...	Ряд 1: ...
+Bank 2: ...	Ряд 2: ...
+Not identified	Не определено
+Unsupported layout	Неподдерживаемая раскладка
+No battery or converter values are available	Значения батареи и преобразователя недоступны
+Hunter	Hunter
+Make a screen in the app	Создайте экран в приложении
+Dial + 4 numbers	Шкала + 4 числа
+Sport plus	Sport Plus
+Comfort plus	Comfort Plus
+Eco pro plus	Eco Pro Plus
+Tyre pressure	Давление в шинах
+Tyre temperature	Температура шин
+Tyre pressure target	Целевое давление в шинах
+Wheel speed	Скорость колёс
+Rough running	Неровная работа
+Injector correction	Коррекция форсунок
+Highest cell temperature	Наибольшая температура ячейки
+State of charge (SOC)	Уровень заряда (SOC)
+Pack voltage	Напряжение батареи
+Nominal capacity	Номинальная ёмкость
+Current capacity	Текущая ёмкость
+State of health (SOH)	Состояние батареи (SOH)
+Capacity SOH (separate estimate)	SOH по ёмкости (отдельная оценка)
+Energy flow (converter mode)	Поток энергии (режим преобразователя)
+Passive standby	Пассивное ожидание
+Active standby	Активное ожидание
+Diagnostic boost	Диагностическое повышение
+Diagnostic buck	Диагностическое понижение
+Invalid	Недействительно
+Files	Файлы
+On your left: 32...	Слева: 32...
+Readouts refresh	Обновление показаний
+Learn redline	Запомнить отсечку
+Gear on HUD	Передача на HUD
+Temperatures on HUD	Температуры на HUD
+Shift lights on HUD	Индикаторы переключения на HUD
+Clearer	Чётче
+Exact	Точно
+Steady	Ровно
+Thousands	Тысячи
+Voltage	Напряжение
+Knock	Детонация
+Burst	Всплеск
+Shake	Дрожание
+Target	Цель
+Smaller	Меньше
+Bigger	Больше
+Petrol car	Бензиновый автомобиль
+Diesel hybrid	Дизельный гибрид
+Learned	Изученное
+Near turns	Вблизи поворотов
+Calculating Route	Расчёт маршрута
+How long each gear change takes	Сколько длится каждое переключение
+No shifts measured yet: pull through the gears.	Переключений пока не измерено: разгонитесь по передачам.
+Last shifts (	Последние переключения (
+None yet	Пока нет
+Clear	Очистить
+How hard the car pulls in each gear	Как сильно тянет автомобиль на каждой передаче
+Strongest pull	Сильнее всего тянет
+Most g	Макс. g
+Mode not sent	Режим не передан
+How fast it kicks down when you floor it	Как быстро включается пониженная при нажатии газа в пол
+No kickdown seen yet.	Переключений вниз пока не было.
+Floor it from part throttle above 15 km/h:	Нажмите газ в пол с частичной нагрузки быстрее 15 км/ч:
+Every kickdown so far kept its gear.	Ни одно переключение вниз пока не меняло передачу.
+Last kickdowns (	Последние переключения вниз (
+Gears	Передачи
+Revs up	Обороты выросли
+New gear	Новая передача
+Upshift time against the gearbox oil temperature	Время переключения вверх и температура масла КПП
+No shift with a gearbox oil temperature yet	Пока нет переключений с температурой масла КПП
+Per temperature band	По диапазонам температуры
+Needs shifts in more than one band to compare.	Для сравнения нужны переключения более чем в одном диапазоне.
+The car has not sent a gearbox oil temperature.	Автомобиль не передал температуру масла КПП.
+Shift times	Время переключений
+Kickdown	Пониженная (kickdown)
+Cold vs hot	Холодная и горячая
+Car control	Управление автомобилем
+Accepted by the DSC	Принято DSC
+Door	Дверь
+Window	Окно
+Climate	Климат
+Wiper	Дворники
+Light	Свет
+Button	Кнопка
+Mode	Режим
+Other	Прочее
+Shift times: under load from	Время переключений: под нагрузкой от
+kgm	кгс·м
+bar	бар
+psi	psi
+kPa	кПа
+iDrive 7 custom apps	Пользовательские приложения iDrive 7
+Sequence not started:	Последовательность не запущена:
+Sequence: the body controller refused the diagnostic session	Последовательность: блок кузова отклонил диагностический сеанс
+Stealth: the headlights refused the diagnostic session	Скрытность: фары отклонили диагностический сеанс
+Stealth: no channel reading from the headlight	Скрытность: нет чтения канала из фары
+FLM02 headlights give a channel back after 2 s and take one channel a request, so they cannot be held dark	Фары FLM02 возвращают канал через 2 с и принимают один канал за запрос, поэтому их нельзя держать тёмными
+B-pillar driver	Стойка B: водитель
+B-pillar passenger	Стойка B: пассажир
+Footwells, door pockets and handles	Ноги, карманы и ручки дверей
+Tap a cell to switch that light in that beat. Saved by itself.	Нажмите ячейку, чтобы включить этот огонь в этом такте. Сохраняется само.
+Stealth: headlights dark while parked	Скрытность: фары не светят на стоянке
+Headlight units:	Блоки фар:
+The front headlights: low beam, daytime lights and side lights inside them.	Передние фары: ближний свет, дневные огни и габариты внутри них.
+Stop, after	Остановка через
+Only for use on private property, parked. Driving without headlights is illegal and dangerous.	Только для частной территории, на стоянке. Езда без фар незаконна и опасна.
+High-voltage system	Высоковольтная система
+Other unit type:	Другой тип блока:
+Cleared; back at once (still present):	Сброшено; сразу вернулись (всё ещё есть):
+Gone since the scan of	Пропали с момента сканирования от
+Service: not sent yet	Обслуживание: ещё не передано
+Faults, battery, engine and service, for a phone camera	Ошибки, батарея, двигатель и обслуживание, для камеры телефона
+A car report to share: open the	Отчёт об автомобиле, которым можно поделиться: откройте
+Units, engine values and faults, for developers	Блоки, значения двигателя и ошибки, для разработчиков
+A photo of every page, then	Снимок каждой страницы, затем
+Busy with a scan: open it again when the scan is done	Идёт сканирование: откройте снова, когда оно закончится
+Could not read it:	Не удалось прочитать:
+Fault details: the next fault.  Next page: back	Сведения об ошибке: следующая ошибка.  Следующая страница: назад
+Status, in words	Статус словами
+Bar: the average answer time. White tick: the slowest. "wait": the unit said it needs longer (NRC 78).	Полоса: среднее время ответа. Белая метка: самый медленный. «wait»: блок сказал, что ему нужно больше времени (NRC 78).
+G against speed change	Ускорение и изменение скорости
+Jumped from	Скачок с
+Learning the gears:	Изучение передач:
+12 V: in use again (driving)	12 В: снова в работе (движение)
+12 V: parked, reads paused, the car can sleep	12 В: стоянка, чтение приостановлено, автомобиль может засыпать
+12 V: this drive reset	12 В: итоги этой поездки сброшены
+12 V from	12 В из
+Voltage & current	Напряжение и ток
+Press Mark before, then do one thing in the car	Нажмите «Отметить до», затем сделайте одно действие в машине
+Nothing has changed yet. Do it now: open a door, press a button.	Пока ничего не изменилось. Сделайте это сейчас: откройте дверь, нажмите кнопку.
+Busiest, last 30 s	Самые активные за последние 30 с
+On What changed, pick the row that moved when you did	На странице «Что изменилось» выберите строку, которая двигалась вместе с вами
+A saved window plays here, change by change.	Сохранённое окно воспроизводится здесь, изменение за изменением.
+Previous / Next: one change. Play: at	Назад / Далее: одно изменение. Воспроизведение:
+Open a door, switch the A/C, press a button: What changed lists every value that moved since, before and now.	Откройте дверь, включите кондиционер, нажмите кнопку: «Что изменилось» перечислит каждое значение, которое сдвинулось между «до» и «сейчас».
+Label what you found, save a window to replay it.	Подпишите найденное, сохраните окно, чтобы воспроизвести его.
+Label it keeps a name for a value (and writes it to the log for the QR log). Save window keeps the moment,	«Подписать» хранит имя значения (и пишет его в журнал для QR-журнала). «Сохранить окно» хранит момент,
+48 V battery: scan required; absence is inconclusive	Батарея 48 В: нужно сканирование; отсутствие ответа ничего не доказывает
+48 V converter: scan required	Преобразователь 48 В: нужно сканирование
+22 F1 50 to all units: no answer - asking each address	22 F1 50 всем блокам: нет ответа, опрашиваю каждый адрес
+Battery current (negative = charging)	Ток батареи (отрицательный = зарядка)
+5656 of both engine units	5656 обоих блоков двигателя
+5656 of both engine units, OBD 5E	5656 обоих блоков двигателя, OBD 5E
+Shift points need full-throttle pulls up to the redline (	Для точек переключения нужны разгоны на полном газу до отсечки (
+Counted: upshifts under load (over	Учитываются: переключения вверх под нагрузкой (более
+Pull through the gears under load: one line per gear appears	Разгонитесь по передачам под нагрузкой: на каждую передачу появится строка
+Revs up: kick (torque jump) to the revs rising. New gear: kick to the lower gear engaged.	Обороты выросли: от рывка (скачка момента) до роста оборотов. Новая передача: от рывка до включения низшей передачи.
+Control source = Simulated	Источник управления = Симуляция
+Close paused above	Закрытие на паузе выше
+LMV function unavailable	Функция LMV недоступна
+5 fps	5 кадр/с
+60 fps	60 кадр/с
+8000 rpm	8000 об/мин
+2 fps	2 кадр/с
+0 rpm	0 об/мин
+2000 rpm	2000 об/мин
+200 rpm	200 об/мин
+10 fps	10 кадр/с
+800 rpm	800 об/мин
+7000 rpm	7000 об/мин
+500 rpm	500 об/мин
+100 rpm	100 об/мин
+8 fps	8 кадр/с
+1500 rpm	1500 об/мин
+15 fps	15 кадр/с
+1000 rpm	1000 об/мин
+300 rpm	300 об/мин
+4 fps	4 кадр/с
+lambda	лямбда
+Nm	Нм
+lb-ft	фунт-фут
+hp	л. с. (hp)
+PS	л. с. (PS)
+Lever start: flash the high beam	Запуск рычагом: моргните дальним светом ×
+xDrive control	Управление xDrive
+This BDC does not report the steering-wheel buttons (NRC	Этот BDC не сообщает о кнопках руля (NRC
+Misfires, cylinder	Пропуски зажигания, цил.
+total  ·	всего  ·
+Hybrid power reads (faster: more requests to the battery unit)	Чтение мощности гибрида (чаще — больше запросов к блоку батареи)
+HUD setup on this hybrid	Настройки HUD на этом гибриде
+Auto (Hybrid / Electric's while the engine is off)	Авто (от Hybrid / Electric, пока двигатель выключен)
+Electric (Hybrid / Electric's)	Электро (от Hybrid / Electric)
+Engine (the driving mode's)	Двигатель (от режима движения)
+Indicators under the tach (turn signals, Auto Hold)	Индикаторы под тахометром (поворотники, Auto Hold)
+With Cluster functions' map on the HUD	Когда на HUD карта Cluster functions
+Redline's HUD shows	Показывать HUD Redline
+The map shows while a route runs	Показывать карту во время маршрута
+The map shows	Показывать карту
+Indicators	Индикаторы
+With map	С картой
+Map on a route	Карта на маршруте
+Lever: start / stop	Рычаг: запуск / стоп
+How long the flasher stalk is held to stop the strobe	Сколько удерживать рычаг, чтобы остановить стробоскоп
+HUD: indicators	HUD: индикаторы
+Indicators: colour	Индикаторы: цвет
+Indicators: the other arrow while one blinks	Индикаторы: вторая стрелка, пока мигает одна
+Indicators: gap between the arrows	Индикаторы: расстояние между стрелками
+Indicators: size	Индикаторы: размер
+Indicators: left / right	Индикаторы: влево / вправо
+Indicators: up / down	Индикаторы: вверх / вниз
+Grey	Серый
+Wide	Широко
+Other arrow	Вторая стрелка
+Gap	Зазор
+A sample: the left turn signal and Auto Hold holding	Пример: левый поворотник и активный Auto Hold
+Off: not shown on the HUD (Show: On)	Выключено: на HUD не показывается (Показывать: Вкл.)
+The turn signals and Auto Hold, under the tach unless moved; Left / Right, Up / Down from there	Поворотники и Auto Hold, под тахометром; сдвиг от этого места: влево / вправо, вверх / вниз
+Time on the HUD	Время на HUD
+24 h	24 ч
+12 h	12 ч
+Indicators: between the arrows	Индикаторы: между стрелками
+Snowflake at 3 °C or colder	Снежинка при 3 °C и холоднее
+Nothing	Ничего
+Middle	Середина
+Frost	Мороз
+Show on HUD	Показ на HUD
+12 h clock	Часы 12 ч
+24 h clock	Часы 24 ч
+Indicators: colour of the time	Индикаторы: цвет часов
+As the arrows	Как у стрелок
+0.5 s	0,5 с
+Hold 0.5 s	Удерж. 0,5 с
+Lever start: flash the high beam 2 times quickly while parked to start it. Hold the stalk on 0.5 s to stop it.	На стоянке быстро мигните дальним 2 раза. Для остановки удерживайте рычаг 0,5 с.
+Lever start: flash the high beam 3 times quickly while parked to start it. Hold the stalk on 0.5 s to stop it.	На стоянке быстро мигните дальним 3 раза. Для остановки удерживайте рычаг 0,5 с.
+Lever start: flash the high beam 4 times quickly while parked to start it. Hold the stalk on 0.5 s to stop it.	На стоянке быстро мигните дальним 4 раза. Для остановки удерживайте рычаг 0,5 с.
+Lever start: flash the high beam 5 times quickly while parked to start it. Hold the stalk on 0.5 s to stop it.	На стоянке быстро мигните дальним 5 раз. Для остановки удерживайте рычаг 0,5 с.
+1 s	1 с
+Hold 1 s	Удерж. 1 с
+Lever start: flash the high beam 2 times quickly while parked to start it. Hold the stalk on 1 s to stop it.	На стоянке быстро мигните дальним 2 раза. Для остановки удерживайте рычаг 1 с.
+Lever start: flash the high beam 3 times quickly while parked to start it. Hold the stalk on 1 s to stop it.	На стоянке быстро мигните дальним 3 раза. Для остановки удерживайте рычаг 1 с.
+Lever start: flash the high beam 4 times quickly while parked to start it. Hold the stalk on 1 s to stop it.	На стоянке быстро мигните дальним 4 раза. Для остановки удерживайте рычаг 1 с.
+Lever start: flash the high beam 5 times quickly while parked to start it. Hold the stalk on 1 s to stop it.	На стоянке быстро мигните дальним 5 раз. Для остановки удерживайте рычаг 1 с.
+2 s	2 с
+Hold 2 s	Удерж. 2 с
+Lever start: flash the high beam 2 times quickly while parked to start it. Hold the stalk on 2 s to stop it.	На стоянке быстро мигните дальним 2 раза. Для остановки удерживайте рычаг 2 с.
+Lever start: flash the high beam 3 times quickly while parked to start it. Hold the stalk on 2 s to stop it.	На стоянке быстро мигните дальним 3 раза. Для остановки удерживайте рычаг 2 с.
+Lever start: flash the high beam 4 times quickly while parked to start it. Hold the stalk on 2 s to stop it.	На стоянке быстро мигните дальним 4 раза. Для остановки удерживайте рычаг 2 с.
+Lever start: flash the high beam 5 times quickly while parked to start it. Hold the stalk on 2 s to stop it.	На стоянке быстро мигните дальним 5 раз. Для остановки удерживайте рычаг 2 с.
+Time: white	Часы: белые
+Time: grey	Часы: серые
+Time: as arrows	Как у стрелок
+A sample: the left turn signal and the time	Пример: левый поворотник и часы
+A sample: the left turn signal and the snowflake (3 °C or colder)	Пример: левый поворотник и снежинка (при 3 °C и ниже)
+A sample: the left turn signal and nothing between the arrows	Пример: левый поворотник, между стрелками пусто
+Advanced	Дополнительно
+Auto Hold	Auto Hold

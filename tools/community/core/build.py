@@ -39,7 +39,15 @@ def main():
     args = parser.parse_args()
     provider = PROVIDERS[args.app]
     source = ROOT / 'third_party/community/core' / provider
-    kit = source / ('vendor/cauliflowermossgrape-idrive7-apps/kit' if provider == 'cluster-plus' else 'kit')
+    required = {'cluster_metrics': 'cjk_gothic.pack', 'm_copilot': 'dtc_db.pack'}.get(args.app)
+    if required and not (source / 'apps' / args.app / required).is_file():
+        raise SystemExit('Missing ' + required + '. Refresh this source and retry with the latest MGU Updater.')
+    if provider == 'cluster-plus':
+        adapter = load('community_cluster', LOCAL / 'cluster_plus.py')
+        author = load('cluster_author', source / 'scripts/mgu_build.py')
+        adapter.build(author, source, Path(args.sdk).resolve(), Path(args.dist).resolve())
+        return
+    kit = source / 'kit'
     sys.path.insert(0, str(kit / 'tools'))
     author = load('community_author', kit / 'tools/build.py')
     author.ROOT = str(source)
@@ -110,9 +118,6 @@ def main():
     for name in ('LICENSE', 'LICENSE.MIT', 'THIRD_PARTY_NOTICES.md'):
         if (source / name).is_file():
             shutil.copyfile(source / name, stage / 'source' / name)
-    if provider == 'cluster-plus':
-        shutil.copyfile(kit.parent / 'LICENSE', stage / 'source/LICENSE-kit-MIT')
-        shutil.copyfile(source / 'node_modules/jpeg-js/LICENSE', stage / 'source/LICENSE-jpeg-js')
     auto_language.repack(stage, author.DIST)
     print('Community source build: %s %s; automatic HU language; original author logic.' % (args.app, spec['version']))
 

@@ -898,7 +898,8 @@ async function runInner(impl) {
         const map = mapped[uuid] ? Promise.resolve() : ui.rhmi.mapEntryState(uuid, mainState).then(() => { mapped[uuid] = true; });
         opening = map
             .then(() => (mainState && mainState.updateResources ? mainState.updateResources().catch(() => {}) : null))
-            .then(() => ui.rhmi.openEntryState(uuid))
+            // (right after a boot the HMI can refuse it: once more 1.5 s later, Dec 14)
+            .then(() => ui.rhmi.openEntryState(uuid).catch((e) => { log.warn('open entry state: ' + (e && e.message || e) + ', again in 1.5 s'); return new Promise((ok) => setTimeout(ok, 1500)).then(() => ui.rhmi.openEntryState(uuid)); }))
             .then(() => ui._setVisible(mainName, true))
             .catch((e) => log.error('open entry state', e))
             .then(() => { opening = null; });

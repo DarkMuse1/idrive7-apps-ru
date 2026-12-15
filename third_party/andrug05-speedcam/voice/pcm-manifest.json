@@ -213,5 +213,90 @@
     "sha256": "c229446b1915736b8a7008c7402d3b40ac1385ef1e4bb29a16f5a0d1d57bb0d3",
     "durationSeconds": 2.0906666666666665,
     "peak": 0.824249267578125
+  },
+  "pcm/de-camera-500.pcm": {
+    "sha256": "b49a9d68d42a7905b2285ec2624225512f80e1154d0486eb2dde3d38b876e44f",
+    "durationSeconds": 2.856,
+    "peak": 0.78570556640625
+  },
+  "pcm/de-camera-200.pcm": {
+    "sha256": "adc981d6b5c1a6917216aa3cd2ee3ac1067187d5c7dd47f6b65034678bcaee57",
+    "durationSeconds": 3.096,
+    "peak": 0.79473876953125
+  },
+  "pcm/de-strelka.pcm": {
+    "sha256": "413905afe415a903e066ea61d6563e4856ca4e663279c9535697d615e81ce4a5",
+    "durationSeconds": 2.616,
+    "peak": 0.783599853515625
+  },
+  "pcm/de-strelka-200.pcm": {
+    "sha256": "48724840b498d6b3b429850c0b5eaa611afc558197834555b3acd81249602710",
+    "durationSeconds": 3.528,
+    "peak": 0.794281005859375
+  },
+  "pcm/de-avtodoria.pcm": {
+    "sha256": "3e55dabb207d48ec888bae33b12ffd2a5c0e8f71c2e464abc48b06ae757cce09",
+    "durationSeconds": 2.904,
+    "peak": 0.795257568359375
+  },
+  "pcm/de-avtodoria-200.pcm": {
+    "sha256": "1015a1503e06546010e65b163636a5adb22588c3c2e0ac6dabad71ce03e71bf8",
+    "durationSeconds": 3.864,
+    "peak": 0.797454833984375
+  },
+  "pcm/de-avtodoria-average.pcm": {
+    "sha256": "54b2ebfbdf49199a7aa9247b4cc1b1d12f07b3fa0e6100083b3162759bd8ca8d",
+    "durationSeconds": 3.72,
+    "peak": 0.794525146484375
+  },
+  "pcm/de-avtodoria-average-200.pcm": {
+    "sha256": "2fdd2b026491f053117b92354bf7f41553db77f986ad56f8bdc62bdceeaa1a30",
+    "durationSeconds": 4.368,
+    "peak": 0.79498291015625
+  },
+  "pcm/de-dps-post.pcm": {
+    "sha256": "eff831f667ca9e13c7526373ff02d055ade11abbca6c5816649d405e585ba191",
+    "durationSeconds": 2.76,
+    "peak": 0.79058837890625
+  },
+  "pcm/de-dps-post-200.pcm": {
+    "sha256": "09b99190dd9fa9f71faca01756cb149d8bd1cf2479c3a66ffb7005e58cabe6d2",
+    "durationSeconds": 3.744,
+    "peak": 0.794158935546875
+  },
+  "pcm/de-dps-stationary.pcm": {
+    "sha256": "3879f020a2bcc18dd849eca5bcc64cab4a525f56aa6985f381e58946543c134f",
+    "durationSeconds": 3.504,
+    "peak": 0.7939453125
+  },
+  "pcm/de-dps-stationary-200.pcm": {
+    "sha256": "bf550e0b44b4063d01b705e9aedbfc6c9538aa9890ee7eefaf5f0eb95dd2faeb",
+    "durationSeconds": 4.344,
+    "peak": 0.7957763671875
+  },
+  "pcm/de-average-end.pcm": {
+    "sha256": "0483e68f4cd0d675c98459b052f6777cb03498702301c09991624ab52c0b1d92",
+    "durationSeconds": 2.664,
+    "peak": 0.788909912109375
+  },
+  "pcm/de-school.pcm": {
+    "sha256": "cf131217c5ff983b341d561eda75d8af0a8b052b5d892511385f720606e73e94",
+    "durationSeconds": 4.464,
+    "peak": 0.79534912109375
+  },
+  "pcm/de-school-200.pcm": {
+    "sha256": "ebe09f283c6ee4b5338eeb3b80c70b65cdfd353f0e0a3f6b858ef202f12c43d9",
+    "durationSeconds": 5.232,
+    "peak": 0.79461669921875
+  },
+  "pcm/de-speed-bump.pcm": {
+    "sha256": "784562598ab29fdecb6d64a843f9ce15fa0c867c9595c29b2e5fbbb0503417d0",
+    "durationSeconds": 2.352,
+    "peak": 0.791961669921875
+  },
+  "pcm/de-speed-bump-200.pcm": {
+    "sha256": "9ceeed9357941fcfe3835cd5eaa05b372ce393ee5707ad9f911c9310352cb2e5",
+    "durationSeconds": 3.312,
+    "peak": 0.79327392578125
   }
 }
