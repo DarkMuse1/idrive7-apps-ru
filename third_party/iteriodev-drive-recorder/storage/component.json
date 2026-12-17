@@ -1,7 +1,7 @@
 {
   "id": "easy-bimmer-driverecorder-storage",
   "kind": "tool",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "title": "Хранилище видеорегистратора",
   "description": "Закрытый буфер в оперативной памяти и кольцевой архив видеорегистратора на USB или во внутренней памяти.",
   "optional": true,
