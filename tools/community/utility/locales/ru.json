@@ -3766,5 +3766,17 @@
   "LRCLIB has no lyrics for this title and artist yet.": "В LRCLIB пока нет текста этой песни.",
   "Nothing playing": "Воспроизведение остановлено",
   "Nothing yet. Play a song on your phone with CarPlay connected.": "Нет данных. Подключите CarPlay и включите музыку на телефоне.",
-  "Car Lyrics: probe": "Данные воспроизведения"
+  "Car Lyrics: probe": "Данные воспроизведения",
+  "Skip animation": "Анимация переключения треков",
+  "Flip (the cover turns)": "Поворот обложки",
+  "Fade (lighter on the car)": "Плавный переход (меньше нагрузка на ГУ)",
+  "Music backdrop zoom": "Масштаб фона обложки",
+  "As it was (fills the shape)": "Как раньше (заполняет фигуру)",
+  "3% zoomed out (no gaps)": "Уменьшить на 3% (без просветов)",
+  "Blurred fill (zoom out more: amount below)": "Размытый фон (степень уменьшения ниже)",
+  "Blurred fill: how far out": "Размытый фон: степень уменьшения",
+  "A little (1.15x)": "Немного (в 1,15 раза)",
+  "More (1.3x)": "Сильнее (в 1,3 раза)",
+  "Lots (1.5x)": "Значительно (в 1,5 раза)",
+  "The whole cover inside the face": "Вся обложка внутри прибора"
 }

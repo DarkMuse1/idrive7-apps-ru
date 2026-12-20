@@ -132,7 +132,10 @@ function resolveCabinTempX(opts) {
     const vt = o.vehicleType || 'phev';
     const isBev = vt === 'bev';
     const isPhev = vt === 'phev';
-    const isMetric = o.tempUnit === 'C';
+    // Stock KOMBI4 draws outside temperature (+17.5°C vs +57°F) using iDrive's native
+    // temperature unit, NEVER Cluster+'s unit override. Prefer carTempUnit whenever known.
+    const stockTempUnit = (o.carTempUnit === 'C' || o.carTempUnit === 'F') ? o.carTempUnit : o.tempUnit;
+    const isMetric = stockTempUnit === 'C';
     if (!isPhev && !isBev) return CABIN_TEMP_X_ICE;
     if (isBev || isMetric || o.mClusterSafe) return CABIN_TEMP_X_METRIC_PHEV;
     return CABIN_TEMP_BASE.x;
@@ -903,6 +906,7 @@ class OverlayRenderer {
         this._iceChgState = {};
         this._gearDigitCache = Object.create(null);
         this._gearDigitCacheStats = { hits: 0, misses: 0 };
+        this._drainHookedSock = null;
         this.lastSummary = {};
     }
 
@@ -996,10 +1000,59 @@ class OverlayRenderer {
     _setVisible(name, vis) {
         const l = this.layers[name];
         if (!l) return;
+        l._wantVisible = Boolean(vis);
         if (l.visible !== vis) {
             l.visible = vis;
             if (this.cr) this.cr.set(l.ref, { visible: vis });
         }
+    }
+
+    _flushPendingVisible() {
+        const names = Object.keys(this.layers);
+        let anyStillQueued = false;
+        for (let i = 0; i < names.length; i++) {
+            const n = names[i];
+            const l = this.layers[n];
+            if (!l || !l._wantVisible || l.visible) continue;
+            const crLayer = (this.cr && this.cr.layers && typeof this.cr.layers.get === 'function')
+                ? this.cr.layers.get(l.ref) : null;
+            const queued = Boolean(crLayer && (crLayer.whole || (crLayer.dirty && crLayer.dirty.length > 0)));
+            if (queued) {
+                anyStillQueued = true;
+            } else {
+                this._setVisible(n, true);
+            }
+        }
+        if (anyStillQueued) this._hookDrainFlush();
+    }
+
+    _hookDrainFlush() {
+        const sock = this.cr && this.cr.sock;
+        if (!sock || typeof sock.once !== 'function' || this._drainHookedSock === sock) return;
+        this._drainHookedSock = sock;
+        sock.once('drain', () => {
+            if (this._drainHookedSock === sock) this._drainHookedSock = null;
+            this._flushPendingVisible();
+        });
+    }
+
+    _uploadAndShow(name, forceWhole) {
+        const l = this.layers[name];
+        if (!l) return;
+        // Upload fresh pixels BEFORE flipping visible=true so cluster-render never displays
+        // a previously hidden page's stale GPU texture (e.g. Health flashing when cycling
+        // from the empty 'off' page back to Media).
+        this._upload(name, forceWhole);
+        l._wantVisible = true;
+        if (!l.visible && this.cr && this.cr.layers && typeof this.cr.layers.get === 'function') {
+            const crLayer = this.cr.layers.get(l.ref);
+            const stillQueued = Boolean(crLayer && (crLayer.whole || (crLayer.dirty && crLayer.dirty.length > 0)));
+            if (stillQueued) {
+                this._hookDrainFlush();
+                return;
+            }
+        }
+        this._setVisible(name, true);
     }
 
     _upload(name, forceWhole) {
@@ -1038,11 +1091,13 @@ class OverlayRenderer {
             for (let i = 0; i < keys.length; i++) {
                 this.layers[keys[i]].prevBuf = null;
             }
+            this._flushPendingVisible();
             this.log.info('cluster-render ready (panelSlot=' + this.slotStatus.panelSlot + ', canPanel=' + this.canUsePanel() + ')');
         });
         cr.on('disconnected', () => {
             this.ready = false;
             this.connected = false;
+            this._drainHookedSock = null;
         });
         cr.on('refused', (op, ref, reason) => {
             const msg = op + ' ref=' + ref + ': ' + reason;
@@ -1351,7 +1406,7 @@ class OverlayRenderer {
             subCol = COL.softBlue;
         } else {
             hero = profile.isEv
-                ? formatEvEff(eff.evKmPerKwh, units)
+                ? formatEvEff(eff.evKmPerKwh, units, eff.isEvRegen)
                 : formatFuelEff(eff.fuelLPer100km, eff.isDfco, units);
             heroCol = profile.mode === 'ev_regen' ? COL.cyan : COL.white;
             heroUnitCol = profile.isEv ? COL.softBlue : COL.white;
@@ -1470,10 +1525,9 @@ class OverlayRenderer {
                     w: BELOW_SPEED_BASE.w,
                     h: BELOW_SPEED_BASE.h,
                 };
-                const lBs = this._ensureOrLocal('below_speed', Object.assign({ target: 'panel', visible: true, z: 12 }, bsRect));
+                const lBs = this._ensureOrLocal('below_speed', Object.assign({ target: 'panel', visible: false, z: 12 }, bsRect));
                 this._paintBelowSpeed(lBs.cv, hero, heroCol, heroUnitCol, subText, subCol, subBolt, bsGearStr, gearDisplay === 'below_speed', 108, showBsLine1, showBsLine2);
-                this._setVisible('below_speed', true);
-                this._upload('below_speed');
+                this._uploadAndShow('below_speed');
             } else {
                 this._setVisible('below_speed', false);
             }
@@ -1487,10 +1541,9 @@ class OverlayRenderer {
                     w: GEAR_D_BASE.w,
                     h: GEAR_D_BASE.h,
                 };
-                const lGd = this._ensureOrLocal('gear_d', Object.assign({ target: 'panel', visible: true, z: 14 }, gdRect));
+                const lGd = this._ensureOrLocal('gear_d', Object.assign({ target: 'panel', visible: false, z: 14 }, gdRect));
                 this._paintGearNextToD(lGd.cv, String(Math.round(t.gear)));
-                this._setVisible('gear_d', true);
-                this._upload('gear_d');
+                this._uploadAndShow('gear_d');
             } else {
                 this._setVisible('gear_d', false);
             }
@@ -1499,6 +1552,7 @@ class OverlayRenderer {
             if (showCabinTemp) {
                 const defaultCabinX = resolveCabinTempX({
                     vehicleType: profile && profile.vehicleType,
+                    carTempUnit: (units && units.carTempUnit) || (t && t.carTempUnit) || null,
                     tempUnit: units && units.tempUnit,
                     mClusterSafe,
                 });
@@ -1510,10 +1564,9 @@ class OverlayRenderer {
                     w: CABIN_TEMP_BASE.w,
                     h: CABIN_TEMP_BASE.h,
                 };
-                const lCt = this._ensureOrLocal('cabin_temp', Object.assign({ target: 'panel', visible: true, z: 14 }, ctRect));
+                const lCt = this._ensureOrLocal('cabin_temp', Object.assign({ target: 'panel', visible: false, z: 14 }, ctRect));
                 this._paintCabinTemp(lCt.cv, t.cabinTempC, units, t.cabinHvacMode, lang);
-                this._setVisible('cabin_temp', true);
-                this._upload('cabin_temp');
+                this._uploadAndShow('cabin_temp');
             } else {
                 this._setVisible('cabin_temp', false);
             }
@@ -1525,15 +1578,14 @@ class OverlayRenderer {
                 w: BRAKE_RAIL_BASE.w,
                 h: BRAKE_RAIL_BASE.h,
             };
-            const lBr = this._ensureOrLocal('brake_rail', Object.assign({ target: 'panel', visible: showBrakeRail, z: 13 }, brRect));
+            const lBr = this._ensureOrLocal('brake_rail', Object.assign({ target: 'panel', visible: false, z: 13 }, brRect));
             if (showBrakeRail) {
                 this._paintBrakeRail(
                     lBr.cv, fg, brakeLit, Boolean(t.absActive),
                     brakeMode === 'bar_num' && (brakeLit === 0 || !brakeHold),
                     t.brakeBar, iceChargeKw, iceChargeLit
                 );
-                this._setVisible('brake_rail', true);
-                this._upload('brake_rail');
+                this._uploadAndShow('brake_rail');
             } else {
                 this._setVisible('brake_rail', false);
             }
@@ -1545,11 +1597,10 @@ class OverlayRenderer {
                 w: CORNER_LEFT_BASE.w,
                 h: CORNER_LEFT_BASE.h,
             };
-            const lCl = this._ensureOrLocal('corner_left', Object.assign({ target: 'panel', visible: cornerLeftMode !== 'off', z: 12 }, clRect));
+            const lCl = this._ensureOrLocal('corner_left', Object.assign({ target: 'panel', visible: false, z: 12 }, clRect));
             if (cornerLeftMode !== 'off') {
                 this._paintCornerLeft(lCl.cv, t, units, cornerLeftMode, tempThresh, lang);
-                this._setVisible('corner_left', true);
-                this._upload('corner_left');
+                this._uploadAndShow('corner_left');
             } else {
                 this._setVisible('corner_left', false);
             }
@@ -1561,11 +1612,10 @@ class OverlayRenderer {
                 w: CORNER_RIGHT_BASE.w,
                 h: CORNER_RIGHT_BASE.h,
             };
-            const lCr = this._ensureOrLocal('corner_right', Object.assign({ target: 'panel', visible: cornerRightMode !== 'off', z: 12 }, crRect));
+            const lCr = this._ensureOrLocal('corner_right', Object.assign({ target: 'panel', visible: false, z: 12 }, crRect));
             if (cornerRightMode !== 'off') {
                 this._paintCornerRight(lCr.cv, t, units, cornerRightMode, lang, tempThresh);
-                this._setVisible('corner_right', true);
-                this._upload('corner_right');
+                this._uploadAndShow('corner_right');
             } else {
                 this._setVisible('corner_right', false);
             }
@@ -1578,10 +1628,9 @@ class OverlayRenderer {
                     w: HV_SOC_GAUGE_BASE.w,
                     h: HV_SOC_GAUGE_BASE.h,
                 };
-                const lHg = this._ensureOrLocal('hv_soc_gauge', Object.assign({ target: 'panel', visible: true, z: 15 }, hgRect));
+                const lHg = this._ensureOrLocal('hv_soc_gauge', Object.assign({ target: 'panel', visible: false, z: 15 }, hgRect));
                 this._paintHvSocGauge(lHg.cv, t.soc, lang);
-                this._setVisible('hv_soc_gauge', true);
-                this._upload('hv_soc_gauge');
+                this._uploadAndShow('hv_soc_gauge');
             } else {
                 this._setVisible('hv_soc_gauge', false);
             }
@@ -1594,7 +1643,7 @@ class OverlayRenderer {
                     w: RIGHT_WIDGET_BASE.w,
                     h: RIGHT_WIDGET_BASE.h,
                 };
-                const lRw = this._ensureOrLocal('right_widget', Object.assign({ target: 'panel', visible: true, z: 11 }, rwRect));
+                const lRw = this._ensureOrLocal('right_widget', Object.assign({ target: 'panel', visible: false, z: 11 }, rwRect));
                 const wg = getWingGeometry();
                 if (rightWidgetPage === 'backdrop_cal') {
                     const calCoverRev = (media && media.cover) ? (media.coverRev || 1) : 0;
@@ -1822,8 +1871,7 @@ class OverlayRenderer {
                         this.lastRightWidgetKey = rwKey;
                     }
                 }
-                this._setVisible('right_widget', true);
-                this._upload('right_widget');
+                this._uploadAndShow('right_widget');
             } else {
                 this._setVisible('right_widget', false);
             }
@@ -1839,7 +1887,7 @@ class OverlayRenderer {
                     w: RIGHT_DOTS_W,
                     h: RIGHT_DOTS_H,
                 };
-                const lDots = this._ensureOrLocal('right_dots', Object.assign({ target: 'panel', visible: true, z: 16 }, dotsRect));
+                const lDots = this._ensureOrLocal('right_dots', Object.assign({ target: 'panel', visible: false, z: 16 }, dotsRect));
                 const alphaBucket = Math.round(pageDotsAlpha * 255);
                 const alertSevSig = dotCycle.map((p) => {
                     if (String(p).indexOf('alert:') !== 0) return '';
@@ -1851,8 +1899,7 @@ class OverlayRenderer {
                     this._paintRightPageDots(lDots.cv, dotCycle, pageDotsIdx, pageDotsAlpha, alertsByPage);
                     this.lastRightDotsKey = dotsKey;
                 }
-                this._setVisible('right_dots', true);
-                this._upload('right_dots');
+                this._uploadAndShow('right_dots');
             } else {
                 this._setVisible('right_dots', false);
             }
@@ -1866,15 +1913,14 @@ class OverlayRenderer {
             const roadX = clamp(HUD_ROAD_BASE.x + hx, 120, 680 - HUD_ROAD_W);
             const lHudRoad = this._ensureOrLocal('hud_road', {
                 target: 'hud', klass: 'overlay', contend: hudContend,
-                x: roadX, y: hudTopY, w: HUD_ROAD_W, h: HUD_ROAD_H, visible: true, z: 14,
+                x: roadX, y: hudTopY, w: HUD_ROAD_W, h: HUD_ROAD_H, visible: false, z: 14,
             });
             const rk = 'R:' + hudRoadKey(hn.show);
             if (rk !== this.lastHudRoadKey || !lHudRoad.prevBuf) {
                 drawHudRoadBanner(lHudRoad.cv, hn.show);
                 this.lastHudRoadKey = rk;
             }
-            this._setVisible('hud_road', true);
-            this._upload('hud_road');
+            this._uploadAndShow('hud_road');
         } else {
             this._setVisible('hud_road', false);
         }
@@ -1884,7 +1930,7 @@ class OverlayRenderer {
             const hudX = clamp(HUD_BASE.x + hx, 120, 140);
             const lHud = this._ensureOrLocal('hud_main', {
                 target: 'hud', klass: 'overlay', contend: hudContend,
-                x: hudX, y: hudTopY, w: HUD_BASE.w, h: HUD_BASE.h, visible: true, z: 12,
+                x: hudX, y: hudTopY, w: HUD_BASE.w, h: HUD_BASE.h, visible: false, z: 12,
             });
             this._paintHud(
                 lHud.cv,
@@ -1894,8 +1940,7 @@ class OverlayRenderer {
                 t, profile, units, fg, brakeLit, brakeHold, activeAlert,
                 showHudTopRow, showHudHeadway, iceChargeKw, lang
             );
-            this._setVisible('hud_main', true);
-            this._upload('hud_main');
+            this._uploadAndShow('hud_main');
         } else {
             this._setVisible('hud_main', false);
         }
@@ -1907,11 +1952,10 @@ class OverlayRenderer {
             const hwY = clamp(HUD_HEADWAY_BASE.y + hy, hwMinY, 201 - HUD_HEADWAY_BASE.h);
             const lHudHw = this._ensureOrLocal('hud_headway', {
                 target: 'hud', klass: 'overlay', contend: hudContend,
-                x: hwX, y: hwY, w: HUD_HEADWAY_BASE.w, h: HUD_HEADWAY_BASE.h, visible: true, z: 13,
+                x: hwX, y: hwY, w: HUD_HEADWAY_BASE.w, h: HUD_HEADWAY_BASE.h, visible: false, z: 13,
             });
             this._paintHudHeadway(lHudHw.cv, t.leadVehicle, units, hudHeadwayMode);
-            this._setVisible('hud_headway', true);
-            this._upload('hud_headway');
+            this._uploadAndShow('hud_headway');
         } else {
             this._setVisible('hud_headway', false);
         }
@@ -1923,7 +1967,7 @@ class OverlayRenderer {
             const navY = clamp(baseNavY + hy, showHudTopRow ? (hudTopY + HUD_ROAD_H + 1) : 100, 380 - HUD_NAV_H);
             const lHudNav = this._ensureOrLocal('hud_nav', {
                 target: 'hud', klass: 'overlay', contend: hudContend,
-                x: navX, y: navY, w: HUD_NAV_W, h: HUD_NAV_H, visible: true, z: 13,
+                x: navX, y: navY, w: HUD_NAV_W, h: HUD_NAV_H, visible: false, z: 13,
             });
             const nk = showHudAlertCard
                 ? ('A:' + lang + '|' + hudAlertKey(hudNavAlert) + '|f=' + (alertInFlash ? 1 : 0) + '|p=' + (alertPulseDim ? 1 : 0))
@@ -1946,8 +1990,7 @@ class OverlayRenderer {
                 }
                 this.lastHudNavKey = nk;
             }
-            this._setVisible('hud_nav', true);
-            this._upload('hud_nav');
+            this._uploadAndShow('hud_nav');
         } else {
             this._setVisible('hud_nav', false);
         }
@@ -1964,11 +2007,10 @@ class OverlayRenderer {
                 const lMapSpd = this._ensureOrLocal('map_speed', {
                     target: 'map', klass: 'overlay', contend: false,
                     x: msRect.x, y: msRect.y, w: msRect.w, h: msRect.h,
-                    visible: true, z: 20,
+                    visible: false, z: 20,
                 });
                 this._paintBelowSpeed(lMapSpd.cv, hero, heroCol, heroUnitCol, subText, subCol, subBolt, bsGearStr, gearDisplay === 'below_speed', 84, showBsLine1, showBsLine2);
-                this._setVisible('map_speed', true);
-                this._upload('map_speed');
+                this._uploadAndShow('map_speed');
             } else {
                 this._setVisible('map_speed', false);
             }
@@ -1982,12 +2024,11 @@ class OverlayRenderer {
             const lMapLeft = this._ensureOrLocal('map_left', {
                 target: 'map', klass: 'overlay', contend: false,
                 x: mlRect.x, y: mlRect.y, w: mlRect.w, h: mlRect.h,
-                visible: cornerLeftMode !== 'off', z: 20,
+                visible: false, z: 20,
             });
             if (cornerLeftMode !== 'off') {
                 this._paintMapLeft(lMapLeft.cv, t, units, cornerLeftMode, tempThresh, lang);
-                this._setVisible('map_left', true);
-                this._upload('map_left');
+                this._uploadAndShow('map_left');
             } else {
                 this._setVisible('map_left', false);
             }
@@ -2004,7 +2045,7 @@ class OverlayRenderer {
             const lMapRight = this._ensureOrLocal('map_right', {
                 target: 'map', klass: 'overlay', contend: false,
                 x: mrRect.x, y: mrRect.y, w: mrRect.w, h: mrRect.h,
-                visible: showMapRight, z: 20,
+                visible: false, z: 20,
             });
             if (showMapRight) {
                 this._paintMapRight(
@@ -2012,8 +2053,7 @@ class OverlayRenderer {
                     showBrakeRail, brakeMode === 'bar_num' && (brakeLit === 0 || !brakeHold),
                     fg, brakeLit, Boolean(t.absActive), alertMap, iceChargeKw, lang, tempThresh
                 );
-                this._setVisible('map_right', true);
-                this._upload('map_right');
+                this._uploadAndShow('map_right');
             } else {
                 this._setVisible('map_right', false);
             }
@@ -2665,12 +2705,13 @@ class OverlayRenderer {
         let instNum = null;
         let instText = '---';
         if (isEv) {
-            const ef = formatEvEff(eff && eff.evKmPerKwh, units);
+            const evZeroDraw = Boolean((eff && eff.isEvRegen) || isRegen || (eff && eff.evKmPerKwh >= 500));
+            const ef = formatEvEff(eff && eff.evKmPerKwh, units, Boolean(eff && eff.isEvRegen));
             instText = ef.value;
             if (eff && typeof eff.evKmPerKwh === 'number' && isFinite(eff.evKmPerKwh) && eff.evKmPerKwh > 0) {
-                if (evMode === 'kwh_100km') instNum = isRegen ? 0 : (100 / eff.evKmPerKwh);
-                else if (evMode === 'wh_mi') instNum = isRegen ? 0 : (1000 / (eff.evKmPerKwh * 0.6213711922));
-                else instNum = eff.evKmPerKwh * 0.6213711922;
+                if (evMode === 'kwh_100km') instNum = evZeroDraw ? 0 : (100 / eff.evKmPerKwh);
+                else if (evMode === 'wh_mi') instNum = evZeroDraw ? 0 : (1000 / (eff.evKmPerKwh * 0.6213711922));
+                else instNum = evZeroDraw ? scale.max : (eff.evKmPerKwh * 0.6213711922);
             }
         } else {
             const ff = formatFuelEff(eff && eff.fuelLPer100km, isDfco, units);

@@ -940,7 +940,7 @@
     {
       "provider": "namelsmissing",
       "repository": "https://github.com/NamelsMissing/mgu-apps.git",
-      "commit": "fc1ec25e01b277075416d85bf7843ffb1499bdd4",
+      "commit": "ef9b08bc6ae10e21637d71a428e6e3ea74088bfa",
       "apps": [
         "dpf_monitor",
         "equalizer",
@@ -954,7 +954,7 @@
         },
         {
           "path": "README.md",
-          "sha256": "50768827ee84e39e31556852b8f638fa33e51719519f424fa7be4f9def696c4e",
+          "sha256": "b2702aede07481751fe7bab16b2a912b8f171463fb62b0de6cbb9ab04526e4f1",
           "mode": "100644"
         },
         {
@@ -1064,12 +1064,12 @@
         },
         {
           "path": "apps/gif_home/README.md",
-          "sha256": "46a5a1e29cb4ca5671d8136cfa1352318cadee13012d7a6c7d8f3afa8b2dc590",
+          "sha256": "06cf05f03d941261759e456fb04f65537768fa273c1914d9655d6d640a54a5c9",
           "mode": "100644"
         },
         {
           "path": "apps/gif_home/app.json",
-          "sha256": "6f6175d8d7df2e83a1456266d6704a81e1cebf32d333f27e94093ad0f00cf173",
+          "sha256": "bb35a1c22613c087b22b73fa6c709b0f1ac160442bf560ea5a4c4a53651e9978",
           "mode": "100644"
         },
         {
@@ -1080,6 +1080,16 @@
         {
           "path": "apps/gif_home/gif.js",
           "sha256": "0860c7370d7e03c158d6b9d91c3b8aacee87bfa9d983ad5c0e8c06853ba21280",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/gif_home/icon.png",
+          "sha256": "57cd861d0411bb75fb59a0f5eb18b7785ee3acbe03bf3d913f8aacd666b9cde2",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/gif_home/icon.svg",
+          "sha256": "8b250d35bb18596f4c62359b4290306acccb81a3cddf10182e9e3076783ad261",
           "mode": "100644"
         },
         {
@@ -1339,7 +1349,7 @@
         },
         {
           "path": "kit/runtime/display.js",
-          "sha256": "1137f365d79bb25ab87d22db0932ad4ed7db4bba952316a850bd5ebd04c50043",
+          "sha256": "bff76cc0c5838f394ffab66a9317efbc69a4660e549e60ce1d615eaf8ce2bb38",
           "mode": "100644"
         },
         {
@@ -1707,7 +1717,7 @@
     {
       "provider": "cluster-plus",
       "repository": "https://github.com/chyiz/idrive7-cluster-plus.git",
-      "commit": "a4de91058a5081b2352b23c271d30e8c0ef3b950",
+      "commit": "d2a700aae3b8bf53efccd1226e72e15563c6177e",
       "apps": [
         "cluster_metrics"
       ],
@@ -1724,7 +1734,7 @@
         },
         {
           "path": "apps/cluster_metrics/app.json",
-          "sha256": "aaaddeba2a30ff3f74552a63ee6615c7f62bf626a0de36d59f5f697a8aa41260",
+          "sha256": "e93f09cecd20fbd9badc13894ac67ad5431a59d297b40809be2ecbf55fa3d340",
           "mode": "100644"
         },
         {
@@ -1744,7 +1754,7 @@
         },
         {
           "path": "apps/cluster_metrics/efficiency.js",
-          "sha256": "9e12c81cc5a785aef7d13dde68b7acf039a22509cc25eca40d0f519310e7952b",
+          "sha256": "7c49864ca2dbbfae7eeb7e5743d0778f27203a398f6bc8e7cc58e519af069394",
           "mode": "100644"
         },
         {
@@ -1769,7 +1779,7 @@
         },
         {
           "path": "apps/cluster_metrics/image_decode.js",
-          "sha256": "e7823d0da1cdca7744e8cdcc9315f9f58c67d2b8c9cc64d709053c83ed528318",
+          "sha256": "70a130e641fc43e59b67835fa40a7cb483b3fcfd91edc97f60829b394ba37a85",
           "mode": "100644"
         },
         {
@@ -1879,17 +1889,17 @@
         },
         {
           "path": "apps/cluster_metrics/overlay_renderer.js",
-          "sha256": "826a093f2b30e74855a3b3f3ff3f47fdd47c6f85840bc3b779e565d41e908b2a",
+          "sha256": "c6d36688a9ab839d45e7d7e67e44f0572bdbd58d8d30c0f3e3d876586e11071a",
           "mode": "100644"
         },
         {
           "path": "apps/cluster_metrics/signals.js",
-          "sha256": "48e12f76b6580a2a64029bb585886cae0c5e8074619616bc7a2e6759f2dc1d26",
+          "sha256": "e16133848ce98f8f6fcdda64761b13bdf21de9dc299e669fcdf6c07d805aa8db",
           "mode": "100644"
         },
         {
           "path": "apps/cluster_metrics/units.js",
-          "sha256": "a970c100ee7ca03c7210ad7529ef138c10317e35e1ed730d0ed5e57eeac24589",
+          "sha256": "091da25baeafec8a4b8889b5a395d3203daa6d96b9aeca204c9f931ec2211146",
           "mode": "100644"
         },
         {
@@ -1924,7 +1934,7 @@
         },
         {
           "path": "package.json",
-          "sha256": "e23939999a8374b408e0b30f71cc1fb3e449051320fa93327fdce036829ce95a",
+          "sha256": "2538a6226bc46c7c9e138dab9cdc04949f6913d5cca4ce36fe3c7882508a7801",
           "mode": "100644"
         },
         {
@@ -1964,7 +1974,7 @@
         },
         {
           "path": "test/run_tests.js",
-          "sha256": "3418e09212b8704b3de21c1e661ac0f9b07744b302796eab5867690de481295b",
+          "sha256": "d9b023b8e92594570e35843e7317905d7170ecb5df47a2980e7d92284a35402b",
           "mode": "100644"
         },
         {

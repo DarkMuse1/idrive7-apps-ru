@@ -156,7 +156,14 @@ class MusicDucker {
  async close(){this.closed=true;if(this.token)this.token.allow=false;clearTimeout(this.recoveryTimer);await this.serial(()=>this.recover()).catch(e=>this.event('recovery-pending',e.message));if(this.control)await this.control.close();}
 }
 function wrapOutput(output,service,options){
- const speak=output.speak.bind(output);output.speak=(file,volume,permit)=>service.musicDucker&&volume>0?service.musicDucker.withVoice(permit,()=>speak(file,volume,permit),600,require('./mixer-settings').get(service,options)):speak(file,volume,permit);
+ // Channel tests can instantiate Pulse and converter outputs directly.
+ const speak=output.speak.bind(output);
+ output.speak=(file,volume,permit)=>{
+  const mix=require('./mixer-settings').get(service,options);
+  if(volume===0||mix.voice===0)return Promise.resolve(require('./overlay-history').muted(service,'voice'));
+  const run=()=>speak(file,volume,permit);
+  return service.musicDucker&&volume>0?service.musicDucker.withVoice(permit,run,600,mix):run();
+ };
  output.musicDuckWrapped=true;return output;
 }
 module.exports={MusicDucker,wrapOutput,musicName};

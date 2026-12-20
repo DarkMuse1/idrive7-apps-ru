@@ -1,11 +1,12 @@
 'use strict';
 const fs=require('fs'),path=require('path');
+const DEFAULT_SOUND='4';
 const choices=Array.from({length:8},(_,i)=>({id:String(i+1),label:'Бипер '+(i+1)}));
 function valid(id){if(typeof id!=='string'||!choices.some(c=>c.id===id))throw Error('Invalid beeper sound');return id;}
 function owner(service){return service&&service.s||service;}
-function pulse(service,read){const s=owner(service)||{},id=valid(s.beeperSound||'1');if(!s.beeperAsset||s.beeperAsset.id!==id){const pcm=read('beeper-choice-'+id+'.pcm');if(!Buffer.isBuffer(pcm)||!pcm.length||pcm.length%2||pcm.length>96000)throw Error('Invalid beeper PCM');s.beeperAsset={id,pcm};}return s.beeperAsset.pcm;}
+function pulse(service,read){const s=owner(service)||{},id=valid(s.beeperSound||DEFAULT_SOUND);if(!s.beeperAsset||s.beeperAsset.id!==id){const pcm=read('beeper-choice-'+id+'.pcm');if(!Buffer.isBuffer(pcm)||!pcm.length||pcm.length%2||pcm.length>96000)throw Error('Invalid beeper PCM');s.beeperAsset={id,pcm};}return s.beeperAsset.pcm;}
 class BeeperSounds {
- constructor(d,o){this.d=d;this.o=o||{};this.file=this.o.beeperFile||'/var/opt/bmwcaminfo-voice/beeper-sound.json';this.id='1';try{const v=JSON.parse(fs.readFileSync(this.file,'utf8'));if(v.version!==1)throw Error('Unknown beeper settings version');this.id=valid(v.id);}catch(e){if(e.code!=='ENOENT')this.loadError=e.message;}d.s.beeperSound=this.id;}
+ constructor(d,o){this.d=d;this.o=o||{};this.file=this.o.beeperFile||'/var/opt/bmwcaminfo-voice/beeper-sound.json';this.id=DEFAULT_SOUND;try{const v=JSON.parse(fs.readFileSync(this.file,'utf8'));if(v.version!==1)throw Error('Unknown beeper settings version');this.id=valid(v.id);}catch(e){if(e.code!=='ENOENT')this.loadError=e.message;}d.s.beeperSound=this.id;}
  snapshot(){return {ok:true,beeperSoundsProtocol:1,id:this.id,choices,loadError:this.loadError||null};}
  save(id){valid(id);this.d.mix.busy();const read=this.o.read||(n=>fs.readFileSync(path.join(this.o.root||'/var/opt/bmwcaminfo-voice/current','pcm',n)));pulse({beeperSound:id},read);const folder=path.dirname(this.file);if(!fs.existsSync(folder))fs.mkdirSync(folder);fs.writeFileSync(this.file+'.tmp',JSON.stringify({version:1,id})+'\n',{mode:0o600});fs.renameSync(this.file+'.tmp',this.file);this.id=id;this.d.s.beeperSound=id;this.d.s.beeperAsset=null;this.loadError=null;return this.snapshot();}
  async listen(r,alive){

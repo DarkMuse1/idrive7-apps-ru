@@ -2,3 +2,8 @@ Upstream: https://github.com/IterioDev/car-apps
 Commit: 50e21382200d1732a38916168b9c864cf599fb33
 Seats 1.6.6 and Comfort 0.6.13
 Russian display localization by DarkMuse1. Original author notices are retained.
+
+Comfort upstream main: 68bf413dddbd61ec3c843dd0d2b3b701cb721952 (2026-12-19).
+Upstream component version remains 0.6.13. Our package version 0.6.14 delivers the author's four-file update to existing installations. No service logic changes beyond upstream.
+Changed upstream files: ambient.js, comfort.js, test-ambient-off.js, test-shutdown.js.
+Seats app and all other Comfort payloads remain unchanged.

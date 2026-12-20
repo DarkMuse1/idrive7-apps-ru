@@ -1,10 +1,10 @@
 {
   "id": "aurelm_speed_camera_warning",
-  "version": "0.9.118",
+  "version": "0.9.141",
   "title": "SpeedCAM",
   "description": "Камеры, HUD, приборная панель и голосовые уведомления. Звуковой сервис устанавливается вместе с приложением.",
   "package": {
-    "size": 12300567,
-    "sha256": "68cc951321d7cdd468ae630df8d5fa6c5a441c024b049769a6dabbfaba3c8d54"
+    "size": 12415174,
+    "sha256": "a1f732cb6369dfb5102b4305b23fe7bdc03da578a797a16eb1b5f7a96aa7e9c9"
   }
 }

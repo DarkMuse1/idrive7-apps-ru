@@ -6,13 +6,15 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 // Support by the BMW decoder must be checked on each target firmware.
 class FifoSink {
  constructor(){this.fd=null;this.file=null;this.closed=false;}
- async open(){
+ async open(header,dir){
   const command=['/usr/bin/mkfifo','/bin/mkfifo'].find(p=>fs.existsSync(p));
   if(!command)throw Error('PCM stream: mkfifo unavailable');
-  this.file='/run/bmwcaminfo-voice/mix-'+process.pid+'-'+Date.now()+'.wav';
-  await new Promise((resolve,reject)=>cp.execFile(command,['-m','644',this.file],{timeout:2000},e=>e?reject(e):resolve()));
+  const file=path.join(dir||'/run/bmwcaminfo-voice','mix-'+process.pid+'-'+require('crypto').randomBytes(12).toString('hex')+'.wav');
+  await new Promise((resolve,reject)=>cp.execFile(command,['-m','644',file],{timeout:2000},e=>e?reject(e):resolve()));
+  this.file=file;
   // Nonblocking open avoids a stuck worker if MediaPlayer never opens its reader.
   this.fd=fs.openSync(this.file,fs.constants.O_RDWR|fs.constants.O_NONBLOCK);
+  if(header){await this.write(header);return this.file;}
   await this.write(wavHeader(0x7ffff000));
   await this.write(Buffer.alloc(RATE/25*2)); // 40 ms preroll, not a queued warning.
   return this.file;
@@ -43,7 +45,6 @@ class MixedOutput {
  }
  clear(owner){this.core.clear(owner);}
  async speak(file,volume,permit){
-  file=require('./speech-language').file(file);
   if(this.closed)return {ok:false,error:'Audio service stopping'};
   if(this.now()<this.retryAt)return {ok:false,error:this.service.lastError||'PCM output retry pending'};
   const name=file.replace(/\.m4a$/,'.pcm');

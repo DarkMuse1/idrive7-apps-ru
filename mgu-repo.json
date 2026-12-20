@@ -100,6 +100,16 @@
       }
     },
     {
+      "id": "speedcam-cluster",
+      "path": "third_party/andrug05-speedcam/cluster",
+      "texts": {
+        "ru": {
+          "title": "SpeedCAM — служба приборной панели",
+          "description": "Вывод предупреждений SpeedCAM на приборную панель и проекционный дисплей. Устанавливается вместе с приложением."
+        }
+      }
+    },
+    {
       "id": "mgu-equalizer-dsp",
       "path": "third_party/community/core/namelsmissing/native/equalizer-dsp",
       "mguHmi": [
@@ -407,7 +417,10 @@
       "requires": {
         "idrive7-renderd": "2.1.18",
         "mgu-inputgate": "1.1.0",
-        "bmwcaminfo-voice": "0.1.56",
+        "bmwcaminfo-voice": "0.1.60",
+        "speedcam-cluster": "0.1.1",
+        "cluster-render": "0.5.7",
+        "mgu-uplink": "0.7.11",
         "mgu-updater": "0.8.40"
       }
     },

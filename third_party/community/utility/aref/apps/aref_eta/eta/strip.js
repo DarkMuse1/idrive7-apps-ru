@@ -498,7 +498,18 @@ class Strip {
             // blurred and squeezed to 30 % wide, it widens past full with a spring and settles; then it sharpens
             this._springAnim('scale', K(0, 560, 18, (t) => { const k = E.outBack(t); return [0.3 + 0.7 * k, 0.8 + 0.2 * k, 1]; }));
             [[0, null, 0.5], [50, null, 1], [260, 0.35, null], [320, 0.75, null], [380, 1, 0.5], [440, null, 0]].forEach((x) => this._op(x[0], x[1], x[2]));
+            // then held at full size, again a few seconds on (Dec 16, Aref: after Car Hub restarts the strip stayed
+            // squeezed until a BMW pop-up hid and showed it again: the cluster takes the panel back a moment after
+            // the app starts, and the spring could stall on its first, 30 %-wide key)
+            [650, 4000, 12000].forEach((ms) => this._springAt(ms, () => this._settle()));
         } catch (e) { this.cr.set(this.ref, { visible: true, opacity: 1 }); }
+    }
+    /** The strip at full size and opacity, no spring running (its end state, set outright). */
+    _settle() {
+        (this.springAnims || []).forEach((x) => { try { this.cr.stop(x[0], x[1]); } catch (e) { /* */ } }); this.springAnims = [];
+        this._springAnim('scale', '0:1,1,1 40:1,1,1');
+        this.cr.set(this.ref, { opacity: 1 });
+        if (this.blurRef) this.cr.set(this.blurRef, { opacity: 0 });
     }
     /** Gone in one step (for BMW's notices): the strip and its blur twin hidden, no animation. */
     quickOut() {

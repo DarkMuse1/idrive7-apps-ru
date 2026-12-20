@@ -41,7 +41,7 @@ process.on('message', (m) => {
         }
         const parts = [px], head = { id: m.id, ok: true, n: m.n, avg: avg || null, sizes: [px.length], blobs: 0 };
         if (m.blur) {
-            const b1 = ART.backdrop(px, m.n, ART.BG_W, ART.BG_H), b2 = ART.backdrop(px, m.n, ART.BG_W, ART.BG_H, true), bl = ART.blobs(px, m.n);
+            const bd = ART.backdrops(px, m.n, ART.BG_W, ART.BG_H), b1 = bd[0], b2 = bd[1], bl = ART.blobs(px, m.n);
             parts.push(b1, b2);
             bl.forEach((b) => parts.push(b));
             head.sizes.push(b1.length, b2.length);

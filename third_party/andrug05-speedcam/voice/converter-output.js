@@ -36,7 +36,7 @@ async function testConverterOutput(service,options,alive){
   for(let i=0;i<rounds;i++){
    if(i&&o.kind!=='voice'){beat();timer=setInterval(beat,400);}
    if(!live())throw failure||Error('Converter test cancelled');
-   const spoken=await output.speak('camera-500.m4a',40,{live});
+   const spoken=await output.speak(require('./speech-language').file('camera-500.m4a',o.language),40,{live});
    if(!spoken.ok)throw Error(spoken.error||'Converter voice skipped');
    await sleep(o.profile?350:1500);
    clearInterval(timer);timer=null;output.clear(owner);

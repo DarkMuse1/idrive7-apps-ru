@@ -1,0 +1,16 @@
+[Unit]
+Description=SpeedCAM Cluster Service
+After=local-fs.target
+RequiresMountsFor=/var/opt
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/bin/node /var/opt/speedcam-cluster/current/cluster.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+LimitCORE=1
+
+[Install]
+WantedBy=multi-user.target

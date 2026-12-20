@@ -129,7 +129,7 @@ mgu.run({
             const STALE_MS = 90000;
             // traffic colour, guessed from the time and distance left (CarPlay never sends Apple Maps' delay)
             const tg = new R.TrafficGuess();
-            let tgGone = 0, tgLevel = -1;
+            let tgGone = 0, tgLevel = -1, tgParked = false;
             // what the waypoints hold, without places (no names, addresses or coordinates): their count and the last's
             // time, distance and flag fields, so a route that shows no ETA can be read from the log
             const wpSummary = (v) => {
@@ -149,6 +149,12 @@ mgu.run({
                     stripRoute.told = now;
                     note2('route: CarPlay guiding, no ETA: metadata ' + val('cpm.projectedGuidanceMetadataAvailable') + ', waypoints ' + (w ? Math.round((now - w.at) / 1000) + ' s old' : 'none') + ', trip ' + (r0 ? r0.src : 'none') + ', ' + wpSummary(w && w.v));
                 }
+                // in Park the trip starts fresh: time parked isn't traffic (Dec 19, Aref's ETA went red: parked 6:12-6:14 with
+                // the route gone 108 s, under the 120 s that let go of it, and the next leg's 6:26 counted as 16 min slipped)
+                let inPark = false;
+                try { inPark = car.data().stage === 'P'; } catch (e) { /* (not made yet) */ }
+                if (inPark && !tgParked) { tg.reset(); tgLevel = -1; note2('traffic guess: in Park, the trip starts fresh'); }
+                tgParked = inPark;
                 if (!r) { if (!tgGone) tgGone = now; else if (now - tgGone > 120000) { tg.reset(); tgLevel = -1; } return null; }
                 tgGone = 0;
                 const g = tg.apply(r, now);
@@ -217,7 +223,10 @@ mgu.run({
                 if (!covers[e.ver]) {
                     Object.keys(covers).forEach((k) => delete covers[k]);
                     // the small cover, and a 300 px one for the backdrop (the same object while the song plays)
-                    covers[e.ver] = { px: ART.squareResample(e.cover, e.n, e.n, 150, 0).px, n: 150, big: { px: e.cover, n: e.n } };
+                    // (Dec 16) a block-average picture (quickOnly: the cluster shows this song's cover itself) is for the
+                    // HUD card only: never the widget's cover or backdrop, where it showed blurry
+                    covers[e.ver] = e.lowRes ? { px: ART.squareResample(e.cover, e.n, e.n, 150, 0).px, n: 150, big: null, lowRes: true }
+                        : { px: ART.squareResample(e.cover, e.n, e.n, 150, 0).px, n: 150, big: { px: e.cover, n: e.n } };
                 }
                 return (lastCover = covers[e.ver]);
             };
@@ -232,7 +241,9 @@ mgu.run({
                 strip.slot.setLook({ top: edge('top', 'soft'), bottom: edge('bottom', 'fade'), left: edge('left', 'soft'), right: edge('right', 'soft'),
                     opacity: (Number(ctx.settings.get('music_opacity')) || 100) / 100, blur: ({ none: 0, soft: 6, medium: 12, strong: 22 })[ctx.settings.get('music_blur') || 'medium'] || 0,
                     crop: ctx.settings.get('music_crop') === 'none' ? 1 : 0.9,
-                    wax: ({ off: 0, light: 0.6, bmw: 1, strong: 1.6 })[ctx.settings.get('music_wax') || 'off'] || 0 });   // (Dec 15: BMW's glossy coat)   // the art's top-left 90 %: the explicit badge's corner off
+                    wax: ({ off: 0, light: 0.6, bmw: 1, strong: 1.6 })[ctx.settings.get('music_wax') || 'off'] || 0,
+                    // Settings > Music backdrop zoom (Dec 17): as it was, 3 % out, or a blurred fill with the cover zoomed out
+                    zoom: ctx.settings.get('music_zoom') || 'full', zoomAmt: ctx.settings.get('music_zoom_blur') || '1.3' });   // (Dec 15: BMW's glossy coat)   // the art's top-left 90 %: the explicit badge's corner off
                 if (kind === 'music' && !np) {          // started on first use: it subscribes to a lot
                     np = new NP.NowPlaying(ctx.signals, log, NP_IFACES);
                     np.start().catch((e) => log.warn('nowplaying: ' + e.message));

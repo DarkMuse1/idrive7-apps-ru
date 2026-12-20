@@ -1,5 +1,8 @@
 'use strict';
-let language='ru';
-function set(value){if(value==='ru'||value==='en'||value==='de')language=value;}
-function file(name){return language!=='ru'&&!/^(en|de|beeper)-/.test(name)?language+'-'+name:name;}
-module.exports={set,file,get:()=>language};
+// A test may wait for a route or start the beeper before speech. Resolve the
+// recording using the language of that request, never a later socket message.
+function file(name,language){
+ if(typeof name!=='string'||(language!=='en'&&language!=='de')||/^(en-|de-|beeper[.-])/.test(name))return name;
+ return language+'-'+name;
+}
+module.exports={file};

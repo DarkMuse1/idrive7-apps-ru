@@ -3198,5 +3198,8 @@
   "GAP ft": "ДИСТ. фут",
   "GAP m": "ДИСТ. м",
   "following distance": "дистанция",
-  "car radar": "радар автомобиля"
+  "car radar": "радар автомобиля",
+  "Heated steering wheel telltale (beside the panel)": "Индикатор обогрева руля (рядом с панелью)",
+  "Wheel heating:": "Обогрев руля:",
+  "steering wheel heating": "обогрев руля"
 }

@@ -78,9 +78,13 @@ function content(kind, d, now, track, cover) {
     }
     if (kind === 'music') {
         if (!track || !track.title) return null;
-        // the progress bar moves in 5 s steps: the slot is a picture, redrawn only when it changes
-        const pos = typeof track.position === 'number' ? Math.floor(track.position / 5000) * 5000 : null;
+        // the time and bar each second (Dec 20, Aref: it moved every 5 s). The car reports the position now and then, so
+        // while playing it counts on from that report; the bar's picture sends only what changed (Slot._sendBar)
         const dur = typeof track.duration === 'number' && track.duration > 0 ? track.duration : null;
+        let pos = typeof track.position === 'number' ? track.position : null;
+        if (pos !== null && track.playing === true && track.positionAt) pos += Math.max(0, now - track.positionAt);
+        if (pos !== null && dur) pos = Math.min(pos, dur);
+        if (pos !== null) pos = Math.floor(pos / 1000) * 1000;
         return { music: { title: track.title, artist: track.artist || '', cover: cover, pos: pos, dur: dur } };
     }
     return null;
@@ -150,11 +154,20 @@ function draw(c, fonts) {
             const cy = y0 + (n + 80) / 2, ry = Math.min((n + 80) / 2 + 70, cy, SH - cy), rx = Math.min(SW / 2, ry * 1.25);
             softGlow(cv, SW / 2, cy, rx, ry, 0.66);
         }
+        // BMW's look (Dec 20, Aref's photos of both widgets): a nearly square cover on a thin light frame with a soft
+        // shadow, so it stands off the backdrop. Drawn here, under the cover (the native one lies on top, z 25)
+        if (m.nativeCover || (m.cover && m.cover.px && !m.cover.lowRes)) {
+            softPatch(cv, x0, y0, x0 + n, y0 + n, 18, 0.5);
+            cv.roundRect(x0 - COVER_FRAME, y0 - COVER_FRAME, n + 2 * COVER_FRAME, n + 2 * COVER_FRAME, COVER_R + COVER_FRAME, [205, 205, 210, 150]);
+        }
         if (m.nativeCover) {
             // the cluster tool draws the cover itself from the car's file (Slot.showCarCover): its own layer here
+        } else if (m.cover && m.cover.lowRes) {
+            // (Dec 16) the block-average picture made for the HUD card: never drawn this big (it was the "sometimes
+            // blurry" cover); the cluster's own sharp one comes into this place a moment later
         } else if (m.cover && m.cover.px) {
             // the cover, scaled into n x n with rounded corners (nearest from the square it came as)
-            const src = m.cover.px, sn = m.cover.n, r = 14;
+            const src = m.cover.px, sn = m.cover.n, r = COVER_R;
             for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
                 const dx = Math.min(x, n - 1 - x), dy = Math.min(y, n - 1 - y);
                 if (dx < r && dy < r && Math.hypot(r - dx - 0.5, r - dy - 0.5) > r) continue;
@@ -179,6 +192,7 @@ function draw(c, fonts) {
  * The progress bar and time left, a small picture of its own (BAR_W x BAR_H): it changes every second, the cover and
  * names only once a song, so the big picture isn't sent to the cluster each second (Nov 19: ~10 MB a minute).
  */
+const COVER_R = 3, COVER_FRAME = 2;                 // the cover's corners (14 till Dec 20) and its light frame (px of the picture)
 const BAR_W = 380, BAR_H = 44, BAR_Y = 30;           // the bar's line inside its picture (room above for the time)
 function barTop(n) { return 106 - Math.round((n - 140) / 2) + n + 92 + 9 - BAR_Y; }
 /**
@@ -229,13 +243,20 @@ function drawBar(m, fonts, st) {
     return Buffer.from(cv.d.buffer, cv.d.byteOffset, cv.d.length);
 }
 
-const BW = 300, BH = 300;                              // the backdrop's picture
+// the backdrop's picture: 420 x 416 on the 525 x 520 box (Dec 16, Aref: the background looked blurry; at 300 x 300
+// the car's 600 px cover was stretched 1.75x), about 700 KB to the cluster a song (the map shares that budget)
+const BW = 416, BH = 416;           // (square: the cover's own shape; Dec 17)
+const FW = 208, FH = 206;           // the blurred fill under it (Music backdrop zoom > Blurred fill): soft, so small
+const FILL_BLUR = 10, FILL_DIM = 0.5;  // its blur (px of its 208) and dimming: soft and a little darker, so the sharp cover reads on it
+const MW = 300, MH = 300;                              // the shape's alpha is worked out at this size, then scaled up
 // its rect, from the slot's centre: the inside of the right gauge (cluster x 1280-1800, y 90-610 at the default place)
 // the backdrop's box on the cluster, from its centre: BMW's music art region in the Flume photo (panel px TL 1269,95
 // TR 1705,95 R 1794,357 BR 1646,613 BL 1451,613 ML 1522,357; the slot's centre 1465,340)
 const BG = { dx: 66, dy: 14, w: 525, h: 520 };
 // Settings > Music backdrop: shapes in the box (0..1 each way), drawn with soft edges
-const poly = (pts) => ({ poly: pts });
+// (a repeated point, the last one closing on the first most of all, is dropped: a zero-length edge made every
+// distance NaN, and NaN counted as inside, the whole box: Dec 16, the gray-face shape showed as a square)
+const poly = (pts) => ({ poly: pts.filter((p, i) => { const q = pts[(i + 1) % pts.length]; return pts.length < 2 || p[0] !== q[0] || p[1] !== q[1]; }) });
 const arc = (cx, cy, rx, ry, a0, a1, n) => {
     const out = [];
     for (let i = 0; i <= n; i++) { const t = a0 + (a1 - a0) * i / n; out.push([cx + rx * Math.cos(t), cy + ry * Math.sin(t)]); }
@@ -251,16 +272,17 @@ const heart = () => {
     return pts;
 };
 const SHAPES = {
-    // BMW's: flat top, the right side follows the gauge, the left side an inverted half diamond (in to ML, back out)
-    // the right side runs just inside the Power % numbers (Dec 15, Aref: with a sharp right edge the old line, out at the
-    // ring, cut through the 40, 20 and 0): about 16 cluster px clear of each (40, 20, 0 and the battery icon measured
-    // from his photo, mapped onto the cluster by the rim's landmarks), so any edge, sharp too, leaves them whole
-    // the top slants down under the 80 and the 60 (Dec 15, Aref: "a little bit of clipping near the 60"; they sat
-    // 0.06 and 0.10 of the box below its old flat top, so its fade showed behind them)
-    // (Dec 15, second photo: about 8 px clear of each number, the top stepping down between the 80 and the 60; the
-    // two photos agree within ~0.02 of the box; the left of each number taken as the nearer of the two)
-    bmw: poly([[0, 0.07], [0.3, 0.08], [0.37, 0.118], [0.565, 0.13], [0.565, 0.21], [0.735, 0.345], [0.862, 0.535],
-        [0.73, 0.98], [0.23, 0.98], [0.42, 0.5]]),   // down to the gauge's rim, the lower left filled (Nov 19 photo)
+    // BMW's own gray face of the tach (Dec 16, Aref: "the music widget should fit inside that gray overlay"), traced
+    // from his Nov 12 photo of the bare gauge in Comfort, mapped onto the cluster by the seven Power % marks measured
+    // with the Cluster test grid (within 3 px): the inner diagonal beside the map, the outer edge along the orange ring
+    // (over the 60 and 40, which his Fade edges fade out), the bottom at the Power % label; by the 0 out to
+    // x 1737, 4 px from it (Dec 16, Aref: closer around the 0); at the top left the face's thin gray wedge
+    // along under the ring out to just right of the 100 (Dec 16, Aref). The outer edge 2 px inside the ring all the way
+    // (Dec 16, Aref: hug the circles): the ring found every 10 px along it on the photo, numbers on it skipped
+    // and filled from their neighbours, kept off the 0 (x 1739 at most beside it). The lower left 2-12 px further
+    // out from y 500 down (Dec 17, Aref's photo: BMW's gray face showed past the art there, a second edge; measured
+    // against the widget's own cover and title in the photo; that edge is a soft fade on the bare-gauge photo)
+    bmw: poly([[0.009, 0.000], [0.025, 0.000], [0.041, 0.000], [0.057, 0.000], [0.073, 0.000], [0.089, 0.000], [0.105, 0.000], [0.121, 0.000], [0.137, 0.000], [0.153, 0.000], [0.168, 0.002], [0.183, 0.006], [0.199, 0.009], [0.216, 0.013], [0.234, 0.016], [0.251, 0.020], [0.269, 0.023], [0.287, 0.026], [0.304, 0.030], [0.322, 0.034], [0.337, 0.036], [0.353, 0.039], [0.369, 0.042], [0.385, 0.044], [0.400, 0.046], [0.416, 0.048], [0.433, 0.050], [0.449, 0.053], [0.465, 0.057], [0.481, 0.062], [0.496, 0.066], [0.512, 0.071], [0.527, 0.076], [0.543, 0.080], [0.560, 0.085], [0.576, 0.090], [0.590, 0.100], [0.604, 0.111], [0.618, 0.120], [0.632, 0.129], [0.646, 0.139], [0.659, 0.149], [0.672, 0.160], [0.684, 0.171], [0.698, 0.182], [0.713, 0.192], [0.728, 0.201], [0.744, 0.210], [0.760, 0.220], [0.769, 0.236], [0.778, 0.252], [0.789, 0.265], [0.802, 0.278], [0.816, 0.290], [0.830, 0.302], [0.843, 0.313], [0.855, 0.326], [0.863, 0.340], [0.871, 0.354], [0.880, 0.372], [0.889, 0.391], [0.888, 0.410], [0.888, 0.430], [0.887, 0.446], [0.887, 0.462], [0.885, 0.480], [0.885, 0.496], [0.889, 0.513], [0.892, 0.531], [0.895, 0.547], [0.900, 0.567], [0.904, 0.587], [0.896, 0.606], [0.887, 0.625], [0.880, 0.640], [0.873, 0.657], [0.865, 0.673], [0.856, 0.690], [0.847, 0.706], [0.839, 0.722], [0.830, 0.737], [0.820, 0.754], [0.811, 0.770], [0.800, 0.785], [0.790, 0.799], [0.780, 0.812], [0.770, 0.826], [0.761, 0.839], [0.751, 0.852], [0.741, 0.865], [0.730, 0.877], [0.719, 0.890], [0.709, 0.902], [0.698, 0.914], [0.687, 0.927], [0.674, 0.944], [0.663, 0.958], [0.637, 0.974], [0.270, 0.943], [0.288, 0.920], [0.302, 0.882], [0.330, 0.843], [0.355, 0.766], [0.375, 0.727], [0.395, 0.688], [0.416, 0.649], [0.427, 0.610], [0.438, 0.571], [0.449, 0.532], [0.454, 0.490], [0.452, 0.454], [0.435, 0.414], [0.418, 0.375], [0.391, 0.335], [0.364, 0.295], [0.337, 0.255], [0.310, 0.216], [0.283, 0.176], [0.256, 0.136], [0.230, 0.096], [0.209, 0.066], [0.182, 0.051], [0.119, 0.043], [0.086, 0.038], [0.036, 0.036], [0.008, 0.026]]),   // down to the gauge's rim, the lower left filled (Nov 19 photo)   // down to the gauge's rim, the lower left filled (Nov 19 photo)
     full: { circle: 0.5 },                                       // the whole gauge face
     circle: { circle: 0.4 },
     half: poly(arc(0.42, 0.5, 0.5, 0.48, -Math.PI / 2, Math.PI / 2, 40)),   // a D: flat left, round right like the gauge
@@ -297,7 +319,7 @@ function dist0(s, u, v) {
  * look: { top, bottom, left, right: each side's fade width in box units, opacity 0..1 }: a side over a gauge can
  * fade out instead of moving the whole backdrop.
  */
-const DEF_LOOK = { top: 0.05, bottom: 0.25, left: 0.05, right: 0.05, opacity: 1, blur: 0, crop: 1, wax: 0 };
+const DEF_LOOK = { top: 0.05, bottom: 0.25, left: 0.05, right: 0.05, opacity: 1, blur: 0, crop: 1, wax: 0, zoom: 'full', zoomAmt: '1.3' };
 /**
  * The shape's alpha (0..255 per backdrop pixel), made once per shape and look, not per song. Each side has its
  * own edge: look.top / bottom / left / right are fade widths in box units (0.015 sharp .. 0.45 a long gradient).
@@ -322,15 +344,85 @@ const widthFor = (nx, ny, L) => {
     const r = Math.max(nx, 0), l = Math.max(-nx, 0), b = Math.max(ny, 0), t = Math.max(-ny, 0);
     return (r * r * L.right + l * l * L.left + b * b * L.bottom + t * t * L.top) / Math.max(1e-6, r * r + l * l + b * b + t * t);
 };
-function backdropMask(shape, L) {
-    const key = shape + JSON.stringify(Object.assign({}, L, { blur: 0, crop: 1, wax: 0 }));   // the mask doesn't depend on the blur, crop or wax
-    if (key === maskKey) return maskA;
-    const A = new Uint8Array(BW * BH);
+/**
+ * Settings > Music backdrop zoom (Dec 17, Aref: the background cover looked zoomed in; show more of it, with no empty
+ * spot in the shape). Where the sharp cover goes in the backdrop's box (box units), and how far its own edges feather:
+ *   full   the box (as before)
+ *   fit    the smallest square that still covers the whole shape (about 3 % out: the shape is nearly the box's height)
+ *   blur   a smaller square (the box's height over zoomAmt: 1.15, 1.3, 1.5), or the largest square wholly inside the
+ *          shape ('whole'), its edges feathered into a blurred copy of the same cover under it, which fills the shape
+ */
+const geoCache = {};
+function shapeBox(s0) {
+    let a = 1, b = 0, c = 1, d = 0;
+    s0.poly.forEach((p) => { a = Math.min(a, p[0]); b = Math.max(b, p[0]); c = Math.min(c, p[1]); d = Math.max(d, p[1]); });
+    return { a: a, b: b, c: c, d: d };
+}
+function shapeCentroid(s0) {
+    const P = s0.poly; let A = 0, cx = 0, cy = 0;
+    for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const f = P[j][0] * P[i][1] - P[i][0] * P[j][1]; A += f; cx += (P[j][0] + P[i][0]) * f; cy += (P[j][1] + P[i][1]) * f; }
+    return A ? { x: cx / (3 * A), y: cy / (3 * A) } : { x: 0.5, y: 0.5 };
+}
+/** The largest square (half side h in cluster px, centre in box units) wholly inside the shape, a hair in from its edge. */
+function insideSquare(s0) {
+    const B = shapeBox(s0), ok = (cx, cy, h) => {
+        const hu = h / BG.w, hv = h / BG.h, n = 16;
+        for (let i = 0; i <= n; i++) {
+            const t = i / n, pts = [[cx - hu + 2 * hu * t, cy - hv], [cx - hu + 2 * hu * t, cy + hv], [cx - hu, cy - hv + 2 * hv * t], [cx + hu, cy - hv + 2 * hv * t]];
+            for (let k = 0; k < 4; k++) if (dist0(s0, pts[k][0], pts[k][1]) < 0.004) return false;
+        }
+        return true;
+    };
+    let best = { cx: 0.5, cy: 0.5, h: 10 };
+    for (let cy = B.c + 0.05; cy < B.d - 0.05; cy += 0.03) for (let cx = B.a + 0.05; cx < B.b - 0.05; cx += 0.03) {
+        if (dist0(s0, cx, cy) <= 0 || !ok(cx, cy, best.h)) continue;
+        let lo = best.h, hi = 300;
+        for (let k = 0; k < 9; k++) { const m = (lo + hi) / 2; if (ok(cx, cy, m)) lo = m; else hi = m; }
+        if (lo > best.h) best = { cx: cx, cy: cy, h: lo };
+    }
+    return best;
+}
+function geoFor(shape, L) {
+    const zoom = (L && L.zoom) || 'full', amt = (L && L.zoomAmt) || '1.3', key = shape + '|' + zoom + (zoom === 'blur' ? '|' + amt : '');
+    if (geoCache[key]) return geoCache[key];
+    const s0 = SHAPES[shape] || SHAPES.bmw;
+    let g = { u0: 0, v0: 0, su: 1, sv: 1, feather: 0, fill: false };
+    if (s0.poly && s0 === SHAPES.bmw && zoom !== 'full') {
+        const B = shapeBox(s0);
+        if (zoom === 'fit') {
+            const side = Math.max((B.b - B.a) * BG.w, (B.d - B.c) * BG.h);
+            g = { su: side / BG.w, sv: side / BG.h, feather: 0, fill: false };
+            g.u0 = (B.a + B.b) / 2 - g.su / 2; g.v0 = (B.c + B.d) / 2 - g.sv / 2;
+        } else if (amt === 'whole') {
+            const q = insideSquare(s0), side = 2 * q.h;
+            g = { u0: q.cx - side / 2 / BG.w, v0: q.cy - side / 2 / BG.h, su: side / BG.w, sv: side / BG.h, feather: 0.05, fill: true };
+        } else {
+            // centred between the shape's middle (by area) and the middle of its extent: over the face, not its thin band
+            const side = BG.h / (Number(amt) || 1.3), c = shapeCentroid(s0), cx = (c.x + (B.a + B.b) / 2) / 2, cy = (c.y + (B.c + B.d) / 2) / 2;
+            g = { u0: cx - side / 2 / BG.w, v0: cy - side / 2 / BG.h, su: side / BG.w, sv: side / BG.h, feather: 0.12, fill: true };
+        }
+    }
+    return (geoCache[key] = g);
+}
+const FULL_GEO = { u0: 0, v0: 0, su: 1, sv: 1, feather: 0, fill: false };
+const maskCache = new Map();
+/**
+ * The shape's alpha over a layer of W x H showing geo's part of the box (the shape's own edges as set; a feathered
+ * square's edges too). Worked out at up to 300 a side, scaled up smoothly; a few kept (sharp, fill, coat).
+ */
+function backdropMask(shape, L, geo, W, H) {
+    geo = geo || geoFor(shape, L); W = W || BW; H = H || BH;
+    const key = shape + JSON.stringify(Object.assign({}, L, { blur: 0, crop: 1, wax: 0, zoom: 0, zoomAmt: 0 })) + JSON.stringify(geo) + W + 'x' + H;
+    if (maskCache.has(key)) return maskCache.get(key);
+    const MW = Math.min(300, W), MH = Math.min(300, H);
+    const A0 = new Uint8Array(MW * MH);
+
     const s0 = SHAPES[shape] || SHAPES.bmw, safe = s0 !== SHAPES.bmw;
     const E = s0.circle ? null : edgesOf(s0);
-    for (let y = 0; y < BH; y++) {
-        for (let x = 0; x < BW; x++) {
-            let u = (x + 0.5) / BW, v = (y + 0.5) / BH, k = 1;
+    for (let y = 0; y < MH; y++) {
+        for (let x = 0; x < MW; x++) {
+            const lx = (x + 0.5) / MW, ly = (y + 0.5) / MH;
+            let u = geo.u0 + lx * geo.su, v = geo.v0 + ly * geo.sv, k = 1;
             if (safe) { u = (u - SAFE.x) / SAFE.s; v = (v - SAFE.y) / SAFE.s; k = SAFE.s; }
             const d = dist0(s0, u, v);
             if (d <= 0) continue;
@@ -347,10 +439,21 @@ function backdropMask(shape, L) {
                 }
             }
             a = Math.min(1, a); a = a * a * (3 - 2 * a);
-            A[y * BW + x] = Math.round(a * 240 * L.opacity);
+            if (geo.feather) { const f = Math.min(1, Math.min(lx, 1 - lx, ly, 1 - ly) / geo.feather); a *= f * f * (3 - 2 * f); }
+            A0[y * MW + x] = Math.round(a * 240 * L.opacity);
         }
     }
-    maskKey = key; maskA = A;
+    // scaled up to the picture's size, smoothly (the edges are fades or a 1.5 % ramp: no detail is lost)
+    const A = new Uint8Array(W * H);
+    for (let y = 0; y < H; y++) {
+        const fy = Math.min(MH - 1.001, Math.max(0, (y + 0.5) * MH / H - 0.5)), y0 = fy | 0, wy = fy - y0;
+        for (let x = 0; x < W; x++) {
+            const fx = Math.min(MW - 1.001, Math.max(0, (x + 0.5) * MW / W - 0.5)), x0 = fx | 0, wx = fx - x0, i = y0 * MW + x0;
+            A[y * W + x] = Math.round((A0[i] * (1 - wx) + A0[i + 1] * wx) * (1 - wy) + (A0[i + MW] * (1 - wx) + A0[i + MW + 1] * wx) * wy);
+        }
+    }
+    maskCache.set(key, A);
+    if (maskCache.size > 6) maskCache.delete(maskCache.keys().next().value);
     return A;
 }
 
@@ -393,7 +496,7 @@ let waxKey = null, waxPx = null;
 function waxCoat(shape, look) {
     const L = Object.assign({}, DEF_LOOK, look), key = shape + JSON.stringify(L);
     if (key === waxKey) return waxPx;
-    const A = backdropMask(shape, Object.assign({}, L, { opacity: 1 })), out = Buffer.alloc(BW * BH * 4), w = L.wax || 0;
+    const A = backdropMask(shape, Object.assign({}, L, { opacity: 1 }), FULL_GEO, BW, BH), out = Buffer.alloc(BW * BH * 4), w = L.wax || 0;
     for (let y = 0; y < BH; y++) {
         const v = (y + 0.5) / BH;
         // white over the top two thirds (a band brightest near the top), black over the bottom
@@ -409,10 +512,16 @@ function waxCoat(shape, look) {
     return out;
 }
 
-function drawBackdrop(px, n, shape, look) {
-    const A = backdropMask(shape, Object.assign({}, DEF_LOOK, look));
+/**
+ * The backdrop picture for a layer: the cover dimmed, under the shape's alpha. opt: { geo (which part of the box the
+ * layer shows; the zoom setting's by default), w, h (the layer's pixels), dim, blur (px of the layer, else look.blur) }.
+ */
+function drawBackdrop(px, n, shape, look, opt) {
+    opt = opt || {};
+    const L = Object.assign({}, DEF_LOOK, look), geo = opt.geo || geoFor(shape, L), W = opt.w || BW, H = opt.h || BH, dim = opt.dim === undefined ? 0.6 : opt.dim;
+    const A = backdropMask(shape, L, geo, W, H);
     // Settings > Music backdrop blur (BMW's art behind its widget is soft, not a second sharp copy of the cover)
-    const r = Math.round(((look && look.blur) || 0) * n / 300), k = (look && look.crop) || 1, out = Buffer.alloc(BW * BH * 4);
+    const r = opt.blur !== undefined ? Math.round(opt.blur * n / W) : Math.round((L.blur || 0) * n / 300), k = L.crop || 1, out = Buffer.alloc(W * H * 4);
     if (r >= 3) {
         // (Dec 6) a blurred picture has no fine detail: blurred at a third of its size (each 3x3 averaged), a third of
         // the radius, then read back smoothly (bilinear): ~1/9 of the work, the same soft look
@@ -421,28 +530,28 @@ function drawBackdrop(px, n, shape, look) {
             let t = 0; for (let yy = 0; yy < 3; yy++) for (let xx = 0; xx < 3; xx++) t += px[((y * 3 + yy) * n + x * 3 + xx) * 4 + c];
             sm[(y * m + x) * 4 + c] = t / 9;
         }
-        const b = blurCover(sm, m, Math.max(1, Math.round(r / 3)));
-        for (let y = 0; y < BH; y++) {
-            const fy = Math.min(m - 1.001, Math.max(0, (y + 0.5) * m * k / BH - 0.5)), y0 = fy | 0, wy = fy - y0;
-            for (let x = 0; x < BW; x++) {
-                const a = A[y * BW + x];
+        const bl = blurCover(sm, m, Math.max(1, Math.round(r / 3)));
+        for (let y = 0; y < H; y++) {
+            const fy = Math.min(m - 1.001, Math.max(0, (y + 0.5) * m * k / H - 0.5)), y0 = fy | 0, wy = fy - y0;
+            for (let x = 0; x < W; x++) {
+                const a = A[y * W + x];
                 if (!a) continue;
-                const fx = Math.min(m - 1.001, Math.max(0, (x + 0.5) * m * k / BW - 0.5)), x0 = fx | 0, wx = fx - x0;
-                const i0 = (y0 * m + x0) * 4, i1 = i0 + 4, i2 = i0 + m * 4, i3 = i2 + 4, di = (y * BW + x) * 4;
-                for (let c = 0; c < 3; c++) out[di + c] = ((b[i0 + c] * (1 - wx) + b[i1 + c] * wx) * (1 - wy) + (b[i2 + c] * (1 - wx) + b[i3 + c] * wx) * wy) * 0.6;
+                const fx = Math.min(m - 1.001, Math.max(0, (x + 0.5) * m * k / W - 0.5)), x0 = fx | 0, wx = fx - x0;
+                const i0 = (y0 * m + x0) * 4, i1 = i0 + 4, i2 = i0 + m * 4, i3 = i2 + 4, di = (y * W + x) * 4;
+                for (let c = 0; c < 3; c++) out[di + c] = ((bl[i0 + c] * (1 - wx) + bl[i1 + c] * wx) * (1 - wy) + (bl[i2 + c] * (1 - wx) + bl[i3 + c] * wx) * wy) * dim;
                 out[di + 3] = a;
             }
         }
         return out;
     }
-    px = blurCover(px, n, r);
-    for (let y = 0; y < BH; y++) {
-        const sy = Math.floor(y * n * k / BH) * n;   // crop as the small cover's
-        for (let x = 0; x < BW; x++) {
-            const a = A[y * BW + x];
+    const src = blurCover(px, n, r);
+    for (let y = 0; y < H; y++) {
+        const sy = Math.floor(y * n * k / H) * n;   // crop as the small cover's
+        for (let x = 0; x < W; x++) {
+            const a = A[y * W + x];
             if (!a) continue;
-            const si = (sy + Math.floor(x * n * k / BW)) * 4, di = (y * BW + x) * 4;
-            out[di] = px[si] * 0.6; out[di + 1] = px[si + 1] * 0.6; out[di + 2] = px[si + 2] * 0.6; out[di + 3] = a;
+            const si = (sy + Math.floor(x * n * k / W)) * 4, di = (y * W + x) * 4;
+            out[di] = src[si] * dim; out[di + 1] = src[si + 1] * dim; out[di + 2] = src[si + 2] * dim; out[di + 3] = a;
         }
     }
     return out;
@@ -462,13 +571,17 @@ class Slot {
     /** Settings > backdrop softness, opacity and fade: redrawn at the next update. */
     setLook(look) {
         const l = Object.assign({}, DEF_LOOK, look);
-        if (JSON.stringify(l) !== JSON.stringify(this.look)) { this.look = l; this.bgCover = null; }
+        if (JSON.stringify(l) !== JSON.stringify(this.look)) {
+            const moved = l.zoom !== this.look.zoom || l.zoomAmt !== this.look.zoomAmt;
+            this.look = l; this.bgCover = null;
+            if (moved) this._bgPlace();          // the zoom moves the sharp layer (and shows or hides the fill)
+        }
     }
 
     /** Settings > Music backdrop: redrawn at the next update. */
     setShape(name) {
         if (SHAPE_NAMES.indexOf(name) < 0) name = 'bmw';
-        if (name !== this.shape) { this.shape = name; this.bgCover = null; }
+        if (name !== this.shape) { this.shape = name; this.bgCover = null; this._bgPlace(); }
     }
 
     /** Settings > cover size and bar length (px in the slot's picture). */
@@ -485,7 +598,13 @@ class Slot {
         return { x: r.x + Math.round((SW - BAR_W) / 2 * s), y: r.y + Math.round(barTop(this.music.size) * s), w: Math.round(BAR_W * s), h: Math.round(BAR_H * s) };
     }
 
+    /** The sharp backdrop's layer: the zoom setting's part of the box (geoFor). */
     bgRect() {
+        const b = this.boxRect(), g = geoFor(this.shape, this.look);
+        return { x: Math.round(b.x + g.u0 * b.w), y: Math.round(b.y + g.v0 * b.h), w: Math.round(g.su * b.w), h: Math.round(g.sv * b.h) };
+    }
+    /** The fill's (and the coat's) layer, and the box the shapes are drawn in. */
+    boxRect() {
         const s = this.place.scale, f = this.fit, w = Math.round(BG.w * s * f.scale), h = Math.round(BG.h * s * f.scale);
         // sized from its top-left corner, so Smaller pulls the bottom up off the tach
         const x0 = this.place.x + BG.dx * s - BG.w * s / 2 + f.x, y0 = this.place.y + BG.dy * s - BG.h * s / 2 + f.y;
@@ -505,7 +624,7 @@ class Slot {
         for (let y = 0; y <= H; y += 20) { const gy = Y0 + y; line(0, Math.min(y, H - 2), W, gy % 100 ? 1 : 2, gy % 100 ? '#ffffff38' : '#ffffffa0'); }
         for (let gy = 100; gy < Y0 + H; gy += 100) for (let gx = 1200; gx < X0 + W; gx += 100) cv.text(gx + ',' + gy, gx - X0 + 3, gy - Y0 - 4, 14, '#ffd60a', B);
         // the backdrop's outline as it's drawn now (the shape in its box)
-        const r = this.bgRect(), S = SHAPES[this.shape] || SHAPES.bmw;
+        const r = this.boxRect(), S = SHAPES[this.shape] || SHAPES.bmw;
         if (S.poly) {
             const P = S.poly.map((q) => [r.x + q[0] * r.w - X0, r.y + q[1] * r.h - Y0]);
             for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; cv.line(a[0], a[1], b[0], b[1], 2, '#30d158'); }
@@ -538,7 +657,7 @@ class Slot {
                 sampling: 'bilinear', fps: 2, visible: false });
             this.coverN = n; this.coverShown = false;
         }
-        if (!this.cr.jpeg(this.coverRef, file, { crop: this.look.crop || 1, radius: 14 })) return false;
+        if (!this.cr.jpeg(this.coverRef, file, { crop: this.look.crop || 1, radius: COVER_R })) return false;
         this.nativeFor = title; this.key = null;
         const bgNative = this._nativeBg(title, file);
         this.note('slot: cover' + (bgNative ? ' and backdrop' : '') + ' from the car file natively (' + require('path').basename(file) + ')');
@@ -556,17 +675,27 @@ class Slot {
     _nativeBg(title, file) {
         if (!this.cr || !this.cr.jpegBackdrops || !this.bg || this.shape === 'off' || this.nativeOff) return false;
         try {
+            const geo = geoFor(this.shape, this.look);
             const mk = this.shape + JSON.stringify(Object.assign({}, this.look, { blur: 0, crop: 1, wax: 0 }));
             if (!this.maskRef) { this.maskRef = this.cr.asset({ target: 'panel', format: 'r8', w: BW, h: BH }); this.maskSent = null; }
             if (!this.maskRef) return false;
             if (this.maskSent !== mk) {
-                const A = backdropMask(this.shape, this.look);
+                const A = backdropMask(this.shape, this.look, geo, BW, BH);
                 if (!this.cr.pixels(this.maskRef, null, Buffer.from(A.buffer, A.byteOffset, A.length))) return false;
                 this.maskSent = mk;
             }
             const k = this.look.crop || 1;
             const same = this.bgTitle === title && this.bgShown && !this.bgWait;   // the same song's (JS) backdrop up: written over in place
             if (!same && this.bgShown) this._bgDim();
+            // Blurred fill: the same file, small and soft, across the whole shape, written first (under the sharp one)
+            if (geo.fill && this.fill) {
+                if (!this.fillMaskRef) { this.fillMaskRef = this.cr.asset({ target: 'panel', format: 'r8', w: FW, h: FH }); this.fillMaskSent = null; }
+                if (this.fillMaskRef && this.fillMaskSent !== mk) {
+                    const F = backdropMask(this.shape, this.look, FULL_GEO, FW, FH);
+                    if (this.cr.pixels(this.fillMaskRef, null, Buffer.from(F.buffer, F.byteOffset, F.length))) this.fillMaskSent = mk;
+                }
+                if (this.fillMaskRef && this.fillMaskSent === mk) this.cr.jpeg(this.fill, file, { crop: k, blur: FILL_BLUR, dim: FILL_DIM, mask: this.fillMaskRef });
+            }
             if (!this.cr.jpeg(this.bg, file, { crop: k, blur: Math.round((this.look.blur || 0) / k), dim: 0.6, mask: this.maskRef })) return false;
             this.nativeBgFor = title; this.nativeBgFile = file; this.bgCover = this._nbKey(file); this.bgTitle = title;
             this.bgWait = null;
@@ -587,17 +716,49 @@ class Slot {
             const r = this.rect();
             this.ref = this.cr.image({ target: 'panel', klass: 'content', z: 23, x: r.x, y: r.y, w: r.w, h: r.h, iw: SW, ih: SH,
                 sampling: 'bilinear', fps: 2, visible: false });
-            const b = this.bgRect();
+            const b = this.bgRect(), x = this.boxRect();
+            // (Music backdrop zoom > Blurred fill) the soft copy under the sharp cover, across the box
+            this.fill = this.cr.image({ target: 'panel', klass: 'content', z: 20, x: x.x, y: x.y, w: x.w, h: x.h, iw: FW, ih: FH,
+                sampling: 'bilinear', fps: 1, visible: false });
             this.bg = this.cr.image({ target: 'panel', klass: 'content', z: 21, x: b.x, y: b.y, w: b.w, h: b.h, iw: BW, ih: BH,
                 sampling: 'bilinear', fps: 1, visible: false });
             // the finish's coat over it (Settings > Music backdrop finish): shown and faded with it
-            this.wax = this.cr.image({ target: 'panel', klass: 'content', z: 22, x: b.x, y: b.y, w: b.w, h: b.h, iw: BW, ih: BH,
+            this.wax = this.cr.image({ target: 'panel', klass: 'content', z: 22, x: x.x, y: x.y, w: x.w, h: x.h, iw: BW, ih: BH,
                 sampling: 'bilinear', fps: 1, visible: false });
             this.waxSent = null;
             const k = this.barRect();
             this.bar = this.cr.image({ target: 'panel', klass: 'content', z: 24, x: k.x, y: k.y, w: k.w, h: k.h, iw: BAR_W, ih: BAR_H,
                 sampling: 'bilinear', fps: 2, visible: false });
         } catch (e) { this.note('slot: ' + e.message); }
+    }
+
+    /**
+     * The bar's picture to the cluster: whole the first time (and after a new song or look), else only the columns that
+     * changed, in runs (the time's digits, the bar's moving end: a few KB a second instead of the 67 KB picture). The
+     * client keeps the whole picture, so a reconnect still sends all of it (as the strip's _sendStrip).
+     */
+    _sendBar(px, full) {
+        const was = this.barPx;
+        this.barPx = px;
+        if (full || !was || was.length !== px.length) { this.cr.pixels(this.bar, null, px); return; }
+        const W = BAR_W, H = BAR_H, runs = [];
+        let r = null;
+        for (let x = 0; x < W; x++) {
+            let y0 = -1, y1 = -1;
+            for (let y = 0; y < H; y++) {
+                const o = (y * W + x) * 4;
+                if (px[o] !== was[o] || px[o + 1] !== was[o + 1] || px[o + 2] !== was[o + 2] || px[o + 3] !== was[o + 3]) { if (y0 < 0) y0 = y; y1 = y; }
+            }
+            if (y0 < 0) continue;
+            if (r && x - r.x1 <= 24) { r.x1 = x; r.y0 = Math.min(r.y0, y0); r.y1 = Math.max(r.y1, y1); }
+            else { r = { x0: x, x1: x, y0: y0, y1: y1 }; runs.push(r); }
+        }
+        runs.forEach((b) => {
+            const w = b.x1 - b.x0 + 1, h = b.y1 - b.y0 + 1, out = Buffer.alloc(w * h * 4);
+            for (let y = 0; y < h; y++) px.copy(out, y * w * 4, ((b.y0 + y) * W + b.x0) * 4, ((b.y0 + y) * W + b.x0 + w) * 4);
+            this.barBytes = (this.barBytes || 0) + out.length;
+            this.cr.pixels(this.bar, [{ x: b.x0, y: b.y0, w: w, h: h }], out);
+        });
     }
 
     /** want: the bottom strip is on the cluster now; c: content() or null. */
@@ -610,7 +771,7 @@ class Slot {
                 if (c.music) c.music.nativeCover = !!(this.coverRef && this.nativeFor && this.nativeFor === c.music.title &&
                     (this.shape === 'off' || !this.bg || ((this.bgTitle === c.music.title || (c.music.bg && this.bgCover === c.music.bg)) && !this.bgWait)));
                 if (c.music) { c.music.crop = this.look.crop || 1; c.music.size = this.music.size; c.music.back = !!this.music.textBack; c.music.barBack = !!this.music.back; c.music.barW = this.music.bar; c.music.barTime = this.music.time; }
-                const key = JSON.stringify(c, (k, v) => (k === 'cover' || k === 'bg' ? (v ? k : null) : k === 'pos' ? undefined : v));
+                const key = JSON.stringify(c, (k, v) => (k === 'cover' ? (v ? (v.lowRes ? 'low' : 'cover') : null) : k === 'bg' ? (v ? k : null) : k === 'pos' ? undefined : v));
                 const now = Date.now();
                 if (key !== this.key && now - this.at >= MIN_MS) {
                     this.key = key; this.at = now;
@@ -624,7 +785,7 @@ class Slot {
             const bm = show && c && c.music && c.music.dur && c.music.pos !== null ? c.music : null;
             if (this.bar && bm) {
                 const bk = Math.floor(bm.pos / 1000) + '/' + bm.dur + '/' + JSON.stringify(this.music);
-                if (bk !== this.barKey) { this.barKey = bk; this.cr.pixels(this.bar, null, drawBar(bm, this.fonts, { w: this.music.bar, h: this.music.thick, time: this.music.time, ends: this.music.ends })); }
+                if (bk !== this.barKey) { const full = !this.barKey; this.barKey = bk; this._sendBar(drawBar(bm, this.fonts, { w: this.music.bar, h: this.music.thick, time: this.music.time, ends: this.music.ends }), full); }
             }
             if (this.bar && !!bm !== this.barShown) { this.barShown = !!bm; this.cr.set(this.bar, { visible: !!bm }); }
             // the music's backdrop: uploaded once per cover (bg: { px, n } the large cover, from c.music.bg)
@@ -641,6 +802,7 @@ class Slot {
                 // (Dec 6, Aref: the backdrop showed the last song's picture for half a second, then flipped)
                 if (this.bgShown) this._bgDim();
                 this.bgWait = { from: this.writesNow && this.writesNow['21'] !== undefined ? this.writesNow['21'] : null, at: Date.now() };
+                if (this.fill && geoFor(this.shape, this.look).fill) this.cr.pixels(this.fill, null, drawBackdrop(bg.px, bg.n, this.shape, this.look, { geo: FULL_GEO, w: FW, h: FH, dim: FILL_DIM, blur: FILL_BLUR }));
                 this.cr.pixels(this.bg, null, drawBackdrop(bg.px, bg.n, this.shape, this.look));
                 if (this.onWaitWrite) { try { this.onWaitWrite(); } catch (e) { /* */ } }
                 this.bgPending = true;              // (shown below, fading in, once written)
@@ -670,8 +832,20 @@ class Slot {
     }
 
     /** The backdrop's layer (and the finish's coat on it, when there is one) set as one. */
+    /** Every backdrop layer where it belongs (the sharp one at the zoom's square, the fill and the coat over the box). */
+    _bgPlace() {
+        if (!this.bg) return;
+        try {
+            const b = this.bgRect(), x = this.boxRect();
+            this.cr.set(this.bg, { x: b.x, y: b.y, w: b.w, h: b.h });
+            if (this.fill) this.cr.set(this.fill, { x: x.x, y: x.y, w: x.w, h: x.h });
+            if (this.wax) this.cr.set(this.wax, { x: x.x, y: x.y, w: x.w, h: x.h });
+            if (this.fill && !geoFor(this.shape, this.look).fill) this.cr.set(this.fill, { visible: false });
+        } catch (e) { /* next */ }
+    }
     _bgSet(o) {
         this.cr.set(this.bg, o);
+        if (this.fill) { if (geoFor(this.shape, this.look).fill) this.cr.set(this.fill, o); else this.cr.set(this.fill, { visible: false }); }
         if (!this.wax) return;
         const on = (this.look.wax || 0) > 0 && this.shape !== 'off';
         if (on) {
@@ -715,9 +889,9 @@ class Slot {
         if (fit) this.fit = Object.assign({ x: 0, y: 0, scale: 1 }, fit);
         if (this.ref) { try { const r = this.rect(); this.cr.set(this.ref, { x: r.x, y: r.y, w: r.w, h: r.h }); } catch (e) { /* next */ } }
         if (this.bar) { try { const k = this.barRect(); this.cr.set(this.bar, { x: k.x, y: k.y, w: k.w, h: k.h }); } catch (e) { /* next */ } }
-        if (this.bg) { try { const b = this.bgRect(); this._bgSet({ x: b.x, y: b.y, w: b.w, h: b.h }); } catch (e) { /* next */ } }
+        this._bgPlace();
         if (this.coverRef) { try { const c = this.coverRect(this.coverN); this.cr.set(this.coverRef, { x: c.x, y: c.y, w: c.w, h: c.h }); } catch (e) { /* next */ } }
     }
 }
 
-module.exports = { Slot, SLOTS, SHAPE_NAMES, drawBar, DEF, SW, SH, BW, BH, content, draw, drawBackdrop, waxCoat, gearText };
+module.exports = { Slot, SLOTS, SHAPE_NAMES, drawBar, DEF, SW, SH, BW, BH, content, draw, drawBackdrop, waxCoat, geoFor, backdropMask, FULL_GEO, FW, FH, BG, gearText };

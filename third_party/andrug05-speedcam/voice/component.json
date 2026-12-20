@@ -1,9 +1,9 @@
 {
   "id": "bmwcaminfo-voice",
   "kind": "tool",
-  "version": "0.1.56",
+  "version": "0.1.62",
   "title": "BMW Camera Voice Service",
-  "description": "ALSA voice and beeper mixer, M4A compatibility mode, experimental private PulseAudio + Overlay",
+  "description": "SpeedCAM voice alerts and dynamic beeper with M4A, PulseAudio, Pulse Clean and Pulse Pro support",
   "enable": [
     {
       "unit": "bmwcaminfo-voice.service",
@@ -26,6 +26,51 @@
   "license": "MIT AND GPL-2.0-or-later AND LGPL-2.1-or-later",
   "files": [
     {
+      "path": "overlay-files.js",
+      "mode": "0644",
+      "sha256": "1b0bb500302d466a961e018c167aaa626b1749d6b3974b2c55771e70c2b6bca7"
+    },
+    {
+      "path": "audio/volume-40/camera-500-24.wav",
+      "mode": "0644",
+      "sha256": "9da8c372f082fb2bd8a4ab2ad6652e38355e6c64be8cadfbb4b3e12237f3cb8f"
+    },
+    {
+      "path": "audio/volume-40/camera-500-48.wav",
+      "mode": "0644",
+      "sha256": "be429adc63360e7f3f9ae87acdffff5c543c2562fd998d697ef5a23bd02e746c"
+    },
+    {
+      "path": "audio/volume-40/de-camera-500-24.wav",
+      "mode": "0644",
+      "sha256": "0bd267f6b6db327dbcca975ae51129976efe1e677f9fa3a51eab6cf98a282216"
+    },
+    {
+      "path": "audio/volume-40/de-camera-500-48.wav",
+      "mode": "0644",
+      "sha256": "1428c84196ade67818a757c4e28b9786a9691fd55d24f6947a1285843a9b938e"
+    },
+    {
+      "path": "audio/volume-40/en-camera-500-24.wav",
+      "mode": "0644",
+      "sha256": "96b1635bc95985818b34f18db45d83efcfdc989bb692fad497495e58091048eb"
+    },
+    {
+      "path": "audio/volume-40/en-camera-500-48.wav",
+      "mode": "0644",
+      "sha256": "715f5eaf1d1032c783307674f85ca7cb4a379a27591c09f0d23a40b2368ce581"
+    },
+    {
+      "path": "wav-output.js",
+      "mode": "0644",
+      "sha256": "a4a995ac0bf9c1786875927bdce12ecc2c02612d5748f1b713f50fdf88b019e9"
+    },
+    {
+      "path": "audio-trial.js",
+      "mode": "0644",
+      "sha256": "c429aa25f8122eac70e344c9923c4ca83c8a536e8a5c441fd7fd60c9a1574879"
+    },
+    {
       "path": "audio-profiles.js",
       "mode": "0644",
       "sha256": "8acbbfed4072f14ca4834c9e35483824fb7b9c992a69dcc6f70769095a897eb7"
@@ -33,12 +78,12 @@
     {
       "path": "stable-output.js",
       "mode": "0644",
-      "sha256": "737f8ebe2ddaf017d244920fa5780ac434e6fd12c50a8cd95c318e699ecd73af"
+      "sha256": "699b55c67f3fc8d9c45f0ba0e66cff39f7fb051de9dfc0a0e2d7f2dd433c606f"
     },
     {
       "path": "voice.js",
       "mode": "0644",
-      "sha256": "733c4dc3248af47a7aa2cbf7bb6839f981d410ebb162718d12b949178ec9e979"
+      "sha256": "b51bc5b07fad05a6e0aabaa565da0195e79c8dd65f1ff53e41baec53ed822936"
     },
     {
       "path": "audio-manifest.json",
@@ -703,12 +748,12 @@
     {
       "path": "pcm-mixer.js",
       "mode": "0644",
-      "sha256": "b99754574c3ac7f12c3f297ec908a931f084dd8a6f2c061c2260863a2fee1b72"
+      "sha256": "a6c6e5dffbe3c6fab595ca8a3bfff307b5c898077394cc6015b060b50c41b047"
     },
     {
       "path": "pcm-output.js",
       "mode": "0644",
-      "sha256": "bde6c1a09fd5fdd53a9e4db8baa5fabbaa589db7874a58cc3943abcda58a514f"
+      "sha256": "278269b61b59ce45cf2bef898991c653cffb3cb176984b2dd193ca9814e637e1"
     },
     {
       "path": "pcm-manifest.json",
@@ -788,7 +833,7 @@
     {
       "path": "channel-diagnostics.js",
       "mode": "0644",
-      "sha256": "bd4147086aaf361ceff1d744f2912fe6ef3a420a1d494d4abe557b1385320cc1"
+      "sha256": "df81ebfe9f083e3bb0075c1e37e121548d2b076f9bbce269df2c09f31e9a345f"
     },
     {
       "path": "diagnostics/voice.m4a",
@@ -813,7 +858,7 @@
     {
       "path": "alsa-diagnostics.js",
       "mode": "0644",
-      "sha256": "bee615a8ff63fbdf94c546d7b6f9f4edfb033dd1b9ff8e02ae7c6b5d6b26dbee"
+      "sha256": "45d4ed95b807ecf3571742ac303f0e3d188a7a6b7d42389d344fc4c988b1e383"
     },
     {
       "path": "ALSA_PROBE_GLIBC_NOTICE.txt",
@@ -823,12 +868,12 @@
     {
       "path": "alsa-output.js",
       "mode": "0644",
-      "sha256": "20672191bdf80183c4eaceddb84275b2a777066eb7190a43249cd0e39ad8fbf1"
+      "sha256": "f4794ed816aba083cc6e5672bdae0343e6910e8e45738b1e6734a8f98d9df3d5"
     },
     {
       "path": "audio-output.js",
       "mode": "0644",
-      "sha256": "df0bc9d5b193b86a0a52305d855a21e4becc28534c0c845dab932fef5e19ac74"
+      "sha256": "3e1c525e5baee924daa0d04fca5cbffbb6bdcf5ad63e13d4360fdb678c3eed2e"
     },
     {
       "path": "command-control.js",
@@ -848,12 +893,12 @@
     {
       "path": "overlay-probe.js",
       "mode": "0644",
-      "sha256": "22a9d88ccf00cca4fb2188abe724c65cfed93c28fc23804cd4498c9aaad6f214"
+      "sha256": "6eacc460299009e57495f34d4f558b469c9cf0e04f93751428d8ec95c558622f"
     },
     {
       "path": "overlay-output.js",
       "mode": "0644",
-      "sha256": "5b4527ce4445d2d547ab47852a1532699683fb4e379f61d3d39ede295149766b"
+      "sha256": "7f9321d1b6d7d385e36dc41b3747960468a43c33bddcfdd2bda743ae7ebd7f82"
     },
     {
       "path": "carplay-duck-control.js",
@@ -863,17 +908,17 @@
     {
       "path": "carplay-duck-probe.js",
       "mode": "0644",
-      "sha256": "bc1e6932e241fdb4ba63d1ae4d435955292bb343d6ec6bbb61421dad4b90bb43"
+      "sha256": "7fe23163db8e07db4dccee9f3109621b099304115f2f29d0a0456935f1279239"
     },
     {
       "path": "audio-report.js",
       "mode": "0644",
-      "sha256": "71322a1112fbd5735649dde3ed8e7eaadac202cb6fc0f16cd5ce9ede50f86dce"
+      "sha256": "6cf24429285f4f23e40ea4ef088850860283c8fe2c486ba3f679ebf1e50ee2e7"
     },
     {
       "path": "converter-output.js",
       "mode": "0644",
-      "sha256": "0c05df19ccbcca3b01d559d469a075f3d069b0c2a2e877d9a3c2152144218cde"
+      "sha256": "65a1ab21b4cc175d55b4b1999872deb4a2a88a5ba463cf1602f74acc47ab8b16"
     },
     {
       "path": "report-share.js",
@@ -893,17 +938,17 @@
     {
       "path": "music-ducker.js",
       "mode": "0644",
-      "sha256": "3eaed21852330aad93f2f9098e71cfe35495a785554e92be8866b63028715abb"
+      "sha256": "697e7613a2a5124863026224715bf048e167dd9c4c584ef2106e23e88949608d"
     },
     {
       "path": "pulse-runtime.js",
       "mode": "0644",
-      "sha256": "f078384824bb15929e956ae89dee49a423f832283f6080d63595252801f04376"
+      "sha256": "2c2e508f13959dc1677fd2d73ad09cfa5191a53f7852add7e20f31e05a781c26"
     },
     {
       "path": "pulse-output.js",
       "mode": "0644",
-      "sha256": "d89fdf941a50767b6e12b7976ede589f62a61f392a75e585a5662450789dd806"
+      "sha256": "c9a3fe652b64325e47e7db4dfd56b3763b2bf13ae3ca46c96794b47bafe98ec0"
     },
     {
       "path": "pulse/provenance.json",
@@ -1298,7 +1343,7 @@
     {
       "path": "mixer-settings.js",
       "mode": "0644",
-      "sha256": "303208a44a7d9e779edea22fb5352eebfa1b9b4ff1099369ba5c1712ba7f25b5"
+      "sha256": "8bbf3c895e55db058f56cd8d802a2266efe84a732023a779491f1134f394dba7"
     },
     {
       "path": "pcm/beeper-choice-1.pcm",
@@ -1748,7 +1793,7 @@
     {
       "path": "beeper-sounds.js",
       "mode": "0644",
-      "sha256": "4927606ea6795399112d6191272362c7fb7f21ede18bfb4325143e859694ac3a"
+      "sha256": "eb7a7a34322f691d88bb02befe208fbc51808c0d3d3ddece68403867f5d26b6b"
     },
     {
       "path": "audio/school.m4a",
@@ -1973,7 +2018,7 @@
     {
       "path": "speech-language.js",
       "mode": "0644",
-      "sha256": "ac0bf8f73061030d5dd74d45e7fcb7e372e3e8addad99da027f5f4e2eba82ac2"
+      "sha256": "77461d20d7faf6839caf19a9f4c8ea8566f0016746b83a568de2aa11e5032fe1"
     },
     {
       "path": "diagnostics/en-both.m4a",
@@ -3879,6 +3924,11 @@
       "path": "diagnostics/de-both.m4a",
       "mode": "0644",
       "sha256": "8732c6e5e92dce00ee1844216e5923f50744660bb1ca17fc9df34ba497ffe46d"
+    },
+    {
+      "path": "overlay-history.js",
+      "mode": "0644",
+      "sha256": "b36911c093a7203ba3d88121aff990fefd855bf87a6b6ad4a801e028bba90695"
     }
   ],
   "units": [

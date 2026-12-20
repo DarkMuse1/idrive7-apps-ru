@@ -27,18 +27,27 @@ async function collect(d,request,options){
   mapStorage:request.mapStorage&&request.mapStorage.schema===1&&Buffer.byteLength(JSON.stringify(request.mapStorage))<=8192?JSON.parse(JSON.stringify(request.mapStorage)):null,
   mixerSettings:d.mix?d.mix.snapshot():null,
   beeperSound:d.beeperSounds?d.beeperSounds.snapshot():null,
+  overlayFileProbes:d.fileProbes?d.fileProbes.snapshot():null,
+  wavAudio:s.wavDiagnostics?JSON.parse(JSON.stringify(s.wavDiagnostics)):null,
+  pulsePro:s.mixer&&s.mixer.pulsePro?Object.assign({},s.mixer.pulsePro.warmStats):null,
   pulseAudio:s.pulseDiagnostics?JSON.parse(JSON.stringify(s.pulseDiagnostics)):null,
   musicDucking:s.musicDucker?s.musicDucker.snapshot():null,
+  overlayHistory:require('./overlay-history').snapshot(s),
   audioComparisons:JSON.parse(JSON.stringify(s.audioComparisons||[])),
   bufferDiagnostics:s.audioBufferHistory?JSON.parse(JSON.stringify(s.audioBufferHistory)):{schema:2,streams:[],total:0,lastFailure:null,note:'No instrumented ALSA/Converter stream since service start; M4A/FIFO not instrumented'},
   system:{platform:os.platform(),arch:os.arch(),kernel:os.release(),node:process.version},
-  ui:{backend:['pulse','converter','converter-stable','converter-hold','converter-reset','converter-period','alsa','pcm','file'].includes(request.backend)?request.backend:null,overlay:request.overlay===true,lastMessage:text(request.lastMessage)},
+  ui:{backend:['pulse','pulse-clean','pulse-pro','wav48-file','wav48-live','converter','converter-stable','converter-hold','converter-reset','converter-period','alsa','pcm','file'].includes(request.backend)?request.backend:null,overlay:request.overlay===true,lastMessage:text(request.lastMessage)},
   active:{backend:s.audioBackend,fileFallback:!!s.fileFallback,overlay:!!s.audioOverlay,sinkID:s.routeSinkId,lastError:text(s.lastError),inventoryError:text(s.inventoryError)},
   saved:fields(d.saved,['backend','overlay','sinkID','sourceID','confirmedAt']),
   previousDiscovery:d.alsa.lastOverlayDiscovery||null,
   lastAlsaProbe:fields(d.alsa.last,['at','kind','ok','error','audibleConfirmed']),
-  lastOverlayProbe:fields(d.overlay&&d.overlay.last,['at','backend','kind','sourceID','sinkID','accepted','error','cleanupError','carplayRoutePreserved','routeInterruptionObserved','outputMechanism','probeProfile','stream']),
+  lastOverlayProbe:fields(d.overlay&&d.overlay.last,['at','backend','kind','sourceID','sinkID','accepted','error','cleanupError','playerAccepted','carplayConnected','audibleConfirmed','carplayRoutePreserved','routeInterruptionObserved','outputMechanism','probeProfile','stream']),
   lastConverterProbe:d.overlay&&d.overlay.lastConverter||null};
+ const graphics=request.graphicsPerformance||report.gps.graphicsPerformance;
+ if(graphics&&graphics.schema===1&&Buffer.byteLength(JSON.stringify(graphics))<=4096){
+  report.graphicsPerformance=JSON.parse(JSON.stringify(graphics));
+  delete report.gps.graphicsPerformance;
+ }
  const storage=report.mapStorage;
  const quotas=storage&&storage.processId?require('./map-quotas').collect(storage.processId):null;
  const exec=o.exec||cp.execFile,bin=path.join(o.root||'/var/opt/bmwcaminfo-voice/current','alsa-probe');

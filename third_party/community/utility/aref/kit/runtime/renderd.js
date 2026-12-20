@@ -326,6 +326,10 @@ class RenderClient extends EventEmitter {
                 const text = p.toString();
                 this.log.warn('renderd error: ' + text);
                 if (/glyph atlas texture full|atlas \d+: too many/.test(text)) this._atlasRefused();
+                // a picture the renderer refused (mgu-render: "image 81: an app holds at most 64 pictures / 32 MB") isn't
+                // there: sent again the next time a frame draws it, not taken as sent for good (Dec 19: a blank cover)
+                const im = /image (\d+):/.exec(text);
+                if (im) this.sent.image.delete(Number(im[1]));
             }
         }
     }

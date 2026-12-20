@@ -1,7 +1,7 @@
 Upstream: https://github.com/skalitov-bit/bmwcaminfo
-Release: aurelm_speed_camera_warning@0.9.118
-Commit: 3f54bfa0b893ba32d57e204d212c2480e428fae5
-SpeedCAM 0.9.118 and voice service bmwcaminfo-voice 0.1.56, by andrug05.
+Release: aurelm_speed_camera_warning@0.9.141
+Commit: f41ce8618af42d9649fb94bf300e232494cc8e54
+SpeedCAM 0.9.141 and voice service bmwcaminfo-voice 0.1.62, by andrug05.
 Author notices, camera databases and all kit files are preserved.
 Localization only: HU display language automatically selects the author's Russian, English or German
 presentation and voice language, including changes while running. Unsupported HU languages
@@ -9,12 +9,18 @@ fall back to English. The initial language prompt is replaced by automatic selec
 The app is repacked with two read/subscribe-only HMI language declarations.
 The manual language tile is removed from the author's settings-panel.js. Other settings are unchanged.
 
-Original author app: 12326822 bytes, sha256 48afcc8d9e28509f8405d17ac9e5649923e761cdfb20235ac6fc40673033d829
-Original voice service: 29209891 bytes, sha256 30c2f663a70d9c8c5e94ec934f5fcc4a9bafbef518bf4a239442d070717c571b
+Original author app: 12446619 bytes, sha256 ab0a0770b7d43685ad5acdfc0c292f1676091b5c1bbaca676ea092c48350d6fe
+Original voice service: 29784605 bytes, sha256 7f06ab149727fa007fd44720a0f7ddeb704f004d4be2bf230dce686e06a7b3ee
 The voice service is unpacked byte for byte, component file hashes are checked.
-Corresponding PulseAudio source: PulseAudio_Corresponding_Source.zip from the author's same release,
+Corresponding PulseAudio source: PulseAudio_Corresponding_Source.zip from the author's 0.9.118 release,
 36634358 bytes, sha256 13ea5dd4911e4e6c345f722b66b237cc15ca2a09acfa6ed69d21c0e491a69ce2.
 Source download: https://github.com/skalitov-bit/bmwcaminfo/releases/download/aurelm_speed_camera_warning%400.9.118/PulseAudio_Corresponding_Source.zip
 
 MGU Updater 0.8.40+ reads app/*.tgz directly from the pinned commit.
 The voice service stays in the archive because direct downloads are limited to 400 files.
+
+Voice 0.1.62 is from the published catalog release; main still contains 0.1.60.
+All 78 pulse/ files are byte-identical to the previous 0.1.56 package; the same corresponding source applies.
+SpeedCAM Cluster Service 0.1.2 by skalitov-bit is preserved byte for byte from
+https://github.com/skalitov-bit/logo-lab/releases/download/speedcam_logo_lab%400.1.14/speedcam-cluster%400.1.2.tgz
+Original cluster service: 4887 bytes, sha256 c8f2bb67c12354c82345df3c9167678566fa6bef4e904ccbda1937a42a82ec86.

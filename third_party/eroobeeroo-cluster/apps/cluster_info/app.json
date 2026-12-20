@@ -1,8 +1,8 @@
 {
   "id": "cluster_info",
   "title": "Cluster Info",
-  "description": "A small panel of up to four live values (battery power from eDrive Live, battery charge, battery, oil and coolant temperature, following distance to the car ahead) over the Waze map in the cluster or on the HUD, a following distance widget (time, distance and closing speed to the car ahead), and turn signal arrows on the HUD",
-  "version": "1.8.3",
+  "description": "A small panel of up to four live values (battery power from eDrive Live, battery charge, battery, oil and coolant temperature, following distance to the car ahead) over the Waze map in the cluster or on the HUD, a following distance widget (time, distance and closing speed to the car ahead), a heated steering wheel telltale, and turn signal arrows on the HUD",
+  "version": "1.9.1",
   "startType": "autostart",
   "vendor": "custom",
   "loggingId": "OA9E",
@@ -36,6 +36,9 @@
     "de.bmw.dass.GapVehicleAhead": {
       "GapVehicleDrivingAhead": "s",
       "DataFrontVehicle": "s"
+    },
+    "de.bmw.body.steeringwheelcomfort.SteeringWheelClimate": {
+      "heatingState": "rs"
     }
   },
   "screens": [
@@ -321,6 +324,22 @@
       ]
     },
     {
+      "key": "wheelTelltale",
+      "label": "Heated steering wheel telltale (beside the panel)",
+      "type": "choice",
+      "default": "on",
+      "options": [
+        [
+          "on",
+          "On"
+        ],
+        [
+          "off",
+          "Off"
+        ]
+      ]
+    },
+    {
       "key": "bar",
       "label": "Bar after the kW",
       "type": "choice",
@@ -520,7 +539,7 @@
   "texts": {
     "ru": {
       "title": "Данные на приборной панели",
-      "description": "До четырёх текущих показателей поверх карты Waze на приборной панели или проекционном дисплее. Отдельный виджет показывает дистанцию и скорость сближения с автомобилем впереди; на проекционном дисплее также доступны стрелки поворотников."
+      "description": "До четырёх показателей поверх карты Waze или на HUD, виджет дистанции до автомобиля впереди, индикатор обогрева руля и стрелки поворотников на HUD."
     }
   }
 }

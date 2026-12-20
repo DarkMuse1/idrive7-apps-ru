@@ -121,9 +121,23 @@ function inBox(x, y, box) {
 
         const usOverride = unitsMod.resolveUnits({ unitSystem: 'us' }, metricDet);
         assert.strictEqual(usOverride.tempUnit, 'F');
+        assert.strictEqual(usOverride.carTempUnit, 'C', 'resolveUnits must preserve iDrive carTempUnit across overrides');
         assert.strictEqual(usOverride.fuelEffUnit, 'mpg_us');
         assert.strictEqual(usOverride.evEffUnit, 'mi_kwh');
         assert.strictEqual(usOverride.pressUnit, 'psi');
+
+        // BMW G30 SOME/IP IDL exact field & enum names (UnitBN2020.unitOfMeasurementMileage + __S__ tokens)
+        const g30IdlUs = unitsMod.decodeCarUnits(
+            { unitOfMeasurementTemperature: 'F', unitOfMeasurementConsumption: 'MPG__US', unitOfMeasurementConsumptionElectric: 'MI__S__KWH' },
+            { unitOfMeasurementMileage: 'MEILEN' }
+        );
+        assert.strictEqual(g30IdlUs.tempUnit, 'F');
+        assert.strictEqual(g30IdlUs.distUnit, 'mi');
+        assert.strictEqual(g30IdlUs.evEffUnit, 'mi_kwh');
+        assert.strictEqual(g30IdlUs.fuelEffUnit, 'mpg_us');
+        const metricOverrideOnUsCar = unitsMod.resolveUnits({ unitSystem: 'metric', tempUnit: 'C' }, g30IdlUs);
+        assert.strictEqual(metricOverrideOnUsCar.tempUnit, 'C');
+        assert.strictEqual(metricOverrideOnUsCar.carTempUnit, 'F', 'Metric override on US iDrive car must keep carTempUnit=F');
 
         assert.strictEqual(unitsMod.formatEvEff(6.11, unitsMod.US_PRESET).value, '3.8');
         assert.strictEqual(unitsMod.formatEvEff(6.11, unitsMod.METRIC_PRESET).value, '16.4');
@@ -6975,6 +6989,18 @@ function inBox(x, y, box) {
 
         r.render(mkModel('ice', unitsMod.US_PRESET, false), { enabled: true }, 1500);
         assert.strictEqual(r.layers.cabin_temp.rect.x, 1712, 'US ICE cabin_temp must sit at x=1712');
+
+        // 5. Cabin temp X follows iDrive's carTempUnit, NOT Cluster+'s overridden tempUnit!
+        assert.strictEqual(resolveCabinTempX({ vehicleType: 'phev', carTempUnit: 'F', tempUnit: 'C', mClusterSafe: false }), 1488,
+            'US iDrive (°F) PHEV with Cluster+ overridden to °C must keep cabin_temp at 1488');
+        assert.strictEqual(resolveCabinTempX({ vehicleType: 'phev', carTempUnit: 'C', tempUnit: 'F', mClusterSafe: false }), 1170,
+            'Metric iDrive (°C) PHEV with Cluster+ overridden to °F must keep cabin_temp at 1170 clear of +17.5°C');
+        const usCarOverriddenToC = unitsMod.resolveUnits({ unitSystem: 'metric', tempUnit: 'C' }, { tempUnit: 'F' });
+        r.render(mkModel('phev', usCarOverriddenToC, false), { enabled: true }, 1600);
+        assert.strictEqual(r.layers.cabin_temp.rect.x, 1488, 'US iDrive PHEV overridden to °C must render cabin_temp at x=1488');
+        const metricCarOverriddenToF = unitsMod.resolveUnits({ unitSystem: 'us', tempUnit: 'F' }, { tempUnit: 'C' });
+        r.render(mkModel('phev', metricCarOverriddenToF, false), { enabled: true }, 1700);
+        assert.strictEqual(r.layers.cabin_temp.rect.x, 1170, 'Metric iDrive PHEV overridden to °F must render cabin_temp at x=1170');
     });
 
     /* 56. Bottom-right cold-start clearance (all corner_right modes stay strictly in lower half py >= 33) */
@@ -7410,6 +7436,160 @@ function inBox(x, y, box) {
             assert(r.layers.corner_right && countPix(r.layers.corner_right.cv) > 40, 'zh-CN corner_right must draw non-zero pixels');
             assert(r.layers.cabin_temp && countPix(r.layers.cabin_temp.cv) > 40, 'zh-CN cabin_temp must draw non-zero pixels');
         }
+    });
+
+    /* 63. Legacy saved gearDigitX < 1461 cannot encroach into KOMBI4 GEAR_WIN (<= 1460) */
+    await test('Gear digit stays strictly locked >= 1461 even if legacy settings contain gearDigitX < 1461', () => {
+        const r = new OverlayRenderer({ allowPanel: true });
+        const model = {
+            units: unitsMod.US_PRESET,
+            profile: { vehicleType: 'phev', engineOn: false, mode: 'ev_drive', isEv: true, isCold: false, coldCeilingRpm: null, alert: null },
+            efficiency: { evKmPerKwh: 5.8, fuelLPer100km: null, isDfco: false },
+            telemetry: { speedKmh: 0, rpm: 0, hvKw: 0, soc: 70, soc12: 86, cabinTempC: 22, oilTempC: 50, coolantTempC: 72, stage: 'D', program: 'D', gear: 1 },
+        };
+        r.render(model, { enabled: true, gearDisplay: 'next_to_d', gearDigitX: 1429, clusterNudgeX: -12 }, 1000);
+        assert.strictEqual(r.layers.gear_d.rect.x, 1461, 'gear_d must stay strictly >= 1461 clear of GEAR_WIN');
+    });
+
+    /* 64. BC widget cycling from empty 'off' page to Media uploads pixels BEFORE visible=true (zero stale-page flash) */
+    await test('BC cycling from empty off page to Media uploads fresh pixels before setting visible=true (including under backpressure)', () => {
+        const ops = [];
+        const mockSock = new EventEmitter();
+        let nextId = 1;
+        const fakeLayers = new Map();
+        const fakeCr = {
+            ready: true,
+            targets: 'panel hud',
+            sock: mockSock,
+            layers: fakeLayers,
+            blocked: false,
+            image(opts) {
+                const ref = nextId++;
+                fakeLayers.set(ref, { whole: false, dirty: [], opts: Object.assign({}, opts) });
+                ops.push({ op: 'image', ref, visible: opts.visible });
+                return ref;
+            },
+            set(ref, patch) {
+                ops.push({ op: 'set', ref, patch: Object.assign({}, patch) });
+            },
+            pixels(ref, rects) {
+                const l = fakeLayers.get(ref);
+                if (this.blocked && l) {
+                    l.whole = true;
+                } else if (l) {
+                    l.whole = false;
+                    l.dirty = [];
+                }
+                ops.push({ op: 'pixels', ref, whole: !rects, blocked: this.blocked });
+            },
+            close() {},
+        };
+
+        const r = new OverlayRenderer({ allowPanel: true });
+        r.cr = fakeCr;
+        const baseSettings = {
+            enabled: true,
+            displayTarget: 'cluster',
+            widgetOrder: 'media,efficiency,performance,health',
+            widgetMedia: true,
+            widgetEfficiency: true,
+            widgetPerformance: true,
+            widgetHealth: true,
+        };
+        const mkModel = (bcStep) => ({
+            units: unitsMod.US_PRESET,
+            profile: { vehicleType: 'phev', engineOn: false, mode: 'ev_drive', isEv: true, isCold: false, coldCeilingRpm: null, alert: null },
+            efficiency: { evKmPerKwh: 5.8, fuelLPer100km: null, isDfco: false },
+            telemetry: {
+                speedKmh: 60, rpm: 0, hvKw: 10, soc: 70, soc12: 88, v12: 14.2,
+                cabinTempC: 22, oilTempC: 60, coolantTempC: 75, stage: 'D', program: 'D', gear: 4,
+                media: { active: true, playing: true, title: 'Midnight City', artist: 'M83', coverRev: 1, elapsedSec: 30, totalSec: 200, remainSec: 170, frac: 0.15, bcStep },
+            },
+        });
+
+        // 1. Start on health (step 3)
+        r.render(mkModel(3), baseSettings, 1000);
+        assert.strictEqual(r.lastSummary.rightWidgetPage, 'health');
+        const rwRef = r.layers.right_widget.ref;
+        assert.strictEqual(r.layers.right_widget.visible, true);
+
+        // 2. Cycle to empty 'off' page (step 4) -> right_widget hidden
+        r.render(mkModel(4), baseSettings, 1500);
+        assert.strictEqual(r.lastSummary.rightWidgetPage, 'off');
+        assert.strictEqual(r.layers.right_widget.visible, false);
+
+        // 3. Cycle from empty 'off' page to first 'media' page (step 5) -> pixels MUST upload BEFORE visible=true!
+        ops.length = 0;
+        r.render(mkModel(5), baseSettings, 2000);
+        assert.strictEqual(r.lastSummary.rightWidgetPage, 'media');
+        const rwOps = ops.filter((e) => e.ref === rwRef);
+        const pxIdx = rwOps.findIndex((e) => e.op === 'pixels');
+        const visIdx = rwOps.findIndex((e) => e.op === 'set' && e.patch.visible === true);
+        assert(pxIdx >= 0 && visIdx >= 0, 'right_widget must upload pixels and become visible on off->media');
+        assert(pxIdx < visIdx, 'pixels must be written strictly BEFORE set(visible:true) to prevent stale-page flash, got ' + JSON.stringify(rwOps));
+
+        // 4. Repeat health -> off -> media under socket backpressure: visible=true must wait until drain flushes Media frame
+        r.render(mkModel(8), baseSettings, 2500); // health (GPU now holds health)
+        assert.strictEqual(r.lastSummary.rightWidgetPage, 'health');
+        r.render(mkModel(9), baseSettings, 3000); // off
+        assert.strictEqual(r.lastSummary.rightWidgetPage, 'off');
+        assert.strictEqual(r.layers.right_widget.visible, false);
+        ops.length = 0;
+        fakeCr.blocked = true;
+        r.render(mkModel(10), baseSettings, 3500); // media while blocked -> pixels queued, stay hidden!
+        assert.strictEqual(r.lastSummary.rightWidgetPage, 'media');
+        assert.strictEqual(r.layers.right_widget.visible, false, 'right_widget must stay hidden while Media pixels are still queued on blocked socket');
+        // Simulate ClusterRender drain flushing queued frame then firing drain
+        fakeCr.blocked = false;
+        fakeLayers.get(rwRef).whole = false;
+        mockSock.emit('drain');
+        assert.strictEqual(r.layers.right_widget.visible, true, 'right_widget must become visible immediately after drain flushes Media frame');
+    });
+
+    /* 65. Max regen & light cruise EV efficiency hit full per-unit BMW scales (20.0 mi/kWh, 0.0 kWh/100km, 0 Wh/mi) */
+    await test('EV efficiency hits full per-unit BMW max/min ranges during regen, light cruise & heavy accel', () => {
+        const eff = new EfficiencyTracker();
+        // 1. Max regen while moving: mi/kWh hits 20.0 (not 11.8!), kWh/100km hits 0.0, Wh/mi hits 0
+        const regen = eff.update({ speedKmh: 72, rpm: 0, engineOn: false, hvKw: -28.0 }, 200000);
+        assert.strictEqual(regen.isEvRegen, true, 'negative hvKw while moving must flag isEvRegen');
+        assert.strictEqual(unitsMod.formatEvEff(regen.evKmPerKwh, { evEffUnit: 'mi_kwh' }, regen.isEvRegen).value, '20.0',
+            'max regen in mi/kWh must reach stock 20.0 (never capped at 11.8)');
+        assert.strictEqual(unitsMod.formatEvEff(regen.evKmPerKwh, { evEffUnit: 'kwh_100km' }, regen.isEvRegen).value, '0.0',
+            'max regen in kWh/100km must drop to 0.0');
+        assert.strictEqual(unitsMod.formatEvEff(regen.evKmPerKwh, { evEffUnit: 'wh_mi' }, regen.isEvRegen).value, '0',
+            'max regen in Wh/mi must drop to 0');
+        assert.strictEqual(unitsMod.formatEvEff(regen.evKmPerKwh, { evEffUnit: 'km_kwh' }, regen.isEvRegen).value, '30.0',
+            'max regen in km/kWh must reach 30.0');
+
+        // 2. Light highway cruise (100 km/h @ 4.0 kW = 25 km/kWh = 15.5 mi/kWh = 4.0 kWh/100km = 64 Wh/mi)
+        const light = eff.update({ speedKmh: 100, rpm: 0, engineOn: false, hvKw: 4.0 }, 201000);
+        assert.strictEqual(light.isEvRegen, false);
+        assert.strictEqual(unitsMod.formatEvEff(light.evKmPerKwh, { evEffUnit: 'mi_kwh' }, light.isEvRegen).value, '15.5');
+        assert.strictEqual(unitsMod.formatEvEff(light.evKmPerKwh, { evEffUnit: 'kwh_100km' }, light.isEvRegen).value, '4.0');
+        assert.strictEqual(unitsMod.formatEvEff(light.evKmPerKwh, { evEffUnit: 'wh_mi' }, light.isEvRegen).value, '64');
+
+        // 3. Very gentle downhill (100 km/h @ 2.0 kW = 50 km/kWh -> 20.0 mi/kWh cap, 2.0 kWh/100km, 32 Wh/mi)
+        const gentle = eff.update({ speedKmh: 100, rpm: 0, engineOn: false, hvKw: 2.0 }, 202000);
+        assert.strictEqual(unitsMod.formatEvEff(gentle.evKmPerKwh, { evEffUnit: 'mi_kwh' }, gentle.isEvRegen).value, '20.0');
+        assert.strictEqual(unitsMod.formatEvEff(gentle.evKmPerKwh, { evEffUnit: 'kwh_100km' }, gentle.isEvRegen).value, '2.0');
+        assert.strictEqual(unitsMod.formatEvEff(gentle.evKmPerKwh, { evEffUnit: 'wh_mi' }, gentle.isEvRegen).value, '32');
+
+        // 4. Heavy low-speed acceleration hits lower mi/kWh and upper kWh/100km & Wh/mi bounds cleanly
+        const hard = eff.update({ speedKmh: 8, rpm: 0, engineOn: false, hvKw: 50.0 }, 203000);
+        assert.strictEqual(unitsMod.formatEvEff(hard.evKmPerKwh, { evEffUnit: 'mi_kwh' }, hard.isEvRegen).value, '0.1');
+        assert.strictEqual(unitsMod.formatEvEff(hard.evKmPerKwh, { evEffUnit: 'kwh_100km' }, hard.isEvRegen).value, '99.9');
+        assert.strictEqual(unitsMod.formatEvEff(hard.evKmPerKwh, { evEffUnit: 'wh_mi' }, hard.isEvRegen).value, '1999');
+
+        // 5. OverlayRenderer hero readout & Efficiency widget both show 20.0 mi/kWh during max regen
+        const r = new OverlayRenderer({ allowPanel: true });
+        r.render({
+            units: unitsMod.US_PRESET,
+            profile: { vehicleType: 'phev', engineOn: false, mode: 'ev_regen', isEv: true, isCold: false, coldCeilingRpm: null, alert: null },
+            efficiency: regen,
+            telemetry: { speedKmh: 72, rpm: 0, hvKw: -28.0, soc: 70, soc12: 88, stage: 'D', program: 'D', gear: 4 },
+        }, { enabled: true, widgetEfficiency: true, widgetMedia: false }, 204000);
+        assert.strictEqual(r.lastSummary.hero.value, '20.0');
+        assert.strictEqual(r.lastSummary.hero.unit, 'mi/kWh');
     });
 
     console.log('\nAll ' + passed + ' tests passed.');

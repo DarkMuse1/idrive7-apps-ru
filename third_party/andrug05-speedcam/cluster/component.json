@@ -1,0 +1,46 @@
+{
+  "id": "speedcam-cluster",
+  "kind": "tool",
+  "version": "0.1.2",
+  "title": "SpeedCAM Cluster Service",
+  "description": "Independent SpeedCAM and Logo Lab routing on 0x105 and 0x103, without taking over BMW content.",
+  "enable": [
+    {
+      "unit": "speedcam-cluster.service",
+      "target": "multi-user.target"
+    }
+  ],
+  "restart": [
+    "speedcam-cluster.service"
+  ],
+  "mguHmi": [
+    "ID7"
+  ],
+  "deactivate": [
+    "cluster.js",
+    "--restore"
+  ],
+  "requires": {
+    "mgu-deploy": "0.7.0",
+    "cluster-render": "0.5.7"
+  },
+  "uninstallable": true,
+  "files": [
+    {
+      "path": "cluster.js",
+      "mode": "0755",
+      "sha256": "03d16c0b6518cf8c473e4cccd04919811fa37656f5cd38a989196f99d6d8972a"
+    },
+    {
+      "path": "NOTICE.txt",
+      "mode": "0644",
+      "sha256": "d4856f4f3473f9d0e7aa0fa0c4e8ee207cf60075357f096154fd4988f2979467"
+    }
+  ],
+  "units": [
+    {
+      "name": "speedcam-cluster.service"
+    }
+  ],
+  "recmgr": []
+}
