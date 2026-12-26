@@ -48,6 +48,24 @@ def patch_i18n(text):
                             'let localizedValues = new Set(Object.values(dict));' in text)
     if 'const localizedValues = new Set(Object.values(dict));' in text:
         replace('const localizedValues = new Set(Object.values(dict));', 'let localizedValues = new Set(Object.values(dict));')
+    # Newer author kits rebuild their phrase index when HMI language changes.
+    # Reuse that function so its empty-dictionary and locale fixes stay intact.
+    if 'function index() {' in text and 'let folded = Object.create(null), pattern = null;' in text:
+        replace("    if (language === 'en') return s;", "    const direct = s.trim();\n    if ((language === 'en' || !/[A-Za-z]/.test(s)) && Object.prototype.hasOwnProperty.call(dict, direct))\n        return s.slice(0, s.indexOf(direct)) + dict[direct] + s.slice(s.indexOf(direct) + direct.length);\n    if (language === 'en') return pattern ? s.replace(pattern, (_, before, word) => before + (dict[word] || folded[word.toLowerCase()])) : s;")
+        text = text.replace('[^A-Za-z0-9_./]', r'[^A-Za-z0-9_./\u0400-\u04ff]')
+        extension = '''
+function setLanguage(next, words) {
+    language = next || 'en';
+    dict = Object.assign({}, words || {});
+    localizedValues = new Set(Object.values(dict));
+    index();
+    cache.clear();
+    locale.language = language;
+    locale.strings = dict;
+}
+'''
+        replace('module.exports = {', extension + '\nmodule.exports = { setLanguage,')
+        return text
     replace('const phrases = Object.keys(dict)', 'let phrases = Object.keys(dict)')
     replace('const pattern = ', 'let pattern = ')
     # Explicit source-language aliases also support original Russian private apps.

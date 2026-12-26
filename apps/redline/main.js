@@ -29,6 +29,7 @@
  *   shiftlab.js  times each upshift under load (rpm drop, the dip in g), the pull per gear and 250 rpm;
  *   kickdown.js  how fast the gearbox drops a gear on a kick (from the jump in engine torque), or holds it
  *   gearbox.js   gearbox oil temperature for the HUD (EGS over read-only UDS, or BasicDataSet)
+ *   mirrorlamps.js  the blind spot lamps in the mirrors from the body controller (read-only UDS), for the HUD's bars
  *   knock.js     knock retard from the engine unit for the HUD's knock warning and readout (read-only UDS)
  *   fuel.js      fuel use from the engine unit for the HUD's fuel readout (read-only UDS / OBD)
  *   powerlog.js  the car's own power and fuel displays, logged raw while those readouts are on (scale learning)
@@ -57,6 +58,9 @@ const G = require('./kit/gauges');
 const Car = require('./kit/car');
 const Engine = require('./kit/engine');
 const Hud = require('./hud');
+const MMode = require('./m-mode');
+const MLayout = require('./m-layout');
+const MStudio = require('./m-studio');
 const HudDraw = require('./hud-draw');
 const GearboxTemp = require('./gearbox');
 const KnockWatch = require('./knock');
@@ -80,6 +84,7 @@ const shiftDemo = require('./shiftdemo');
 const LogView = require('./logview');
 const Call = require('./call');
 const HudSignals = require('./hud-signals');
+const MirrorLamps = require('./mirrorlamps');
 const Sheet = require('./kit/sheet');
 
 const W = 1600, H = 520;
@@ -162,7 +167,7 @@ async function runRedline(ctx) {
         const twin = new TwinDme(() => gearbox.diag(), { dataDir: ctx.dataDir, log, vin: true });
         engine.setAuto(twin.redline);
         const knock = new KnockWatch(ctx, () => gearbox.diag(), { twin });
-        // intake air temperature for the Tach page, the same link; read only while that page shows (issue #292)
+        // intake air temperature for the Tach page, the same link; also shared with the optional M Mode readout
         const iat = new IatWatch(ctx, () => gearbox.diag());
         // fuel use from the engine unit, the same link; polled only while the fuel readout is on and the engine runs
         const fuel = new FuelWatch(ctx, () => gearbox.diag(), { diesel: () => engine.profile() === 'diesel', twin });
@@ -178,6 +183,8 @@ async function runRedline(ctx) {
         const boost = { v: null, t: 0, first: null, moved: false };
         const gearMode = { v: null, seen: [] };
         const driveMode = { v: null, seen: [] };
+        const mMode = MMode.tracker(log);
+        const mEnabled = () => settings.get('hudMEnabled') === true;
         let mSetupEngine = null, mSetupT = 0;
         /** 'M' (shifting by hand), 'S', 'D', or null when the car hasn't said (then nothing is held back). */
         const modeNow = () => (gearMode.v && !car.data().demo ? gearMode.v : null);
@@ -222,6 +229,7 @@ async function runRedline(ctx) {
         },
         'de.bmw.infotainment.misc.MDrive': {
             controlDisplayMSystems: (v) => {
+                mMode.signal(v, mEnabled());
                 const raw = v && v.controlDisplayEngineMode;
                 const mode = Hud.mSetupEngineModeOf(raw);
                 // As with FES, keep the last valid mode through switch-off values.
@@ -245,7 +253,7 @@ async function runRedline(ctx) {
             dataDir: ctx.dataDir,
             // only while the HUD is on and the setup in use (Sport or Comfort's own) shows the fuel readout or the
             // power bar (2026-11-10 review: it logged with the HUD off, and went by Sport's switches only)
-            wanted: () => { if (settings.get('hud') !== 'on') return false; const o = Hud.optsFrom(settings, hudDriveMode() || 'sport'); return !!(o.fuel || o.hvBar); },
+            wanted: () => { if (settings.get('hud') !== 'on' || (mEnabled() && mMode.active())) return false; const o = Hud.optsFrom(settings, hudDriveMode() || 'sport'); return !!(o.fuel || o.hvBar); },
             now: () => ({ hvKw: electrical.value().hvKw, lph: fuel.value().lph, kmh: car ? car.data().speed : null }),
         });
         // one watch per interface: handler sets that share an interface are merged field by field (a plain
@@ -262,6 +270,11 @@ async function runRedline(ctx) {
         // a car that sends no gear (a manual, #209): the engine unit's own, asked only while Redline's page or HUD is
         // in use, the engine running and the car still sending none (an automatic's gearbox gear is never replaced)
         const dmeGear = new DmeGear(ctx, () => gearbox.diag());
+        // the blind spot lamps read from the body controller, on a car that doesn't send them (#331); the HUD asks for it
+        const mirrorLamps = new MirrorLamps(ctx, () => gearbox.diag(), {
+            speed: () => { const d = car.data(); return d.demo ? null : d.speed; },
+            needed: () => !indicators.blindSent(), on: indicators.readLamps,
+        });
         car.gearSource = () => dmeGear.value();
         setInterval(() => {
             const d = car.data(), inUse = ui.isVisible('MAIN') || settings.get('hud') === 'on';
@@ -385,8 +398,8 @@ async function runRedline(ctx) {
          * shift point (300 rpm margin): the rpm after a downshift is the speed times that gear's
          * learned rpm per km/h. Setting "downCue": while slowing (default), always, off.
          */
-        function downshift() {
-            const mode = settings.get('downCue') || 'slowing', d = car.data();
+        function downshift(source = settings) {
+            const mode = source.get('downCue') || 'slowing', d = car.data();
             if (mode === 'off' || d.demo || !G.isNum(d.gear) || d.gear < 2 || !(d.speed > 10)) return 0;
             if (mode === 'slowing' && Date.now() > slowingUntil) return 0;
             const gm = modeNow();
@@ -399,7 +412,7 @@ async function runRedline(ctx) {
                 n++;
             }
             // "Best gear": only as far as the power band (setting "downTarget"); "Every gear": all that fit
-            if (settings.get('downTarget') !== 'best') return n;
+            if (source.get('downTarget') !== 'best') return n;
             return ShiftMap.bestDrop(d.gear, n, (g) => d.speed * (shiftMap.ratio(g) || 0), shiftMap.bandStart(0.9));
         }
         // LIMITER: on the cut itself (25 rpm): shift points sit 150 under the redline, so the old 60 caught
@@ -542,7 +555,7 @@ async function runRedline(ctx) {
         const TQ_UNITS = { nm: [1, 'Nm', 100], lbft: [0.737562, 'lb-ft', 100], kgm: [1 / 9.80665, 'kgm', 10, 10] };
         const tqUnit = () => TQ_UNITS[settings.get('hudTorqueUnit')] || TQ_UNITS.nm;
         let page = 0;
-        setInterval(() => { if (page === 0 && ui.isVisible('MAIN') && !car.data().demo) iat.start(); else iat.stop(); }, 1000);
+        setInterval(() => { if (((page === 0 && ui.isVisible('MAIN')) || (hud && hud.wantsIntake())) && !car.data().demo) iat.start(); else iat.stop(); }, 1000);
 
         function ledColors(t) {
             const st = settings.get('lights');
@@ -760,14 +773,46 @@ async function runRedline(ctx) {
             G.segment(cv, t, x, y, end - x, 40, options.map((op) => ({ label: op[1], run: () => { (studio.P || settings).set(key, op[0]); return render(); },
                 on: op[0] === cur, busy: disabled, key: 'studio_' + key + '_' + op[0] })));
         }
+
+        function studioTabs(cv, t, panels, current, pick) {
+            cv.fillRect(24, 398, 1552, 1, withAlpha(t.tick, 0.6));
+            let tx = 40;
+            panels.forEach((pn) => {
+                const sel = current === pn[0], w = cv.textWidth(pn[1], 20, { font: 'bold', spacing: 0.3 });
+                cv.text(pn[1], tx, 388, 20, sel ? t.text : t.dim, { font: 'bold', spacing: 0.3 });
+                if (sel) cv.roundRect(tx + w / 2 - 16, 394, 32, 3, 1.5, t.sel || t.accent);
+                cv.target(tx - 16, 362, w + 32, 40, () => { pick(pn[0]); return render(); }, 'studio_tab_' + pn[0]);
+                tx += w + 48;
+            });
+        }
+
         function drawLooks(cv, t) {
             const now = Date.now();
             // back on the page after a while: edit the profile of the mode the car is in
-            if (now - studio.drawnAt > 3000) studio.profile = Hud.profileOf(hudDriveMode(), settings);
+            if (now - studio.drawnAt > 3000 || (studio.profile === 'm' && !mEnabled())) studio.profile = mEnabled() && mMode.active() ? 'm' : Hud.profileOf(hudDriveMode(), settings);
             studio.drawnAt = now;
             // the Hybrid / Electric tab only on a car known to be a plug-in hybrid
             const hybrid = settings.get('hudHybridSeen') === true;
             if (studio.profile === 'hybrid' && !hybrid) studio.profile = 'comfort';
+            // the strip above the preview: which HUD this page edits (and, for Comfort, what it shows), in a quiet
+            // switch so it reads as "where am I", not as a setting; Play on HUD is the strip's one red button
+            // In the standard layout the page header occupies the top 36 px.
+            // Use the same strip for every profile, below the preview in the standard layout.
+            const HY = cv.chrome ? 6 : 325;
+            const tabs = hybrid ? [['sport', 'Sport'], ['comfort', 'Comfort / Eco'], ['hybrid', 'Hybrid / Electric']] : [['sport', 'Sport'], ['comfort', 'Comfort / Eco Pro']];
+            if (mEnabled()) tabs.push(['m', 'M Mode']);
+            const hx = 40 + segmented(cv, t, 40, HY, tabs, studio.profile, (v) => { studio.profile = v; }, 'studio_profile_');
+            if (studio.profile === 'm') {
+                // Keep M Mode edits separate from driving profiles.
+                const base = Hud.profileView(settings, Hud.profileOf(hudDriveMode(), settings));
+                studio.P = MLayout.view(settings, base);
+                const choice = MLayout.choice(settings);
+                cv.text('Shows', hx + 28, HY + 23, 14, t.dim, { font: 'bold', spacing: 0.3 });
+                segmented(cv, t, hx + 92, HY, [['hide', "Don't show"], ['custom', 'Custom']], choice,
+                    (v) => settings.set('hudMMode', v), 'studio_mmode_');
+                MStudio.draw(cv, t, settings, studio, { render, studioTabs, switches, choiceRow, indicatorRows, tyreRows, stepButtons });
+                return;
+            }
             const P = studioP(), o = Hud.optsFrom(P), comfort = studio.profile !== 'sport', cmode = Hud.setupMode(settings, studio.profile);
             const modeName = studio.profile === 'hybrid' ? 'Hybrid / Electric' : 'Comfort / Eco Pro';
             studio.P = P;
@@ -779,11 +824,11 @@ async function runRedline(ctx) {
             if (studio.panel === 'tyres' && !tyres.seen()) studio.panel = 'look';
             if (studio.panel === 'indicators') {
                 // the INDICATORS tab: the strip three times its size, a sample (left turn signal, Auto Hold holding)
-                const st = HudSignals.styleOf(P), sc = 3;
+                const st = HudSignals.styleOf(P), sc = Math.min(3, 800 / st.w);
                 const iv = HudSignals.viewOf({ turn: 'left', hold: 'holding', turnAt: 0 }, Date.now(), st, { outside: -2 });
                 HudSignals.draw(HudDraw.scaled(cv, sc, 432 - st.w * sc / 2, 172 - HudSignals.SH * sc / 2), iv, st);
                 const on = P.get('hudIndicators') === true;
-                const mid = { hold: 'Auto Hold holding', clock: 'the time', frost: 'the snowflake (3 \u00b0C or colder)', off: 'nothing between the arrows' }[st.middle];
+                const mid = { hold: 'Auto Hold holding', clock: 'the time', clocktemp: 'the time and the outside temperature', frost: 'the snowflake (3 \u00b0C or colder)', off: 'nothing between the arrows' }[st.middle];
                 // the car's own blink period once measured (hud-signals.js), and the blink earlier / later by eye
                 const per = indicators.value().periodMs, measured = per !== HudSignals.BLINK_MS;
                 cv.text(on ? 'A sample: the left turn signal and ' + mid + (measured ? '  \u00b7  your car blinks every ' + per + ' ms' : '') : 'Off: not shown on the HUD', 432, 314, 15, t.dim, { align: 'center', font: 'bold' });
@@ -791,7 +836,7 @@ async function runRedline(ctx) {
                 // shown on the HUD or not, in the preview's corner (the same switch as Gauge > Show > Indicators)
                 switches(cv, t, 60, null, [['Show on HUD', on, () => P.set('hudIndicators', !on)]], 40);
                 // the time's 12 / 24 h (Units) by it, with the time in the middle
-                if (st.middle === 'clock') {
+                if (HudSignals.hasClock(st.middle)) {
                     G.button(cv, t, 640, 60, 180, 40, st.clock12 ? '12 h clock' : '24 h clock', () => { settings.set('hudClockUnit', st.clock12 ? '24' : '12'); return render(); }, { key: 'studio_clock_unit' });
                     // and its colour: white, grey or the arrows' (a tap: the next one)
                     const CC = [['white', 'Time: white'], ['grey', 'Time: grey'], ['arrows', 'Time: as arrows']];
@@ -812,11 +857,6 @@ async function runRedline(ctx) {
                 cv.text("Redline's HUD is off in " + modeName, 432, 176, 26, t.text, { align: 'center', font: 'bold' });
                 cv.text("BMW's own HUD shows instead. Pick Same as Sport or Its own to bring it back", 432, 212, 18, t.dim, { align: 'center' });
             }
-            // the strip above the preview: which HUD this page edits (and, for Comfort, what it shows), in a quiet
-            // switch so it reads as "where am I", not as a setting; Play on HUD is the strip's one red button
-            const HY = 6;
-            const tabs = hybrid ? [['sport', 'Sport'], ['comfort', 'Comfort / Eco'], ['hybrid', 'Hybrid / Electric']] : [['sport', 'Sport'], ['comfort', 'Comfort / Eco Pro']];
-            let hx = 40 + segmented(cv, t, 40, HY, tabs, studio.profile, (v) => { studio.profile = v; }, 'studio_profile_');
             if (comfort) {
                 cv.text('Shows', hx + 28, HY + 23, 14, t.dim, { font: 'bold', spacing: 0.3 });
                 segmented(cv, t, hx + 92, HY, [['same', 'Same as Sport'], ['own', 'Its own'], ['hide', "Don't show"]], cmode, (v) => Hud.setSetupMode(settings, studio.profile, v), 'studio_cmode_');
@@ -832,7 +872,7 @@ async function runRedline(ctx) {
                 : !on ? 'Show on HUD is off (Settings)' : playing ? 'Playing on the HUD...' : hud && hud.status() === 'HUD: on' && !still ? 'Stop the car to play it on the HUD'
                     : comfort && cmode === 'same' ? modeName + ' uses the Sport HUD. Change anything here to give it its own.'
                         : comfort && cmode === 'own' ? 'Changes here only affect ' + modeName + ', its size and place too.' : '';
-            cv.text(status, 40, 348, 15, missing || !on ? t.warn : t.dim, { font: 'bold' });
+            if (cv.chrome) cv.text(status, 40, 348, 15, missing || !on ? t.warn : t.dim, { font: 'bold' });
             // the layouts, small, to tap, the name under each: three rows, a column of three at a time; with more than
             // three columns' worth they scroll sideways (the arrows either side, by touch or the controller) at the
             // same size rather than shrink; the chosen one is brought into view whenever it changes
@@ -872,16 +912,8 @@ async function runRedline(ctx) {
             // read as categories and the pills below as the things you change
             // TYRES only once the car has sent tyre pressures
             const panels = [['look', 'Look'], ['gauge', 'Gauge'], ['readouts', 'Readouts'], ['alerts', 'Alerts']].concat(tyres.seen() ? [['tyres', 'Tyres']] : [], [['indicators', 'Indicators'], ['place', 'Place']]);
-            cv.fillRect(24, 398, 1552, 1, withAlpha(t.tick, 0.6));
-            let tx = 40;
-            panels.forEach((pn) => {
-                const sel = studio.panel === pn[0], w = cv.textWidth(pn[1], 20, { font: 'bold', spacing: 0.3 });
-                cv.text(pn[1], tx, 388, 20, sel ? t.text : t.dim, { font: 'bold', spacing: 0.3 });
-                if (sel) cv.roundRect(tx + w / 2 - 16, 394, 32, 3, 1.5, t.sel || t.accent);
-                cv.target(tx - 16, 362, w + 32, 40, () => { studio.panel = pn[0]; return render(); }, 'studio_tab_' + pn[0]);
-                tx += w + 48;
-            });
-            const nOn = [o.speed, o.rpm && o.style !== 'digital' && o.style !== 'vfd', o.boost, o.torque, o.power, o.g, o.knock, o.fuel, o.oil, o.coolant, o.gearbox, o.outside, o.tyres,
+            studioTabs(cv, t, panels, studio.panel, (v) => { studio.panel = v; });
+            const nOn = [o.speed, o.rpm && o.style !== 'digital' && o.style !== 'vfd', o.boost, o.torque, o.power, o.g, o.knock, o.fuel, o.oil, o.coolant, o.gearbox, o.iat, o.outside, o.tyres,
                 o.soc12, o.volt12, o.hvSoc, o.hvPower, o.hvBar, o.hvTemp, o.hvVolt].filter(Boolean).length;
             // the power bar takes no place in the row on the layouts that draw it along their gauge (2026-11-10 review)
             const over = studio.panel === 'readouts' && nOn - (o.hvBar && Hud.METER_STYLES.indexOf(o.style) >= 0 ? 1 : 0) > Hud.MAX_READOUTS;
@@ -890,7 +922,7 @@ async function runRedline(ctx) {
             const offText = Object.keys(off).map((k) => k + ' ' + off[k] + ' px').join(', ');
             const hint = over ? nOn + ' on: the first ' + Hud.MAX_READOUTS + ' that have a value show'
                 : offText ? 'Partly outside the windshield (' + offText + '), as measured on one car' : STUDIO_HINT[studio.panel];
-            cv.text(hint, 1576, 388, 16, over || offText ? t.warn : t.dim, { align: 'right' });
+            cv.text(!cv.chrome && status && !over && !offText ? status : hint, 1576, 388, 16, over || offText ? t.warn : t.dim, { align: 'right' });
             // two columns of controls: the left one's label at 40, the right one's at RX
             const RX = 840, R1 = 414, R2 = 462;
             const isM = Hud.M_STYLES.indexOf(o.style) >= 0, seg7 = o.style === 'digital' || o.style === 'vfd' || o.style === 'vector';
@@ -946,6 +978,7 @@ async function runRedline(ctx) {
                     ['Oil', o.oil, () => P.set('hudShowOil', !o.oil)],
                     ['Coolant', o.coolant, () => P.set('hudShowWater', !o.coolant)],
                     ['Gearbox', o.gearbox, () => P.set('hudShowGearbox', !o.gearbox)],
+                    ['IAT', o.iat, () => P.set('hudShowIat', !o.iat)],
                     ['Outside', o.outside, () => P.set('hudShowOutside', !o.outside)],
                     ['Cold limit', o.limit, () => P.set('hudShowLimit', !o.limit)],
                     ['Only when cold or hot', o.smartTemps, () => P.set('hudTempsMode', o.smartTemps ? 'always' : 'smart')],
@@ -964,17 +997,7 @@ async function runRedline(ctx) {
             } else if (studio.panel === 'indicators') {
                 indicatorRows(cv, t, R1, R2);
             } else if (studio.panel === 'tyres') {
-                // the tyre widget: when it shows, its unit, its parts, and its corner (the directions' too)
-                const w = HudTyres.widgetOf(settings);
-                choiceRow(cv, t, R1, 'Show', 'hudTyreWidget', w.show, [['low', 'When low'], ['warm', 'Warming up'], ['always', 'Always'], ['off', 'Off']]);
-                choiceRow(cv, t, R1, 'UNIT', 'hudTyreUnit', w.unit, [['bar', 'bar'], ['psi', 'psi'], ['kpa', 'kPa']], w.show === 'off', RX, 120);
-                switches(cv, t, R2, 'Parts', [
-                    ['Car', w.car, () => settings.set('hudTyreCar', !w.car)],
-                    ['Target', w.target, () => settings.set('hudTyreTarget', !w.target)],
-                    ['Temperature', w.temp, () => settings.set('hudTyreTemp', !w.temp)],
-                ]);
-                // (its corner, the directions': Place > Directions, with the other parts', #325)
-                cv.text('Its corner: Place > Directions', 615, R2 + 27, 16, t.dim, { font: 'bold' });
+                tyreRows(cv, t, settings, R1, R2);
             } else {
                 // PLACE (#325): each part's size and position, a step at a time through each setting's own steps (live
                 // on the glass): the gauge, the readouts (in a place of their own), the indicators, the directions
@@ -1010,9 +1033,23 @@ async function runRedline(ctx) {
                     // the directions' corner (and the tyre widget's, which shows there when the directions have no turn)
                     cv.text('The turn-by-turn directions; the tyre widget shows there too', RX, R1 + 27, 16, t.dim, { font: 'bold' });
                     const corner = (v) => (v === 0 ? 'corner' : (v > 0 ? '+' : '') + v);
-                    steps3(null, 'hudNavX', 'hudNavY', corner, corner, [['hudNavX', 0], ['hudNavY', 0]]);
+                    steps3('hudNavSize', 'hudNavX', 'hudNavY', corner, corner, [['hudNavSize', 100], ['hudNavX', 0], ['hudNavY', 0]]);
                 }
             }
+        }
+        function tyreRows(cv, t, P, R1, R2) {
+            const RX = 840;
+            // the tyre widget: when it shows, its unit, its parts, and its corner (the directions' too)
+            const w = HudTyres.widgetOf(P);
+            choiceRow(cv, t, R1, 'Show', 'hudTyreWidget', w.show, [['low', 'When low'], ['warm', 'Warming up'], ['always', 'Always'], ['off', 'Off']]);
+            choiceRow(cv, t, R1, 'UNIT', 'hudTyreUnit', w.unit, [['bar', 'bar'], ['psi', 'psi'], ['kpa', 'kPa']], w.show === 'off', RX, 120);
+            switches(cv, t, R2, 'Parts', [
+                ['Car', w.car, () => P.set('hudTyreCar', !w.car)],
+                ['Target', w.target, () => P.set('hudTyreTarget', !w.target)],
+                ['Temperature', w.temp, () => P.set('hudTyreTemp', !w.temp)],
+            ]);
+            // (its corner, the directions': Place > Directions, with the other parts', #325)
+            cv.text('Its corner: Place > Directions', 615, R2 + 27, 16, t.dim, { font: 'bold' });
         }
         /**
          * PLACE's preview (#325): the whole HUD picture small, each part where it goes at its size (the gauge, the
@@ -1051,14 +1088,14 @@ async function runRedline(ctx) {
                     on: op[0] === cur, busy: disabled, key: 'studio_' + key + '_' + op[0] })));
             };
             // (Show on HUD: the switch in the preview's corner)
-            seg('Middle', 40, 130, 440, R1, 'hudIndMiddle', st.middle, [['hold', 'Auto Hold'], ['clock', 'Time'], ['frost', 'Frost'], ['off', 'Nothing']], !on);
+            seg('Gap', 40, 130, 330, R1, 'hudIndGap', st.gap, [['close', 'Close'], ['normal', 'Normal'], ['wide', 'Wide']], !on);
             seg('Colour', 590, 680, 350, R1, 'hudIndColour', st.colour, [['green', 'Green'], ['white', 'White'], ['amber', 'Amber'], ['blue', 'Blue']], !on);
             seg('Other arrow', 1050, 1170, 406, R1, 'hudIndIdle', st.idle, [['off', 'Off'], ['grey', 'Grey'], ['white', 'White']], !on);
-            seg('Gap', 40, 130, 330, R2, 'hudIndGap', st.gap, [['close', 'Close'], ['normal', 'Normal'], ['wide', 'Wide']], !on);
+            seg('Middle', 40, 130, 600, R2, 'hudIndMiddle', st.middle, [['hold', 'Auto Hold'], ['clock', 'Time'], ['clocktemp', 'Time + °'], ['frost', 'Frost'], ['off', 'Nothing']], !on);
             // the blind spot bars (#331): on a car that has sent its lane change warning
-            if (settings.get('hudBlindSeen') === true) switches(cv, t, R2, null, [['Blind spot', P.get('hudIndBlind') !== false, () => { P.set('hudIndBlind', P.get('hudIndBlind') === false); return render(); }]], 490);
+            if (settings.get('hudBlindSeen') === true) switches(cv, t, R2, null, [['Blind spot', P.get('hudIndBlind') !== false, () => { P.set('hudIndBlind', P.get('hudIndBlind') === false); return render(); }]], 760);
             // (their size and place: Place > Indicators, with the other parts', #325)
-            cv.text('Size and place: Place > Indicators', settings.get('hudBlindSeen') === true ? 680 : 490, R2 + 27, 16, t.dim, { font: 'bold' });
+            if (studio.profile !== 'm') cv.text('Size and place: Place > Indicators', settings.get('hudBlindSeen') === true ? 950 : 760, R2 + 27, 16, t.dim, { font: 'bold' });
         }
         /** READOUTS has two sets of switches: engine and temperatures, or electrical (12 V, hybrid battery). */
         function readoutsPick(cv, t) {
@@ -1112,7 +1149,7 @@ async function runRedline(ctx) {
                 // the dot is a little LED: lit green when on, an empty ring when off
                 if (on) { cv.circle(x + 22, y + h / 2, 11, withAlpha(SWITCH_ON, 0.25)); cv.circle(x + 22, y + h / 2, 7, SWITCH_ON); } else cv.arc(x + 22, y + h / 2, 5.5, 7.5, 0, 360, withAlpha('#ffffff', 0.45));
                 cv.text(txt, x + 40, y + 27, 18, on ? t.text : t.dim, { font: 'bold' });
-                cv.target(x, y, w, h, () => { c[2](); return render(); }, 'studio_sw_' + y + '_' + i);
+                cv.target(x, y, w, h, () => { c[2](); return render(); }, c[3] || 'studio_sw_' + y + '_' + i);
                 x += w + 12;
             });
             return x;
@@ -1372,12 +1409,14 @@ async function runRedline(ctx) {
         } catch (e) { log.warn('nav: directions not started: ' + e); }
         // head-up display through cluster-render (setting "hud"); the centre screen is unchanged
         hud = Hud.start(ctx, {
+            mMode, intake: () => iat.value(),
             // the next turn and lanes while a route runs (null: none here)
             nav: nav,
             data: () => car.data(), shiftPoint, redline, maxRpm, gearbox, knock, fuel, electrical, tyres, downshift,
             // a call ringing: BMW's call card on the HUD, the tach out of its way
             ringing: () => call.ringing(),
             indicators: () => (car.data().demo ? null : indicators.value()),
+            mirrorLamps: mirrorLamps,
             // the tach's peak marker (drops back after "Peak hold"), the last upshift's grade for 1.5 s,
             // boost once it has moved and is under 2 s old (none from the demo drive)
             peak: () => peakRpm,
@@ -1391,7 +1430,7 @@ async function runRedline(ctx) {
             extras: () => (car.data().demo ? null : Object.assign(electrical.value(), { tyres: tyres.value() }, {
                 torque: Date.now() - torque.t < 2000 ? torque.v : null,
                 gLat: fresh(extra.gLat, 2000), gLong: fresh(extra.gLong, 2000),
-                outside: fresh(extra.outside, 600000),
+                outside: fresh(extra.outside, 600000), iat: iat.value(),
                 knock: knock.value().retard,
                 // the engine off (electric driving, auto start-stop) uses no fuel: 0, once the engine unit has given
                 // a rate this run, rather than the readout dropping out (2026-11-10 review)

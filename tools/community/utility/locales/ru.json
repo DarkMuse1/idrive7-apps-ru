@@ -3778,5 +3778,12 @@
   "A little (1.15x)": "Немного (в 1,15 раза)",
   "More (1.3x)": "Сильнее (в 1,3 раза)",
   "Lots (1.5x)": "Значительно (в 1,5 раза)",
-  "The whole cover inside the face": "Вся обложка внутри прибора"
+  "The whole cover inside the face": "Вся обложка внутри прибора",
+  "Like BMW's (up to the ring, numbers show through)": "Как у BMW (до кольца, цифры видны сквозь фон)",
+  "Music backdrop edges": "Границы фона обложки",
+  "My own (the four edges below)": "Свои (четыре границы ниже)",
+  "Auto (60 while moving, when the car keeps up)": "Авто (60 при движении, если ГУ справляется)",
+  "Fast (60 a second)": "Быстро (60 в секунду)",
+  "Lyrics frame rate": "Частота кадров текста песни",
+  "Steady (30 a second, even)": "Ровно (30 в секунду)"
 }

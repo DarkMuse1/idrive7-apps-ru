@@ -15,7 +15,7 @@
       "title": "엔진 설정"
     }
   },
-  "version": "0.9.27",
+  "version": "0.9.32",
   "vendor": "custom",
   "loggingId": "OAA0",
   "iconGlyph": "sliders",
@@ -135,6 +135,10 @@
           "On · sent again every 15 s"
         ],
         [
+          "fast",
+          "On · sent again every 5 s (open sooner after start)"
+        ],
+        [
           "off",
           "Off · the car takes over after ~20 s"
         ]
@@ -237,7 +241,7 @@
     },
     {
       "key": "xdriveWheel",
-      "label": "xDrive: Cancel hold 4 s",
+      "label": "Steering wheel: hold Cancel",
       "type": "choice",
       "default": "off",
       "options": [
@@ -251,7 +255,31 @@
         ],
         [
           "on",
-          "On · hold Cancel 4 s: xDrive off / on"
+          "xDrive · hold Cancel: xDrive off / on"
+        ],
+        [
+          "flap",
+          "Exhaust flap · hold Cancel: open / back"
+        ]
+      ]
+    },
+    {
+      "key": "xdriveWheelHold",
+      "label": "Steering wheel: how long Cancel is held",
+      "type": "choice",
+      "default": "4",
+      "options": [
+        [
+          "2",
+          "2 s"
+        ],
+        [
+          "3",
+          "3 s"
+        ],
+        [
+          "4",
+          "4 s"
         ]
       ]
     },

@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "id": "iteriodev_seats",
-  "version": "1.6.6",
-  "tree": "iteriodev_seats@1.6.6",
+  "version": "1.6.7",
+  "tree": "iteriodev_seats@1.6.7",
   "modules": [
     "src/main.js",
     "src/online-host.js",

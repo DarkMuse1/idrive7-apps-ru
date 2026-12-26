@@ -69,7 +69,7 @@ mgu.run({
                 if (!always && !ctx.settings.get('probe_log')) return;
                 try {
                     try { if (fs.statSync(FILE).size > LOG_MAX) fs.renameSync(FILE, FILE + '.1'); } catch (e) { /* none yet */ }
-                    fs.appendFileSync(FILE, new Date().toISOString() + ' ' + line + '\n');
+                    fs.appendFile(FILE, new Date().toISOString() + ' ' + line + '\n', () => {});     // (in the background: a busy disk held all of Car Hub)
                 } catch (e) { /* full disk: the screen still shows it */ }
             };
             const TESTS = path.join(ctx.dataDir, 'eta-tests.log');
@@ -78,7 +78,7 @@ mgu.run({
                 try { log.info(line); } catch (e) { /* no log */ }
                 try {
                     try { if (fs.statSync(TESTS).size > TESTS_MAX) fs.renameSync(TESTS, TESTS + '.1'); } catch (e) { /* none yet */ }
-                    fs.appendFileSync(TESTS, new Date().toISOString() + ' ' + line + '\n');
+                    fs.appendFile(TESTS, new Date().toISOString() + ' ' + line + '\n', () => {});
                 } catch (e) { /* full disk */ }
             };
             note2('start ' + VERSION);
@@ -219,14 +219,11 @@ mgu.run({
                 const e = artwork.get({ title: t.title, artist: t.artist, album: t.album, cover: t.cover });   // cover: the car's own file
                 // not ready yet: no cover and no backdrop (never the last song's), so the two always match
                 // (while it loads, looked at again every 100 ms, so the cover shows the moment it's decoded)
-                if (e.state !== 'ready') { if (e.state === 'loading') { clearTimeout(slotSoon); slotSoon = setTimeout(slotTick, 100); } return (lastCover = null); }
+                if (e.state !== 'ready') { if (e.state === 'loading') { clearTimeout(slotSoon); slotSoon = setTimeout(slotTick, 50); } return (lastCover = null); }
                 if (!covers[e.ver]) {
                     Object.keys(covers).forEach((k) => delete covers[k]);
-                    // the small cover, and a 300 px one for the backdrop (the same object while the song plays)
-                    // (Dec 16) a block-average picture (quickOnly: the cluster shows this song's cover itself) is for the
-                    // HUD card only: never the widget's cover or backdrop, where it showed blurry
-                    covers[e.ver] = e.lowRes ? { px: ART.squareResample(e.cover, e.n, e.n, 150, 0).px, n: 150, big: null, lowRes: true }
-                        : { px: ART.squareResample(e.cover, e.n, e.n, 150, 0).px, n: 150, big: { px: e.cover, n: e.n } };
+                    // a 150 px one for the HUD card, the 400 px one for the widget's cover and backdrop (the same object while the song plays)
+                    covers[e.ver] = { px: ART.squareResample(e.cover, e.n, e.n, 150, 0).px, n: 150, ver: e.ver, big: { px: e.cover, n: e.n } };
                 }
                 return (lastCover = covers[e.ver]);
             };
@@ -243,6 +240,7 @@ mgu.run({
                     crop: ctx.settings.get('music_crop') === 'none' ? 1 : 0.9,
                     wax: ({ off: 0, light: 0.6, bmw: 1, strong: 1.6 })[ctx.settings.get('music_wax') || 'off'] || 0,
                     // Settings > Music backdrop zoom (Dec 17): as it was, 3 % out, or a blurred fill with the cover zoomed out
+                    edges: ctx.settings.get('music_edges') || 'bmw',
                     zoom: ctx.settings.get('music_zoom') || 'full', zoomAmt: ctx.settings.get('music_zoom_blur') || '1.3' });   // (Dec 15: BMW's glossy coat)   // the art's top-left 90 %: the explicit badge's corner off
                 if (kind === 'music' && !np) {          // started on first use: it subscribes to a lot
                     np = new NP.NowPlaying(ctx.signals, log, NP_IFACES);
@@ -250,24 +248,19 @@ mgu.run({
                     // a skip redraws at once, not at the next half-second tick (Dec 6, Aref: BMW's widget changes in ~1 s)
                     if (np.onChange) np.onChange(() => { if (!skip.at || Date.now() - skip.at > 1500) skip.at = Date.now(); clearTimeout(slotSoon); slotSoon = setTimeout(slotTick, 30); });
                     const net = http.client(ctx.dataDir);
-                    artwork = new ART.Artwork((m, h, p, hd) => net.request(m, h, p, hd), log, undefined, { px: 300, blur: false, cache: 6, dir: path.join(ctx.dataDir, 'covers'),
-                        // (Dec 15) while the cluster draws the cover and backdrop itself, the decode here is only for the HUD
-                        // card's 50 px cover: block averages are plenty (a full decode was 0.4-0.9 s a song on the hub)
-                        // (only for the song the cluster shows natively now, Dec 15: a song drawn by us, its cover from the pack
-                        // or iTunes, got the 1/8-size picture as its backdrop: "way too blurry")
-                        quickOnly: () => { const t = np && np.track(); return !!(strip.slot && strip.cr && strip.cr.jpegBackdrops && !strip.slot.nativeOff && t && strip.slot.nativeBgFor === t.title); },
-                        // the car's cover file the moment it's this song's: the cluster tool decodes and shows it (Slot.showCarCover)
-                        // true: cover and backdrop both shown natively, so artwork.js holds its own decode back (fast skips stay smooth)
+                    artwork = new ART.Artwork((m, h, p, hd) => net.request(m, h, p, hd), log, undefined, { px: 400, blur: false, cache: 6, dir: path.join(ctx.dataDir, 'covers'), shared: '/tmp/aref_covers',
+                        // the car's cover file the moment it's this song's: the cluster tool decodes and shows it (Slot.showCarCover).
+                        // Ours is decoded all the same (WebAssembly, ~20-50 ms): for the HUD card, and going back to the song
                         onCarFile: (t, file) => {
-                            if (!strip.slot || !strip.slot.showCarCover(t.title, file)) return false;
-                            clearTimeout(slotSoon); slotSoon = setTimeout(slotTick, 20);
-                            return strip.slot.nativeBgFor === t.title || strip.slot.shape === 'off';
+                            const cur = np && np.track();
+                            if (strip.slot && cur && cur.title === t.title) strip.slot.showCarCover(t.title, file);
+                            return false;
                         } });
                 }
                 const t = kind === 'music' && np ? np.track() : null;
                 const cov = coverFor(t), c = SLOT.content(kind, car.data(), Date.now(), t, cov);
                 // the HUD card's song (hudcard.js)
-                strip.hudMusic = t && t.title ? { title: t.title, artist: t.artist || '', cover: cov ? { px: cov.px, n: cov.n } : null, ver: cov ? cov.n + ':' + (t.title) : '' } : null;
+                strip.hudMusic = t && t.title ? { title: t.title, artist: t.artist || '', cover: cov ? { px: cov.px, n: cov.n } : null, ver: cov ? cov.ver + ':' + t.title : '' } : null;
                 if (c && c.music && cov) c.music.bg = cov.big;
                 const SIZE = { small: 110, medium: 140, large: 170, xl: 200 }, BAR = { short: 140, medium: 180, long: 240, full: 300 };
                 const THICK = { thin: 3, medium: 6, thick: 9 };
@@ -280,7 +273,6 @@ mgu.run({
                 // how long a skip takes to show (measured from the car's first change event): the title, then the cover
                 if (skip.at && c && c.music) {
                     if (c.music.title !== skip.title) { skip.title = c.music.title; skip.covered = false; log.info('skip: title on the cluster ' + (Date.now() - skip.at) + ' ms after the change'); }
-                    if (c.music.cover && !skip.covered) { skip.covered = true; log.info('skip: cover on the cluster ' + (Date.now() - skip.at) + ' ms after the change'); skip.at = 0; }
                 }   // off while another app draws on the cluster   // BMW's pop-ups and messages move only the ETA strip aside, not this (Nov 21)   // by itself, as BMW's own widget: not tied to the ETA or the map
             });
             setInterval(slotTick, 500);
@@ -341,7 +333,11 @@ mgu.run({
             });
             setInterval(hudTick, 250);
             strip.onHudMap = () => hudTick();
-            strip.onSlotStatus = () => slotTick();     // a new backdrop written: it and its cover fade in now
+            strip.onSlotStatus = () => slotTick();     // the cluster refused a cover file: ours goes to it now
+            strip.onCover = (title) => {
+                if (!skip.at || skip.covered || title !== skip.title) return;
+                log.info('skip: cover fading in ' + (Date.now() - skip.at) + ' ms after the change'); skip.covered = true; skip.at = 0;
+            };
             // the map sent to the HUD: the renderer's status read every 250 ms for 4 s, so the card appears with it; sent
             // back: the card goes at once
             mapHud.onSent = (toHud) => { strip.fastUntil = Date.now() + 4000; if (!toHud) { strip.mapOnHud = false; if (hudCard) hudCard.hide(); } };

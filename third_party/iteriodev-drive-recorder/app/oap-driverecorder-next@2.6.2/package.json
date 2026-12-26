@@ -1,0 +1,49 @@
+{
+  "name": "oap-driverecorder-next",
+  "version": "2.6.2",
+  "description": "Drive Recorder for iDrive 7 and 8 with manual clips and optional continuous recording to a size-limited archive.",
+  "private": false,
+  "main": "javascript/runner.js",
+  "mguHmi": [
+    "ID7",
+    "ID8"
+  ],
+  "mguRequires": {
+    "mgu-deploy": "0.7.5",
+    "iteriodev-drplay": "1.2.6",
+    "easy-bimmer-driverecorder-storage": "0.1.0"
+  },
+  "oapAppSettings": {
+    "maxDiskUsage": 20971520,
+    "cpuLimit": 60,
+    "memoryThresholdKB": 196608,
+    "priority": "PRIO_LOW",
+    "visibility": "FOREGROUND",
+    "latencyClass": "FOREGROUND",
+    "loggingId": "OA93",
+    "userLoginRequired": false,
+    "backgroundPriority": 150,
+    "someipManifest": "manifest.json"
+  },
+  "files": [
+    "icon.png",
+    "javascript",
+    "manifest.json",
+    "package.json",
+    "permissions.json",
+    "renderer",
+    "rhmiData",
+    "npm-shrinkwrap.json",
+    "LICENSE.md",
+    "SOURCE"
+  ],
+  "dependencies": {
+    "oap-sdk": "24.10.2"
+  },
+  "mguLocalOnly": true,
+  "productName": "Drive Recorder",
+  "author": "IterioDev",
+  "store": {
+    "description": "Saves camera clips on demand. Optional continuous recording saves 20-second segments to USB or the head unit. The loop archive keeps protected segments and groups footage by hour. Supports touch and the iDrive controller. Requires Drive Recorder cameras."
+  }
+}

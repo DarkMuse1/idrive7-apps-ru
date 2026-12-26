@@ -44,7 +44,7 @@ def main():
         raise SystemExit('Missing ' + required + '. Refresh this source and retry with the latest MGU Updater.')
     if provider == 'cluster-plus':
         adapter = load('community_cluster', LOCAL / 'cluster_plus.py')
-        author = load('cluster_author', source / 'scripts/mgu_build.py')
+        author = load('cluster_author', source / 'vendor/mgu-kit/tools/build.py')
         adapter.build(author, source, Path(args.sdk).resolve(), Path(args.dist).resolve())
         return
     kit = source / 'kit'

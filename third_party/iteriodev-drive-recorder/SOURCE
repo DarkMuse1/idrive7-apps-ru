@@ -3,7 +3,12 @@ Drive Recorder 2.5.2 base: f6e2b756ac26883637b6632cd2b1d5ee81aa256d
 Drive Recorder 2.5.3 ID7 bookmark update: 50e21382200d1732a38916168b9c864cf599fb33
 Drive Recorder player: 1.2.6
 Drive Recorder 2.5.4 camera fallback update: ffc5569c7306a6e218fe1eedf6ae58d9bdc5bdd6
-Local Drive Recorder candidate version: 2.6.1 (optional continuous recording)
+Author Drive Recorder version: 2.5.5
+Author source commit: 7a460bda7968c686611cdcaaaa0db287e31d888d (tag 1.1.108 contains the same app package)
+Local Drive Recorder version: 2.6.2 (optional continuous recording)
+The 2.5.4 to 2.5.5 camera wake recovery and ID7 icon updates are merged into our 2.6.1.
+Continuous recording, archive protection/options and automatic RU/EN language are retained.
+Player 1.2.6 and local storage 0.1.1 are unchanged.
 Russian display localization by DarkMuse1. Original author notices are retained.
 The physical-USB identity check in ring-target.js adapts recorder/files/usb.js
 from Hexphase/BimmerVision v0.2.87 (5b9ccc2a98d62e8d7d347cf3d9104c5103cfa2c1).

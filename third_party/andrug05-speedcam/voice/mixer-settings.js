@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('fs'),path=require('path');
-const DEFAULTS=Object.freeze({voice:100,beeper:100,duck:100,musicDuck:true});
+const DEFAULTS=Object.freeze({voice:100,beeper:100,duck:100,musicDuck:false});
 function validate(v){if(!v||!['voice','beeper'].every(k=>Number.isInteger(v[k])&&v[k]>=0&&v[k]<=100&&v[k]%20===0)||![10,25,50,75,100].includes(v.duck))throw Error('Invalid mixer settings');if(v.musicDuck!==undefined&&typeof v.musicDuck!=='boolean')throw Error('Invalid music duck setting');return {voice:v.voice,beeper:v.beeper,duck:v.duck,musicDuck:v.musicDuck===undefined?DEFAULTS.musicDuck:v.musicDuck};}
 function get(service,options){return options&&options.getMix?options.getMix():service&&service.audioMix||DEFAULTS;}
 function fileVolume(volume,config){const v=volume*config.voice/100;return v===0?0:Math.max(10,Math.min(100,Math.round(v/10)*10));}

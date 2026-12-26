@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "sources": {
+    "idrive7-apps": {
+      "repo": "cauliflowermossgrape/idrive7-apps",
+      "branch": "main",
+      "lastReviewedCommit": "aea1a9a1365811e80caa5298071a274818948999"
+    }
+  },
+  "vendored": [
+    {
+      "source": "idrive7-apps",
+      "upstreamPath": "kit/runtime/readonly-diag.js",
+      "localPath": "runtime/readonly-diag.js",
+      "commit": "aea1a9a1365811e80caa5298071a274818948999",
+      "upstreamSha256": "14aae159c355070a855fd2604d474da3a5db3ea879104e853732ec18082512d1",
+      "sha256": "83dfef79364400c9748830c0b5b7025a30d0da52eeac343231f5fc30782510d1",
+      "localPatch": "Use process.hrtime() monotonic clock for pacing/timing so cold-boot MGU RTC jumps cannot stall UDS queue",
+      "license": "MIT"
+    },
+    {
+      "source": "idrive7-apps",
+      "upstreamPath": "kit/runtime/dids.js",
+      "localPath": "runtime/dids.js",
+      "commit": "aea1a9a1365811e80caa5298071a274818948999",
+      "upstreamSha256": "67cf03af1e81caf77e623096809575185974fb3b805607977ab7a70990738f79",
+      "sha256": "67cf03af1e81caf77e623096809575185974fb3b805607977ab7a70990738f79",
+      "license": "MIT"
+    },
+    {
+      "source": "idrive7-apps",
+      "upstreamPath": "kit/runtime/diag.js",
+      "localPath": "runtime/diag.js",
+      "commit": "1c0d5d202ac18e57feb42a9d4ae89f6942d87fad",
+      "upstreamSha256": "6bb572979855e44b1bcd82dd0682c25fe60fbe4509a1093653951b8d7bdba4b5",
+      "sha256": "c14af6eb18d4fab11c0dd92e2eaae715145e12d655ff3f3857b3226258399fa6",
+      "localPatch": "Use process.hrtime() monotonic clock for parked/off/ignition grace windows so cold-boot MGU RTC jumps cannot falsely trip parked()",
+      "license": "MIT"
+    },
+    {
+      "source": "idrive7-apps",
+      "upstreamPath": "kit/runtime/condition.js",
+      "localPath": "runtime/condition.js",
+      "commit": "1c0d5d202ac18e57feb42a9d4ae89f6942d87fad",
+      "upstreamSha256": "e5aba0fc7a3883d7c7e090400a1eff664cd608adfb8e61e0dd26ffbd6a58cdca",
+      "sha256": "e5aba0fc7a3883d7c7e090400a1eff664cd608adfb8e61e0dd26ffbd6a58cdca",
+      "license": "MIT"
+    },
+    {
+      "source": "idrive7-apps",
+      "upstreamPath": "kit/tools/oapgen/gen.js",
+      "localPath": "tools/oapgen/gen.js",
+      "commit": "aea1a9a1365811e80caa5298071a274818948999",
+      "upstreamSha256": "03353755765fd356df9b22b5042e5cb2227e057bcc933713b2c16147684bae1a",
+      "sha256": "03353755765fd356df9b22b5042e5cb2227e057bcc933713b2c16147684bae1a",
+      "license": "MIT"
+    },
+    {
+      "source": "idrive7-apps",
+      "upstreamPath": "kit/platform/permissions.json",
+      "localPath": "platform/permissions.json",
+      "commit": "aea1a9a1365811e80caa5298071a274818948999",
+      "upstreamSha256": "a03a2d7be452e89f9ce5361820361dded34ef36aa1e4a5afda95a4a1b1e26b01",
+      "sha256": "a03a2d7be452e89f9ce5361820361dded34ef36aa1e4a5afda95a4a1b1e26b01",
+      "license": "MIT"
+    }
+  ],
+  "watched": [
+    {
+      "source": "idrive7-apps",
+      "upstreamPath": "kit/tools/build.py",
+      "localOwner": "tools/build.py",
+      "reason": "PLATFORM_PROXIES, fit_to_unit(), BMW packaging & RHMI firmware quirks"
+    },
+    {
+      "source": "idrive7-apps",
+      "upstreamPath": "kit/runtime/mgu.js",
+      "localOwner": "runtime/mgu.js",
+      "reason": "OAP lifecycle, registerActive, shutdown, restoreHmi, CorruptAppsHandler fixes"
+    },
+    {
+      "source": "idrive7-apps",
+      "upstreamPath": "kit/runtime/signals.js",
+      "localOwner": "runtime/signals.js",
+      "reason": "SOME/IP proxy retry, subscribe, and disconnect fixes"
+    },
+    {
+      "source": "idrive7-apps",
+      "upstreamPath": "kit/runtime/carclock.js",
+      "localOwner": "runtime/carclock.js",
+      "reason": "KombiIF.statusShowTimeDate clock offset & DST quirks"
+    },
+    {
+      "source": "idrive7-apps",
+      "upstreamPath": "kit/runtime/safeboot.js",
+      "localOwner": "runtime/safeboot.js",
+      "reason": "Crash-loop recovery edge cases"
+    },
+    {
+      "source": "idrive7-apps",
+      "upstreamPath": "kit/runtime/hmi-text.js",
+      "localOwner": "runtime/hmi_text.js",
+      "reason": "RHMI Unicode / StringBundle transport quirks"
+    }
+  ]
+}

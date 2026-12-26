@@ -3,19 +3,19 @@
   "title": "Fault Scanner",
   "description": "Read and clear fault memory of every control unit, what each unit kept about a fault, how fast units answer, plus active Check Control messages and values that do not fit together or arrive late",
   "texts": {
-    "ru": {
-      "title": "Диагностика ошибок",
-      "description": "Чтение и очистка памяти ошибок всех электронных блоков, а также активные сообщения Check Control"
-    },
     "zh-CN": {
       "title": "故障检测",
       "description": "读取和清除各控制单元的故障码，查看故障记录和响应速度，同时显示当前的 Check Control 提示以及不一致或延迟的数据。"
+    },
+    "ru": {
+      "title": "Диагностика ошибок",
+      "description": "Чтение и очистка памяти ошибок всех электронных блоков, а также активные сообщения Check Control"
     },
     "ko": {
       "title": "고장 진단"
     }
   },
-  "version": "2.15.10",
+  "version": "2.15.12",
   "vendor": "custom",
   "loggingId": "OA95",
   "iconGlyph": "engine",

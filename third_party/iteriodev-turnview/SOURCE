@@ -1,4 +1,4 @@
 Upstream: https://github.com/IterioDev/car-apps
-Commit: ffc5569c7306a6e218fe1eedf6ae58d9bdc5bdd6
-Turn View app 1.7.3 and tool iteriodev-turnview 0.11.1
-Russian display localization by DarkMuse1. Original author notices are retained.
+Author source commit: 7a460bda7968c686611cdcaaaa0db287e31d888d
+Turn View app 1.7.4 (tag 1.1.108 contains the same app package); tool iteriodev-turnview 0.11.1 unchanged.
+Russian display localization and automatic HU language by DarkMuse1 are retained. Original author notices are retained.

@@ -12,7 +12,7 @@
       "description": "Цвета и эффекты салонной подсветки, отдельное оформление для каждого режима движения."
     }
   },
-  "version": "2.8.24",
+  "version": "2.8.34",
   "vendor": "custom",
   "loggingId": "OAA4",
   "iconGlyph": "ambient",
@@ -26,7 +26,14 @@
   },
   "autostart": true,
   "signals": {
+    "de.bmw.body.interiorillumination.AmbientLight": {
+      "_optional": "BMW ambient status and current colour profile",
+      "ambientLightActive": "rs",
+      "brightnessAmbientLight": "rs",
+      "currentInteriorLightProfile": "rsw"
+    },
     "de.bmw.infotainment.misc.ComfortFunctionIuK": {
+      "_optional": "BMW colour slots on cars with ComfortFunctionIuK",
       "ambientLightInteriorColour": "w",
       "statusAmbientLightInteriorColour": "rs"
     },
@@ -36,7 +43,12 @@
     },
     "de.bmw.infotainment.misc.MDrive": {
       "_optional": "an M car's M Setup engine mode: colours by mode",
-      "controlDisplayMSystems": "rs"
+      "controlDisplayMSystems": "rs",
+      "controlDisplayMSystemsMDrive": "rs",
+      "statusMDriveTwo": "rs",
+      "statusMHybrid": "s",
+      "statusMHybrid2": "s",
+      "statusMConfigurationMDrive": "rs"
     },
     "com.harman.infotainment.systemfunctions.tasu.tasu.InternalTasu": {
       "_instances": "SystemFunctionsInternalTasuInst1",
@@ -58,7 +70,8 @@
     },
     "de.bmw.body.Light": {
       "_optional": "the turn signals: that side's lights breathe green",
-      "StatusFunctionsIndicators": "s"
+      "StatusFunctionsIndicators": "s",
+      "LampExterior2": "s"
     },
     "de.bmw.body.DoorsWindowsRoofMirrors": {
       "_optional": "an open door: its lights red",

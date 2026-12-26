@@ -4,12 +4,12 @@
     {
       "provider": "aref",
       "repo": "arefahmad/idrive7-apps",
-      "sha": "9be9efb1f2fccfd9e145db428d3543d51044d783",
+      "sha": "da911b2c12e21877843222da127636e5732db484",
       "versions": {
         "aref_carcare": "0.2.10",
         "aref_carwatch": "0.1.10",
-        "aref_eta": "1.39.35",
-        "aref_carlyrics": "0.25.28"
+        "aref_eta": "1.40.0",
+        "aref_carlyrics": "0.26.0"
       },
       "files": [
         {
@@ -59,18 +59,23 @@
         },
         {
           "path": "apps/aref_carlyrics/app.json",
-          "sha256": "6c4540b5033c9a70ce20a979320e149d0b489b73134d7d76e0ecd78451234dc2",
-          "bytes": 9088
+          "sha256": "71109222c44d1a43f7f7fa7c8091021ddbda3edf5d250ad84468c13382e67b1f",
+          "bytes": 8369
         },
         {
           "path": "apps/aref_carlyrics/art/artwork.js",
-          "sha256": "f9e65930b762c3331462e0fc662976128483432b2b17892de516efe9bfdc81e0",
-          "bytes": 55718
+          "sha256": "3e45f791d45268c4ba49d4b34b00f3f2c3b0c63e5092db782de2e8f9d0ff964d",
+          "bytes": 57386
         },
         {
-          "path": "apps/aref_carlyrics/art/decode_child.js",
-          "sha256": "3e4d4a17ec1bb137441f10d0353682a83698274e3df93ee73e6a68a2100eff74",
-          "bytes": 2854
+          "path": "apps/aref_carlyrics/art/px.js",
+          "sha256": "602f9e5f907644efd15d1ed4ed4714ca9842501143000683a75f39f60ada2630",
+          "bytes": 3877
+        },
+        {
+          "path": "apps/aref_carlyrics/art/px_wasm.js",
+          "sha256": "ec29dbf34196a8f8c72ad19ae0259ac6403ed5ab4e6278fb5520ae13bf9d4862",
+          "bytes": 52283
         },
         {
           "path": "apps/aref_carlyrics/car/nowplaying.js",
@@ -99,8 +104,8 @@
         },
         {
           "path": "apps/aref_carlyrics/main.js",
-          "sha256": "28bd9f0e37ed180b9fb64b5172d5ceccb13f95cf4f3b087b75bb0205be54da8e",
-          "bytes": 129913
+          "sha256": "1ae19f685a5cff017e562a258ee36bb9b26a6e857a4ebdc961d6a1d1d19da375",
+          "bytes": 121791
         },
         {
           "path": "apps/aref_carlyrics/net/http.js",
@@ -114,18 +119,23 @@
         },
         {
           "path": "apps/aref_carlyrics/stage/lyrics.js",
-          "sha256": "ac8bc48c0c3e70f9f46083978ee0c9084b47b8ea74730b1ff8e3d9799c081f23",
-          "bytes": 20506
+          "sha256": "2263807b99ad994f04809c76350f482bfd11c26a90ed806b531e0fd2fdf4456c",
+          "bytes": 20357
+        },
+        {
+          "path": "apps/aref_carlyrics/stage/ownfiles.js",
+          "sha256": "11f34b25e072b60a4baa4f6f2bcfa7335cd015ee35b2d738e45990c3bb9b6780",
+          "bytes": 8196
         },
         {
           "path": "apps/aref_carlyrics/stage/translate.js",
-          "sha256": "6bac925652391d8a46d3da8eb6ec22066b10413f8cb92e3800bfc2252d8392f5",
-          "bytes": 7639
+          "sha256": "f452cbcd88d9347b5b88741d7c1b0fcf967b9822e1cc51c6cca0f6c28b42382d",
+          "bytes": 7646
         },
         {
           "path": "apps/aref_carlyrics/stage/words.js",
-          "sha256": "a0c1b94b67cd6edfc2e9feb2e5a9fc09d42bc95d453530acfb736a5fa9ed87a6",
-          "bytes": 5551
+          "sha256": "0c52b8b038cbfb3598aa97a61e231e2809e1876aa665fdffd79c55d07873d477",
+          "bytes": 5584
         },
         {
           "path": "apps/aref_carlyrics/vendor/jpeg_decoder.js",
@@ -209,8 +219,8 @@
         },
         {
           "path": "apps/aref_eta/app.json",
-          "sha256": "afa5c8670f845c0a74ae4d3939a2f3fc462d6ffe5920a7bf1a9ce41d9c07297f",
-          "bytes": 18273
+          "sha256": "57fb73b42f5304aca3b02cc20e4d31ae5c055f6fdf89ddde41c250606a7cc3f8",
+          "bytes": 17819
         },
         {
           "path": "apps/aref_eta/data/fonts/LICENSE-Barlow.txt",
@@ -274,13 +284,13 @@
         },
         {
           "path": "apps/aref_eta/eta/slot.js",
-          "sha256": "e9fd288c6a1bf5a7475e4637f0fb15faa0c547964945458b230fb8d331de5996",
-          "bytes": 60532
+          "sha256": "11e1cc259bf614b0f263cefb3f2416c18a8aa63b11fae3f0fc5969224039cc21",
+          "bytes": 72590
         },
         {
           "path": "apps/aref_eta/eta/strip.js",
-          "sha256": "978d09a0cb2a84431e11dd9476ddc394fd1137babc71765d67f2a1c785aa1b46",
-          "bytes": 45192
+          "sha256": "793fb11c6ebbadb0985e85dd8ec2cddd4eee3c4827007005e46496c01ecb39f5",
+          "bytes": 44390
         },
         {
           "path": "apps/aref_eta/icon.png",
@@ -289,8 +299,8 @@
         },
         {
           "path": "apps/aref_eta/main.js",
-          "sha256": "77c40c10b1ad442edccb43b0ad46f585f40bff513aa85193a31849577fdfaaa2",
-          "bytes": 43218
+          "sha256": "c7895910ad987c13ab43cffbed9acc64a9a19ddf978dbdb556cbfbd1c8ce4583",
+          "bytes": 41897
         },
         {
           "path": "kit/LICENSE.idrive7-apps",
@@ -329,8 +339,8 @@
         },
         {
           "path": "kit/runtime/canvas.js",
-          "sha256": "a6ab976375a0dd4c5c8b4a1e844e73c032ee364a165172a818dfa9a8fab4ecf0",
-          "bytes": 25729
+          "sha256": "74582a0ac4f9865712d0583b22066f22b3e631340b501137d319ed3db7580fe0",
+          "bytes": 27453
         },
         {
           "path": "kit/runtime/car.js",
@@ -354,8 +364,8 @@
         },
         {
           "path": "kit/runtime/display.js",
-          "sha256": "28d45a49bce9acb4ee33e25b427174e0b39a005300b19128dcb82da0b764c501",
-          "bytes": 66286
+          "sha256": "ddb9278f268cc6bf49b2c733807501c0a34c87b87f29e98d337b4a1fdd76caa7",
+          "bytes": 67149
         },
         {
           "path": "kit/runtime/ecus.js",
@@ -394,8 +404,8 @@
         },
         {
           "path": "kit/runtime/fonts/cjk.json",
-          "sha256": "848af859100bc053bd941ff7db6a7e2d5ed4906ca9e2bf4f8fd53d79642d04eb",
-          "bytes": 480105
+          "sha256": "702993a72ce24d427b7b3381a7c3818b6e9e667e75cf0dcf0c988c0d20848a29",
+          "bytes": 514907
         },
         {
           "path": "kit/runtime/fonts/gear.json",
@@ -479,18 +489,18 @@
         },
         {
           "path": "kit/runtime/locales/zh-CN.json",
-          "sha256": "4d7ebdadfeaf32b55710bc6cb516499303e27fb90b0ce4ad9113e82f2daf36ee",
-          "bytes": 48446
+          "sha256": "e8d91ef87171eea1e902cb6befa081cd4fe3ad58e788c8fc76759eece194abd4",
+          "bytes": 56265
         },
         {
           "path": "kit/runtime/locales/zh-CN.tsv",
-          "sha256": "a03a9ec4c05faaea013fbd17ebbac79bbfe7eb7884f487ba624cb6dc118094f0",
-          "bytes": 40719
+          "sha256": "27c10fa6c2d446cacfff22fe5b693164b2be49a2d809b6a601eb528e530571ea",
+          "bytes": 46985
         },
         {
           "path": "kit/runtime/mgu.js",
-          "sha256": "5a6c65844ce1fc506053e26ffb3118a40df8e9897d1c7763a52ffe3d658787c1",
-          "bytes": 59530
+          "sha256": "25d0155e2577e99a21f98394ed53cea3a136a53ea8bde4e0726b97d75bd7aedf",
+          "bytes": 60469
         },
         {
           "path": "kit/runtime/pack.js",
@@ -509,8 +519,8 @@
         },
         {
           "path": "kit/runtime/record.js",
-          "sha256": "3e1274ec54b65ed3f6957a164f95eec4a0690caeec4f4c521b3dddd5470f58d1",
-          "bytes": 24460
+          "sha256": "2ce4000680babc73f78116b338e769297458a4110605a8704a22532adf99580e",
+          "bytes": 27899
         },
         {
           "path": "kit/runtime/remotelog.js",
@@ -519,8 +529,8 @@
         },
         {
           "path": "kit/runtime/renderd.js",
-          "sha256": "40e2be43c4a4b9621896469d9d7b8fe38730d9e7f569a43ddbb2cbe4984c1fb8",
-          "bytes": 27435
+          "sha256": "c99e95e1309fd3580fda1d89536bb68b498327130ce202bd260ce4460b1f182f",
+          "bytes": 27960
         },
         {
           "path": "kit/runtime/ringlog.js",
@@ -589,8 +599,8 @@
         },
         {
           "path": "kit/tools/localize.py",
-          "sha256": "36157ac4aefee1f0fad87146b655c9a8c36035da4de6b4e082dd2a165e017a67",
-          "bytes": 3453
+          "sha256": "99605b69e18fcb5ea588560694a0e26f319b8d3cf555ebc6247b29dd655254e8",
+          "bytes": 3451
         },
         {
           "path": "kit/tools/oapgen/gen.js",

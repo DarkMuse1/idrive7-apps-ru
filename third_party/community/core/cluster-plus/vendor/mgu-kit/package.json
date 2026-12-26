@@ -1,0 +1,12 @@
+{
+  "name": "mgu-kit",
+  "version": "0.1.0",
+  "description": "Shared BMW iDrive 7 MGU OAP builder, slim ES2017 runtime, and head-unit test harness",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/run_tests.js",
+    "upstream:verify": "python3 tools/upstream.py verify",
+    "upstream:check": "python3 tools/upstream.py check"
+  }
+}

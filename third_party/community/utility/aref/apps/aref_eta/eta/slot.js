@@ -16,6 +16,8 @@
  * Node 8. Never throws out: every call is caught.
  */
 const { Canvas } = require('./kit/canvas');
+let PX = null;                     // the pixel work in WebAssembly (Car Lyrics' art/px.js); without it the JavaScript here
+try { PX = require('./px'); PX.load().catch(() => {}); } catch (e) { PX = null; }
 
 const SW = 420, SH = 420;   // room around the cover and names for a soft patch's whole fade                               // the picture
 // its centre on the cluster: where BMW's own widget sits (its icon and "No active entertainment source", measured
@@ -23,8 +25,13 @@ const SW = 420, SH = 420;   // room around the cover and names for a soft patch'
 const DEF = { x: 1465, y: 340, scale: 1 };           // (Nov 16: moved toward the gauge's middle, Aref's photo)
 const SLOTS = ['off', 'engine', 'temps', 'g', 'clock', 'music'];
 const MIN_MS = 150;
-const NATIVE_LEAD_MS = 120;        // a native backdrop's fade starts after the tool decoded and wrote it
-const BG_WAIT_MS = 3000;           // a new backdrop shown after this long even if no write count came              // (500 held the cover's redraw back up to half a second after the title's)
+const FRAME_M = 22;                // the cover's frame layer: its margin round the cover (picture px), room for the shadow
+// the cover, its frame and the backdrop fade in as one by these opacity steps, FADE_STEP_MS apart
+const FADE_STEPS = [0.03, 0.1, 0.22, 0.36, 0.5, 0.64, 0.78, 0.9, 0.97, 1], FADE_STEP_MS = 25, FADE_OUT = [0.55, 0.3, 0.12, 0];
+// a new song's pictures are shown once the cluster has written them (its count of each layer's writes, asked for every
+// WAIT_POLL_MS), else after WAIT_MS (WAIT_BLIND_MS where no count has ever come)
+const WAIT_POLL_MS = 70, WAIT_MS = 2000, WAIT_BLIND_MS = 450;
+const CAR_COVERS = '/tmp/mediaramdisk_hu/covers/';    // the only folder the cluster tool reads a cover from (its jpeg op)
 const WHITE = [255, 255, 255, 255], GRAY = [152, 152, 159, 255], DIM = [99, 99, 102, 255];
 
 const cToF = (c) => (typeof c === 'number' ? Math.round(c * 9 / 5 + 32) : null);
@@ -129,6 +136,37 @@ function softGlow(cv, cx, cy, rx, ry, maxA) {
     }
 }
 
+const SOFT_WHITE = [208, 209, 215, 255];      // the artist and the time over the light shade (GRAY was faint on a bright cover)
+const NIGHT = [6, 8, 16, 255], SHADE = 0.5, GLOW_R = 3, GLOW_A = 0.6;
+/** A soft shadow under text: what paint(canvas, top) writes, blurred and laid under it, in the strip y0 .. y0 + h. */
+function textGlow(cv, paint, y0, h) {
+    const q = new Canvas(cv.w, h); q.clear([0, 0, 0, 0]); paint(q, y0);
+    let a = new Float32Array(cv.w * h), b = new Float32Array(cv.w * h); const w = cv.w, k = 1 / (2 * GLOW_R + 1);
+    for (let i = 0; i < a.length; i++) a[i] = q.d[i * 4 + 3];
+    for (let pass = 0; pass < 2; pass++) {
+        for (let y = 0; y < h; y++) { let t = 0; for (let x = -GLOW_R; x < w; x++) { if (x + GLOW_R < w) t += a[y * w + x + GLOW_R]; if (x - GLOW_R - 1 >= 0) t -= a[y * w + x - GLOW_R - 1]; if (x >= 0) b[y * w + x] = t * k; } }
+        for (let x = 0; x < w; x++) { let t = 0; for (let y = -GLOW_R; y < h; y++) { if (y + GLOW_R < h) t += b[(y + GLOW_R) * w + x]; if (y - GLOW_R - 1 >= 0) t -= b[(y - GLOW_R - 1) * w + x]; if (y >= 0) a[y * w + x] = t * k; } }
+    }
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = Math.min(1, a[y * w + x] / 255 * 1.5) * GLOW_A; if (v > 0.01 && y + y0 + 1 < cv.h) cv._blend(x, y + y0 + 1, NIGHT, v); }
+}
+
+/** The cover's own picture: n x n from the square px (sn x sn), averaged down, corners rounded. crop: its top-left share. */
+function coverPicture(px, sn, n, crop) {
+    const out = Buffer.alloc(n * n * 4), k = sn * (crop || 1) / n, R = COVER_R;
+    for (let y = 0; y < n; y++) {
+        const y0 = Math.floor(y * k), y1 = Math.max(y0 + 1, Math.min(sn, Math.ceil((y + 1) * k)));
+        for (let x = 0; x < n; x++) {
+            const x0 = Math.floor(x * k), x1 = Math.max(x0 + 1, Math.min(sn, Math.ceil((x + 1) * k)));
+            let r = 0, g = 0, b = 0, c = 0;
+            for (let v = y0; v < y1; v++) for (let u = x0; u < x1; u++) { const i = (v * sn + u) * 4; r += px[i]; g += px[i + 1]; b += px[i + 2]; c++; }
+            const dx = Math.min(x, n - 1 - x) + 0.5, dy = Math.min(y, n - 1 - y) + 0.5, o = (y * n + x) * 4;
+            out[o] = r / c; out[o + 1] = g / c; out[o + 2] = b / c;
+            out[o + 3] = dx < R && dy < R ? Math.round(255 * Math.max(0, Math.min(1, R - Math.hypot(R - dx, R - dy) + 0.5))) : 255;
+        }
+    }
+    return out;
+}
+
 function draw(c, fonts) {
     const cv = new Canvas(SW, SH);
     cv.clear([0, 0, 0, 0]);
@@ -148,37 +186,34 @@ function draw(c, fonts) {
     } else if (c && c.music) {
         // as BMW's own widget: the picture on top, centred, the title and the artist under it
         const m = c.music, n = m.size || 140, x0 = (SW - n) / 2, y0 = 106 - Math.round((n - 140) / 2);   // grows from its middle
-        if (m.back) {
+        if (m.back && m.bmw) {
+            // (Dec 22, Aref: the first try's shade was harsh round the title and the bar: 80 % black with a short fade.) A
+            // light, wide one in the cluster's own night blue, darkest behind the names and gone long before the picture's
+            // edges; the letters themselves are kept readable by a small soft shadow of their own (textGlow)
+            const A = SHADE, L = x0 + 34, R = x0 + n - 34, T = y0 + n * 0.45, Bt = y0 + n + 62, ease = (t) => (t >= 1 ? 0 : 1 - t * t * t * (t * (6 * t - 15) + 10));
+            for (let y = 0; y < SH; y++) {
+                const dy = y < T ? (T - y) / T : y > Bt ? (y - Bt) / (SH - Bt) : 0;
+                for (let x = 0; x < SW; x++) {
+                    const dx = x < L ? (L - x) / L : x > R ? (x - R) / (SW - R) : 0, a = A * ease(Math.sqrt(dx * dx + dy * dy));
+                    if (a > 0.004) cv._blend(x, y, NIGHT, a);
+                }
+            }
+            textGlow(cv, (q, k) => {
+                q.text(fit(m.title, 30, SW - 20, B), SW / 2, y0 + n + 42 - k, 30, WHITE, Object.assign({}, B, { align: 'center' }));
+                q.text(fit(m.artist, 24, SW - 20, M), SW / 2, y0 + n + 76 - k, 24, WHITE, Object.assign({}, M, { align: 'center' }));
+            }, Math.round(y0 + n + 6), 88);
+        } else if (m.back) {
             // Settings > soft black behind the cover and names: an oval shade centred on them, fading out every way,
             // kept inside the picture so no side is cut
             const cy = y0 + (n + 80) / 2, ry = Math.min((n + 80) / 2 + 70, cy, SH - cy), rx = Math.min(SW / 2, ry * 1.25);
             softGlow(cv, SW / 2, cy, rx, ry, 0.66);
         }
-        // BMW's look (Dec 20, Aref's photos of both widgets): a nearly square cover on a thin light frame with a soft
-        // shadow, so it stands off the backdrop. Drawn here, under the cover (the native one lies on top, z 25)
-        if (m.nativeCover || (m.cover && m.cover.px && !m.cover.lowRes)) {
-            softPatch(cv, x0, y0, x0 + n, y0 + n, 18, 0.5);
-            cv.roundRect(x0 - COVER_FRAME, y0 - COVER_FRAME, n + 2 * COVER_FRAME, n + 2 * COVER_FRAME, COVER_R + COVER_FRAME, [205, 205, 210, 150]);
-        }
-        if (m.nativeCover) {
-            // the cluster tool draws the cover itself from the car's file (Slot.showCarCover): its own layer here
-        } else if (m.cover && m.cover.lowRes) {
-            // (Dec 16) the block-average picture made for the HUD card: never drawn this big (it was the "sometimes
-            // blurry" cover); the cluster's own sharp one comes into this place a moment later
-        } else if (m.cover && m.cover.px) {
-            // the cover, scaled into n x n with rounded corners (nearest from the square it came as)
-            const src = m.cover.px, sn = m.cover.n, r = COVER_R;
-            for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-                const dx = Math.min(x, n - 1 - x), dy = Math.min(y, n - 1 - y);
-                if (dx < r && dy < r && Math.hypot(r - dx - 0.5, r - dy - 0.5) > r) continue;
-                const k = m.crop || 1, si = ((Math.floor(y * sn * k / n) * sn) + Math.floor(x * sn * k / n)) * 4;   // crop: the art's top-left share (the badge corner off)
-                cv._blend(x0 + x, y0 + y, [src[si], src[si + 1], src[si + 2], 255], 1);
-            }
-        } else noCover(cv, x0, y0, n);
+        // (Dec 22) the cover is always a layer of its own over this tile (Slot._send), so this picture is drawn once a song
+        noCover(cv, x0, y0, n);
         const C = { align: 'center' };
         cv.text(fit(m.title, 30, SW - 20, B), SW / 2, y0 + n + 42, 30, WHITE, Object.assign({}, B, C));
-        cv.text(fit(m.artist, 24, SW - 20, M), SW / 2, y0 + n + 76, 24, GRAY, Object.assign({}, M, { align: 'center' }));
-        if (m.barBack && m.dur) {
+        cv.text(fit(m.artist, 24, SW - 20, M), SW / 2, y0 + n + 76, 24, m.bmw ? SOFT_WHITE : GRAY, Object.assign({}, M, { align: 'center' }));
+        if (m.barBack && m.dur && !(m.bmw && m.back)) {
             // Settings > soft black behind the bar: the bar's own picture (barRect) lies over this, its line at ly
             const ly = barTop(n) + BAR_Y, bw = m.barW || 180, bx = Math.round((SW - bw) / 2);
             const x0 = bx + 10, x1 = (m.barTime === 'right' ? bx + bw + 60 : bx + bw) - 10, yy0 = m.barTime === 'above' ? ly - 18 : ly - 2;
@@ -239,7 +274,7 @@ function drawBar(m, fonts, st) {
     }
     if (st.time === 'above' && bladeTop !== null) cv.text(tt, bx + bw, bladeTop - 3, 18, WHITE, Object.assign({ align: 'right' }, M));
     else if (st.time === 'above') cv.text(tt, bx + bw, BAR_Y - 12, 20, WHITE, Object.assign({ align: 'right' }, M));
-    else cv.text(tt, bx + bw + 10, BAR_Y + 6, 18, GRAY, M);
+    else cv.text(tt, bx + bw + 10, BAR_Y + 6, 18, st.light ? SOFT_WHITE : GRAY, M);
     return Buffer.from(cv.d.buffer, cv.d.byteOffset, cv.d.length);
 }
 
@@ -319,14 +354,13 @@ function dist0(s, u, v) {
  * look: { top, bottom, left, right: each side's fade width in box units, opacity 0..1 }: a side over a gauge can
  * fade out instead of moving the whole backdrop.
  */
-const DEF_LOOK = { top: 0.05, bottom: 0.25, left: 0.05, right: 0.05, opacity: 1, blur: 0, crop: 1, wax: 0, zoom: 'full', zoomAmt: '1.3' };
+const DEF_LOOK = { top: 0.05, bottom: 0.25, left: 0.05, right: 0.05, opacity: 1, blur: 0, crop: 1, wax: 0, zoom: 'full', zoomAmt: '1.3', edges: 'custom' };
 /**
  * The shape's alpha (0..255 per backdrop pixel), made once per shape and look, not per song. Each side has its
  * own edge: look.top / bottom / left / right are fade widths in box units (0.015 sharp .. 0.45 a long gradient).
  * An edge's width comes from the way it faces (a slanted edge mixes its two sides), and a pixel's alpha is the
  * lowest over all edges of its distance to that edge over the edge's width, so the fades meet without seams.
  */
-let maskKey = null, maskA = null;
 function edgesOf(s) {
     if (s.edges) return s.edges;
     const P = s.poly, E = [];
@@ -341,6 +375,7 @@ function edgesOf(s) {
 }
 // squared weights: smooth where an edge turns from one side to the next (no crease in a round fade)
 const widthFor = (nx, ny, L) => {
+    if (L.ring !== undefined) { const t = Math.max(0, Math.min(1, (nx + 0.35) / 0.3)); return L.inner + (L.ring - L.inner) * t * t * (3 - 2 * t); }   // (bmwMasks: the side beside the map faces left)
     const r = Math.max(nx, 0), l = Math.max(-nx, 0), b = Math.max(ny, 0), t = Math.max(-ny, 0);
     return (r * r * L.right + l * l * L.left + b * b * L.bottom + t * t * L.top) / Math.max(1e-6, r * r + l * l + b * b + t * t);
 };
@@ -410,11 +445,21 @@ const maskCache = new Map();
  * The shape's alpha over a layer of W x H showing geo's part of the box (the shape's own edges as set; a feathered
  * square's edges too). Worked out at up to 300 a side, scaled up smoothly; a few kept (sharp, fill, coat).
  */
-function backdropMask(shape, L, geo, W, H) {
+function backdropMask(shape, L, geo, W, H, js) {
     geo = geo || geoFor(shape, L); W = W || BW; H = H || BH;
-    const key = shape + JSON.stringify(Object.assign({}, L, { blur: 0, crop: 1, wax: 0, zoom: 0, zoomAmt: 0 })) + JSON.stringify(geo) + W + 'x' + H;
+    const key = shape + JSON.stringify(Object.assign({}, L, { blur: 0, crop: 1, wax: 0, zoom: 0, zoomAmt: 0 })) + JSON.stringify(geo) + W + 'x' + H + (js ? 'js' : '');
     if (maskCache.has(key)) return maskCache.get(key);
     const MW = Math.min(300, W), MH = Math.min(300, H);
+    const keep = (A) => { maskCache.set(key, A); if (maskCache.size > 6) maskCache.delete(maskCache.keys().next().value); return A; };
+    {   // (Dec 22: ~0.6 s each in JavaScript on a homelab core, the first song's three held all of Car Hub for seconds)
+        const s1 = SHAPES[shape] || SHAPES.bmw;
+        if (!js && PX && PX.ready() && s1.poly) {
+            const sf = s1 === SHAPES.bmw ? { x: 0, y: 0, s: 1 } : SAFE, E1 = edgesOf(s1), F = new Float32Array(E1.length * 6);
+            E1.forEach((e, i) => F.set([e.ax, e.ay, e.ex, e.ey, 1 / (e.ex * e.ex + e.ey * e.ey), Math.pow(sf.s / widthFor(e.nx, e.ny, L), 2)], i * 6));
+            const A = PX.mask(F, { W: W, H: H, mw: MW, mh: MH, geo: geo, safe: sf, opacity: L.opacity });
+            if (A) return keep(A);
+        }
+    }
     const A0 = new Uint8Array(MW * MH);
 
     const s0 = SHAPES[shape] || SHAPES.bmw, safe = s0 !== SHAPES.bmw;
@@ -452,9 +497,7 @@ function backdropMask(shape, L, geo, W, H) {
             A[y * W + x] = Math.round((A0[i] * (1 - wx) + A0[i + 1] * wx) * (1 - wy) + (A0[i + MW] * (1 - wx) + A0[i + MW + 1] * wx) * wy);
         }
     }
-    maskCache.set(key, A);
-    if (maskCache.size > 6) maskCache.delete(maskCache.keys().next().value);
-    return A;
+    return keep(A);
 }
 
 /** The cover softened: a box blur of radius r (px of its n x n), three passes each way (close to a gaussian). */
@@ -557,6 +600,81 @@ function drawBackdrop(px, n, shape, look, opt) {
     return out;
 }
 
+/**
+ * Settings > Music backdrop edges: Like BMW's (Dec 22, Aref: the edges aren't as good as BMW's at the bottom left, the right and
+ * the top; he needed a strong fade to keep the numbers readable). BMW draws its art under the numbers, the needle and the
+ * ring's glow, up to the ring; we can only draw over them. So the art is drawn twice from one picture, in shaders:
+ *   over    as before, but fading out over the last RING_BAND px before the ring and round each number (NUMBERS)
+ *   light   to the very edge, each channel the lighter of the art and what BMW drew there (blend max): BMW's white numbers,
+ *           orange needle and glow stay as they are, the art shows between them
+ * The inner edge beside the map is crisp to the bottom corner, as BMW's. Needs the cluster tool's render_state.
+ */
+const AW = 416, AH = 416;           // the art's picture (over the whole box, 525 x 520 cluster px) and its two masks
+const RING_BAND = 42, INNER_EDGE = 5, OUTER_EDGE = 26, NUM_PAD = 3, NUM_SOFT = 12;     // cluster px
+// what BMW draws over the face, from Aref's Cluster test grid photos (Dec 16), cluster px: x0, y0, x1, y1
+const NUMBERS = [[1185, 71, 1269, 105], [1336, 83, 1395, 117], [1469, 100, 1530, 138], [1576, 151, 1639, 184], [1668, 228, 1730, 260],
+    [1741, 324, 1777, 364], [1687, 524, 1719, 549],
+    [1515, 566, 1577, 606], [1480, 588, 1622, 622]];      // (and, from his Nov 17 and 19 photos, a few px either way: OFF with the engine off, Power %)
+/** The two masks (AW x AH bytes): { over, light }. The numbers stay where they are on the cluster when the box moves (box: boxRect()). */
+function bmwMasks(box) {
+    const w = (px) => px / BG.w, geo = FULL_GEO, sides = (ring, inner) => ({ ring: w(ring), inner: w(inner), opacity: 1 });
+    const over = Uint8Array.from(backdropMask('bmw', sides(RING_BAND, INNER_EDGE), geo, AW, AH)), light = backdropMask('bmw', sides(OUTER_EDGE, INNER_EDGE), geo, AW, AH);
+    NUMBERS.forEach((n) => {
+        const kx = box.w / AW, ky = box.h / AH, R = NUM_PAD + NUM_SOFT;
+        const x0 = Math.max(0, Math.floor((n[0] - R - box.x) / kx)), x1 = Math.min(AW, Math.ceil((n[2] + R - box.x) / kx));
+        const y0 = Math.max(0, Math.floor((n[1] - R - box.y) / ky)), y1 = Math.min(AH, Math.ceil((n[3] + R - box.y) / ky));
+        for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+            const X = box.x + (x + 0.5) * kx, Y = box.y + (y + 0.5) * ky;
+            const d = Math.hypot(Math.max(n[0] - X, 0, X - n[2]), Math.max(n[1] - Y, 0, Y - n[3])), t = Math.max(0, Math.min(1, (d - NUM_PAD) / NUM_SOFT));
+            over[y * AW + x] *= t * t * (3 - 2 * t);
+        }
+    });
+    return { over: over, light: light };
+}
+/** The art over the whole box, dimmed: the sharp cover on its blurred fill (the zoom setting's), the finish's coat baked in. */
+function bmwArt(px, n, look) {
+    const L = Object.assign({}, DEF_LOOK, look), g = geoFor('bmw', L), k = L.crop || 1, w = L.wax || 0, op = L.opacity;
+    const base = g.fill ? soften(px, n, k, FILL_BLUR / FW) : null, r = Math.round((L.blur || 0) * n / 300), src = r >= 1 ? blurCover(px, n, r) : px;
+    const out = Buffer.alloc(AW * AH * 4);
+    const at = (a, m, u, v, o) => {                      // bilinear, u v 0..1
+        const fx = Math.min(m - 1.001, Math.max(0, u * m - 0.5)), fy = Math.min(m - 1.001, Math.max(0, v * m - 0.5)), x0 = fx | 0, y0 = fy | 0, wx = fx - x0, wy = fy - y0;
+        const i = (y0 * m + x0) * 4, j = i + m * 4, a0 = (1 - wx) * (1 - wy), a1 = wx * (1 - wy), a2 = (1 - wx) * wy, a3 = wx * wy;
+        for (let c = 0; c < 3; c++) o[c] = a[i + c] * a0 + a[i + 4 + c] * a1 + a[j + c] * a2 + a[j + 4 + c] * a3;
+    };
+    const S = [0, 0, 0], F = [0, 0, 0];
+    for (let y = 0; y < AH; y++) {
+        const v = (y + 0.5) / AH, lv = (v - g.v0) / g.sv;
+        const sheen = 0.13 * (1 - v) + 0.07 * Math.exp(-Math.pow((v - 0.22) / 0.09, 2)), shade = 0.16 * Math.max(0, (v - 0.55) / 0.45);   // (waxCoat's)
+        const white = sheen >= shade, wa = w * Math.max(0, white ? sheen - shade * 0.5 : shade - sheen * 0.5);
+        for (let x = 0; x < AW; x++) {
+            const u = (x + 0.5) / AW, lu = (u - g.u0) / g.su, o = (y * AW + x) * 4;
+            let q = 1;
+            if (g.feather) { const f = Math.max(0, Math.min(1, Math.min(lu, 1 - lu, lv, 1 - lv) / g.feather)); q = f * f * (3 - 2 * f); }
+            if (q > 0) at(src, n, lu * k, lv * k, S);
+            if (q < 1) at(base.px, base.n, u, v, F);
+            for (let c = 0; c < 3; c++) {
+                const art = (q < 1 ? F[c] * FILL_DIM * (1 - q) : 0) + (q > 0 ? S[c] * 0.6 * q : 0);
+                out[o + c] = (art * (1 - wa) + (white ? 246 : 0) * wa) * op;
+            }
+            out[o + 3] = 255;
+        }
+    }
+    return out;
+}
+/** A small soft copy of a cover (a ninth of its pixels), blurred by r of its side. */
+function soften(px, n, crop, r) {
+    const m = Math.floor(n / 4), sm = Buffer.alloc(m * m * 4), k = n * crop / m;
+    for (let y = 0; y < m; y++) for (let x = 0; x < m; x++) {
+        let a = 0, b = 0, c = 0, t = 0;
+        for (let yy = Math.floor(y * k); yy < (y + 1) * k; yy++) for (let xx = Math.floor(x * k); xx < (x + 1) * k; xx++) { const i = (Math.min(n - 1, yy) * n + Math.min(n - 1, xx)) * 4; a += px[i]; b += px[i + 1]; c += px[i + 2]; t++; }
+        const o = (y * m + x) * 4; sm[o] = a / t; sm[o + 1] = b / t; sm[o + 2] = c / t; sm[o + 3] = 255;
+    }
+    return { px: blurCover(sm, m, Math.max(1, Math.round(r * m))), n: m };
+}
+const FX_HEAD = 'precision mediump float;varying vec2 v_uv;uniform sampler2D u_art;uniform sampler2D u_mask;uniform float u_a;void main(){';
+const FX_OVER = FX_HEAD + 'gl_FragColor=vec4(texture2D(u_art,v_uv).rgb,texture2D(u_mask,v_uv).r*u_a);}';
+const FX_LIGHT = FX_HEAD + 'gl_FragColor=vec4(texture2D(u_art,v_uv).rgb*(texture2D(u_mask,v_uv).r*u_a),0.0);}';
+
 class Slot {
     /** cr: the cluster renderer client (or null); fonts: { bold, med } atlas names; note(line): the app's log. */
     constructor(cr, fonts, note, place, fit) {
@@ -564,7 +682,7 @@ class Slot {
         this.place = Object.assign({}, DEF, place);
         this.fit = Object.assign({ x: 0, y: 0, scale: 1 }, fit);    // the backdrop's own nudge (Moving: backdrop)
         this.ref = null; this.key = null; this.shown = false; this.at = 0; this.pixels = null;
-        this.bg = null; this.bgCover = null; this.bgShown = false; this.bar = null; this.barKey = null; this.barShown = false;
+        this.bg = null; this.sent = null; this.wait = null; this.up = false; this.timers = []; this.bar = null; this.barKey = null; this.barShown = false;
         this.music = { size: 140, bar: 180, thick: 3, time: 'right', back: false, textBack: false }; this.shape = 'bmw'; this.look = Object.assign({}, DEF_LOOK);
     }
 
@@ -573,7 +691,7 @@ class Slot {
         const l = Object.assign({}, DEF_LOOK, look);
         if (JSON.stringify(l) !== JSON.stringify(this.look)) {
             const moved = l.zoom !== this.look.zoom || l.zoomAmt !== this.look.zoomAmt;
-            this.look = l; this.bgCover = null;
+            this.look = l;
             if (moved) this._bgPlace();          // the zoom moves the sharp layer (and shows or hides the fill)
         }
     }
@@ -581,7 +699,7 @@ class Slot {
     /** Settings > Music backdrop: redrawn at the next update. */
     setShape(name) {
         if (SHAPE_NAMES.indexOf(name) < 0) name = 'bmw';
-        if (name !== this.shape) { this.shape = name; this.bgCover = null; this._bgPlace(); }
+        if (name !== this.shape) { this.shape = name; this._bgPlace(); }
     }
 
     /** Settings > cover size and bar length (px in the slot's picture). */
@@ -637,73 +755,167 @@ class Slot {
         this.gridT = setTimeout(() => { if (this.gridRef) { this.cr.set(this.gridRef, { visible: false }); this.note('cluster grid: hidden'); } }, ms);
     }
 
-    /** Where the cover sits on the cluster (its own layer when the cluster tool decodes it). */
+    /** Where the cover sits on the cluster (a layer of its own, over the names' picture). */
     coverRect(n) {
         const r = this.rect(), k = r.w / SW, x0 = (SW - n) / 2, y0 = 106 - Math.round((n - 140) / 2);
         return { x: r.x + Math.round(x0 * k), y: r.y + Math.round(y0 * k), w: Math.round(n * k), h: Math.round(n * k) };
     }
+    /** The cover's frame layer: the cover's place with FRAME_M round it. */
+    frameRect(n) {
+        const r = this.rect(), k = r.w / SW, x0 = (SW - n) / 2 - FRAME_M, y0 = 106 - Math.round((n - 140) / 2) - FRAME_M, fn = n + 2 * FRAME_M;
+        return { x: r.x + Math.round(x0 * k), y: r.y + Math.round(y0 * k), w: Math.round(fn * k), h: Math.round(fn * k) };
+    }
+
+    /** The cover's layer and its frame's, made on first use (again for another size). */
+    _coverLayers() {
+        const n = this.music.size || 140;
+        if (this.coverRef && this.coverN === n) return;
+        [this.coverRef, this.frameRef].forEach((x) => { if (x) { try { this.cr.drop(x); } catch (e) { /* gone */ } } });
+        const r = this.coverRect(n), fr = this.frameRect(n), fn = n + 2 * FRAME_M;
+        this.coverRef = this.cr.image({ target: 'panel', klass: 'content', z: 25, x: r.x, y: r.y, w: r.w, h: r.h, iw: n, ih: n,
+            sampling: 'bilinear', fps: 10, visible: false });
+        // BMW's look (Dec 20, Aref's photos of both widgets): a nearly square cover on a thin light frame with a soft
+        // shadow, so it stands off the backdrop. Sent once, shown and faded with the cover
+        this.frameRef = this.cr.image({ target: 'panel', klass: 'content', z: 24, x: fr.x, y: fr.y, w: fr.w, h: fr.h, iw: fn, ih: fn,
+            sampling: 'bilinear', fps: 1, visible: false });
+        this.coverN = n; this.sent = null;
+        const cv = new Canvas(fn, fn);
+        cv.clear([0, 0, 0, 0]);
+        softPatch(cv, FRAME_M, FRAME_M, FRAME_M + n, FRAME_M + n, 18, 0.5);
+        cv.roundRect(FRAME_M - COVER_FRAME, FRAME_M - COVER_FRAME, n + 2 * COVER_FRAME, n + 2 * COVER_FRAME, COVER_R + COVER_FRAME, [205, 205, 210, 150]);
+        this.cr.pixels(this.frameRef, null, Buffer.from(cv.d.buffer, cv.d.byteOffset, cv.d.length));
+    }
 
     /**
-     * The song's cover from the car's own file, decoded by the cluster tool (its jpeg op; Dec 6: as BMW's widget does,
-     * no decode in JavaScript, no pixels sent). False where the tool can't (an older Cluster Render): the app draws it.
+     * The song's cover and backdrop from the car's own file, decoded by the cluster tool (its jpeg op, as BMW's widget
+     * does it: no pixels sent). False where it can't (an older Cluster Render, a file it refused, one outside
+     * CAR_COVERS): the app's own decode then, through the same layers.
+     * (Dec 22: the shared copies in /tmp/aref_covers were handed over too; the tool refuses those, and till the next
+     * try the layer held the last song's cover)
      */
     showCarCover(title, file) {
-        if (!this.cr || !this.cr.jpegs || this.nativeOff) return false;
-        const n = this.music.size || 140;
-        if (!this.coverRef || this.coverN !== n) {
-            if (this.coverRef) { try { this.cr.drop(this.coverRef); } catch (e) { /* gone */ } }
-            const r = this.coverRect(n);
-            this.coverRef = this.cr.image({ target: 'panel', klass: 'content', z: 25, x: r.x, y: r.y, w: r.w, h: r.h, iw: n, ih: n,
-                sampling: 'bilinear', fps: 2, visible: false });
-            this.coverN = n; this.coverShown = false;
+        // (nothing sent while the widget is off the cluster: a layer up, even at opacity 0, would take the panel)
+        if (!this.ref || !this.shown || !this.cr.jpegs || this.nativeOff || this.nativeBad === title || String(file).indexOf(CAR_COVERS) !== 0) return false;
+        if (this._fxOn() || (this.shape !== 'off' && !this.cr.jpegBackdrops)) return false;     // (the tool writes a file into an image layer only, not a shader's picture)
+        if (this.sent && this.sent.title === title && this.sent.px) return true;       // ours is up already: no second change
+        try { return this._send(title, { file: file }); } catch (e) { this.note('slot: ' + e.message); return false; }
+    }
+
+    /** The cluster tool refused a cover file: this song's cover comes from the app's own decode. all: every song's. */
+    refused(all) {
+        if (all) this.nativeOff = true;
+        if (!this.sent || !this.sent.file) return;
+        this.nativeBad = this.sent.title;
+        this._dark(); this.sent = null; this.wait = null;
+    }
+
+    /** Like BMW's edges (bmwMasks): the BMW shape, on a cluster tool that can blend. */
+    _fxOn() { return this.look.edges === 'bmw' && this.shape === 'bmw' && !!(this.cr && this.cr.effect && this.cr.renderState); }
+    _fxLayers() {
+        const b = this.boxRect(), key = [b.x, b.y, b.w, b.h].join();
+        if (!this.fx) {
+            const mask = () => this.cr.asset({ target: 'panel', format: 'r8', w: AW, h: AH, sampling: 'bilinear' });
+            const art = this.cr.asset({ target: 'panel', format: 'rgba8', w: AW, h: AH, sampling: 'bilinear' }), m1 = mask(), m2 = mask();
+            const layer = (z, fs, m, o) => {
+                const ref = this.cr.effect(Object.assign({ target: 'panel', klass: 'content', z: z, x: b.x, y: b.y, w: b.w, h: b.h, fs: fs, visible: false }, o));
+                this.cr.bind(ref, 'u_art', art); this.cr.bind(ref, 'u_mask', m); this.cr.uniform(ref, 'u_a', [0]);
+                return ref;
+            };
+            // (the light one leaves the alpha channel alone: only colours can get lighter)
+            this.fx = { art: art, m1: m1, m2: m2, refs: [layer(21, FX_OVER, m1, {}), layer(22, FX_LIGHT, m2, { blend: 'max', color_mask: 'rgb' })], key: null };
         }
-        if (!this.cr.jpeg(this.coverRef, file, { crop: this.look.crop || 1, radius: COVER_R })) return false;
-        this.nativeFor = title; this.key = null;
-        const bgNative = this._nativeBg(title, file);
-        this.note('slot: cover' + (bgNative ? ' and backdrop' : '') + ' from the car file natively (' + require('path').basename(file) + ')');
+        if (this.fx.key !== key) {
+            const M = bmwMasks(b), buf = (a) => Buffer.from(a.buffer, a.byteOffset, a.length);
+            this.cr.pixels(this.fx.m1, null, buf(M.over)); this.cr.pixels(this.fx.m2, null, buf(M.light));
+            this.fx.refs.forEach((x) => this.cr.set(x, { x: b.x, y: b.y, w: b.w, h: b.h }));
+            this.fx.key = key;
+        }
+    }
+
+    /** What the pictures were made with: another shape, look or cover size makes them again. */
+    _lookKey() { return this.shape + '|' + (this.music.size || 140) + '|' + JSON.stringify(this.look) + this._fxOn(); }
+
+    /**
+     * A song's pictures to the cluster: src { file } (the car's, decoded there) or { px, n } (RGBA square, ours). The
+     * layers are up at opacity 0 meanwhile and fade in once written (_check). (Till Dec 22 they were hidden, and the
+     * cluster writes only layers that are up: no write was ever counted, and covers waited 3 s or more)
+     */
+    _send(title, src) {
+        const fx = this._fxOn() && !src.file;
+        this._coverLayers();
+        if (fx) this._fxLayers();
+        this._dark();
+        const L = this.look, k = L.crop || 1, bd = this.shape !== 'off' && !!this.bg, geo = bd ? geoFor(this.shape, L) : null;
+        const need = bd ? [fx ? 'art' : '21', '25'] : ['25'], W = this.writesNow || {}, from = {};
+        need.forEach((z) => { from[z] = W[z] || 0; });
+        if (src.file) {
+            if (bd && !this._masks(geo)) return false;
+            if (bd && geo.fill && this.fill && this.fillMaskRef) this.cr.jpeg(this.fill, src.file, { crop: k, blur: FILL_BLUR, dim: FILL_DIM, mask: this.fillMaskRef });
+            if (bd && !this.cr.jpeg(this.bg, src.file, { crop: k, blur: Math.round((L.blur || 0) / k), dim: 0.6, mask: this.maskRef })) return false;
+            if (!this.cr.jpeg(this.coverRef, src.file, { crop: k, radius: COVER_R })) return false;
+        } else {
+            this.cr.pixels(this.coverRef, null, coverPicture(src.px, src.n, this.coverN, k));
+            if (fx) this.cr.pixels(this.fx.art, null, bmwArt(src.px, src.n, L));
+            else if (bd && geo.fill && this.fill) this.cr.pixels(this.fill, null, drawBackdrop(src.px, src.n, this.shape, L, { geo: FULL_GEO, w: FW, h: FH, dim: FILL_DIM, blur: FILL_BLUR }));
+            if (bd && !fx) this.cr.pixels(this.bg, null, drawBackdrop(src.px, src.n, this.shape, L));
+        }
+        this.sent = { title: title, file: src.file || null, px: src.px || null, n: src.n || 0, look: this._lookKey() };
+        this.wait = { need: need, from: from, at: Date.now() };
+        clearInterval(this.waitT);
+        this.waitT = setInterval(() => { try { if (this.cr.status) this.cr.status(); this._check(); } catch (e) { /* next */ } }, WAIT_POLL_MS);
+        if (this.waitT.unref) this.waitT.unref();
+        this.note('slot: cover' + (bd ? ' and backdrop' : '') + (src.file ? ' from the car file natively (' + require('path').basename(src.file) + ')' : ' drawn here'));
         return true;
     }
 
-    /** The backdrop's key: its file, shape and look (a new shape or look makes it again from the same file). */
-    _nbKey(file) { return 'car:' + file + '|' + this.shape + '|' + JSON.stringify(this.look); }
-
-    /**
-     * The backdrop made by the cluster tool from the same car file (its jpeg op with blur, dim and mask; Cluster Render
-     * 0.9.2): no decode, blur or 360 KB upload here, so it lands with its cover (Dec 6, Aref: "BMW can do this in an
-     * instant"). The shape's alpha goes once as an r8 asset. False where the tool can't: the JavaScript backdrop then.
-     */
-    _nativeBg(title, file) {
-        if (!this.cr || !this.cr.jpegBackdrops || !this.bg || this.shape === 'off' || this.nativeOff) return false;
-        try {
-            const geo = geoFor(this.shape, this.look);
-            const mk = this.shape + JSON.stringify(Object.assign({}, this.look, { blur: 0, crop: 1, wax: 0 }));
-            if (!this.maskRef) { this.maskRef = this.cr.asset({ target: 'panel', format: 'r8', w: BW, h: BH }); this.maskSent = null; }
-            if (!this.maskRef) return false;
-            if (this.maskSent !== mk) {
-                const A = backdropMask(this.shape, this.look, geo, BW, BH);
-                if (!this.cr.pixels(this.maskRef, null, Buffer.from(A.buffer, A.byteOffset, A.length))) return false;
-                this.maskSent = mk;
-            }
-            const k = this.look.crop || 1;
-            const same = this.bgTitle === title && this.bgShown && !this.bgWait;   // the same song's (JS) backdrop up: written over in place
-            if (!same && this.bgShown) this._bgDim();
-            // Blurred fill: the same file, small and soft, across the whole shape, written first (under the sharp one)
-            if (geo.fill && this.fill) {
-                if (!this.fillMaskRef) { this.fillMaskRef = this.cr.asset({ target: 'panel', format: 'r8', w: FW, h: FH }); this.fillMaskSent = null; }
-                if (this.fillMaskRef && this.fillMaskSent !== mk) {
-                    const F = backdropMask(this.shape, this.look, FULL_GEO, FW, FH);
-                    if (this.cr.pixels(this.fillMaskRef, null, Buffer.from(F.buffer, F.byteOffset, F.length))) this.fillMaskSent = mk;
-                }
-                if (this.fillMaskRef && this.fillMaskSent === mk) this.cr.jpeg(this.fill, file, { crop: k, blur: FILL_BLUR, dim: FILL_DIM, mask: this.fillMaskRef });
-            }
-            if (!this.cr.jpeg(this.bg, file, { crop: k, blur: Math.round((this.look.blur || 0) / k), dim: 0.6, mask: this.maskRef })) return false;
-            this.nativeBgFor = title; this.nativeBgFile = file; this.bgCover = this._nbKey(file); this.bgTitle = title;
-            this.bgWait = null;
-            // (the fade starts once the tool has had time to decode and write it: ~40 ms decode, ~70 ms upload)
-            if (!same) { this.bgShown = false; this.bgPending = true; this.fadeLead = NATIVE_LEAD_MS; }
-            return true;
-        } catch (e) { this.note('slot: native backdrop: ' + e.message); return false; }
+    /** The backdrop's shape as r8 assets for the cluster tool, sent once a shape and look. */
+    _masks(geo) {
+        const mk = this.shape + JSON.stringify(Object.assign({}, this.look, { blur: 0, crop: 1, wax: 0 }));
+        const one = (ref, was, w, h, g) => {
+            if (was === mk) return true;
+            const A = backdropMask(this.shape, this.look, g, w, h);
+            return this.cr.pixels(ref, null, Buffer.from(A.buffer, A.byteOffset, A.length)) !== false;
+        };
+        if (!this.maskRef) { this.maskRef = this.cr.asset({ target: 'panel', format: 'r8', w: BW, h: BH }); this.maskSent = null; }
+        if (!this.maskRef || !one(this.maskRef, this.maskSent, BW, BH, geo)) return false;
+        this.maskSent = mk;
+        if (!geo.fill) return true;
+        if (!this.fillMaskRef) { this.fillMaskRef = this.cr.asset({ target: 'panel', format: 'r8', w: FW, h: FH }); this.fillMaskSent = null; }
+        if (this.fillMaskRef && one(this.fillMaskRef, this.fillMaskSent, FW, FH, FULL_GEO)) this.fillMaskSent = mk;
+        return true;
     }
+
+    /** The cluster's counts of our layers' writes, from its status (strip.js). */
+    writes(lw) { this.writesNow = lw; if (Object.keys(lw).length) this.countsCome = true; if (this.wait) this._check(); }
+
+    /** Written (or waited long enough): cover, frame and backdrop fade in as one. */
+    _check() {
+        const w = this.wait;
+        if (!w) { clearInterval(this.waitT); return; }
+        const now = this.writesNow || {}, ms = Date.now() - w.at;
+        // (a count under the last one: the cluster tool started again, counting from 0)
+        const done = w.need.every((z) => now[z] !== undefined && (now[z] > w.from[z] || (now[z] < w.from[z] && now[z] > 0)));
+        if (!done && ms < (this.countsCome ? WAIT_MS : WAIT_BLIND_MS)) return;
+        clearInterval(this.waitT); this.wait = null;
+        this.note('slot: cover on the cluster ' + ms + ' ms after it was sent' + (done ? '' : ' (no write count seen)'));
+        if (this.shown) this._in();
+    }
+
+    /** Every song layer set as one: the cover, its frame and the backdrop. */
+    _songSet(o) {
+        if (this.coverRef) { this.cr.set(this.coverRef, o); this.cr.set(this.frameRef, o); }
+        if (this.bg) this._bgSet(this.shape === 'off' ? { visible: false } : o);
+    }
+    _steps(list, ms) {
+        this._still();
+        this._songSet({ opacity: list[0] });
+        list.slice(1).forEach((o, i) => this.timers.push(setTimeout(() => { try { this._songSet({ opacity: o }); } catch (e) { /* gone */ } }, ms * (i + 1))));
+    }
+    _still() { (this.timers || []).forEach(clearTimeout); this.timers = []; }
+    /** At opacity 0 at once, still up: the cluster writes the next pictures into them. */
+    _dark() { this._still(); this.up = false; this._songSet({ opacity: 0, visible: true }); }
+    _in() { this.up = true; this._songSet({ visible: true, opacity: 0 }); this._steps(FADE_STEPS, FADE_STEP_MS); if (this.onIn) this.onIn(this.sent && this.sent.title); }
+    _out() { if (!this.up) return; this.up = false; this._steps(FADE_OUT, FADE_STEP_MS); }
 
     rect() {
         const s = this.place.scale, w = Math.round(SW * s), h = Math.round(SH * s);
@@ -715,13 +927,13 @@ class Slot {
         try {
             const r = this.rect();
             this.ref = this.cr.image({ target: 'panel', klass: 'content', z: 23, x: r.x, y: r.y, w: r.w, h: r.h, iw: SW, ih: SH,
-                sampling: 'bilinear', fps: 2, visible: false });
+                sampling: 'bilinear', fps: 10, visible: false });
             const b = this.bgRect(), x = this.boxRect();
             // (Music backdrop zoom > Blurred fill) the soft copy under the sharp cover, across the box
             this.fill = this.cr.image({ target: 'panel', klass: 'content', z: 20, x: x.x, y: x.y, w: x.w, h: x.h, iw: FW, ih: FH,
-                sampling: 'bilinear', fps: 1, visible: false });
+                sampling: 'bilinear', fps: 10, visible: false });
             this.bg = this.cr.image({ target: 'panel', klass: 'content', z: 21, x: b.x, y: b.y, w: b.w, h: b.h, iw: BW, ih: BH,
-                sampling: 'bilinear', fps: 1, visible: false });
+                sampling: 'bilinear', fps: 10, visible: false });
             // the finish's coat over it (Settings > Music backdrop finish): shown and faded with it
             this.wax = this.cr.image({ target: 'panel', klass: 'content', z: 22, x: x.x, y: x.y, w: x.w, h: x.h, iw: BW, ih: BH,
                 sampling: 'bilinear', fps: 1, visible: false });
@@ -761,89 +973,85 @@ class Slot {
         });
     }
 
+    /**
+     * The song's cover and backdrop kept to m (content()'s music, m.bg: { px, n } our decode of its cover, or null while it
+     * loads). Another song: the last one's fade out as one at once, never under this one's names.
+     */
+    _song(m) {
+        const S = this.sent;
+        if (!m) {
+            // off the cluster (another app's panel, no song): kept, for when this song is back
+            if (this.wait) { this.wait = null; this.sent = null; }          // not written yet: sent again then
+            if (this.up || this.lit) { this._still(); this.up = false; this.lit = false; this._songSet({ visible: false, opacity: 0 }); }
+            return;
+        }
+        this.lit = true;
+        if (S && S.title !== m.title) { this._out(); this.sent = null; this.wait = null; this.nativeBad = null; }
+        const now = this.sent, look = this._lookKey();
+        if (now && now.look !== look) this._send(now.title, now.file ? { file: now.file } : { px: now.px, n: now.n });    // another shape or look
+        else if (m.bg && !(now && (now.file || now.px === m.bg.px))) this._send(m.title, m.bg);                           // (or the car's picture replaced iTunes')
+        else if (now && !this.wait && !this.up) this._in();
+    }
+
+    /** The names' picture: whole the first time, then only the rows that changed (a new song: ~150 KB instead of 700). */
+    _sendPicture(px) {
+        const was = this.pixels, row = SW * 4;
+        this.pixels = px;
+        if (!was) { this.cr.pixels(this.ref, null, px); return; }
+        let y0 = 0, y1 = SH - 1;
+        while (y0 < SH && !px.compare(was, y0 * row, (y0 + 1) * row, y0 * row, (y0 + 1) * row)) y0++;
+        if (y0 === SH) return;
+        while (y1 > y0 && !px.compare(was, y1 * row, (y1 + 1) * row, y1 * row, (y1 + 1) * row)) y1--;
+        this.cr.pixels(this.ref, [{ x: 0, y: y0, w: SW, h: y1 - y0 + 1 }], px.slice(y0 * row, (y1 + 1) * row));
+    }
+
     /** want: the bottom strip is on the cluster now; c: content() or null. */
     update(want, c) {
         if (!this.ref) return;
         try {
             const show = !!(want && c);
             if (show) {
-                // (the picture leaves the cover out only once the native one can show: with its backdrop ready)
-                if (c.music) c.music.nativeCover = !!(this.coverRef && this.nativeFor && this.nativeFor === c.music.title &&
-                    (this.shape === 'off' || !this.bg || ((this.bgTitle === c.music.title || (c.music.bg && this.bgCover === c.music.bg)) && !this.bgWait)));
-                if (c.music) { c.music.crop = this.look.crop || 1; c.music.size = this.music.size; c.music.back = !!this.music.textBack; c.music.barBack = !!this.music.back; c.music.barW = this.music.bar; c.music.barTime = this.music.time; }
-                const key = JSON.stringify(c, (k, v) => (k === 'cover' ? (v ? (v.lowRes ? 'low' : 'cover') : null) : k === 'bg' ? (v ? k : null) : k === 'pos' ? undefined : v));
+                if (c.music) { c.music.size = this.music.size; c.music.back = !!this.music.textBack; c.music.barBack = !!this.music.back; c.music.bmw = this._fxOn(); c.music.barW = this.music.bar; c.music.barTime = this.music.time; }
+                const key = JSON.stringify(c, (k, v) => (k === 'cover' || k === 'bg' || k === 'pos' ? undefined : v));
                 const now = Date.now();
                 if (key !== this.key && now - this.at >= MIN_MS) {
                     this.key = key; this.at = now;
-                    this.pixels = draw(c, this.fonts);
-                    this.cr.pixels(this.ref, null, this.pixels);
+                    this._sendPicture(draw(c, this.fonts));
                 }
             }
             if (show !== this.shown) { this.shown = show; this.cr.set(this.ref, { visible: show }); this.note('slot: ' + (show ? 'show' : 'hide')); }
-            // the natively drawn cover: shown with the slot, only for the song it was made for
             // the progress bar: its own small picture, at most once a second
             const bm = show && c && c.music && c.music.dur && c.music.pos !== null ? c.music : null;
             if (this.bar && bm) {
                 const bk = Math.floor(bm.pos / 1000) + '/' + bm.dur + '/' + JSON.stringify(this.music);
-                if (bk !== this.barKey) { const full = !this.barKey; this.barKey = bk; this._sendBar(drawBar(bm, this.fonts, { w: this.music.bar, h: this.music.thick, time: this.music.time, ends: this.music.ends }), full); }
+                if (bk !== this.barKey) { const full = !this.barKey; this.barKey = bk; this._sendBar(drawBar(bm, this.fonts, { w: this.music.bar, h: this.music.thick, time: this.music.time, ends: this.music.ends, light: this._fxOn() }), full); }
             }
             if (this.bar && !!bm !== this.barShown) { this.barShown = !!bm; this.cr.set(this.bar, { visible: !!bm }); }
-            // the music's backdrop: uploaded once per cover (bg: { px, n } the large cover, from c.music.bg)
-            const music = show && c && c.music && this.shape !== 'off';
-            // the cluster tool's own backdrop for this song (_nativeBg): the JavaScript one isn't made
-            const nativeBg = !!(music && this.nativeBgFor && this.nativeBgFor === c.music.title);
-            if (nativeBg && this.bgCover !== this._nbKey(this.nativeBgFile)) this._nativeBg(this.nativeBgFor, this.nativeBgFile);   // a new shape or look
-            const bg = music && !nativeBg && c.music.bg ? c.music.bg : null;
-            // a new song: the last backdrop stays until its cover is ready (no gap), then they cross-fade
-            if (this.bg && bg && bg !== this.bgCover) {
-                this.bgCover = bg; this.bgTitle = c.music.title;
-                // the last song's backdrop out at once, kept 'shown' at opacity 0 so the cluster writes the new one into it;
-                // shown again only once the cluster counts that write (writesNow from the status), else after BG_WAIT_MS
-                // (Dec 6, Aref: the backdrop showed the last song's picture for half a second, then flipped)
-                if (this.bgShown) this._bgDim();
-                this.bgWait = { from: this.writesNow && this.writesNow['21'] !== undefined ? this.writesNow['21'] : null, at: Date.now() };
-                if (this.fill && geoFor(this.shape, this.look).fill) this.cr.pixels(this.fill, null, drawBackdrop(bg.px, bg.n, this.shape, this.look, { geo: FULL_GEO, w: FW, h: FH, dim: FILL_DIM, blur: FILL_BLUR }));
-                this.cr.pixels(this.bg, null, drawBackdrop(bg.px, bg.n, this.shape, this.look));
-                if (this.onWaitWrite) { try { this.onWaitWrite(); } catch (e) { /* */ } }
-                this.bgPending = true;              // (shown below, fading in, once written)
-            }
-            if (this.bgWait) {
-                const w = this.writesNow && this.writesNow['21'];
-                if ((this.bgWait.from !== null && w !== undefined && w > this.bgWait.from) || Date.now() - this.bgWait.at > BG_WAIT_MS) {
-                    this.note('slot: backdrop on the cluster ' + (Date.now() - this.bgWait.at) + ' ms after it was sent' + (Date.now() - this.bgWait.at > BG_WAIT_MS ? ' (no write count seen)' : ''));
-                    this.bgWait = null; this.bgShown = false;     // (so the fade in below runs)
-                }
-            }
-            // with its cover only (never another song's backdrop under this song's names): it fades out while the next
-            // cover loads and fades in with it, instead of blinking off and on
-            const bgShow = !!bg || nativeBg;
-            if (this.bg && !this.bgWait && (bgShow !== this.bgShown || (bgShow && this.bgPending))) { this.bgShown = bgShow; this.bgPending = false; this._bgFade(bgShow, this.fadeLead || 0); }
-            // ... and only once this song's backdrop is ready too: cover and backdrop come in together, with the same fade
-            // (Dec 6, Aref: the cover came first and the backdrop half a second later: it looked chopped)
-            const bgReady = this.shape === 'off' || !this.bg || (c && c.music && this.bgTitle === c.music.title && !this.bgWait);
-            const nat = !!(show && c && c.music && this.coverRef && this.nativeFor === c.music.title && bgReady);
-            if (nat && c.music.nativeCover !== true) this.key = null;      // (the picture leaves its cover out at the next draw)
-            if (this.coverRef && nat !== !!this.coverShown) {
-                this.coverShown = nat;
-                if (nat) this._fadeIn(this.coverRef, this.fadeLead || 0); else this.cr.set(this.coverRef, { visible: false });
-            }
-            if (this.coverShown || !this.coverRef) this.fadeLead = 0;
+            this._song(show && c.music ? c.music : null);
         } catch (e) { this.note('slot: ' + e.message); }
     }
 
-    /** The backdrop's layer (and the finish's coat on it, when there is one) set as one. */
     /** Every backdrop layer where it belongs (the sharp one at the zoom's square, the fill and the coat over the box). */
     _bgPlace() {
         if (!this.bg) return;
         try {
+            if (this.fx) this._fxLayers();
             const b = this.bgRect(), x = this.boxRect();
             this.cr.set(this.bg, { x: b.x, y: b.y, w: b.w, h: b.h });
             if (this.fill) this.cr.set(this.fill, { x: x.x, y: x.y, w: x.w, h: x.h });
             if (this.wax) this.cr.set(this.wax, { x: x.x, y: x.y, w: x.w, h: x.h });
-            if (this.fill && !geoFor(this.shape, this.look).fill) this.cr.set(this.fill, { visible: false });
+            if (this.fill && (this._fxOn() || !geoFor(this.shape, this.look).fill)) this.cr.set(this.fill, { visible: false });
         } catch (e) { /* next */ }
     }
+    /** The backdrop's layer (its fill, and the finish's coat on it, when there are) set as one. */
     _bgSet(o) {
+        const fx = this._fxOn();
+        if (this.fx) this.fx.refs.forEach((x) => {
+            if (o.opacity !== undefined) this.cr.uniform(x, 'u_a', [o.opacity]);
+            if (o.visible !== undefined || !fx) this.cr.set(x, { visible: fx && !!o.visible });
+        });
+        if (fx) { if (this.plain !== false) { this.plain = false; [this.bg, this.fill, this.wax].forEach((x) => { if (x) this.cr.set(x, { visible: false }); }); this.waxSent = null; } return; }
+        this.plain = true;
         this.cr.set(this.bg, o);
         if (this.fill) { if (geoFor(this.shape, this.look).fill) this.cr.set(this.fill, o); else this.cr.set(this.fill, { visible: false }); }
         if (!this.wax) return;
@@ -855,35 +1063,6 @@ class Slot {
         } else if (this.waxSent !== 'off') { this.cr.set(this.wax, { visible: false }); this.waxSent = 'off'; }
     }
 
-    /** The backdrop to opacity 0 at once, still shown (the cluster keeps writing into it). */
-    _bgDim() {
-        (this.bgTimers || []).forEach(clearTimeout);
-        this.bgTimers = [];
-        try { this._bgSet({ opacity: 0 }); } catch (e) { /* */ }
-    }
-
-    /** A layer in with the backdrop's own steps (the cover with its backdrop). */
-    _fadeIn(ref, lead) {
-        const steps = [0.2, 0.45, 0.7, 0.9, 1];
-        this.cr.set(ref, { opacity: 0, visible: true });
-        steps.forEach((o, i) => setTimeout(() => { try { this.cr.set(ref, { opacity: o }); } catch (e) { /* gone */ } }, (lead || 0) + 80 * (i + 1)));
-    }
-
-    /** The backdrop fades in (on) or out (off) over ~0.4 s in opacity steps (an image layer's opacity is set, not animated). */
-    _bgFade(on, lead) {
-        (this.bgTimers || []).forEach(clearTimeout);
-        this.bgTimers = [];
-        const at = (ms, fn) => this.bgTimers.push(setTimeout(() => { try { fn(); } catch (e) { /* next */ } }, ms));
-        const steps = [0.2, 0.45, 0.7, 0.9, 1];
-        if (on) {
-            this._bgSet({ opacity: 0, visible: true });
-            steps.forEach((o, i) => at((lead || 0) + 80 * (i + 1), () => this._bgSet({ opacity: o })));
-        } else {
-            [0.75, 0.5, 0.28, 0.1].forEach((o, i) => at(80 * i, () => this._bgSet({ opacity: o })));
-            at(320, () => this._bgSet({ visible: false, opacity: 0 }));
-        }
-    }
-
     move(place, fit) {
         this.place = Object.assign({}, DEF, place);
         if (fit) this.fit = Object.assign({ x: 0, y: 0, scale: 1 }, fit);
@@ -891,7 +1070,8 @@ class Slot {
         if (this.bar) { try { const k = this.barRect(); this.cr.set(this.bar, { x: k.x, y: k.y, w: k.w, h: k.h }); } catch (e) { /* next */ } }
         this._bgPlace();
         if (this.coverRef) { try { const c = this.coverRect(this.coverN); this.cr.set(this.coverRef, { x: c.x, y: c.y, w: c.w, h: c.h }); } catch (e) { /* next */ } }
+        if (this.frameRef) { try { const c = this.frameRect(this.coverN); this.cr.set(this.frameRef, { x: c.x, y: c.y, w: c.w, h: c.h }); } catch (e) { /* next */ } }
     }
 }
 
-module.exports = { Slot, SLOTS, SHAPE_NAMES, drawBar, DEF, SW, SH, BW, BH, content, draw, drawBackdrop, waxCoat, geoFor, backdropMask, FULL_GEO, FW, FH, BG, gearText };
+module.exports = { Slot, bmwMasks, bmwArt, NUMBERS, coverPicture, maskJs: (a, b, c, d, e) => backdropMask(a, b, c, d, e, true), SLOTS, SHAPE_NAMES, drawBar, DEF, SW, SH, BW, BH, content, draw, drawBackdrop, waxCoat, geoFor, backdropMask, FULL_GEO, FW, FH, BG, gearText };

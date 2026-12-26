@@ -1717,11 +1717,16 @@
     {
       "provider": "cluster-plus",
       "repository": "https://github.com/chyiz/idrive7-cluster-plus.git",
-      "commit": "d2a700aae3b8bf53efccd1226e72e15563c6177e",
+      "commit": "9738cefa18ad0e04a308b2c6628743607f562994",
       "apps": [
         "cluster_metrics"
       ],
       "files": [
+        {
+          "path": ".gitmodules",
+          "sha256": "6443e238c14018f85e6edd1021501535554b7c647b93290392ecdd632435e249",
+          "mode": "100644"
+        },
         {
           "path": "LICENSE",
           "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
@@ -1729,27 +1734,37 @@
         },
         {
           "path": "README.md",
-          "sha256": "abad05fa7ca7d281f321f6437e7ce3dec2476a332e95d2dd36125ea791d2b580",
+          "sha256": "954550543284070f6509de287653785f3e380e4856d8ddb5ec87d3326dff0392",
           "mode": "100644"
         },
         {
           "path": "apps/cluster_metrics/app.json",
-          "sha256": "e93f09cecd20fbd9badc13894ac67ad5431a59d297b40809be2ecbf55fa3d340",
+          "sha256": "84dd5da461439b60ed3c6e1d2e13f4ab963f66c961959cefe6647e271c816609",
           "mode": "100644"
         },
         {
           "path": "apps/cluster_metrics/bmw_font.js",
-          "sha256": "d54345c633a0d78018effd7ed5bec9d7314fa56e80a1ec11db02b28d2f461517",
+          "sha256": "1828774b8368a627c1ae01660f386c7ea81a1ce7070720520f4b38db482cad7a",
           "mode": "100644"
         },
         {
           "path": "apps/cluster_metrics/car_schematic.js",
-          "sha256": "87bbbf4b014ad09cc467988ccae35b3211c6faf7f63bc4e0601cde364fed8917",
+          "sha256": "9e85f3cd5abb14aa805d21df3c0f5b212b9d43fee2c3a58771f72c2cab49925f",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/cluster_metrics/cid_ui.js",
+          "sha256": "38e73f11372cb908655d04586799ed6083fae023575894d24715e1f26d57ad07",
           "mode": "100644"
         },
         {
           "path": "apps/cluster_metrics/cjk_gothic.pack",
           "sha256": "4846227aacb63ffd077fb87e92798211a0a52a0ac6e10995092ea61eb616716c",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/cluster_metrics/driver_profile.js",
+          "sha256": "df83765e603ea97213d1890eecbf5c2137d45eec7d512d9e621c058ca84d61ad",
           "mode": "100644"
         },
         {
@@ -1759,17 +1774,17 @@
         },
         {
           "path": "apps/cluster_metrics/hud_alert_tracker.js",
-          "sha256": "29bbce5b1dd1b02104a91c0ba8ffc80eddfcd12d1325540c295c1ffa0706924a",
+          "sha256": "7386fe0d430da2a5f2e8f8102720276a63b2616d045fe6becbef2601c23fca13",
           "mode": "100644"
         },
         {
           "path": "apps/cluster_metrics/hud_nav_renderer.js",
-          "sha256": "3140e268d4e1ab6b0b8a98c48631a8111c88ca9e94b993378f17a65f16c85442",
+          "sha256": "f8916259e3040dd58068437ada626b3bfc6acb7b02a1cc7334e1bb4da0683f5a",
           "mode": "100644"
         },
         {
           "path": "apps/cluster_metrics/i18n.js",
-          "sha256": "b0c2f7a4887e25e68582e53dba3f89168b8188b91c24fd1cdf68ad71befffc16",
+          "sha256": "bac10032785fed5a73b6d0e4580594d2ba7bc46b8257f87d951ccdc28fc3b441",
           "mode": "100644"
         },
         {
@@ -1779,7 +1794,7 @@
         },
         {
           "path": "apps/cluster_metrics/image_decode.js",
-          "sha256": "70a130e641fc43e59b67835fa40a7cb483b3fcfd91edc97f60829b394ba37a85",
+          "sha256": "2d5b1a7fb6888d8ca41b61bacb073b02bbea389e6f76e3af25552c52844eeda9",
           "mode": "100644"
         },
         {
@@ -1789,12 +1804,7 @@
         },
         {
           "path": "apps/cluster_metrics/lib/canvas.js",
-          "sha256": "68eef989c6a3d70932bde8879d64375b5151733dea1a3a632e2d65497c50f0e5",
-          "mode": "100644"
-        },
-        {
-          "path": "apps/cluster_metrics/lib/carclock.js",
-          "sha256": "8189acb2762d0b32f5367ecdb641ca4da2594d7058a79d3eeb62461fd68a1071",
+          "sha256": "9ed86cbbb0231ae48a73aa513031311417b37650aa415672b168d3efad765dfa",
           "mode": "100644"
         },
         {
@@ -1803,53 +1813,33 @@
           "mode": "100644"
         },
         {
-          "path": "apps/cluster_metrics/lib/hmi_text.js",
-          "sha256": "839df2c9f52d52ddc0f9f076f6c52175a35d6f2177732eb3b11b6f9a79b4316d",
+          "path": "apps/cluster_metrics/lib/gpu_recorder.js",
+          "sha256": "739d493351cd86a2e3e5afb66fc3db4ee768388dcbbb259fa6da5f23490f8c3e",
           "mode": "100644"
         },
         {
-          "path": "apps/cluster_metrics/lib/runtime.js",
-          "sha256": "0486e42060230723c4c39e462d870e591e658d35f5fda26ca89855e7d9b994f4",
+          "path": "apps/cluster_metrics/lib/mgu_localsend_client.js",
+          "sha256": "1ea73a5330025e26348ac88606bca4f18b88aa5606bc537d287bf5cf859bb5fd",
           "mode": "100644"
         },
         {
-          "path": "apps/cluster_metrics/lib/safeboot.js",
-          "sha256": "3c59a45837a4291b600f6d40752af8cc9199512ac08473572b89d4f3cc5f0569",
+          "path": "apps/cluster_metrics/lib/mgu_render.js",
+          "sha256": "5d10526bb3aa8d59a7a03c7a3b7d1dc26dd5f907a3b3fdbc4e7ded1bc1cbbcf1",
           "mode": "100644"
         },
         {
-          "path": "apps/cluster_metrics/lib/signals.js",
-          "sha256": "6d87400cc438d473bbdd5c28ac8b9e4653c0a70f9f2363493331aafda1a5f36c",
+          "path": "apps/cluster_metrics/lib/modes.js",
+          "sha256": "0b6f7ebab2f4242f534592114d032166fa30b60afa8df38d773222e35418adae",
           "mode": "100644"
         },
         {
           "path": "apps/cluster_metrics/lib/upstream/cluster_render_client.js",
-          "sha256": "ae2fa272377ac4b3647a40339b2a1f48576ab7e1648cbde855a13bcc0d9ada1c",
-          "mode": "100644"
-        },
-        {
-          "path": "apps/cluster_metrics/lib/upstream/condition.js",
-          "sha256": "e5aba0fc7a3883d7c7e090400a1eff664cd608adfb8e61e0dd26ffbd6a58cdca",
-          "mode": "100644"
-        },
-        {
-          "path": "apps/cluster_metrics/lib/upstream/diag.js",
-          "sha256": "6bb572979855e44b1bcd82dd0682c25fe60fbe4509a1093653951b8d7bdba4b5",
-          "mode": "100644"
-        },
-        {
-          "path": "apps/cluster_metrics/lib/upstream/dids.js",
-          "sha256": "67cf03af1e81caf77e623096809575185974fb3b805607977ab7a70990738f79",
+          "sha256": "66b0110f0f92f7620c5e759d07fa2befc47fdd52fad9576d6a0446d4deb3b617",
           "mode": "100644"
         },
         {
           "path": "apps/cluster_metrics/lib/upstream/jpeg_decoder.js",
-          "sha256": "a3f175fd6f62d142aad94d3bd90f3a30be4e076baf9b6a6fa31c8e84d9d4aa9f",
-          "mode": "100644"
-        },
-        {
-          "path": "apps/cluster_metrics/lib/upstream/readonly-diag.js",
-          "sha256": "14aae159c355070a855fd2604d474da3a5db3ea879104e853732ec18082512d1",
+          "sha256": "236070ca85962d24ce6debe74b32c622c79cb00be3ec5bee267f1f4524f1cf74",
           "mode": "100644"
         },
         {
@@ -1863,38 +1853,58 @@
           "mode": "100644"
         },
         {
+          "path": "apps/cluster_metrics/lib/vehicle_settings.js",
+          "sha256": "2afcf984df385546fe62362e13c01d4812b13dae850f2c055bc3fee389b215ef",
+          "mode": "100644"
+        },
+        {
           "path": "apps/cluster_metrics/locales/es.json",
-          "sha256": "63ac4acbf137dcdfd44e4d6a9b7d5c8e285c1690bb0ec3113130055946ec1544",
+          "sha256": "3524822cef8aee7756c43c894674c50351006f7b0db6c8e0a4f1f548bed5c405",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/cluster_metrics/locales/ru.json",
+          "sha256": "f3077bee49ef6d3964b1cda3a7e03db44dd9c523f517aaf91c62ef27d4f30816",
           "mode": "100644"
         },
         {
           "path": "apps/cluster_metrics/locales/zh-CN.json",
-          "sha256": "a1f38f5ecb01526401afd0725ed7d4ff6bb2215d1a89ababfbbabda628d0bf83",
+          "sha256": "2c187c6271205a9a3b71d9b9cca891a25f1f1afea58770b2aa590584b4342bf7",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/cluster_metrics/log_exporter.js",
+          "sha256": "3f0293860855d8d59613562550a305796a65163d6fdda3583d260bb086e0fd16",
           "mode": "100644"
         },
         {
           "path": "apps/cluster_metrics/main.js",
-          "sha256": "06555442e6250f8c53c2e2bbf92c55451fb7a19bc374304a240b91ac3d2f6904",
+          "sha256": "ac87b86425a7ce76587b6a49d9dea0de641affe782392f7d38a7e3c58fdc7e88",
           "mode": "100644"
         },
         {
           "path": "apps/cluster_metrics/media_tracker.js",
-          "sha256": "261c6e6f04a7abd0016912d10a71bd81021ea5d2b352a7a26eddae7b58f84b79",
+          "sha256": "2b492b64381f2f8985ed0a31ef6db0ba94743fdd1501a59e3943184ae0fb924e",
           "mode": "100644"
         },
         {
           "path": "apps/cluster_metrics/nav_tracker.js",
-          "sha256": "5f24def6408c9db1ff416f361bfbf974c049084e19c37b3589900656719df5f6",
+          "sha256": "d278fbe703fcbaba85b4081535e1562c1e1534a3f8fda0494f06143c44f45a3d",
           "mode": "100644"
         },
         {
           "path": "apps/cluster_metrics/overlay_renderer.js",
-          "sha256": "c6d36688a9ab839d45e7d7e67e44f0572bdbd58d8d30c0f3e3d876586e11071a",
+          "sha256": "56fc23900db6b152d9e4001afaefbc5886f18b9f3020cc1fd29edb13bc3f3d7f",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/cluster_metrics/perf_sampler.js",
+          "sha256": "0789e1e6ae3a5498845f94f147c2c8eebc76afa58de27290a3c7aa0b1ce7720b",
           "mode": "100644"
         },
         {
           "path": "apps/cluster_metrics/signals.js",
-          "sha256": "e16133848ce98f8f6fcdda64761b13bdf21de9dc299e669fcdf6c07d805aa8db",
+          "sha256": "b1c0423af6044206b2c3d1a81139a12b3a7b6c79841096a1fa8ed4613c9f5557",
           "mode": "100644"
         },
         {
@@ -1904,7 +1914,7 @@
         },
         {
           "path": "apps/cluster_metrics/vehicle_profile.js",
-          "sha256": "6aec3e49929387c794d81a743f6a40461310b68c089f4578a46d870e1af1734b",
+          "sha256": "5bd3e029aeb878fbbb2de82c59c3a7dd6ae2750b1f88cd8a9142c6a8d3b22d06",
           "mode": "100644"
         },
         {
@@ -1914,7 +1924,7 @@
         },
         {
           "path": "bench/run-app.js",
-          "sha256": "b9cec044f72ff5d82ed8ce891e59db847ebf91df08e91f64b54f2638d4aa427e",
+          "sha256": "d188870b781bb5fb1775cbd306985e25dd4e1b08b56f342f3a99cd17255dcfd0",
           "mode": "100644"
         },
         {
@@ -1929,12 +1939,12 @@
         },
         {
           "path": "mgu-repo.json",
-          "sha256": "b1cb0e7209c8f69b1d27f676c0636fd520ffc8ce831fb6eb2e54d75667687e00",
+          "sha256": "fbbd0bdfd5c8c2523ec1ae61f6cc4e762f053d364fd5e438b80eb2d71bfd4402",
           "mode": "100644"
         },
         {
           "path": "package.json",
-          "sha256": "2538a6226bc46c7c9e138dab9cdc04949f6913d5cca4ce36fe3c7882508a7801",
+          "sha256": "81d2ade91d9c72989b3ae713cdcc7d64f0b0d29a06fd77e2134ca6cfb2e16641",
           "mode": "100644"
         },
         {
@@ -1944,18 +1954,8 @@
         },
         {
           "path": "scripts/mgu_build.py",
-          "sha256": "c027d43eb9c05b188c2c81b2bbe6da23d28c25f084e81065c812af0e8b613fd5",
+          "sha256": "f2fb69dc7c93a7da5102e00bafb4e7d8595e1fe76aa93a6f2114860154b3585c",
           "mode": "100755"
-        },
-        {
-          "path": "scripts/oapgen/gen.js",
-          "sha256": "03353755765fd356df9b22b5042e5cb2227e057bcc933713b2c16147684bae1a",
-          "mode": "100644"
-        },
-        {
-          "path": "scripts/permissions.json",
-          "sha256": "a03a2d7be452e89f9ce5361820361dded34ef36aa1e4a5afda95a4a1b1e26b01",
-          "mode": "100644"
         },
         {
           "path": "scripts/upstream.py",
@@ -1969,18 +1969,147 @@
         },
         {
           "path": "test/hu_mock.js",
-          "sha256": "220d060fe7e199428c28235aa6e86c1c9e96f4fbe83a28781f75aa49c5318040",
+          "sha256": "d6fedcbfa4cb24c5e1da69fabf82edc08deb4d0cb6f95fa43e7117584c2a9fd0",
           "mode": "100644"
         },
         {
           "path": "test/run_tests.js",
-          "sha256": "d9b023b8e92594570e35843e7317905d7170ecb5df47a2980e7d92284a35402b",
+          "sha256": "a98ae1a3e5d035783a286ae963b2e91fe74d5a94c893158ca19463efc639cf39",
           "mode": "100644"
         },
         {
           "path": "upstream.json",
-          "sha256": "94b6a87d60937e04e63d7615811188c5befd12e7b812c6ed48e571ba82b650e4",
+          "sha256": "cb23e42576e2ab1f7e0b35bc746a7617dd83c1ec437224a9b11b54c0662d4977",
           "mode": "100644"
+        },
+        {
+          "path": "vendor/mgu-kit/.github/workflows/ci.yml",
+          "sha256": "d92f8afb7b4713ef15a252e854237c3909fde587534d61fa7b9ca4ccefeab1f3",
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/mgu-kit/.gitignore",
+          "sha256": "81070ad055645173ccc666cb901dddb3aff409244302fe792f57ecb902d16a87",
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/mgu-kit/LICENSE",
+          "sha256": "de1ce91014ef96e8b571a9586f5643e732757579f33cc4c296b9f8f899fa40a9",
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/mgu-kit/NOTICE.md",
+          "sha256": "e591dcec067ea8a508cbf08bcc091a3aa2f895f3c6986de3615aed19bb727317",
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/mgu-kit/README.md",
+          "sha256": "070f80763411b716497e10ec336ded9ba1768b42e52d3a248b84f09f03372eb1",
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/mgu-kit/package.json",
+          "sha256": "07b8a2f6cd55c34d08bf7e29231777d87d5c0a4719777d36ca27a8b909fdb977",
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/mgu-kit/platform/permissions.json",
+          "sha256": "a03a2d7be452e89f9ce5361820361dded34ef36aa1e4a5afda95a4a1b1e26b01",
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/mgu-kit/runtime/carclock.js",
+          "sha256": "8189acb2762d0b32f5367ecdb641ca4da2594d7058a79d3eeb62461fd68a1071",
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/mgu-kit/runtime/condition.js",
+          "sha256": "e5aba0fc7a3883d7c7e090400a1eff664cd608adfb8e61e0dd26ffbd6a58cdca",
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/mgu-kit/runtime/diag.js",
+          "sha256": "c14af6eb18d4fab11c0dd92e2eaae715145e12d655ff3f3857b3226258399fa6",
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/mgu-kit/runtime/dids.js",
+          "sha256": "67cf03af1e81caf77e623096809575185974fb3b805607977ab7a70990738f79",
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/mgu-kit/runtime/hmi_text.js",
+          "sha256": "839df2c9f52d52ddc0f9f076f6c52175a35d6f2177732eb3b11b6f9a79b4316d",
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/mgu-kit/runtime/mgu.js",
+          "sha256": "4a9f7fb160c98c15c8f1e1cde9e547b3cc42f3ef21d036f9bc62880d48b66626",
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/mgu-kit/runtime/readonly-diag.js",
+          "sha256": "83dfef79364400c9748830c0b5b7025a30d0da52eeac343231f5fc30782510d1",
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/mgu-kit/runtime/safeboot.js",
+          "sha256": "3c59a45837a4291b600f6d40752af8cc9199512ac08473572b89d4f3cc5f0569",
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/mgu-kit/runtime/signals.js",
+          "sha256": "23a4e3a14904e0b4911009afc7100b1fdf6ced021f5b5f374234a37e8cad54f7",
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/mgu-kit/runtime/toolbar_icon.js",
+          "sha256": "160ef9b0095eda4bfa96d345296cda7c6ca9a67e26aec6881661a3af2a224e52",
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/mgu-kit/test/hu_mock.js",
+          "sha256": "7b700a13cdd2ca42f9aa63ebd195105a153360c94644f55f6a7c1a5e81e0d7f5",
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/mgu-kit/test/run_tests.js",
+          "sha256": "49c5bff67e81259e0b2eb0a7cdbab2c3ed88d1f4baf01d951d0b55c4cf12408b",
+          "mode": "100755"
+        },
+        {
+          "path": "vendor/mgu-kit/tools/build.py",
+          "sha256": "f0e891efb16834b07f7a28aebe3820d670a478f4bace18799022e584c704f044",
+          "mode": "100755"
+        },
+        {
+          "path": "vendor/mgu-kit/tools/check_es2017.js",
+          "sha256": "38b885742050f6b14cf7a2ce396a18b037fd4dd8d6a6cb1370abd76e03282322",
+          "mode": "100755"
+        },
+        {
+          "path": "vendor/mgu-kit/tools/oapgen/gen.js",
+          "sha256": "03353755765fd356df9b22b5042e5cb2227e057bcc933713b2c16147684bae1a",
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/mgu-kit/tools/upstream.py",
+          "sha256": "e4d69d95f639a693cf47d0b8e62f831a23d6301e6ba943ee4c05c44ceee10779",
+          "mode": "100755"
+        },
+        {
+          "path": "vendor/mgu-kit/upstream.json",
+          "sha256": "9b1929abce8f50795a55c4594c435494edc07a0261a59963c1798d42e39965dd",
+          "mode": "100644"
+        }
+      ],
+      "submodules": [
+        {
+          "path": "vendor/mgu-kit",
+          "repository": "https://github.com/chyiz/mgu-kit.git",
+          "commit": "65b97d7092d05bcf1df89eb02593696826238197",
+          "files": 24,
+          "vendoredAsFiles": true
         }
       ]
     }
@@ -1997,53 +2126,23 @@
         "repo": "jpeg-js/jpeg-js",
         "branch": "master",
         "lastReviewedCommit": "v0.4.4"
+      },
+      "idrive-apps": {
+        "repo": "robertnisipeanu/idrive-apps",
+        "branch": "main",
+        "lastReviewedCommit": "373a40f47a091f2464833cbb32519ea19b19bd39"
       }
     },
     "vendored": [
       {
-        "source": "idrive7-apps",
-        "upstreamPath": "kit/runtime/readonly-diag.js",
-        "localPath": "apps/cluster_metrics/lib/upstream/readonly-diag.js",
-        "commit": "aea1a9a1365811e80caa5298071a274818948999",
-        "upstreamSha256": "14aae159c355070a855fd2604d474da3a5db3ea879104e853732ec18082512d1",
-        "sha256": "14aae159c355070a855fd2604d474da3a5db3ea879104e853732ec18082512d1",
-        "license": "MIT"
-      },
-      {
-        "source": "idrive7-apps",
-        "upstreamPath": "kit/runtime/dids.js",
-        "localPath": "apps/cluster_metrics/lib/upstream/dids.js",
-        "commit": "aea1a9a1365811e80caa5298071a274818948999",
-        "upstreamSha256": "67cf03af1e81caf77e623096809575185974fb3b805607977ab7a70990738f79",
-        "sha256": "67cf03af1e81caf77e623096809575185974fb3b805607977ab7a70990738f79",
-        "license": "MIT"
-      },
-      {
-        "source": "idrive7-apps",
-        "upstreamPath": "kit/runtime/diag.js",
-        "localPath": "apps/cluster_metrics/lib/upstream/diag.js",
-        "commit": "1c0d5d202ac18e57feb42a9d4ae89f6942d87fad",
-        "upstreamSha256": "6bb572979855e44b1bcd82dd0682c25fe60fbe4509a1093653951b8d7bdba4b5",
-        "sha256": "6bb572979855e44b1bcd82dd0682c25fe60fbe4509a1093653951b8d7bdba4b5",
-        "license": "MIT"
-      },
-      {
-        "source": "idrive7-apps",
-        "upstreamPath": "kit/runtime/condition.js",
-        "localPath": "apps/cluster_metrics/lib/upstream/condition.js",
-        "commit": "1c0d5d202ac18e57feb42a9d4ae89f6942d87fad",
-        "upstreamSha256": "e5aba0fc7a3883d7c7e090400a1eff664cd608adfb8e61e0dd26ffbd6a58cdca",
-        "sha256": "e5aba0fc7a3883d7c7e090400a1eff664cd608adfb8e61e0dd26ffbd6a58cdca",
-        "license": "MIT"
-      },
-      {
-        "source": "idrive7-apps",
-        "upstreamPath": "apps/redline/cluster_render_client.js",
+        "source": "idrive-apps",
+        "upstreamPath": "native/cluster-render/js/cluster_render_client.js",
         "localPath": "apps/cluster_metrics/lib/upstream/cluster_render_client.js",
-        "commit": "aea1a9a1365811e80caa5298071a274818948999",
-        "upstreamSha256": "ae2fa272377ac4b3647a40339b2a1f48576ab7e1648cbde855a13bcc0d9ada1c",
-        "sha256": "ae2fa272377ac4b3647a40339b2a1f48576ab7e1648cbde855a13bcc0d9ada1c",
-        "license": "MPL-2.0"
+        "commit": "373a40f47a091f2464833cbb32519ea19b19bd39",
+        "upstreamSha256": "6f309c8df93dd926f5d060f0bdbf6f5b90cdf87e4deff3d5338a4e52396b82dd",
+        "sha256": "66b0110f0f92f7620c5e759d07fa2befc47fdd52fad9576d6a0446d4deb3b617",
+        "license": "MPL-2.0",
+        "localNotes": "Single-buffer frameMessage wire allocation (no per-row slice/concat), imageStats counters & quarantine _pump guard"
       },
       {
         "source": "idrive7-apps",
@@ -2075,66 +2174,12 @@
         "localPath": "apps/cluster_metrics/lib/upstream/jpeg_decoder.js",
         "commit": "v0.4.4",
         "upstreamSha256": "a3f175fd6f62d142aad94d3bd90f3a30be4e076baf9b6a6fa31c8e84d9d4aa9f",
-        "sha256": "a3f175fd6f62d142aad94d3bd90f3a30be4e076baf9b6a6fa31c8e84d9d4aa9f",
-        "license": "BSD-3-Clause"
-      },
-      {
-        "source": "idrive7-apps",
-        "upstreamPath": "kit/tools/oapgen/gen.js",
-        "localPath": "scripts/oapgen/gen.js",
-        "commit": "aea1a9a1365811e80caa5298071a274818948999",
-        "upstreamSha256": "03353755765fd356df9b22b5042e5cb2227e057bcc933713b2c16147684bae1a",
-        "sha256": "03353755765fd356df9b22b5042e5cb2227e057bcc933713b2c16147684bae1a",
-        "license": "MIT"
-      },
-      {
-        "source": "idrive7-apps",
-        "upstreamPath": "kit/platform/permissions.json",
-        "localPath": "scripts/permissions.json",
-        "commit": "aea1a9a1365811e80caa5298071a274818948999",
-        "upstreamSha256": "a03a2d7be452e89f9ce5361820361dded34ef36aa1e4a5afda95a4a1b1e26b01",
-        "sha256": "a03a2d7be452e89f9ce5361820361dded34ef36aa1e4a5afda95a4a1b1e26b01",
-        "license": "MIT"
+        "sha256": "236070ca85962d24ce6debe74b32c622c79cb00be3ec5bee267f1f4524f1cf74",
+        "license": "BSD-3-Clause",
+        "localNotes": "Flat per-component ArrayBuffer plane, early component.blocks release, Uint8Array passthrough, thumbEdge RGB(A) scaling & ES2017 Object.assign"
       }
     ],
-    "watched": [
-      {
-        "source": "idrive7-apps",
-        "upstreamPath": "kit/tools/build.py",
-        "localOwner": "scripts/mgu_build.py",
-        "reason": "PLATFORM_PROXIES, fit_to_unit(), BMW packaging & RHMI firmware quirks"
-      },
-      {
-        "source": "idrive7-apps",
-        "upstreamPath": "kit/runtime/mgu.js",
-        "localOwner": "apps/cluster_metrics/lib/runtime.js",
-        "reason": "OAP lifecycle, registerActive, shutdown, restoreHmi, CorruptAppsHandler fixes"
-      },
-      {
-        "source": "idrive7-apps",
-        "upstreamPath": "kit/runtime/signals.js",
-        "localOwner": "apps/cluster_metrics/lib/signals.js",
-        "reason": "SOME/IP proxy retry, subscribe, and disconnect fixes"
-      },
-      {
-        "source": "idrive7-apps",
-        "upstreamPath": "kit/runtime/carclock.js",
-        "localOwner": "apps/cluster_metrics/lib/carclock.js",
-        "reason": "KombiIF.statusShowTimeDate clock offset & DST quirks"
-      },
-      {
-        "source": "idrive7-apps",
-        "upstreamPath": "kit/runtime/safeboot.js",
-        "localOwner": "apps/cluster_metrics/lib/safeboot.js",
-        "reason": "Crash-loop recovery edge cases"
-      },
-      {
-        "source": "idrive7-apps",
-        "upstreamPath": "kit/runtime/hmi-text.js",
-        "localOwner": "apps/cluster_metrics/lib/hmi_text.js",
-        "reason": "RHMI Unicode / StringBundle transport quirks"
-      }
-    ]
+    "watched": []
   },
   "scope": "Selected pinned upstream sources and licensed runtime/build dependencies. Two native component manifests only add license/notices packaging; all other originally imported files remain byte-identical. No SDK or donor.",
   "localPackagingChanges": [

@@ -3,16 +3,16 @@
   "title": "Doom",
   "description": "Doom (Freedoom: Phase 1) on the iDrive. Main menu with all settings; the game drawn in full resolution across the whole screen, on the controller; BACK returns to the menu and saves",
   "texts": {
-    "ru": {
-      "title": "Doom",
-      "description": "Doom (Freedoom: Phase 1) в iDrive. Главное меню со всеми настройками; игра в полном разрешении на весь экран с управлением контроллером; BACK возвращает в меню и сохраняет игру"
-    },
     "zh-CN": {
       "title": "毁灭战士",
       "description": "在 iDrive 上运行 Doom（Freedoom: Phase 1）。支持全分辨率全屏显示和 iDrive 控制器操作。按返回键回到菜单并自动存档。"
+    },
+    "ru": {
+      "title": "Doom",
+      "description": "Doom (Freedoom: Phase 1) в iDrive. Главное меню со всеми настройками; игра в полном разрешении на весь экран с управлением контроллером; BACK возвращает в меню и сохраняет игру"
     }
   },
-  "version": "1.7.33",
+  "version": "1.7.34",
   "vendor": "custom",
   "loggingId": "OA9F",
   "maxDiskUsage": 104857600,
@@ -23,7 +23,8 @@
   ],
   "requires": {
     "idrive7-renderd": "2.1.18",
-    "mgu-inputgate": "1.1.0"
+    "mgu-inputgate": "1.1.0",
+    "mgu-updater": "0.8.40"
   },
   "signals": {
     "de.bmw.infotainment.vehicle.Vehicle2": {

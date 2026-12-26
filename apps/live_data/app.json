@@ -15,7 +15,7 @@
       "title": "실시간 정보"
     }
   },
-  "version": "1.2.20",
+  "version": "1.2.28",
   "vendor": "custom",
   "loggingId": "OA9D",
   "iconGlyph": "gauge",
@@ -590,6 +590,12 @@
           "AFR (air-fuel ratio)"
         ]
       ]
+    },
+    {
+      "key": "directLink",
+      "label": "Direct engine link (beta): quicker reads over the car's network",
+      "type": "bool",
+      "default": false
     },
     {
       "key": "details",

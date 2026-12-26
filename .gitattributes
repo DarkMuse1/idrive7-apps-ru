@@ -20,6 +20,7 @@ kit/renderd/prebuilt/mgu-renderd binary
 apps/mgu_unified/freedoom1.wad export-ignore
 apps/mgu_unified/dtc_db.pack export-ignore
 apps/mgu_unified/doom.wasm export-ignore
+apps/doom/doom.wasm export-ignore
 apps/dtc_scanner/dtc_db.pack export-ignore
 third_party/community/core/hexlay-custom/apps/m_copilot/dtc_db.pack export-ignore
 third_party/community/core/cluster-plus/apps/cluster_metrics/cjk_gothic.pack export-ignore

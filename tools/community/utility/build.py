@@ -24,9 +24,9 @@ def carlyrics_labels(body):
         raise ValueError('Review Car Lyrics status message display')
     body = body.replace(marker, marker + "\n                a = require('./kit/i18n').t(a); b = require('./kit/i18n').t(b);", 1)
     marker = "if (state) cv.text(state,"
-    if body.count(marker) != 1:
+    if body.count(marker) != 2:
         raise ValueError('Review Car Lyrics playback status display')
-    return body.replace(marker, "if (state) cv.text(require('./kit/i18n').t(state),", 1)
+    return body.replace(marker, "if (state) cv.text(require('./kit/i18n').t(state),")
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)

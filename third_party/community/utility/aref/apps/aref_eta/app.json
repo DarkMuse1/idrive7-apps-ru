@@ -2,7 +2,7 @@
   "id": "aref_eta",
   "title": "ETA Bar",
   "description": "Apple Maps' arrival time, time left and distance on the instrument cluster while Apple Maps guides on CarPlay. Two presets: the bottom strip's blank space (black, smoked, outline or plain), or an island at the top that pops out of the driver attention camera like iPhone's Dynamic Island, once or every 10 s to 5 min. Updates with every route change. Starts with the car. Needs the Cluster renderer tool from the Store.",
-  "version": "1.39.35",
+  "version": "1.40.0",
   "vendor": "aref",
   "loggingId": "OAR7",
   "mguAppStartType": "autostart",
@@ -478,6 +478,22 @@
       ]
     },
     {
+      "key": "music_edges",
+      "label": "Music backdrop edges",
+      "type": "choice",
+      "default": "bmw",
+      "options": [
+        [
+          "bmw",
+          "Like BMW's (up to the ring, numbers show through)"
+        ],
+        [
+          "custom",
+          "My own (the four edges below)"
+        ]
+      ]
+    },
+    {
       "key": "music_edge_top",
       "label": "Music backdrop: top edge",
       "type": "choice",
@@ -851,6 +867,8 @@
   "share": [
     "aref_carlyrics/car/nowplaying.js",
     "aref_carlyrics/art/artwork.js",
+    "aref_carlyrics/art/px.js",
+    "aref_carlyrics/art/px_wasm.js",
     "aref_carlyrics/stage/lyrics.js",
     "aref_carlyrics/vendor/jpeg_decoder.js",
     "aref_carlyrics/net/http.js"

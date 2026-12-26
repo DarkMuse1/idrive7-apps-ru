@@ -113,6 +113,7 @@ class PulseOutput {
  async run(){
   let rt,connected=false,failure=null,detached=false;
   const start=this.now();
+  this.voice.interrupted=this.beep.interrupted=false;
   this.resetLevels();
   const record={at:new Date().toISOString(),backend:'pulse',experimental:true,accepted:false,hardwareAudibilityConfirmed:false,frames:0,maxFeedGapMs:0,lateFeeds:0,outputLevels:this.levels};this.s.pulseDiagnostics=record;
   if(this.clean){
@@ -154,7 +155,20 @@ class PulseOutput {
    this.s.lastError=null;this.s.ready=true;
    let idle=0,last=this.now(),next=last;this.duck=1;
    while(!this.closed){
-    if(this.pending())idle=0;else if(++idle>12)break;
+    // A phrase may have left the mixer but still be waiting for device acknowledgement.
+    if(this.completions.length)this.completions=this.completions.filter(j=>{
+     if(!j.permit||!j.permit.cancelled||!j.permit.cancelled())return true;
+     this.voice.interrupted=true;j.resolve({ok:false,skipped:true});return false;
+    });
+    if(this.pending()){
+     idle=0;
+     this.voice.interrupted=this.beep.interrupted=false;
+    }else if(!this.completions.length&&(this.voice.interrupted||this.beep.interrupted)){
+     // No other owner has work. Release our route before shutting down the private stream.
+     record.interrupted=true;
+     if(connected){connected=false;await this.route.release();}
+     return;
+    }else if(++idle>12)break;
     const now=this.now(),gap=now-last;last=now;record.maxFeedGapMs=Math.max(record.maxFeedGapMs,gap);if(gap>80)record.lateFeeds++;
     if(this.clean){
      if(this.demo)this.demo.update(this.voice);

@@ -26,23 +26,11 @@ def replace(path, changes):
 def localize(app):
     spec = json.loads((app / 'app.json').read_text(encoding='utf-8'))
     setting, = [e for e in spec['settings'] if e['key'] == 'language']
-    if setting['default'] != 'auto' or any(e[0] == 'ru' for e in setting['options']):
+    if setting['default'] != 'auto' or not any(e[0] == 'ru' for e in setting['options']):
         raise ValueError('Check Cluster+ language menu')
-    setting['options'].append(['ru', 'Russian'])
-    write(app / 'app.json', json.dumps(spec, ensure_ascii=False, indent=2) + '\n')
+    # Current author source already provides Russian and automatic HU language.
+    # Keep that implementation, adding our retained display dictionary and atlas.
     shutil.copyfile(LOCAL / 'cluster-ru.json', app / 'locales/ru.json')
-    for locale, name in [('es', 'Ruso'), ('zh-CN', '俄语')]:
-        path = app / ('locales/' + locale + '.json')
-        words = json.loads(path.read_text(encoding='utf-8'))
-        words['rhmi']['Russian'] = name
-        write(path, json.dumps(words, ensure_ascii=False, indent=2) + '\n')
-    replace(app / 'i18n.js', [
-        ("['en', 'es', 'zh-CN']", "['en', 'es', 'zh-CN', 'ru']", 1),
-        ("en: 'English',", "en: 'English',\n    ru: 'Russian',", 1),
-        ("sdkFile: 'ru_RU', appLang: 'en'", "sdkFile: 'ru_RU', appLang: 'ru'", 1),
-        ("if (prefix === 'es')", "if (prefix === 'ru') return { raw: rawStr, enumName: 'RUSSISCH', locale: rawStr, sdkFile: 'ru_RU', appLang: 'ru', valid: true };\n    if (prefix === 'es')", 1),
-        ("if (s === 'es' ||", "if (s === 'ru' || s === 'ru-ru') return 'ru';\n    if (s === 'es' ||", 2),
-    ])
     # The upstream vector adapter forwards Russian strings to the bitmap
     # fallback. Its self-contained runtime has an empty default provider.
     replace(app / 'lib/fonts.js', [
@@ -62,6 +50,8 @@ def build(author, source, sdk, dist):
         shutil.copytree(str(source / 'apps' / APP), str(app))
         shutil.copyfile(source / 'LICENSE', root / 'LICENSE')
         shutil.copytree(str(source / 'notices'), str(app / 'lib/notices'))
+        for name in ('LICENSE', 'NOTICE.md'):
+            shutil.copyfile(source / 'vendor/mgu-kit' / name, app / 'lib/notices' / ('mgu-kit-' + name))
         version = localize(app)
         omit_sdk = os.environ.get('OAP_OMIT_SDK') == '1'
         if not omit_sdk:

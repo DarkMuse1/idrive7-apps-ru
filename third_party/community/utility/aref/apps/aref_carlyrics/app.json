@@ -2,7 +2,7 @@
   "id": "aref_carlyrics",
   "title": "Car Lyrics",
   "description": "Synced lyrics for whatever the car plays: Apple Music over CarPlay, Bluetooth or USB, no Spotify needed. A full-screen page drawn like Apple Music's: the album art blurred behind, the cover and a progress line on the left, and the lyrics gliding line by line on the right, timed to the song from the car's own clock. Lyrics from LRCLIB, artwork from Apple's iTunes search. A Probe tab shows what the car reports. Read-only toward the car. Needs internet through the Store's uplink.",
-  "version": "0.25.28",
+  "version": "0.26.0",
   "vendor": "aref",
   "loggingId": "OAR1",
   "internet": true,
@@ -79,30 +79,11 @@
       "fullscreen": true,
       "buttons": [
         [
-          "BTN_SYNC",
-          "Song just started"
-        ],
-        [
-          "BTN_PROBE",
-          "Probe"
-        ],
-        [
-          "BTN_PAGE",
-          "Next page"
-        ],
-        [
-          "BTN_MORE",
-          "More"
-        ],
-        [
-          "BTN_SAVE",
-          "Save report"
-        ],
-        [
           "BTN_SETTINGS",
           "Settings"
         ]
       ],
+      "buttonsHidden": true,
       "settingsTab": false
     }
   ],
@@ -200,6 +181,26 @@
         [
           "large",
           "Large"
+        ]
+      ]
+    },
+    {
+      "key": "motion_pace",
+      "label": "Lyrics frame rate",
+      "type": "choice",
+      "default": "auto",
+      "options": [
+        [
+          "auto",
+          "Auto (60 while moving, when the car keeps up)"
+        ],
+        [
+          "steady",
+          "Steady (30 a second, even)"
+        ],
+        [
+          "fast",
+          "Fast (60 a second)"
         ]
       ]
     },
@@ -339,13 +340,6 @@
       "short": "Position"
     },
     {
-      "key": "controls_v2",
-      "label": "Show back, play / pause and forward (CarPlay ignores them)",
-      "type": "bool",
-      "default": false,
-      "short": "Playback buttons"
-    },
-    {
       "key": "word_highlight",
       "label": "Light up the words as they're sung",
       "type": "bool",
@@ -423,13 +417,6 @@
         2000,
         3000
       ]
-    },
-    {
-      "key": "probe_tab",
-      "label": "Show the Probe tab (what the car reports)",
-      "type": "bool",
-      "default": false,
-      "short": "Probe tab"
     },
     {
       "key": "hide_back_arrow",

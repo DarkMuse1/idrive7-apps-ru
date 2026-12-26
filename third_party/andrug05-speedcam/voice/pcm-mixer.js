@@ -16,13 +16,29 @@ class PcmMixer {
   if(!this.beep||this.beep.cameraId!==request.cameraId)this.lastBeat=-Infinity;
   this.beep={cameraId:request.cameraId,intervalMs:i,volume:v,owner,expires:this.now()+1200};
  }
- clear(owner){if(this.beep&&this.beep.owner===owner)this.beep=null;}
+ clear(owner){
+  if(this.beep&&this.beep.owner===owner){
+   if(owner&&owner.stopBeeper){
+    this.tails=this.tails.filter(t=>t.owner!==owner);
+    this.interrupted=true;
+   }
+   this.beep=null;
+  }
+ }
+ cancelDisconnected(){
+  const j=this.speech;
+  if(j&&j.permit&&j.permit.cancelled&&j.permit.cancelled()){
+   this.speech=null;this.interrupted=true;
+   j.resolve({ok:false,skipped:true});
+  }
+ }
  live(){return !!(this.beep&&this.beep.expires>this.now());}
  enqueue(pcm,volume,permit){
   if(this.jobs.length+(this.speech?1:0)>=2)return Promise.resolve({ok:false,retryable:true,error:'Voice queue busy'});
   return new Promise(resolve=>this.jobs.push({pcm,volume,permit,resolve,pos:0,expires:this.now()+8000}));
  }
  pending(){
+  this.cancelDisconnected();
   this.jobs=this.jobs.filter(j=>{if(this.now()>=j.expires||(j.permit&&!j.permit.live())){j.resolve({ok:false,skipped:true});return false;}return true;});
   return this.live()||this.tails.length||this.speech||this.jobs.length;
  }
@@ -34,6 +50,7 @@ class PcmMixer {
  }
  acknowledge(){this.completed.splice(0).forEach(j=>j.resolve({ok:true,message:'PCM voice written to playback stream'}));}
  render(frames){
+  this.cancelDisconnected();
   const mix=this.getMix(),out=Buffer.alloc(frames*2);
   if(this.diagnostics)this.signal.maxVoiceQueue=Math.max(this.signal.maxVoiceQueue,this.jobs.length+(this.speech?1:0));
   for(let i=0;i<frames;i++,this.clock++){
@@ -46,7 +63,7 @@ class PcmMixer {
    }
    const active=this.live();
    if(active&&(this.clock-this.lastBeat)*1000/RATE>=this.beep.intervalMs){
-    this.lastBeat=this.clock;this.tails.push({pos:0,volume:this.beep.volume/100,pulse:this.getPulse()});
+    this.lastBeat=this.clock;this.tails.push({pos:0,owner:this.beep.owner,volume:this.beep.volume/100,pulse:this.getPulse()});
    }
    // Clearing/expiring the lease stops new pulses; already started samples
    // finish naturally. Speech still ducks those tails until their end.

@@ -179,8 +179,8 @@ class Strip {
                 // (Dec 7: only when the tool can't; a cover file the car already replaced is that song's problem only, and
                 // turned native covers off for the rest of the drive)
                 if (op === 'jpeg' && this.slot) {
-                    if (!/cover file|a cover is a/.test(String(reason))) this.slot.nativeOff = true;
-                    this.slot.nativeFor = null; this.slot.nativeBgFor = null; this.slot.key = null;
+                    this.slot.refused(!/cover file|a cover is a/.test(String(reason)));
+                    if (this.onSlotStatus) this.onSlotStatus();
                 }
             });
             cr.on('error', (e) => { this.state.client = 'error: ' + (e && e.message || e); });
@@ -193,8 +193,7 @@ class Strip {
                 sampling: 'bilinear', fps: 2, visible: false });
             this._ensureIsland();      // only with the island preset: its four layers take the renderer's memory too
             this.slot = new SLOT.Slot(cr, this.fonts, this.note, this.cfg.slot3, this.cfg.bgFit);
-            // a new backdrop on its way: the status read every 250 ms for 3 s, so it shows the moment it's written
-            this.slot.onWaitWrite = () => { this.fastUntil = Math.max(this.fastUntil || 0, Date.now() + 3000); };
+            this.slot.onIn = (title) => { if (this.onCover) this.onCover(title); };
             this.slot.create();
             this.design = new DESIGN.Design(cr, this.ctx.dataDir, this.note);     // Cluster Studio's whole-cluster picture, under all of it
             // (its 1920 x 720 layer is made only when a design is there: design.js)
@@ -298,9 +297,11 @@ class Strip {
         for (let i = 0; i < lines.length - 1; i++) {
             const m = /^layer \d+ image of aref_eta on panel, \w+ z (-?\d+)/.exec(lines[i]), w = m && /^\s+(\d+) writes,/.exec(lines[i + 1]);
             if (w) lw[m[1]] = Number(w[1]);
+            const a = /^asset \d+ rgba8 416x416 of aref_eta on panel: (\d+) writes,/.exec(lines[i]);      // (slot.js: the art)
+            if (a) lw.art = Number(a[1]);
         }
         this.layerWrites = lw;
-        if (this.slot) { this.slot.writesNow = lw; if (this.slot.bgWait && this.onSlotStatus) { try { this.onSlotStatus(); } catch (e) { /* */ } } }
+        if (this.slot) this.slot.writes(lw);
         // Maps on cluster's map shown on the HUD (the HUD card comes and goes with it)
         this.mapOnHud = /^layer \d+ \w+ of waze-on-cluster\S* on hud, [^\n]*: shown/m.test(text);
         this.mapOnHudAt = Date.now();

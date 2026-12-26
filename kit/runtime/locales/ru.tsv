@@ -3913,3 +3913,129 @@ Place	Положение
 Sharp	Резко
 Even	Ровно
 Calculation	Расчёт
+On · sent again every 5 s (open sooner after start)	Вкл · повтор каждые 5 с (раньше открывается после пуска)
+M1 / M2 off	M1 / M2 выкл.
+nothing filled	нет данных
+not with this car's body controller	не поддерживается блоком кузовной электроники этого автомобиля
+Not with this car's body controller.	Не поддерживается блоком кузовной электроники этого автомобиля.
+The driving mode's colour	Цвет режима движения
+Controller detected, lamp control unverified	Блок найден, управление светом не проверено
+Strobe not started: not with this car's body controller	Стробоскоп не запущен: не поддерживается блоком кузовной электроники этого автомобиля
+body module	блок кузовной электроники
+engine unit	блок двигателя
+Hold a steady speed for 3 s first: that measures the road's slope	Сначала держите постоянную скорость 3 с для измерения уклона дороги
+the gear a pull was made in	передача, на которой выполнен замер
+gear	передача
+3 s	3 с
+4 s	4 с
+Exhaust flap · hold Cancel: open / back	Заслонка выхлопа · удержание Cancel: открыть / вернуть
+Steering wheel: hold Cancel	Руль: удержание Cancel
+Steering wheel: how long Cancel is held	Руль: время удержания Cancel
+xDrive · hold Cancel: xDrive off / on	xDrive · удержание Cancel: выключить / включить
+Cancel hold waits for: ignition on	Удержание Cancel: ожидается включение зажигания
+Cancel learned · hold Cancel	Cancel запомнена · удерживайте Cancel
+Cancel not learned yet · Settings > Steering wheel: hold Cancel > Learn	Cancel ещё не запомнена · Настройки > Руль: удержание Cancel > Обучить
+Hold Cancel	Удерживайте Cancel
+exhaust flap open / back	заслонка выхлопа: открыть / вернуть
+xDrive off / back on	xDrive: выключить / снова включить
+xDrive off / on	xDrive: выключить / включить
+paused (ignition off)	приостановлено (зажигание выключено)
+read from the DME	считано из DME
+not now	сейчас недоступно
+no name	без имени
+Steering wheel:	Руль:
+Direct engine link (beta): quicker reads over the car's network	Прямая связь с двигателем (бета): быстрое чтение по сети автомобиля
+Direct engine link (beta)	Прямая связь с двигателем (бета)
+another car answered	ответил другой автомобиль
+no answer over it	нет ответа по этому соединению
+the car is not in use	автомобиль не используется
+the connection ended	соединение завершено
+the engine unit did not answer over it	блок двигателя не ответил по этому соединению
+the engine unit does not answer	блок двигателя не отвечает
+the gateway did not answer	шлюз не ответил
+the gateway took no connection	шлюз не принял соединение
+the head unit is not on the gateway's network	головное устройство находится вне сети шлюза
+Copied to the USB stick, folder	Скопировано на USB-накопитель, папка
+Engine speed (rpm)	Обороты двигателя (об/мин)
+No USB stick found	USB-накопитель не найден
+No values chosen: make a screen on the Gauges tab first	Показатели не выбраны: сначала создайте экран на вкладке «Приборы»
+Not started: delete a saved log first	Не запущено: сначала удалите сохранённый журнал
+Not started: the file cannot be written	Не запущено: не удалось записать файл
+Not started: the head unit's storage is nearly full	Не запущено: память головного устройства почти заполнена
+Stopped:	Остановлено:
+The USB stick cannot be written to	Не удалось записать на USB-накопитель
+The USB stick is full	USB-накопитель заполнен
+Time (s)	Время (с)
+an hour is the longest	максимальная длительность — один час
+the clock was set back	часы переведены назад
+the file cannot be written	не удалось записать файл
+the file is full	достигнут максимальный размер файла
+the head unit's storage is nearly full	память головного устройства почти заполнена
+All gauges	Все приборы
+Copy to a USB stick	Скопировать на USB
+Delete this log	Удалить этот журнал
+Saved logs	Сохранённые журналы
+Start log	Начать запись
+Stop log	Остановить запись
+Tap again to delete it	Нажмите ещё раз для удаления
+Values to record	Показатели для записи
+knob: scroll  ·  press: open	контроллер: прокрутка · нажатие: открыть
+the app closed	приложение закрыто
+the app was left	выход из приложения
+Misfires this driving cycle, cylinder	Пропуски за текущий цикл движения, цилиндр
+Knock reference level	Опорный уровень детонации
+Knock sensor signal	Сигнал датчика детонации
+Superknock (pre-ignition)	Супердетонация (преждевременное воспламенение)
+Superknock injection cuts, rpm range	Отключения впрыска из-за супердетонации, диапазон оборотов
+load range	диапазон нагрузки
+Superknocks, all drives	Супердетонация за все поездки
+Superknock information memory	Журнал супердетонации
+Superknocks (pre-ignition only), all driving cycles and cylinders	Супердетонация (преждевременное воспламенение), все циклы движения и цилиндры
+Directions: size	Указания: размер
+Enable M mode in HUD	Включить режим M на HUD
+In M Mode SPORT / TRACK	В режиме M SPORT / TRACK
+Intake air temperature (from the engine unit)	Температура впускного воздуха (из блока двигателя)
+M Mode HUD layout	Компоновка HUD в режиме M
+Time and outside temperature	Время и наружная температура
+BMW HUD only in SPORT and TRACK	Штатный HUD BMW только в SPORT и TRACK
+Choose Custom to add Redline widgets. ROAD uses your usual driving profile.	Выберите «Свой», чтобы добавить виджеты Redline. В ROAD используется обычный профиль движения.
+Directions / tyres	Указания / шины
+Enable Show on HUD in Settings	Включите «Показать на HUD» в настройках
+Fine steps	Мелкий шаг
+Possible overlap with BMW or another widget	Возможно наложение на элементы BMW или другой виджет
+SPORT and TRACK  ·  Simulated display  ·  Positions are approximate	SPORT и TRACK · Демонстрация · Положение элементов приблизительное
+Select a readout in the preview or open Place to move and resize it.	Выберите показатель на предпросмотре или откройте «Положение», чтобы изменить его размер и позицию.
+M Mode	Режим M
+Time + °	Время + °
+the time and the outside temperature	время и наружная температура
+KNOCK	ДЕТОНАЦИЯ
+LAUNCH	СТАРТ
+Knock control reference level, cylinder 1	Опорный уровень контроля детонации, цилиндр 1
+Knock sensor signal, cylinder 1	Сигнал датчика детонации, цилиндр 1
+Knock control reference level, cylinder 2	Опорный уровень контроля детонации, цилиндр 2
+Knock sensor signal, cylinder 2	Сигнал датчика детонации, цилиндр 2
+Knock control reference level, cylinder 3	Опорный уровень контроля детонации, цилиндр 3
+Knock sensor signal, cylinder 3	Сигнал датчика детонации, цилиндр 3
+Knock control reference level, cylinder 4	Опорный уровень контроля детонации, цилиндр 4
+Knock sensor signal, cylinder 4	Сигнал датчика детонации, цилиндр 4
+Knock control reference level, cylinder 5	Опорный уровень контроля детонации, цилиндр 5
+Knock sensor signal, cylinder 5	Сигнал датчика детонации, цилиндр 5
+Knock control reference level, cylinder 6	Опорный уровень контроля детонации, цилиндр 6
+Knock sensor signal, cylinder 6	Сигнал датчика детонации, цилиндр 6
+Superknock injection cuts, rpm range 1, load range 1	Отключения впрыска из-за супердетонации, диапазон оборотов 1, нагрузки 1
+Superknock injection cuts, rpm range 1, load range 2	Отключения впрыска из-за супердетонации, диапазон оборотов 1, нагрузки 2
+Superknock injection cuts, rpm range 1, load range 3	Отключения впрыска из-за супердетонации, диапазон оборотов 1, нагрузки 3
+Superknock injection cuts, rpm range 2, load range 1	Отключения впрыска из-за супердетонации, диапазон оборотов 2, нагрузки 1
+Superknock injection cuts, rpm range 2, load range 2	Отключения впрыска из-за супердетонации, диапазон оборотов 2, нагрузки 2
+Superknock injection cuts, rpm range 2, load range 3	Отключения впрыска из-за супердетонации, диапазон оборотов 2, нагрузки 3
+Superknock injection cuts, rpm range 3, load range 1	Отключения впрыска из-за супердетонации, диапазон оборотов 3, нагрузки 1
+Superknock injection cuts, rpm range 3, load range 2	Отключения впрыска из-за супердетонации, диапазон оборотов 3, нагрузки 2
+Superknock injection cuts, rpm range 3, load range 3	Отключения впрыска из-за супердетонации, диапазон оборотов 3, нагрузки 3
+Log	Журнал
+Pull	Разгон
+Values	Показатели
+Alerts	Предупреждения
+Readouts	Показания
+Part	Элемент
+Later	Позже
+Earlier	Раньше
