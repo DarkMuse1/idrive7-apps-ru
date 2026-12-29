@@ -86,9 +86,13 @@ function serve(root, appGid, isActive, options) {
         if (!fs.lstatSync(sock).isSocket()) throw unavailable('internal');
         fs.unlinkSync(sock);
     }
-    let count = 0;
+    let count = 0, disposed = false, closingServer;
+    const clients = new Map(), workers = new Map(), sockets = new Set();
     const server = net.createServer((client) => {
+        sockets.add(client);
+        client.on('close', () => sockets.delete(client));
         client.on('error', () => client.destroy());
+        if (disposed) { client.destroy(); return; }
         if (count >= 4) { client.end('{"ok":false,"code":"BUSY","message":"Архив занят."}\n'); return; }
         count++;
         let worker, pending = null, parts = '', timer, closing = false;
@@ -106,8 +110,9 @@ function serve(root, appGid, isActive, options) {
             stop();
             client.end(JSON.stringify({ok:false, code:e.code || 'STORAGE', message:e.message})+'\n');
         }
+        clients.set(client, stop);
         client.setTimeout(120000, () => client.destroy());
-        client.on('close', () => { count--; stop(); });
+        client.on('close', () => { count--; clients.delete(client); stop(); });
         client.on('end', stop);
         client.on('data', (data) => {
             if (pending || closing || data.length > 512 || parts.length + data.length > 512) { client.destroy(); return; }
@@ -128,6 +133,12 @@ function serve(root, appGid, isActive, options) {
                     }
                     if (q.target === 'internal' && !q.readOnly) (o.prepare || prepareInternal)(TOOL);
                     worker = launch(target, appGid);
+                    const launched = worker;
+                    const exited = new Promise((resolve) => {
+                        const done = () => { workers.delete(launched); resolve(); };
+                        launched.once('exit', done); launched.once('error', done);
+                    });
+                    workers.set(launched, exited);
                     worker.on('error', () => { if (!closing) endError(unavailable(q.target)); });
                     worker.on('exit', () => { if (!closing) endError(unavailable(q.target)); });
                     worker.on('message', (r) => {
@@ -148,9 +159,23 @@ function serve(root, appGid, isActive, options) {
             } catch (e) { endError(e); }
         });
     });
-    const mask = process.umask(0o177);
-    try { server.listen(sock, () => { fs.chownSync(sock, 0, appGid); fs.chmodSync(sock, 0o660); }); }
-    finally { process.umask(mask); }
+    server.ready = new Promise((resolve, reject) => {
+        server.on('error', reject);
+        const mask = process.umask(0o177);
+        try { server.listen(sock, () => {
+            try { fs.chownSync(sock, 0, appGid); fs.chmodSync(sock, 0o660); resolve(); }
+            catch (e) { reject(e); }
+        }); } finally { process.umask(mask); }
+    });
+    server.dispose = () => {
+        if (closingServer) return closingServer;
+        disposed = true;
+        const waiting = Array.from(workers.values());
+        clients.forEach((stop) => stop());
+        sockets.forEach((client) => client.destroy());
+        closingServer = Promise.all(waiting.concat(new Promise((resolve) => server.close(resolve))));
+        return closingServer;
+    };
     return server;
 }
 module.exports = { serve, volume, systemVolume, prepareInternal, valid };

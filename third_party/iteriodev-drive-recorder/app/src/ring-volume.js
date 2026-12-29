@@ -1,6 +1,6 @@
 'use strict';
 const net = require('net');
-const SOCKET = '/run/easy-bimmer-driverecorder-storage/volume.sock';
+const socketPath = () => '/run/easy-bimmer-driverecorder-storage/apps/' + process.getuid() + '/volume.sock';
 const MAX_REPLY = 4 * 1024 * 1024;
 function failure(message) { const e = new Error(message); e.code = 'STORAGE'; return e; }
 
@@ -52,5 +52,5 @@ class Volume {
         finally { this.cancel(); }
     }
 }
-function connect() { return new Volume(net.connect(SOCKET)); }
+function connect() { return new Volume(net.connect(socketPath())); }
 module.exports = { connect, Volume };

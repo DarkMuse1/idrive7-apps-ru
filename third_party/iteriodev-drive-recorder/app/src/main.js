@@ -394,7 +394,10 @@ function pollSpeed() {
 // ("No USB stick" on the G20): while Copy to USB is open or a copy runs, USB_FLAG is written every 3 s - the player's
 // usb-rw.sh (root, player 1.1.3) makes the stick writable meanwhile and read-only again 20 s after - and the player is
 // asked for the stick again every 3 s until it has one
-const USB_FLAG = '/dev/shm/oap-driverecorder-usb';
+// Separate flags let a reinstalled or Store-renamed copy request USB access
+// without writing another app UID's file. The helper validates the owner using
+// the same MainApp registration resolver as the player.
+const USB_FLAG = '/dev/shm/oap-driverecorder-usb-' + process.getuid();
 let usbFlagAt = 0, usbAskAt = 0;
 function usbWanted() {
     const page = screens ? screens.status().page : null;
@@ -402,7 +405,7 @@ function usbWanted() {
     const now = Date.now();
     if (now - usbFlagAt >= 3000) {
         usbFlagAt = now;
-        try { fs.writeFileSync(USB_FLAG, `${now}\n`); } catch (e) { /* no /dev/shm, or another uid's file there */ }
+        try { fs.writeFileSync(USB_FLAG, `${now}\n`, { mode: 0o600 }); } catch (e) { /* no writable flag file */ }
     }
     if (page === 'export' && !(ui.usb && ui.usb.label) && now - usbAskAt >= 3000) { usbAskAt = now; player.askUsb(); }
 }

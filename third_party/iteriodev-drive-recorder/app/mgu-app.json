@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "id": "oap-driverecorder-next",
-  "version": "2.6.2",
-  "tree": "oap-driverecorder-next@2.6.2",
+  "version": "2.6.3",
+  "tree": "oap-driverecorder-next@2.6.3",
   "modules": [
     "src/main.js",
     "src/online-host.js",
@@ -34,8 +34,8 @@
   ],
   "requires": {
     "mgu-deploy": "0.7.5",
-    "iteriodev-drplay": "1.2.6",
-    "easy-bimmer-driverecorder-storage": "0.1.0"
+    "iteriodev-drplay": "1.2.7",
+    "easy-bimmer-driverecorder-storage": "0.1.2"
   },
   "texts": {
     "ru": {

@@ -1,12 +1,12 @@
 {
   "id": "easy-bimmer-driverecorder-storage",
   "kind": "tool",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "title": "Хранилище видеорегистратора",
   "description": "Закрытый буфер в оперативной памяти и кольцевой архив видеорегистратора на USB или во внутренней памяти.",
   "optional": true,
   "uninstallable": true,
-  "requires": {},
+  "requires": {"iteriodev-drplay":"1.2.7"},
   "mguHmi": ["ID7", "ID8"],
   "files": [
     {"from":"scratch.sh","path":"scratch.sh","mode":"0755"},

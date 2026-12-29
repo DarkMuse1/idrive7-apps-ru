@@ -6,24 +6,15 @@
 # owned by the app's uid - each USB stick the car mounted read-only under /media is remounted read-write; 20 s after
 # the flag stops, the ones remounted here go back to read-only. Only then: a stick pulled while read-write is left
 # marked dirty (the car does not unmount it first), and the media player expects read-only.
-FLAG=/dev/shm/oap-driverecorder-usb
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd) || exit 1
+NODE=${DR_NODE:-/usr/bin/node}
 STATE=/run/iteriodev-drplay-usb-rw     # the mount points remounted here, one per line (root's, not the player's folder)
-HOLD=20                                 # seconds a flag counts after it was last written
-
-# the Drive Recorder app's uid (its home under /var/opt/public/oap), looked up again when the flag's owner differs
-APP_UID=
-app_uid() {
-    for d in /var/opt/public/oap/oap_*; do
-        grep -q '"name": *"oap-driverecorder-next"' "$d/source/package.json" 2>/dev/null && { APP_UID=${d##*_}; return 0; }
-    done
-    APP_UID=
-}
 
 wanted() {
-    [ -f "$FLAG" ] && [ ! -L "$FLAG" ] || return 1
-    owner=$(stat -c %u "$FLAG" 2>/dev/null) || return 1
-    [ "$owner" = "$APP_UID" ] || { app_uid; [ "$owner" = "$APP_UID" ] || return 1; }
-    [ $(( $(date +%s) - $(stat -c %Y "$FLAG" 2>/dev/null || echo 0) )) -lt "$HOLD" ]
+    # One flag per real app UID avoids cross-copy ownership collisions. Existing
+    # author apps can still use the legacy flag, but its owner must appear in
+    # current native discovery. No global chown/chmod or package-name grep.
+    "$NODE" "$HERE/recorder-apps.js" usb-wanted
 }
 
 # USB sticks (/dev/sd*) the car mounted read-only directly under /media, as /proc/mounts names them (\040 = space)
@@ -33,7 +24,6 @@ read_only_sticks() {
 
 [ -L "$STATE" ] && rm -f "$STATE"
 : > "$STATE" 2>/dev/null
-app_uid
 while :; do
     if wanted; then
         read_only_sticks | while read -r m; do

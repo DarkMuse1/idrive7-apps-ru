@@ -1,7 +1,7 @@
 {
   "id": "iteriodev-drplay",
   "kind": "tool",
-  "version": "1.2.6",
+  "version": "1.2.7",
   "title": "Drive Recorder player",
   "description": "Plays and manages the Drive Recorder's clips for the Drive Recorder app: the picture through the GPU renderer, thumbnails, lock, delete, the oldest clips replaced at 4 GB, Copy to USB (the whole clip, or one camera as an MP4 with date, time and speed on it); on iDrive 7 and 8 it also starts the Drive Recorder app at every start of the car when its Start with the car is on (1.2.6)",
   "optional": true,
@@ -12,6 +12,31 @@
     "ID8"
   ],
   "files": [
+    {
+      "path": "LICENSE.compatibility",
+      "from": "LICENSE.compatibility",
+      "mode": "0644"
+    },
+    {
+      "path": "recorder-discovery",
+      "from": "recorder-discovery",
+      "mode": "0755"
+    },
+    {
+      "path": "librecorder-discovery.so",
+      "from": "librecorder-discovery.so",
+      "mode": "0644"
+    },
+    {
+      "path": "launch-player.sh",
+      "from": "launch-player.sh",
+      "mode": "0755"
+    },
+    {
+      "path": "recorder-apps.js",
+      "from": "recorder-apps.js",
+      "mode": "0644"
+    },
     {
       "path": "mgu-drplay",
       "from": "mgu-drplay",

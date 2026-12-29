@@ -2,8 +2,8 @@
 const fs = require('fs');
 const net = require('net');
 const path = require('path');
-const ROOT = '/run/easy-bimmer-driverecorder-storage';
-const validSlot = (dir) => typeof dir === 'string' && /^\/run\/easy-bimmer-driverecorder-storage\/slot[01]\/[a-f0-9]{32}$/.test(dir);
+const root = () => '/run/easy-bimmer-driverecorder-storage/apps/' + process.getuid();
+const validSlot = (dir) => typeof dir === 'string' && /^\/run\/easy-bimmer-driverecorder-storage\/(?:apps\/[1-9][0-9]*\/)?slot[01]\/[a-f0-9]{32}$/.test(dir);
 function fail(message) { const e = new Error(message); e.code = 'RING_SCRATCH'; return e; }
 
 // Both observed receiver layouts are accepted: a TS directly in its output directory
@@ -82,7 +82,7 @@ function lease(root) {
     });
 }
 async function capture(rec) {
-    const hold = await lease(ROOT);
+    const hold = await lease(root());
     try {
         const endMs = Date.now();
         const result = await rec.snapshot(hold.dir);
