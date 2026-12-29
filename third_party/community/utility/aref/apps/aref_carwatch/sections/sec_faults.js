@@ -45,16 +45,11 @@ module.exports = async function start(ctx) {
             const units = () => settings.get('units') || 'us';
             const name = (ecuHex) => ECU[parseInt(ecuHex, 16)] || 'ECU 0x' + ecuHex;
 
-            /** The one request this app sends: 19 02 <mask> to every unit (read-only). */
+            /** The one request this app sends: 19 02 <mask> to every unit (read-only); then to the ones that matter alone. */
             async function readFaults() {
                 const params = [0x02, MASK];
                 const replies = await diag.functional(0x19, params, { idleMs: 4000, maxMs: 25000 });
-                const byEcu = new Map();
-                replies.forEach((uds, addr) => {
-                    const p = parseDtcReply(uds, params);
-                    byEcu.set(addr, p.ok ? p.dtcs : []);
-                });
-                return byEcu;
+                return FW.collect(replies, (uds) => parseDtcReply(uds, params), (addr) => diag.physical(addr, 0x19, params, 4000), (m) => log.info(m));
             }
 
             async function scan(why) {

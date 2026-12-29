@@ -940,7 +940,7 @@
     {
       "provider": "namelsmissing",
       "repository": "https://github.com/NamelsMissing/mgu-apps.git",
-      "commit": "ef9b08bc6ae10e21637d71a428e6e3ea74088bfa",
+      "commit": "578389085b6a5673fdcf4842aa02fa514fddc07b",
       "apps": [
         "dpf_monitor",
         "equalizer",
@@ -954,12 +954,12 @@
         },
         {
           "path": "README.md",
-          "sha256": "b2702aede07481751fe7bab16b2a912b8f171463fb62b0de6cbb9ab04526e4f1",
+          "sha256": "dac78c2997fffe0f20057da8bb0dac1a68748353225d4e22bfacc85fedd9dac0",
           "mode": "100644"
         },
         {
           "path": "THIRD_PARTY_NOTICES.md",
-          "sha256": "41f731c3192719ceb19b18fa0ace99941e943c81d4ba3b8044203e0b56785fb2",
+          "sha256": "aee403a3b6f9188899bca387cc80b29cd53ad6c997d796dc16d4d1f87976884e",
           "mode": "100644"
         },
         {
@@ -1409,7 +1409,7 @@
         },
         {
           "path": "kit/runtime/mgu.js",
-          "sha256": "728ea31f224e34a5ac54c24fbc556b47809bb86eee1d864d4855701b5551536a",
+          "sha256": "907ba06aed1c29ea33a4dc65ca876489e73eacaaedc987dcd7c54197a185cbd0",
           "mode": "100644"
         },
         {
@@ -1459,7 +1459,7 @@
         },
         {
           "path": "kit/tools/build.py",
-          "sha256": "897a3b1f0faf9605df9da1ed5ded19e7c10e4dd256b425a42eb6e978103a6ad5",
+          "sha256": "74c57ff6faf27dc4cdaa82653d91e5ff850b9dd4be20dd2d2f695ae6687f4187",
           "mode": "100644"
         },
         {
@@ -1554,7 +1554,7 @@
         },
         {
           "path": "native/equalizer-dsp/component.json",
-          "sha256": "5ea576198e9707157e26be0e6ffd1c6a0ba47f48e9bc95061820f7bc162bd3c8",
+          "sha256": "d24d33540cb84a31f4fad59674d16f45dd85a1e8bd066e7c2c45077d7730c152",
           "mode": "100644"
         },
         {
@@ -1609,7 +1609,7 @@
         },
         {
           "path": "native/gif-net/component.json",
-          "sha256": "b3447a4b9742ebe8dd96c24dcc7388c5143fab811423eb6936f17be7501d849d",
+          "sha256": "1b661e3dc41661c1e28c1c295139e884df023863a9754c8a7808b5526085aa98",
           "mode": "100644"
         },
         {
@@ -1674,7 +1674,7 @@
         },
         {
           "path": "tests/equalizer_video_pipe.test.js",
-          "sha256": "23dc41419f118b102b5c437b612dcf805ae24d80757776617550a1389dcc3f87",
+          "sha256": "e4b0e608cbe16dff19ccaceeb10ee3059f9930e10091b1026250eb3fca427cf6",
           "mode": "100644"
         },
         {
@@ -1709,7 +1709,7 @@
         },
         {
           "path": "tools/build_wheelheat_autostart.py",
-          "sha256": "78e263c721ace06385a7e543b72576e148fccff87090dcbb9d9cd7fa596eb26f",
+          "sha256": "03bcb964a46f4296db0ff8b695804f585389bbe461ca1acc84954d7e60ce3b27",
           "mode": "100644"
         }
       ]

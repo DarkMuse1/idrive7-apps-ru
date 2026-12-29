@@ -444,6 +444,8 @@ class Display {
      * running the screen also on a bar button (pressed), a sheet's targets, or the page (ctx.onTap).
      */
     _touch(phase, x, y) {
+        const down = this.downAt;
+        if (phase === 3) this.downAt = null;        // (a release with no press before it is no tap)
         const inside = (r) => x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h;
         if (this.own()) {
             // the app's raw touch first (ctx.onTouch, e.g. a slider dragged): true takes the whole gesture
@@ -485,6 +487,7 @@ class Display {
             } else if (phase === 3) {
                 const was = this.ownDown;
                 this.ownDown = null;
+                this.slid = !!was && was !== key;
                 if (this.dragging) { this.dragging = false; if (this.sheet && this.sheet.release) this.sheet.release(); return; }
                 if (bar && was === key) { this._click(bar.id); return; }
                 if (this.sheet) {
@@ -497,7 +500,9 @@ class Display {
             if (bar || this.sheet || tab || tgt) return;
         }
         const at = (this.tabs || []).find(inside);
-        if (!at && this.onTap && this.own() && phase === 3 && this.downAt && Math.abs(x - this.downAt.x) < 30 && Math.abs(y - this.downAt.y) < 30) {
+        const slid = phase === 3 && this.slid;
+        if (phase === 3) this.slid = false;
+        if (!at && !slid && this.onTap && this.own() && phase === 3 && down && Math.abs(x - down.x) < 30 && Math.abs(y - down.y) < 30) {
             Promise.resolve().then(() => this.onTap(x, y)).catch((e) => this.log.error('tap', e));
         }
         if (phase === 1) this.tabDown = at ? at.i : -1;

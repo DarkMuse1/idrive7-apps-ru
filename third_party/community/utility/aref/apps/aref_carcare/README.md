@@ -3,10 +3,10 @@
 Your own service intervals, tracked by the car's odometer and kept separate from BMW's Condition Based
 Service (CBS) reminders.
 
-Version 0.2.1 · iDrive 7 · package `aref_carcare` · [all apps and how to install](../../README.md)
+iDrive 7 · package `aref_carcare` · [all apps and how to install](../../README.md)
 
 > [!NOTE]
-> Not tested on a car yet. The odometer comes from the same instrument-cluster signal that
+> The odometer comes from the same instrument-cluster signal that
 > cauliflowermossgrape's Live Data reads (`KombiIF.statusRangeTankStatus.mileageKilometre`).
 
 ## Who it's for

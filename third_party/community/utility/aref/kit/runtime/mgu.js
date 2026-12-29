@@ -83,22 +83,32 @@ let remote = null;     // the encrypted remote logs (below), once made
 // spot, and a busy disk held the app's one thread, mid-animation, for up to 1.5 s). Errors, and whatever waits when the
 // process ends, are written at once, so a crash still leaves its reason.
 const LOG_MS = 700;
-let logBuf = '', logBusy = false, logTimer = null, logSize = -1;
-const logRoll = () => { if (logSize > 1024 * 1024) { try { fs.renameSync(LOG_FILE, LOG_FILE + '.1'); } catch (e) { /* next time */ } logSize = 0; } };
-function logFlush() {
-    logTimer = null;
-    if (!logBuf || logBusy) return;
-    const s = logBuf; logBuf = ''; logBusy = true;
+let logBuf = '', logGoing = '', logTimer = null, logSize = -1;
+const logRoll = () => {
     if (logSize < 0) { try { logSize = fs.statSync(LOG_FILE).size; } catch (e) { logSize = 0; } }
-    logRoll(); logSize += Buffer.byteLength(s);
-    fs.appendFile(LOG_FILE, s, () => { logBusy = false; if (logBuf && !logTimer) logTimer = setTimeout(logFlush, LOG_MS); });
+    if (logSize > 1024 * 1024) { try { fs.renameSync(LOG_FILE, LOG_FILE + '.1'); } catch (e) { /* next time */ } logSize = 0; }
+};
+function logFlush() {
+    clearTimeout(logTimer); logTimer = null;
+    if (!logBuf || logGoing) return;
+    logGoing = logBuf; logBuf = '';
+    logRoll(); logSize += Buffer.byteLength(logGoing);
+    fs.appendFile(LOG_FILE, logGoing, () => { logGoing = ''; if (logBuf && !logTimer) logTimer = setTimeout(logFlush, logUrgent ? 0 : LOG_MS); logUrgent = false; });
 }
-function logNow() { const s = logBuf; logBuf = ''; if (s) { try { fs.appendFileSync(LOG_FILE, s); if (logSize >= 0) logSize += Buffer.byteLength(s); } catch (e) { /* data dir not writable (host preview) */ } } }
-process.on('exit', logNow);
+let logUrgent = false;
+/** Everything on the disk now. ending: the process ends, so what a background write holds is written too (it may be there twice). */
+function logNow(ending) {
+    if (logGoing && ending !== true) { logUrgent = true; return; }      // (after the lines before it, a moment later)
+    const s = logGoing + logBuf; logGoing = ''; logBuf = '';
+    if (!s) return;
+    logRoll();
+    try { fs.appendFileSync(LOG_FILE, s); logSize += Buffer.byteLength(s); } catch (e) { /* data dir not writable (host preview) */ }
+}
 function fileLog(level, msg) {
     logBuf += new Date().toISOString() + ' ' + level + ' ' + msg + '\n';
-    if (level === 'ERROR' || level === 'FATAL') logNow();
-    else if (!logTimer && !logBusy) logTimer = setTimeout(logFlush, LOG_MS);
+    if (level === 'FATAL') logNow(true);
+    else if (level === 'ERROR') logNow();
+    else if (!logTimer && !logGoing) logTimer = setTimeout(logFlush, LOG_MS);
     // the crash-surviving ring (remotelog.js / ringlog.js): only with a drop installed and the switch on; batched
     if (remote) { try { remote.ring(level, msg); } catch (e) { /* never in the way */ } }
 }
@@ -139,7 +149,7 @@ try {
     }
 } catch (e) { remote = null; fileLog('WARN', 'remote logs off: ' + (e && e.message)); }
 process.on('uncaughtException', (e) => { fileLog('FATAL', 'uncaught (start stage: ' + startStage + '): ' + (e && e.stack || e)); try { if (remote) remote.fatal(); } catch (x) {} process.exit(1); });
-process.on('exit', (code) => { fileLog(code ? 'FATAL' : 'INFO', 'exit code ' + code + ' rss=' + Math.round(process.memoryUsage().rss / 1048576) + 'MB'); try { if (remote) remote.end(code); } catch (x) {} });
+process.on('exit', (code) => { fileLog(code ? 'FATAL' : 'INFO', 'exit code ' + code + ' rss=' + Math.round(process.memoryUsage().rss / 1048576) + 'MB'); try { if (remote) remote.end(code); } catch (x) {} logNow(true); });
 
 /* ---------------- settings (persisted in data/settings.json) ---------------- */
 class Settings {
@@ -671,6 +681,20 @@ async function run(impl) {
         throw e;
     }
 }
+/** Every app's memory (RSS: shared pages counted in each), the largest first: 'oap_12257 133, ...'. Small and synchronous. */
+function appsMemory() {
+    const by = {};
+    try {
+        fs.readdirSync('/proc').filter((n) => /^\d+$/.test(n)).forEach((pid) => {
+            try {
+                const m = /oap_\d+/.exec(fs.readFileSync('/proc/' + pid + '/cmdline', 'utf8')), kb = /^VmRSS:\s*(\d+)/m.exec(fs.readFileSync('/proc/' + pid + '/status', 'utf8'));
+                if (m && kb) by[m[0]] = (by[m[0]] || 0) + Number(kb[1]) / 1024;
+            } catch (e) { /* ended, or not ours to read */ }
+        });
+    } catch (e) { return 'not readable'; }
+    const L = Object.keys(by).sort((a, b) => by[b] - by[a]);
+    return L.length + ' apps, ' + Math.round(L.reduce((n, k) => n + by[k], 0)) + ' MB: ' + L.map((k) => k + ' ' + Math.round(by[k])).join(', ');
+}
 async function runInner(impl) {
     const app = new OnlineApp();
     log.info('starting ' + SPEC.id + ' ' + SPEC.version);
@@ -690,8 +714,14 @@ async function runInner(impl) {
     app.on('appStatusProxyReady', active);
     // ctx.onShutdown(fn): fn() (may return a promise) when MainApp shuts the app down (the head unit going to sleep,
     // an update); the exit waits for them, at most SHUTDOWN_WAIT_MS
-    app.on('shutdown', () => {
-        log.info('shutdown requested by MainApp');
+    // why the head unit stops an app (STOP_REQUEST, MEMORY_LIMIT_REACHED, CPU_LIMIT_REACHED ...) and its memory level for
+    // all apps together (it stops apps from about 1000 MB): for the log (the idea and the names: the kit's upstream, MIT)
+    const nameOf = (r) => { try { return r && typeof r === 'object' ? String(r.name || JSON.stringify(r)) : r === undefined ? '' : String(r); } catch (e) { return 'unknown'; } };
+    const ourMb = () => Math.round(process.memoryUsage().rss / 1048576) + ' MB';
+    app.on('shutdown', (p) => {
+        const why = nameOf(p && p.reason);
+        log.info('shutdown requested by MainApp' + (why ? ' (' + why + ')' : '') + ', ours ' + ourMb());
+        if (/MEMORY/.test(why)) log.info('apps\' memory: ' + appsMemory());
         const SHUTDOWN_WAIT_MS = 2500;
         const runs = shutdownFns.map((fn) => Promise.resolve().then(fn).catch((e) => log.warn('on shutdown: ' + (e && e.message || e))));
         Promise.race([Promise.all(runs), new Promise((ok) => setTimeout(ok, shutdownFns.length ? SHUTDOWN_WAIT_MS : 200))]).then(() => setTimeout(() => process.exit(0), 100));
@@ -705,6 +735,13 @@ async function runInner(impl) {
     stage('app.start');
     await app.start();
     active();
+    try {
+        const ocl = app._oapControllerListener, px = ocl && ocl.oapControllerSomeipProxy, ev = px && px.memoryLevelChanged;
+        if (ev && ev.subscribe) Promise.resolve(ev.subscribe((v) => {
+            const lv = nameOf(v && v.memory !== undefined ? v.memory : v);
+            log.info('memory level of the head unit\'s apps: ' + lv + ', ours ' + ourMb() + (/LOW|OUT/.test(lv) ? '; ' + appsMemory() : ''));
+        })).catch((e) => log.info('memory level: ' + (e && e.message || e)));
+    } catch (e) { log.info('memory level: ' + (e && e.message || e)); }
     // on a cold start (the car just woke up) MainApp can resolve start() before it has handed over the HMI
     // application: wait for it (up to 15 s) instead of failing on its first use ("Cannot read property 'on' of null")
     stage('waiting for the HMI application');

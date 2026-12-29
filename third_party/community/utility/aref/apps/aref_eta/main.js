@@ -176,15 +176,28 @@ mgu.run({
             font();
             ctx.settings.onChange(guard('font', font));
             // a BMW Check Control message: the ETA steps aside for 8 s (the second slot stays)
-            let ccSeen = false;
+            let ccSeen = false, ccUntil = 0;      // ccUntil: how long these messages hide it (a pop-up's own hold is left alone)
             ctx.signals.watch('de.bmw.infotainment.KombiInterface_2', '1', {
                 newCCMessage: guard('cc', (v) => {
                     if (!ccSeen) { ccSeen = true; return; }          // the value held at start is no new message
-                    strip.hideFor(8000);
+                    ccUntil = Date.now() + 8000; strip.hideFor(8000);
                     note2('BMW message: ETA hidden 8 s ' + json(v).slice(0, 300));   // always logged (eta-tests.log)
                 }),
             }, log).then((sub) => write('subscribed cc: ' + (sub.available ? 'available' : 'not available') + (sub.error ? ' (' + sub.error + ')' : '')),
                 (e) => write('subscribe cc failed: ' + e.message));
+            // the cluster's own list of the messages it shows: the ETA is back the moment the list is empty, not after a fixed
+            // 8 s (Dec 26). A message can stay listed long after its pop-up went, so it hides the ETA CC_MAX_MS at most
+            const CC_MAX_MS = 12000;
+            let ccList = null;
+            ctx.signals.watch('de.bmw.infotainment.KombiIF', '1', {
+                statusMenuCCMessage: guard('cc list', (v) => {
+                    const ids = [1, 2, 3].map((k) => v && v['numberCheckControlMessage' + k]).filter((n) => typeof n === 'number' && n > 0 && n < 65534);
+                    const was = ccList; ccList = ids;
+                    if (!was) return;                                // what was listed at start is no new message
+                    if (ids.some((n) => was.indexOf(n) < 0)) { ccUntil = Date.now() + CC_MAX_MS; strip.hideFor(CC_MAX_MS); strip._changed(); note2('BMW message ' + ids.join(', ') + ': ETA steps aside'); }
+                    else if (was.length && !ids.length) { if ((strip.hideUntil || 0) <= ccUntil) strip.hideUntil = 0; strip._changed(); note2('BMW message gone: ETA back'); }
+                }),
+            }, log).catch(() => {});
             ctx.settings.onChange(guard('style', () => strip.setStyle(style())));
             // the street you're on, for the island preset's bottom strip: BMW's own map-matched street
             // (NavigationStatus.currentLocation, which keeps it during a CarPlay route; only the street is kept here,
@@ -269,7 +282,10 @@ mgu.run({
                     back: !!ctx.settings.get('music_bar_back'), textBack: !!ctx.settings.get('music_text_back'),
                     ends: ctx.settings.get('music_bar_ends') || 'round' });
                 // a BMW message: the second slot fades out with the ETA and back after it, instead of blinking with the cluster's lock
-                strip.slot.update(kind !== 'off' && strip.cfg.on && !strip.foreign(), c);
+                // the full map up: it fades out first, then rests
+                const full = !!(strip.fullMap && strip.fullMap.open());
+                strip.slot.fade(full);
+                strip.slot.update(kind !== 'off' && strip.cfg.on && !strip.foreign() && !(full && Date.now() - strip.fullMap.at > 300), c);
                 // how long a skip takes to show (measured from the car's first change event): the title, then the cover
                 if (skip.at && c && c.music) {
                     if (c.music.title !== skip.title) { skip.title = c.music.title; skip.covered = false; log.info('skip: title on the cluster ' + (Date.now() - skip.at) + ' ms after the change'); }
@@ -343,6 +359,28 @@ mgu.run({
             mapHud.onSent = (toHud) => { strip.fastUntil = Date.now() + 4000; if (!toHud) { strip.mapOnHud = false; if (hudCard) hudCard.hide(); } };
             // the drive mode: the first hint that a cluster theme is about to come or go (strip.modeChanged)
             setInterval(guard('mode', () => { const m = car.data().driveMode; if (m !== strip.mode) { strip.modeChanged(m); mapTick(); } }), 200);
+            // the full map: BC twice (fullmap.js), and a dark cross-fade when another app's cluster comes or goes (Sport)
+            const FM = require('./fullmap');
+            const full = strip.fullMap = new FM.FullMap({ cr: () => strip.cr, mapShown: () => (strip.mapReal || strip.map.state) === 'shown', foreign: () => strip.foreign(), note: note2,
+                save: (on) => { if (ctx.settings.get('full_map_on') !== on) ctx.settings.set('full_map_on', on); }, changed: () => slotTick() });
+            const curtain = new FM.Curtain({ cr: () => strip.cr, note: note2 });
+            strip.onThemeSwitch = (coming) => { if (ctx.settings.get('mode_fade') === false) return; curtain.coming = coming; curtain.there = false;
+                // coming: until the theme's layers show; leaving: until the map is back, a short while when none is
+                curtain.draw(coming ? () => curtain.there : () => strip.mapReal === 'shown', coming ? 0 : 450); strip.fastUntil = Date.now() + 4000; };
+            strip.onForeignShown = () => { curtain.there = true; };
+            setInterval(guard('full map', () => { full.tick();
+                // the map gone while it was on the panel: the ETA learns it now, not while the slot was only lent
+                if (!full.near() && strip.mapReal && strip.mapReal !== strip.map.state) strip.map = { state: strip.mapReal, at: Date.now() };
+            }), 500);
+            const buttons = new FM.Buttons({ note: note2, bcSeen: () => !!strip.cfg.bcSeen, sawBc: () => { strip.cfg.bcSeen = true; strip.save(); },
+                flip: guard('flip', (how) => { note2('pressed twice: ' + how); if (ctx.settings.get('full_map') !== false || full.want) full.toggle(); }) });
+            full.want = ctx.settings.get('full_map_on') === true;       // as it was left
+            const watchButton = (iface, field, fn) => ctx.signals.watch(iface, '1', { [field]: guard(field, fn) }, log).then(
+                (sub) => note2('subscribed ' + field + ': ' + (sub.available ? 'available' : 'not available') + (sub.error ? ' (' + sub.error + ')' : '')), (e) => note2('subscribe ' + field + ' failed: ' + e.message));
+            watchButton('de.bmw.body.Light', 'IndicatorSteeringColumn', (v) => buttons.onStalk(v));
+            watchButton('de.bmw.infotainment.KombiIF', 'statusKombiSelection', (v) => buttons.onPage(v));
+            watchButton('de.bmw.infotainment.controlelements.SteeringWheelPushButton', 'statusRotaryPress', (v) => buttons.onWheel(v));
+            ctx.settings.onChange(guard('full map switch', () => { const on = ctx.settings.get('full_map_on') === true; if (on !== full.want && !full.set(on) && on) ctx.settings.set('full_map_on', false); }));
             const placed = () => say('Moved. Showing a preview on the cluster for 30 seconds.');
             // the button says what it will do, so an accidental press is easy to see and undo
             const toggleLabel = () => { try { ui.text('BTN_TOGGLE', strip.cfg.on ? 'Turn ETA off' : 'Turn ETA on'); } catch (e) { /* */ } };

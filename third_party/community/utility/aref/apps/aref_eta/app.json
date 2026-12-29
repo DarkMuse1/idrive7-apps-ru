@@ -2,7 +2,7 @@
   "id": "aref_eta",
   "title": "ETA Bar",
   "description": "Apple Maps' arrival time, time left and distance on the instrument cluster while Apple Maps guides on CarPlay. Two presets: the bottom strip's blank space (black, smoked, outline or plain), or an island at the top that pops out of the driver attention camera like iPhone's Dynamic Island, once or every 10 s to 5 min. Updates with every route change. Starts with the car. Needs the Cluster renderer tool from the Store.",
-  "version": "1.40.0",
+  "version": "1.42.0",
   "vendor": "aref",
   "loggingId": "OAR7",
   "mguAppStartType": "autostart",
@@ -81,6 +81,14 @@
       "_optional": "the street name under the island",
       "currentLocation": "rs"
     },
+    "de.bmw.body.Light": {
+      "_optional": "BC pressed twice: the full map",
+      "IndicatorSteeringColumn": "s"
+    },
+    "de.bmw.infotainment.controlelements.SteeringWheelPushButton": {
+      "_optional": "the scroll wheel pressed twice, where BC isn't reported: the full map",
+      "statusRotaryPress": "rs"
+    },
     "de.bmw.infotainment.vehicle.CDS": {
       "_optional": "oil and coolant temperature in the second slot",
       "statusEngineTemperature": "rs"
@@ -105,6 +113,11 @@
     "de.bmw.infotainment.KombiInterface_2": {
       "_optional": "hiding the ETA while BMW shows a Check Control message",
       "newCCMessage": "rs"
+    },
+    "de.bmw.infotainment.KombiIF": {
+      "_optional": "the ETA back the moment BMW's message is gone",
+      "statusMenuCCMessage": "rs",
+      "statusKombiSelection": "rs"
     },
     "de.bmw.infotainment.drivingexcitement.FES": {
       "_optional": "the drive mode: ETA Bar steps aside at once in a mode where another app's cluster theme shows",
@@ -778,6 +791,27 @@
       "label": "Cluster design from Cluster Studio (homelab /cluster page)",
       "type": "bool",
       "default": true
+    },
+    {
+      "key": "full_map",
+      "label": "Press BC twice for the full map on the cluster (the steering wheel's scroll wheel where the car doesn't report BC)",
+      "type": "bool",
+      "default": true,
+      "short": "BC twice: full map"
+    },
+    {
+      "key": "full_map_on",
+      "label": "Full map on the cluster now",
+      "type": "bool",
+      "default": false,
+      "short": "Full map now"
+    },
+    {
+      "key": "mode_fade",
+      "label": "Fade when a cluster theme comes or goes (Sport)",
+      "type": "bool",
+      "default": true,
+      "short": "Fade to Sport"
     },
     {
       "key": "yield_to_apps",

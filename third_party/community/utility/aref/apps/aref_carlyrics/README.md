@@ -3,7 +3,7 @@
 Synced lyrics for whatever the car is playing: Apple Music over CarPlay, Bluetooth or USB. No Spotify
 account and no app on the phone.
 
-Version 0.3.1 · iDrive 7 · package `aref_carlyrics` · [all apps and how to install](../../README.md)
+iDrive 7 · package `aref_carlyrics` · [all apps and how to install](../../README.md)
 
 ## Who it's for
 
@@ -77,8 +77,8 @@ Songs that aren't in English can show their meaning in English under each line, 
 
 ## Safety
 
-Read-only toward the car: it subscribes to and reads fields, and never calls a method or writes a value. It
-draws only on the centre screen.
+It reads what the car plays. The one thing it sends is a jump to a line you tap (`MediaPlayer.setTime`; Settings > Tap a line to
+jump there). It draws on the centre screen, and on the HUD only if you turn that on.
 
 ## Credits
 

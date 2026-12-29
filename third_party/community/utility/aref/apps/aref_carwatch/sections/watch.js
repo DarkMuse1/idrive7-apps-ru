@@ -25,6 +25,28 @@ function statusLabel(b) {
     return 'HISTORY';
 }
 
+// asked by themselves when they said nothing to the request to all: the engine, the gearbox, the brakes
+const MUST = [0x12, 0x18, 0x29];
+/**
+ * The units' faults: Map(address -> list). replies: Map(address -> UDS answer) of the request to all; parse(uds) -> { ok, dtcs };
+ * ask(address) -> Promise(UDS answer or null). A unit that refused or said nothing is left out: it has not cleared anything
+ * (Dec 28: refusals counted as "no faults", so the gateway's codes came and went 220 times; and the engine never answered
+ * the request to all, which nobody saw).
+ */
+async function collect(replies, parse, ask, note) {
+    const byEcu = new Map();
+    replies.forEach((uds, addr) => { const p = parse(uds); if (p.ok) byEcu.set(addr, p.dtcs); });
+    if (!byEcu.size && !replies.size) return byEcu;                 // nobody there: the ignition is off
+    for (const addr of MUST) {
+        if (byEcu.has(addr)) continue;
+        let p = null;
+        try { const uds = await ask(addr); p = uds ? parse(uds) : null; } catch (e) { p = null; }
+        if (p && p.ok) byEcu.set(addr, p.dtcs);
+        if (note) note('faults: ' + hex(addr) + ' asked by itself: ' + (p && p.ok ? p.dtcs.length + ' faults' : 'no answer'));
+    }
+    return byEcu;
+}
+
 /** One scan from parsed replies: byEcu = Map(address -> [{ code, status }]); ecus = the units that answered. */
 function scanOf(byEcu, at) {
     const faults = {}, ecus = [];
@@ -81,4 +103,4 @@ function contextText(c, units) {
 /** Keep the newest max events. */
 function trim(events, max) { return events.length > max ? events.slice(events.length - max) : events; }
 
-module.exports = { statusLabel, scanOf, contextOf, compare, contextText, trim, hex };
+module.exports = { collect, MUST, statusLabel, scanOf, contextOf, compare, contextText, trim, hex };

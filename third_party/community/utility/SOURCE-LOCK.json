@@ -4,12 +4,12 @@
     {
       "provider": "aref",
       "repo": "arefahmad/idrive7-apps",
-      "sha": "da911b2c12e21877843222da127636e5732db484",
+      "sha": "6aa285cf9088f5857c5b9e9b61f3712e6406b9ee",
       "versions": {
         "aref_carcare": "0.2.10",
-        "aref_carwatch": "0.1.10",
-        "aref_eta": "1.40.0",
-        "aref_carlyrics": "0.26.0"
+        "aref_carwatch": "0.1.11",
+        "aref_eta": "1.42.0",
+        "aref_carlyrics": "0.28.0"
       },
       "files": [
         {
@@ -19,13 +19,13 @@
         },
         {
           "path": "README.md",
-          "sha256": "859c51298e663906ba158dab95bfe30f8ca571b3beb4006131c20107388dbf4d",
-          "bytes": 6667
+          "sha256": "c6ab7ac66ee4abd6e1e2da83abd0b96157caa73de8d71705a35b90119ae2611c",
+          "bytes": 13018
         },
         {
           "path": "apps/aref_carcare/README.md",
-          "sha256": "06d42b50f0e58eb5d9b412b24c9a29331efa73cb47492b6db92608ead41803f4",
-          "bytes": 3869
+          "sha256": "27c99c2adbf6a5a9d06a558fa92251af7c6b254bb7920b4cca6aac3d860ee100",
+          "bytes": 3740
         },
         {
           "path": "apps/aref_carcare/app.json",
@@ -54,13 +54,13 @@
         },
         {
           "path": "apps/aref_carlyrics/README.md",
-          "sha256": "95f990a37a15e7455d4fce6d0a72d65d13cf996dfd484f2b8334306fdfb0b849",
-          "bytes": 4976
+          "sha256": "48cdb01ac46172967bb632b03df99ecb3e6ff2f3aaac5f7b2fb1b83540380d6f",
+          "bytes": 4943
         },
         {
           "path": "apps/aref_carlyrics/app.json",
-          "sha256": "71109222c44d1a43f7f7fa7c8091021ddbda3edf5d250ad84468c13382e67b1f",
-          "bytes": 8369
+          "sha256": "9ba638060c7dd254b889fa883e1882b457c21a72329c85f7730b19e77a3de15e",
+          "bytes": 8494
         },
         {
           "path": "apps/aref_carlyrics/art/artwork.js",
@@ -104,8 +104,8 @@
         },
         {
           "path": "apps/aref_carlyrics/main.js",
-          "sha256": "1ae19f685a5cff017e562a258ee36bb9b26a6e857a4ebdc961d6a1d1d19da375",
-          "bytes": 121791
+          "sha256": "b9e6b986f50c35cda0982e67d6102d5c11b8f558f62eb8f590b8e46db5839df3",
+          "bytes": 128840
         },
         {
           "path": "apps/aref_carlyrics/net/http.js",
@@ -154,8 +154,8 @@
         },
         {
           "path": "apps/aref_carwatch/app.json",
-          "sha256": "6b89f8fd62d275cce510770288d00e065296ed9df32b5611cf93d66825427d1c",
-          "bytes": 5379
+          "sha256": "fc94c9ba751473e61d534a9d7c5a74451453f8119d3a3708a61ac82059f71101",
+          "bytes": 5120
         },
         {
           "path": "apps/aref_carwatch/icon.png",
@@ -184,8 +184,8 @@
         },
         {
           "path": "apps/aref_carwatch/sections/sec_faults.js",
-          "sha256": "2953a18e556e62b6de81719a1df788d6926d1a127deb5f3eba5278fa603ed252",
-          "bytes": 9737
+          "sha256": "c61b5f6627a3dbc70985b2a1a99caef6ade65de048ca4e7170dda9acad7beeab",
+          "bytes": 9525
         },
         {
           "path": "apps/aref_carwatch/sections/sec_misfire.js",
@@ -204,8 +204,8 @@
         },
         {
           "path": "apps/aref_carwatch/sections/watch.js",
-          "sha256": "4016bbb401ef1f272e2eccaacfbe01ea468810cfbadb5f7f41140f672cc052ed",
-          "bytes": 4199
+          "sha256": "2c01e36038a8e5e99fa3404870e7feaf68efdde7ae9f58206f5ec7b16b5ef405",
+          "bytes": 5373
         },
         {
           "path": "apps/aref_eta/LICENSE",
@@ -214,13 +214,13 @@
         },
         {
           "path": "apps/aref_eta/README.md",
-          "sha256": "d915dc542bb63fa160247c337f09d272fd4e2682fa856e1ad2acda8128116dd7",
-          "bytes": 5532
+          "sha256": "a661dadcc4fbe899c575afa9f02b2e1333fbf3b959c494cff55a759627654f5c",
+          "bytes": 2341
         },
         {
           "path": "apps/aref_eta/app.json",
-          "sha256": "57fb73b42f5304aca3b02cc20e4d31ae5c055f6fdf89ddde41c250606a7cc3f8",
-          "bytes": 17819
+          "sha256": "5083288da236538cb88734be194a98951205ee2ef423f537a8d59ee209417717",
+          "bytes": 18921
         },
         {
           "path": "apps/aref_eta/data/fonts/LICENSE-Barlow.txt",
@@ -258,6 +258,11 @@
           "bytes": 3069
         },
         {
+          "path": "apps/aref_eta/eta/fullmap.js",
+          "sha256": "5db51723bdbe34ec552db57b1cc9ba7cde831611cbcf4f8e97e0835f64fbba46",
+          "bytes": 13732
+        },
+        {
           "path": "apps/aref_eta/eta/hudcard.js",
           "sha256": "efaf1413e0e442f60e651a8020d5e41b79054cb3a2779b9e2a0bb27cf5c42fcf",
           "bytes": 9858
@@ -284,13 +289,13 @@
         },
         {
           "path": "apps/aref_eta/eta/slot.js",
-          "sha256": "11e1cc259bf614b0f263cefb3f2416c18a8aa63b11fae3f0fc5969224039cc21",
-          "bytes": 72590
+          "sha256": "00a3d70d4fb517af28377cc709994f86050d9aee4fc0a7149db2f9d290c6f356",
+          "bytes": 73185
         },
         {
           "path": "apps/aref_eta/eta/strip.js",
-          "sha256": "793fb11c6ebbadb0985e85dd8ec2cddd4eee3c4827007005e46496c01ecb39f5",
-          "bytes": 44390
+          "sha256": "580998dfc477d8a1ce141e0bc5afb7f4337f3652133c811c3a7b26138dbd9339",
+          "bytes": 45290
         },
         {
           "path": "apps/aref_eta/icon.png",
@@ -299,8 +304,8 @@
         },
         {
           "path": "apps/aref_eta/main.js",
-          "sha256": "c7895910ad987c13ab43cffbed9acc64a9a19ddf978dbdb556cbfbd1c8ce4583",
-          "bytes": 41897
+          "sha256": "d377e59306f523b73829bf508ecb060097729d298f5c80ff7c7e8b7b3ae96ca1",
+          "bytes": 46164
         },
         {
           "path": "kit/LICENSE.idrive7-apps",
@@ -364,8 +369,8 @@
         },
         {
           "path": "kit/runtime/display.js",
-          "sha256": "ddb9278f268cc6bf49b2c733807501c0a34c87b87f29e98d337b4a1fdd76caa7",
-          "bytes": 67149
+          "sha256": "775022deef66251ff983b4e0eae8a7531d1296017a96bb0bdce9abb270cf9b19",
+          "bytes": 67413
         },
         {
           "path": "kit/runtime/ecus.js",
@@ -499,8 +504,8 @@
         },
         {
           "path": "kit/runtime/mgu.js",
-          "sha256": "25d0155e2577e99a21f98394ed53cea3a136a53ea8bde4e0726b97d75bd7aedf",
-          "bytes": 60469
+          "sha256": "0d77391fb1857c6cacb6b3ad76ee4e854268380c2eaddea7adfbb408dece995c",
+          "bytes": 62976
         },
         {
           "path": "kit/runtime/pack.js",
@@ -519,8 +524,8 @@
         },
         {
           "path": "kit/runtime/record.js",
-          "sha256": "2ce4000680babc73f78116b338e769297458a4110605a8704a22532adf99580e",
-          "bytes": 27899
+          "sha256": "3d0fd357dd25f6fdd1f20d183869d5f3a166620c18f1b34c3b0cfa8091b8bc90",
+          "bytes": 28911
         },
         {
           "path": "kit/runtime/remotelog.js",

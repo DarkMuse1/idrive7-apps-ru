@@ -1,6 +1,6 @@
 # MGU Apps for BMW iDrive 7
 
-Community-made apps for **BMW iDrive 7** head units (**MGU**). You install and update them through **[MGU Store](https://github.com/robertnisipeanu/mgu-store)** directly in the car.
+Apps for **BMW iDrive 7** head units (**MGU**). You install and update them through **[MGU Store](https://github.com/robertnisipeanu/mgu-store)** directly in the car.
 
 The apps are developed primarily for a BMW 3 Series Touring (G21). Some behavior has been verified in the vehicle; other features have only offline tests or still need an on-car check. Hardware and software differences between vehicles can affect the results.
 
@@ -51,13 +51,13 @@ You don't have to type on the car at all:
 
 ## Apps available from this main source
 
-Version numbers below are those in the **main** store catalog. **Stable** is the maintainer's release classification for basic app use; it does not mean every feature, hardware variant or vehicle control path has been validated. **Beta / Experimental** identifies apps not yet classified as stable. Individual experimental features and safety restrictions remain documented. Versions below are repository versions on `main`, **not a readout of what is installed in your car**. Consult each app's guide and its vehicle-verification notes before operating it.
+Version numbers below are those in the **main** store catalog. **Stable** is the maintainer's release classification for basic app use; it does not mean every feature, hardware variant or vehicle control path has been validated. **Beta / Experimental** identifies apps not yet classified as stable. Individual experimental features and safety restrictions remain documented. Versions below are repository versions on `main`. Consult each app's guide and its vehicle-verification notes before operating it.
 
 ### Comfort and vehicle
 
 | App | Version | Status | What it does |
 | --- | --- | --- | --- |
-| [**Heating Comfort**](apps/g21_wheelheat/README.md) | **0.6.1** | Stable / vehicle-specific | Automatic seat and steering-wheel heating, BDC / seat-module detection, saved settings, background startup, manual controls and logs; 0.5.6 detects cold starts without relying on the start reason (MGU boot gap and drive-ready heartbeat) and adds a start-conditions diagnosis. Separate seat-module writes are opt-in and experimental; ECU acceptance varies by vehicle. |
+| [**Heating Comfort**](apps/g21_wheelheat/README.md) | **0.6.10** | Stable / vehicle-specific | Automatic seat and steering-wheel heating, optional rear window heating and windscreen defrost (IHKA button, app timer), BDC / seat-module detection, saved settings, background startup, manual controls and logs; 0.5.6 detects cold starts without relying on the start reason (MGU boot gap and drive-ready heartbeat) and adds a start-conditions diagnosis. Seat modules (SMFA/SMBF) are detected and used automatically, no extra switch (BDC_G05; BDC_G11 / G30 since 0.6.2, not yet tested on that car); ECU acceptance varies by vehicle. |
 | [**DPF Monitor**](apps/dpf_monitor/README.md) | **0.2.8** | Stable | Requests diesel particulate-filter measurements and regeneration-history values from the DDE. |
 | [**Eco Coach**](apps/eco_coach/README.md) | **0.2.0** | Experimental | Analyses your driving for fuel (score, tips, consumption by speed, gear, slope, temperature, driving mode) and runs an interactive consumption test: steady speeds in two gears, three ways to accelerate, two ways to roll out, ECO PRO and Sport vs Comfort. Diesel and petrol. Not yet tested in the car; the fuel figure comes from the engine unit or the car's injection signal. |
 | [**Ambient Lighting**](apps/g21_ambient/README.md) | **0.4.8** | Experimental | Reads the OEM BMW ambient-color status and offers manual selection of menu slots 1–12 with separate setter/readback feedback. Includes RGB previews, saved looks and carefully gated BDC LIN testing; aftermarket LED control is not yet verified. |
@@ -67,15 +67,15 @@ Version numbers below are those in the **main** store catalog. **Stable** is the
 | App | Version | Status | What it does |
 | --- | --- | --- | --- |
 | [**GIF Home**](apps/gif_home/README.md) | **0.4.1** | Stable | Animated iDrive home widget with a local GIF library, phone management, groups and playlists. |
-| [**Custom Cluster**](apps/custom_cluster/README.md) | **0.8.1** | Experimental | Alternative KOMBI layouts including Live Cockpit and 6WB, ambient-light and drive-mode colours, live preview, smooth gauges and optional map window or full black backdrop. Manual tests require P; optional automatic driving mode remains unverified on the vehicle. Stale speed/RPM data or display loss releases owned layers; the start-up intro remains disabled after a reported KOMBI restart. Central Check Control pop-up visibility is unverified; use only while safely parked. |
+| [**Custom Cluster**](apps/custom_cluster/README.md) | **0.9.2** | Experimental | Alternative KOMBI layouts including round dials with an animated GIF in the centre that follows the engine speed (own GIF from a USB stick, GIF Home's current GIF or a built-in), Live Cockpit and 6WB, ambient-light and drive-mode colours, diesel or petrol rev-counter scale, live preview, smooth gauges and optional map window or full black backdrop. Manual tests require P; optional automatic driving mode remains unverified on the vehicle. Stale speed/RPM data, display loss or the car switching off releases owned layers; the start-up intro remains disabled after a reported KOMBI restart. Central Check Control pop-up visibility is unverified; use only while safely parked. |
 | [**Cluster Lyrics**](apps/cluster_lyrics/README.md) | **0.1.6** | Stable | Spotify lyrics on the iDrive screen, optionally in the cluster map region, including an overlay mode with Waze visible. The app supports background startup; display and lyric availability depend on Spotify data and network access. |
 
 ### Entertainment
 
 | App | Version | Status | What it does |
 | --- | --- | --- | --- |
-| [**Game Station**](apps/mgu_gamestation/README.md) | **0.18.0** | Stable | Offline retro emulators with optional passenger play with a console overview (console pictures, freely arranged order), GPU fullscreen incl. absolute whole-screen mode, direct native video with fallback and catch-up frame pacing, game audio on the car speakers (CarLifeMedia route, as Moonride; elastic queue with rate control) or a paired phone, native NES/SNES/Game Boy/Mega Drive/Master System/Game Gear, experimental PlayStation, Nintendo DS (melonDS), Nintendo 64 (software), SuperGrafx, PC Engine CD, Lynx, ColecoVision, Vectrex, Atari 5200/800, Pokémon mini, Neo Geo (AES/MVS, CD) and Mega-CD with BIOS upload from the phone, box art, optional cluster/HUD mirror, iDrive or phone controls including phone-paired Bluetooth gamepads. Individual cores, performance and audio routes may still need vehicle validation. |
-| [**Video Hub**](apps/mgu_video_hub/README.md) | **0.4.9** | Experimental | Local videos and YouTube links with Store-installed FFmpeg and yt-dlp (integrated QuickJS-ng), sound on the car speakers (CarLifeMedia via `mgu-gamestation-audio`), sound only while driving (picture off), optional playback on the central display while driving, optionally mirrored to the instrument cluster and HUD while parked (needs cluster-render); web video needs internet. |
+| [**Game Station**](apps/mgu_gamestation/README.md) | **0.19.3** | Stable | Offline retro emulators with optional passenger play with a console overview (console pictures, freely arranged order), GPU fullscreen incl. absolute whole-screen mode, direct native video with fallback and catch-up frame pacing, game audio on the car speakers (CarLifeMedia route, as Moonride; elastic queue with rate control) or a paired phone, native NES/SNES/Game Boy/Mega Drive/Master System/Game Gear, experimental PlayStation, Nintendo DS (melonDS), Nintendo 64 (software), SuperGrafx, PC Engine CD, Lynx, ColecoVision, Vectrex, Atari 5200/800, Pokémon mini, Neo Geo (AES/MVS, CD) and Mega-CD with BIOS upload from the phone, large games through the GameStation Game Storage tool, box art, optional cluster/HUD mirror, iDrive or phone controls including phone-paired Bluetooth gamepads. Individual cores, performance and audio routes may still need vehicle validation. |
+| [**Video Hub**](apps/mgu_video_hub/README.md) | **0.7.0** | Stable | Local videos and YouTube links with Store-installed FFmpeg and yt-dlp (integrated QuickJS-ng) at the video's own frame rate (up to 30 fps), full screen, previous / next (also with the steering wheel's track buttons), repeat and autoplay, picture brightness (original, automatic, manual), sound on the car speakers (CarLifeMedia via `mgu-gamestation-audio`), plays on in the background, sound only while driving (picture off), optional playback on the central display while driving, optionally mirrored to the instrument cluster and HUD while parked (needs cluster-render); web video needs internet. |
 
 ### Sound
 
@@ -98,19 +98,22 @@ Use lighting effects only while safely parked in P on private ground, with nobod
 | App | Version | Status | What it does |
 | --- | --- | --- | --- |
 | [**Phone Terminal**](apps/mgu_phone_terminal/README.md) | **0.1.8** | Advanced | Temporary phone-browser terminal with QR pairing, commands, output and file downloads. Uses root privileges; verify local reachability and access controls on your MGU before relying on it. |
+| [**Diag Link**](apps/diag_link/README.md) | **1.4.3** | Experimental | Replaces OBD Bridge: MotorScope, bootmod3 and BimmerLink (experimental) read the car over its own Wi-Fi hotspot, no adapter needed; coding, clearing and actuators stay blocked. MotorScope fetches the service history of the head unit by itself on connecting, over the hotspot or (new in 1.4.2) an OBD adapter. Not yet tested in the car. |
 
 ### Background components installed with apps
 
-The same [store catalog](mgu-repo.json) lists **14 apps** and **12 native helper components**. These tools are dependencies, not additional user-facing MGU apps.
+The same [store catalog](mgu-repo.json) lists **15 apps** and **14 native helper components**. These tools are dependencies, not additional user-facing MGU apps.
 
 | Helper | Version | Used by |
 | --- | --- | --- |
 | `mgu-equalizer-dsp` | **0.4.2** | Equalizer DSP, Video Hub, Active Sound (CarPlay mix) and Audio Diagnostics (beta) |
 | `mgu-game-net` | **0.1.0** | GameStation phone controllers |
-| `mgu-gamestation-audio` | **0.4.1** | GameStation and Video Hub PCM output service (nobody + `mgu_alsa`) into the car speakers' SmartX endpoint, with an elastic queue, silence through gaps and dynamic rate control; ends at once after closing the endpoint |
-| `mgu-gamestation-retro` | **0.7.0** | On-demand GameStation native cartridge and disc cores, including melonDS, ParaLLEl N64, Supafaust, Gambatte, BlastEm, Beetle SuperGrafx, Handy, Gearcoleco, vecx, Atari800, PokeMini, Geolith, ClownMDEmu and threaded direct video |
+| `mgu-gamestation-audio` | **0.5.0** | GameStation and Video Hub PCM output service (nobody + `mgu_alsa`) into the car speakers' SmartX endpoint, with an elastic queue, silence through gaps and dynamic rate control; ends at once after closing the endpoint |
+| `mgu-gamestation-storage` | **0.1.1** | GameStation Game Storage: a service (root without capabilities, app group) that stores large GameStation games (DS, CD images) in `/var/opt/mgu-gamestation-games`, outside the app's ~120 MB disk quota |
+| `mgu-gamestation-retro` | **0.7.1** | On-demand GameStation native cartridge and disc cores, including melonDS, ParaLLEl N64, Supafaust, Gambatte, BlastEm, Beetle SuperGrafx, Handy, Gearcoleco, vecx, Atari800, PokeMini, Geolith, ClownMDEmu and threaded direct video |
 | `mgu-gif-net` | **0.1.0** | GIF Home phone management |
 | `mgu-light-net` | **0.1.0** | Light Show phone remote |
+| `mgu-diag-link` | **1.4.3** | Diag Link: diagnostic gateway and MotorScope interface, reachable over the car hotspot or an OBD adapter |
 | `mgu-phone-bridge` | **0.1.6** | Phone Terminal |
 | `mgu-sound-net` | **0.1.0** | Active Sound phone link |
 | `mgu-sound-pcm` | **0.1.1** | Active Sound head-unit output |
@@ -133,10 +136,6 @@ These apps are **not** in the main MGU Store catalog. Add the linked repository 
 | [**Vehicle Data**](https://github.com/NamelsMissing/mgu-chatgpt-bridge/tree/main/apps/vehicle_data) | [BMW AI Bridge](https://github.com/NamelsMissing/mgu-chatgpt-bridge) | Autostarts on the MGU and reads mileage, CBS, service history, Check Control, tyre data, faults, DPF and trip telemetry. The Companion Agent sends those data to the [BMW AI Raspberry Pi server](https://github.com/NamelsMissing/mgu-chatgpt-bridge/blob/main/docs/PI-SERVER.md). |
 
 The BMW AI Pi dashboard runs on a separate Raspberry Pi. For dashboard pairing, install the [Tailscale background tool](https://github.com/IterioDev/car-apps) on the MGU. See the [complete BMW AI component and setup guide](https://github.com/NamelsMissing/mgu-chatgpt-bridge#mgu-apps-and-dependencies).
-
-For Blitzer Status, first update Custom Cluster to **0.6.11** or newer if you use it, then reinstall Blitzer Status from **beta** and replace the two iPhone Shortcut URLs with those shown by the app. Keep both repository sources in MGU Store for other apps and shared components.
-
-**Avoid an older duplicate:** The beta catalog also contains Heating Comfort **0.5.1**. Install Heating Comfort **0.6.1** from this **main** source rather than the older beta entry.
 
 ## Good to know
 

@@ -151,6 +151,9 @@ class Strip {
             });
             cr.on('target', (name, state, holder, reason) => {
                 if (name === 'map') {        // Waze on cluster's map (CarPlay's map on the cluster): the ETA comes and goes with it
+                    // (on the panel as the full map: its own slot let go is no map gone; fullmap.js)
+                    this.mapReal = state;
+                    if (state !== 'shown' && this.fullMap && this.fullMap.near()) return;
                     if (state !== this.map.state) this.note('cluster: map ' + state + (holder ? ' by ' + holder : ''));
                     this.map = { state: state, at: Date.now() };
                     if (state === 'shown' && this.pending) this.update(this.pending.route, this.pending.arrival);
@@ -233,6 +236,8 @@ class Strip {
         if (was === undefined || !this.yielding()) return;
         this.fastUntil = Date.now() + FAST_MS;
         const tm = this.cfg.themeModes || {}, known = Object.keys(tm).some((k) => tm[k]);
+        // to or from another app's cluster: the dark cross-fade over it
+        if (this.onThemeSwitch && !!tm[mode] !== !!tm[was]) { try { this.onThemeSwitch(!!tm[mode]); } catch (e) { /* none */ } }
         if (!known) return;                                          // no other app has ever drawn here: nothing to wait for
         const hold = tm[mode] === true ? MODE_GRACE_MS + 1500 : tm[mode] === false ? 0 : MODE_GRACE_MS;
         if (hold) {
@@ -266,12 +271,17 @@ class Strip {
         if (!this.yielding()) return;
         if (Date.now() < (this.ignoreForeignUntil || 0)) return;     // a theme leaving after a mode without one (modeChanged)
         const apps = {}, now = Date.now();
+        let drawn = false;
         this.foreignReadAt = now;
         text.split('\n').forEach((line) => {
             const m = /^layer \d+ \w+ of (\S+) on (\w+), \w+ z -?\d+: (\w+)/.exec(line);
-            if (m && m[2] === 'panel' && m[1] !== 'aref_eta' && m[3] !== 'hidden') apps[m[1].replace(/_\d+$/, '')] = true;
+            if (m && m[2] === 'panel' && m[1] === 'aref_eta') return;
+            if (m && this.fullMap && this.fullMap.near() && /^waze-on-cluster/.test(m[1])) return;             // the map, hosted here: the full map (fullmap.js)
+            if (m && m[2] === 'panel' && m[3] === 'shown') drawn = true;
+            if (m && m[2] === 'panel' && m[3] !== 'hidden') apps[m[1].replace(/_\d+$/, '')] = true;
         });
         const names = Object.keys(apps).sort().join(', ');
+        if (drawn && this.onForeignShown) { try { this.onForeignShown(); } catch (e) { /* next */ } }
         const settled = this.modeAt && now - this.modeAt > MODE_GRACE_MS + 500;
         const before = this.foreign();
         if (names) {
@@ -291,6 +301,7 @@ class Strip {
 
     _onStatus(text) {
         this._foreignFrom(text);
+        if (this.fullMap) this.fullMap.status(text);
         // how many writes of each of our panel image layers have landed (by z: the music backdrop is z 21), so a new
         // picture shows only once it's on the cluster (Slot: no last song's backdrop for half a second)
         const lw = {}, lines = text.split('\n');

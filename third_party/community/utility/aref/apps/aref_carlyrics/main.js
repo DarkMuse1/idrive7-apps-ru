@@ -916,8 +916,42 @@ mgu.run({
                 });
             }
             let glide = { i: -2, from: 0, to: 0, at: 0, prev: -1 };    // the scroll to line i
+            // a tap on a line: the song goes there (Settings > Tap a line to jump there). BMW's MediaPlayer.setTime, which moves a
+            // song over Bluetooth in a G23 (Afterglow, T3RRORTOAST); whether CarPlay takes it is not known yet, so what came of
+            // it is checked and logged, and a source that doesn't move is told once and left alone
+            let lineHits = null;
+            const mpProxies = {}, noSeek = {};
+            async function seekTo(t) {
+                const m = /MediaPlayer\/(\w+)/.exec((cur && cur.from) || ''), inst = m ? m[1] : 'CarPlayMedia', key = cur.key, to = Math.max(1000, Math.round(t - offset()));
+                if (noSeek[inst]) return;
+                try {
+                    if (!mpProxies[inst]) mpProxies[inst] = await ctx.signals.proxy('de.bmw.infotainment.entertainment.mediaplayer.MediaPlayer', inst);
+                    const r = await ctx.signals.call(mpProxies[inst], 'setTime', { newTimeElapsed: to }, 3000);
+                    setTimeout(guard('seek check', () => {
+                        if (!cur || cur.key !== key) return;
+                        const off = Math.round(position(Date.now()) - offset() - to), took = off > -1500 && off < 4500;
+                        log.info('seek on ' + inst + ' to ' + to + ' ms -> ' + JSON.stringify(r) + ', ' + (took ? 'took effect' : 'not taken (' + off + ' ms off)'));
+                        if (!took) { noSeek[inst] = true; say('Your phone didn\'t take the jump'); }
+                    }), 2500);
+                } catch (e) { log.warn('seek on ' + inst + ': ' + (e && e.message || e)); delete mpProxies[inst]; }
+            }
+            if (ctx.onTap) ctx.onTap(guard('tap', (x, y) => {
+                if (settings.get('tap_seek') === false || !lineHits || !cur || lineHits.key !== cur.key || Date.now() - lineHits.at > 2000 || x < lineHits.x) return;
+                const h = lineHits.L.find((q) => y >= q[0] && y < q[1]);
+                if (h) seekTo(h[2]);
+            }));
+            /**
+             * The line to light at p: a break is often marked right where the singing ends, so the line before it stays a
+             * moment longer (its held last word finishes its swell and glow) before the dots take over. Short breaks don't wait.
+             */
+            const BREAK_HOLD_MS = LEAD_MS + 700, BREAK_MIN_MS = 2500;
+            function heldLine(lines, i, p) {
+                const has = (k) => !!(lines[k] && String(lines[k].text || '').trim());
+                if (i < 1 || has(i) || !has(i - 1) || p - lines[i].t >= BREAK_HOLD_MS || settings.get('word_highlight') === false) return i;
+                return lines[i + 1] && lines[i + 1].t - lines[i].t < BREAK_MIN_MS ? i : i - 1;
+            }
             function drawSynced(cv, Q, lines, now, pFix) {
-                const L = layout(cv, lines, Q.LW), B = L.blocks, p = pFix !== undefined ? pFix : position(now) + LEAD_MS, i = LyricsLib.lineAt(lines, p);
+                const L = layout(cv, lines, Q.LW), B = L.blocks, p = pFix !== undefined ? pFix : position(now) + LEAD_MS, i = heldLine(lines, LyricsLib.lineAt(lines, p), p);
                 const target = B[Math.max(0, i)].top;
                 if (i !== glide.i) {
                     const shown = glide.i === -2 ? target : scrollOf(glide, 0, now);
@@ -932,6 +966,7 @@ mgu.run({
                 const fadeIn = easeSine((now - (glide.fat || glide.at)) / FADE_MS);
                 cv.clip(Q.LX - 20, top, W - (Q.LX - 20), bottom - top);
                 const first = Math.max(0, i - 3);
+                if (pFix === undefined) lineHits = { x: Q.LX - 20, at: now, key: cur.key, L: [] };
                 for (let j = first; j < B.length; j++) {
                     const b = B[j], y = anchor + b.top - scrollOf(glide, Math.max(0, j - i), now);
                     if (y > bottom + 20) break;
@@ -944,11 +979,13 @@ mgu.run({
                     const edge = Math.min(1, (y + b.h - top) / 90, (bottom - y) / 140);
                     a *= Math.max(0, edge);
                     if (a <= 0.01) continue;
+                    if (pFix === undefined && b.rows.length && a > 0.1) lineHits.L.push([Math.max(top, y - LYR.gap / 2), Math.min(bottom, y + b.h + LYR.gap / 2), lines[j].t]);
                     if (!b.rows.length) { dots(cv, Q.LX, y, j === i ? 1 : a, lines, j, p); continue; }
                     drawSubs(cv, b, Q.LX, y, a, blur);
                     if (j === i && i >= 0 && settings.get('word_highlight') !== false) { sungWords(cv, b, lines, i, p - LEAD_MS, Q.LX, y, a); continue; }
                     // the line just sung keeps its words' lift and settles back down as it fades (no 3 px drop)
                     const down = j === glide.prev && glide.prev >= 0 && settings.get('word_highlight') !== false ? liftPx() * (1 - fadeIn) : 0;
+                    if (j === glide.prev && settings.get('word_highlight') !== false && settling(cv, b, lines, j, fnow, Q.LX, y, a, blur, down, 1 - easeSine((now - (glide.fat || glide.at)) / POP_FADE_MS))) continue;
                     b.rows.forEach((row, k) => soft(cv, row, Q.LX, y + k * LYR.lh + Math.round(LYR.size * 0.8) - down, LYR.size, a, blur));
                 }
                 cv.noclip();
@@ -969,6 +1006,10 @@ mgu.run({
             const WORD_DIM = 0.5, CHAR_MS = 75;
             const LIGHT_SOFT = 2.1;              // the light's soft edge, x the text size (its middle where the singing is)
             const LIFT = 0.045, LIFT_MS = 900;   // a letter rises this much of the text size, over this long from when the light reaches it
+            // the last word before an instrumental break (or a long pause) is held, as in Apple Music (Dec 27, Aref's recording):
+            // each letter swells and lifts as the light reaches it, with a soft glow, then settles back
+            const POP = 0.065, POP_LIFT = 0.03, POP_PAUSE_MS = 2000, POP_FADE_MS = 900;
+            const popOf = (u) => (u <= 0 || u >= 1 ? 0 : riseOf(u < 0.42 ? u / 0.42 : (1 - u) / 0.58));
             const FLOW_GAP_MS = 450;             // a silence longer than this between two words: the light rests; shorter: it moves on through
             const liftPx = () => LYR.size * LIFT;
             let wordFrac = { line: null, f: 0 };    // how far through the line being sung (0-1), for its pronunciation line
@@ -1050,6 +1091,11 @@ mgu.run({
                     W2.forEach((w, k) => { w.end = w === last ? Math.max(line.t + span, holdEnd(tPre, w.n, next)) : W2[k + 1].t; });
                 }
                 S.path = lightPath(W2, F);
+                // the held last word: before a break, the song's end or a long pause
+                const after = lines[i + 1];
+                if (!after || !String(after.text || '').trim() || next - last.t >= POP_PAUSE_MS) {
+                    S.pop = { x0: last.x0 - 1, cx: (last.x0 + last.x1) / 2, ms: Math.max(1100, Math.min(2400, (last.end - last.t) * 0.9 + 500)) };
+                }
                 return S;
             }
             // the light follows its path on a critically damped spring (lag ~2/28 s): a late frame, or word times off by a few
@@ -1068,13 +1114,47 @@ mgu.run({
                 return S.v;
             }
             const riseOf = (u) => 1 - Math.pow(1 - u, 3) * (1 + 3 * u + 6 * u * u);     // 0 -> 1, soft at both ends (smootherstep)
+            /** A letter of the held last word at time tl: how big and how bright its glow (null: not that word, or settled). */
+            function popAt(S, R, n, px, tl, env) {
+                const Q = S.pop, up = S.up[R.n0 + n];
+                if (!Q || !up || px + R.off < Q.x0) return null;
+                const k = popOf((tl - up) / Q.ms) * env;
+                if (k <= 0.002) return null;
+                // (Arabic letters are joined: they glow, but don't come apart)
+                return { s: R.rtl ? 1 : 1 + POP * k, cx: Q.cx - R.off, g: k, k: k };
+            }
+            /** The line just sung while its held last word still settles: as soft() draws it, that word's letters still swelling. false: it is done. */
+            function settling(cv, b, lines, j, now, x0, y, a, blur, down, env) {
+                const S = sung.line === lines[j] ? sung : before;
+                if (!S || S.line !== lines[j] || !S.pop || S.size !== LYR.size || S.rowsKey !== b.rows.join('/') || env <= 0) return false;
+                // letters the light hadn't reached when the line changed (a short break): they follow one after another
+                if (!S.handed) {
+                    S.handed = true;
+                    const R = S.rows[S.rows.length - 1], n = S.words[S.words.length - 1].n, from = R.rtl ? 0 : R.text.length - n;
+                    for (let k = 0, late = 0; k < n; k++) { const at = R.n0 + (R.rtl ? n - 1 - k : from + k); if (!S.up[at]) S.up[at] = now + 40 * late++; }
+                }
+                const lastUp = Math.max.apply(null, S.up);
+                if (!lastUp || now - lastUp >= S.pop.ms) return false;
+                const size = LYR.size, taps = blur < 0.35 ? [[0, 0]] : blur < 1.6 ? LIGHT : HEAVY, ta = 1 - Math.pow(1 - a, 1 / taps.length);
+                S.rows.forEach((R, k) => taps.forEach((d, q) => cv.textSweep(R.text, x0 + d[0] * blur, y + k * LYR.lh + Math.round(size * 0.8) + d[1] * blur, size, WHITE, {
+                    font: F_BOLD, literal: true, rtl: R.rtl, edge: 1e6, soft: S.F, base: ta, lit: ta,
+                    up: (n, px) => { const P = popAt(S, R, n, px, now, env); return down + (P ? size * POP_LIFT * P.k : 0); },
+                    pop: (n, px) => { const P = popAt(S, R, n, px, now, env); if (P) P.g = q ? 0 : P.g * a; return P; },
+                })));
+                wordUntil = Math.max(wordUntil, now + 120);
+                return true;
+            }
+            let before = null;                      // the line laid out before the one being sung
             function sungWords(cv, b, lines, i, p, x0, y, a) {
                 const size = LYR.size, line = lines[i], key = i + '|' + size + '|' + b.rows.join('/');
                 if (sung.key !== key || sung.line !== line || sung.w !== line.w || sung.we !== line.we) {
+                    if (sung.line && sung.line !== line) before = sung;
                     sung = laySung(cv, b, lines, i);
+                    sung.size = size; sung.rowsKey = b.rows.join('/');
                     sung.key = key; sung.line = line; sung.w = line.w; sung.we = line.we;
                 }
                 const S = sung;
+                S.handed = false;
                 if (!S.path) return;
                 const E = follow1(key, pathAt(S.path, p), size * 1.2), tl = fnow, lift = liftPx();
                 // the word being sung and how far through it (the pronunciation line follows the same word)
@@ -1090,11 +1170,13 @@ mgu.run({
                         up: (n, px) => {
                             const at = R.n0 + n;
                             if (px > edge) { S.up[at] = 0; return 0; }
-                            const u = (tl - (S.up[at] || (S.up[at] = tl))) / LIFT_MS;
-                            if (u >= 1) return lift;
+                            const u = (tl - (S.up[at] || (S.up[at] = tl))) / LIFT_MS, P = popAt(S, R, n, px, tl, 1), more = P ? size * POP_LIFT * P.k : 0;
+                            if (P) moving = true;
+                            if (u >= 1) return lift + more;
                             moving = true;
-                            return lift * riseOf(u);
+                            return lift * riseOf(u) + more;
                         },
+                        pop: S.pop ? (n, px) => { const P = popAt(S, R, n, px, tl, 1); if (P) P.g *= a; return P; } : undefined,
                     });
                 });
                 if (moving) wordUntil = Math.max(wordUntil, tl + 120);

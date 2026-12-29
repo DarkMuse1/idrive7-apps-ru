@@ -1006,6 +1006,18 @@ class Slot {
     }
 
     /** want: the bottom strip is on the cluster now; c: content() or null. */
+    /** The widget's text and bar faded in steps (its cover and backdrop fade by themselves, _out / _in): for the full map. */
+    fade(out) {
+        if (!!out === !!this.faded || !this.ref) return;
+        this.faded = !!out;
+        (this.fadeTimers || []).forEach(clearTimeout);
+        const n = 8;
+        this.fadeTimers = Array.from({ length: n }, (x, i) => setTimeout(() => {
+            const k = (i + 1) / n, a = out ? 1 - k : k;
+            try { [this.ref, this.bar].forEach((r) => { if (r) this.cr.set(r, { opacity: a }); }); } catch (e) { /* next */ }
+        }, i * 28));
+    }
+
     update(want, c) {
         if (!this.ref) return;
         try {

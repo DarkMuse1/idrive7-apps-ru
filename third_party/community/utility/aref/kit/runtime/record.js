@@ -103,6 +103,12 @@ function wholeGlyph(fo, gx, gy, gw) {
     return fo._whole.has(gx + ',' + gy + ',' + gw);
 }
 
+/** textSweep's glow: faint copies of a letter in three rings (dx, dy in text sizes, alpha), adding up to a soft halo */
+const GLOW = [];
+[[0.045, 8, 0.05], [0.1, 12, 0.026], [0.17, 14, 0.012]].forEach((r, k) => {
+    for (let q = 0; q < r[1]; q++) { const t0 = (q + k * 0.5) * 2 * Math.PI / r[1]; GLOW.push([Math.cos(t0) * r[0], Math.sin(t0) * r[0], r[2]]); }
+});
+
 class Recorder {
     /**
      * w, h: logical size. opts.textScale: device pixels per logical pixel (text then uses the
@@ -360,9 +366,14 @@ class Recorder {
         const at = (p) => { const k = 1 - (p - e0) / F; return k >= 1 ? 1 : k <= 0 ? 0 : k * k * (3 - 2 * k); };
         const step = Math.max(2.5, size * 0.07);        // a slice: ~3.5 px of a 50 px line, a ~4 % step in brightness
         let pen = 0, idx = 0, head = -1, lastA = -1, any = false;
+        // o.pop(index, px) -> null | { s, cx, g }: this letter drawn s times its size about cx (px from the start; the
+        // baseline stays) with a soft glow of strength g behind it (a held last word)
+        let P = null;
         const quad = (a, qx, qy, qw, qh, sx, sy, sw, sh) => {
+            if (P && P.s !== 1) { const cx = x + P.cx; qx = cx + (qx - cx) * P.s; qy = y + (qy - y) * P.s; qw *= P.s; qh *= P.s; }
             const A = Math.max(0, Math.min(255, Math.round(a * 255 * col[3] / 255)));
             this._grow(12);
+            if (A === 0) return;
             if (A !== lastA || head < 0) {
                 head = this.n; lastA = A;
                 this.u[head] = OP.GLYPHS; this.u[head + 1] = aid; this.u[head + 2] = pack([col[0], col[1], col[2], A]); this.u[head + 3] = 0;
@@ -379,6 +390,8 @@ class Recorder {
             if (gw && gh) {
                 const l = pen + g[4] * sc, wide = gw * sc, from = (p) => (o.rtl ? w - p : p);
                 const up = o.up ? o.up(idx, from(pen + adv / 2)) : 0, ty = y + g[5] * sc - up;
+                P = o.pop ? o.pop(idx, from(pen + adv / 2)) : null;
+                if (P && P.g > 0.01) for (let k = 0; k < GLOW.length; k++) quad(P.g * GLOW[k][2], x + l + GLOW[k][0] * size, ty + GLOW[k][1] * size, wide, gh * sc, g[0], g[1], gw, gh);
                 const a0 = at(from(l)), a1 = at(from(l + wide));
                 if (Math.abs(a0 - a1) < 0.02) quad(base + d * (a0 + a1) / 2, x + l, ty, wide, gh * sc, g[0], g[1], gw, gh);
                 else {

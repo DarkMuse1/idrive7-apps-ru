@@ -2384,8 +2384,8 @@
   "no outside air pressure": "нет атмосферного давления",
   "engine unit: no outside air pressure": "блок двигателя: нет атмосферного давления",
   "tyre temperature unit unknown": "единица температуры шин неизвестна",
-  "parked - live diagnostics paused": "???????: live-??????????? ?? ?????",
-  "car not in use - live diagnostics paused": "?? ????????????: live-??????????? ?? ?????",
+  "parked - live diagnostics paused": "Автомобиль припаркован — текущая диагностика приостановлена",
+  "car not in use - live diagnostics paused": "Автомобиль не используется — текущая диагностика приостановлена",
   "Auto (from the car)": "Авто (по данным автомобиля)",
   "Torque gauge max (kgm only)": "Максимум шкалы момента (только kgm)",
   "G-force circle: swap accel / brake (brake on top)": "Круг перегрузки: торможение сверху",
@@ -3785,5 +3785,13 @@
   "Auto (60 while moving, when the car keeps up)": "Авто (60 при движении, если ГУ справляется)",
   "Fast (60 a second)": "Быстро (60 в секунду)",
   "Lyrics frame rate": "Частота кадров текста песни",
-  "Steady (30 a second, even)": "Ровно (30 в секунду)"
+  "Steady (30 a second, even)": "Ровно (30 в секунду)",
+  "Tap a line to jump there": "Нажатие на строку перематывает песню",
+  "Your phone didn't take the jump": "Телефон не выполнил перемотку",
+  "Press BC twice for the full map on the cluster (the steering wheel's scroll wheel where the car doesn't report BC)": "Дважды нажмите BC для полной карты на приборной панели (колёсико на руле, если нажатие BC недоступно)",
+  "BC twice: full map": "Дважды BC: полная карта",
+  "Full map on the cluster now": "Показать полную карту на приборной панели",
+  "Full map now": "Полная карта сейчас",
+  "Fade when a cluster theme comes or goes (Sport)": "Плавный переход при смене темы приборной панели (Sport)",
+  "Fade to Sport": "Плавный переход в Sport"
 }
