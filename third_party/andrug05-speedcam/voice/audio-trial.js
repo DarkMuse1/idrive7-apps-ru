@@ -5,7 +5,7 @@ const {RATE,PcmMixer,wavHeader}=require('./pcm-mixer');
 const fs=require('fs'),path=require('path');
 const BLOCK=RATE/50;
 function isWav(id){return id==='wav48-file'||id==='wav48-live';}
-function isPulse(id){return id==='pulse'||id==='pulse-clean'||id==='pulse-pro';}
+function isPulse(id){return id==='pulse'||id==='pulse-clean'||id==='pulse-pro'||id==='pulse-dsp';}
 function pattern(samples){
  const owner={},intervals=[];
  return {intervals,update(core){

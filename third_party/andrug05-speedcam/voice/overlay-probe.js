@@ -25,11 +25,12 @@ class OverlayProbe {
   return {sourceID:source.sourceID,sinkID:sink.sinkID,before:lists[2],carplay};
  }
  async scan(backend){
-  if(backend&&!['pulse','pulse-clean','pulse-pro','wav48-file','wav48-live','pcm','converter','converter-stable','converter-hold','converter-reset','converter-period','alsa','file'].includes(backend))throw Error('Invalid Overlay backend');
+  if(backend&&!['pulse','pulse-clean','pulse-pro','pulse-dsp','wav48-file','wav48-live','pcm','converter','converter-stable','converter-hold','converter-reset','converter-period','alsa','file'].includes(backend))throw Error('Invalid Overlay backend');
   const p=await this.inventory();let mp;
+  if(backend==='pulse-dsp'&&p.sourceID!==1048)throw Error('Overlay 1048 unavailable');
   if(isPulse(backend)){
    const record=this.s.pulseDiagnostics={at:new Date().toISOString(),backend,experimental:true,stage:'preflight',accepted:false,hardwareAudibilityConfirmed:false};
-   try{await this.o.alsa.checkConverterStream();const runtime=new (require('./pulse-runtime').PulseRuntime)(Object.assign({},this.o,{clean:backend==='pulse-clean'||backend==='pulse-pro',pro:backend==='pulse-pro'}));const pulse=await runtime.check();record.runtime=pulse;record.stage='preflight-passed';return {ok:true,overlayProtocol:2,pulseProtocol:1,pulseProProtocol:1,backend,sourceID:p.sourceID,sinkID:p.sinkID,pulse,carplayConnected:p.before.some(c=>p.carplay.includes(c.sourceID)&&connected(c)),duckingConfirmed:false};}
+   try{await this.o.alsa.checkConverterStream();const runtime=new (require('./pulse-runtime').PulseRuntime)(Object.assign({},this.o,{clean:backend!=='pulse',pro:backend==='pulse-pro'||backend==='pulse-dsp',hybrid:backend==='pulse-dsp'}));const pulse=await runtime.check();record.runtime=pulse;record.stage='preflight-passed';return {ok:true,overlayProtocol:2,pulseProtocol:1,pulseProProtocol:1,dspMixProtocol:1,backend,sourceID:p.sourceID,sinkID:p.sinkID,pulse,carplayConnected:p.before.some(c=>p.carplay.includes(c.sourceID)&&connected(c)),duckingConfirmed:false};}
    catch(e){record.error=e.message;record.stage='preflight-failed';throw e;}
   }
   try{
@@ -60,7 +61,7 @@ class OverlayProbe {
   const converter=backend==='converter'||backend==='converter-stable'||isProfile(backend)||request&&request.probeProfile==='media-overlay-converter';
   const comparison=request&&['smartx-direct','plug-stable'].includes(request.probeProfile)&&backend==='converter-stable';
   if(request&&request.probeProfile&&!comparison&&(!converter||backend!=='alsa'))throw Error('Invalid experimental profile');
-  if(!['pulse','pulse-clean','pulse-pro','wav48-file','wav48-live','pcm','converter','converter-stable','converter-hold','converter-reset','converter-period','alsa','file'].includes(backend)||combined&&request.kind!=='both'&&!(comparison&&request.kind==='voice'))throw Error('Invalid combined Overlay test');
+  if(!['pulse','pulse-clean','pulse-pro','pulse-dsp','wav48-file','wav48-live','pcm','converter','converter-stable','converter-hold','converter-reset','converter-period','alsa','file'].includes(backend)||combined&&request.kind!=='both'&&!(comparison&&request.kind==='voice'))throw Error('Invalid combined Overlay test');
   if(isPulse(backend))return this.testPulse(alive,language,backend);
   const wav=isWav(backend);
   if(converter)return this.testUnifiedConverter(alive,backend,comparison?request:null,language);
@@ -190,7 +191,7 @@ class OverlayProbe {
  async testPulse(alive,language,backend='pulse'){
   if(this.uncertain)throw Error('Previous Overlay route cleanup is uncertain');
   this.last={at:new Date().toISOString(),backend,kind:'both',accepted:false,audibleConfirmed:false,duckingConfirmed:false};
-  try{const run=this.o.testPulseOutput||require('./pulse-output').testPulseOutput;const result=await run(this.s,Object.assign({},this.o,{language,clean:backend==='pulse-clean'||backend==='pulse-pro',pro:backend==='pulse-pro'}),alive);Object.assign(this.last,result,{accepted:true});return {ok:true,overlayProtocol:2,pulseProtocol:1,pulseProProtocol:1,overlay:this.last,requiresListening:true};}
+  try{const run=this.o.testPulseOutput||require('./pulse-output').testPulseOutput;const result=await run(this.s,Object.assign({},this.o,{language,clean:backend!=='pulse',pro:backend==='pulse-pro'||backend==='pulse-dsp',hybrid:backend==='pulse-dsp'}),alive);Object.assign(this.last,result,{accepted:true});return {ok:true,overlayProtocol:2,pulseProtocol:1,pulseProProtocol:1,dspMixProtocol:1,overlay:this.last,requiresListening:true};}
   catch(e){this.last.error=e.message;if(/cleanup uncertain|ownership uncertain|still present/.test(e.message)){this.uncertain=true;this.last.cleanupError=e.message;}throw e;}
  }
  async testUnifiedConverter(alive,backend,comparison,language){

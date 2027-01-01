@@ -21,7 +21,7 @@ class Design {
         this.ref = null; this.mtime = 0; this.loaded = false; this.shown = false; this.busy = false;
     }
 
-    /** The layer: made only once a design file is there and the setting is on (5.5 MB of the renderer's memory). */
+    /** The layer: made only once a design file is there and the setting is on (10.5 of the renderer's 16 MB: no map or theme beside it). */
     create() {
         if (!this.cr || this.ref) return;
         if (!fs.existsSync(this.file)) return;

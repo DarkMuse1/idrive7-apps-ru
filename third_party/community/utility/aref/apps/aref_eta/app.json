@@ -2,7 +2,7 @@
   "id": "aref_eta",
   "title": "ETA Bar",
   "description": "Apple Maps' arrival time, time left and distance on the instrument cluster while Apple Maps guides on CarPlay. Two presets: the bottom strip's blank space (black, smoked, outline or plain), or an island at the top that pops out of the driver attention camera like iPhone's Dynamic Island, once or every 10 s to 5 min. Updates with every route change. Starts with the car. Needs the Cluster renderer tool from the Store.",
-  "version": "1.42.0",
+  "version": "1.45.1",
   "vendor": "aref",
   "loggingId": "OAR7",
   "mguAppStartType": "autostart",
@@ -81,17 +81,19 @@
       "_optional": "the street name under the island",
       "currentLocation": "rs"
     },
-    "de.bmw.body.Light": {
-      "_optional": "BC pressed twice: the full map",
-      "IndicatorSteeringColumn": "s"
-    },
-    "de.bmw.infotainment.controlelements.SteeringWheelPushButton": {
-      "_optional": "the scroll wheel pressed twice, where BC isn't reported: the full map",
-      "statusRotaryPress": "rs"
+    "de.bmw.body.steeringwheelcomfort.SteeringWheelClimate": {
+      "_optional": "heated steering pressed: the strip steps aside before BMW's pop-up shows (read only)",
+      "heatingState": "rs"
     },
     "de.bmw.infotainment.vehicle.CDS": {
-      "_optional": "oil and coolant temperature in the second slot",
+      "_optional": "oil and coolant temperature in the second slot; engine on or off for the music widget's gauge numbers",
+      "statusEngineSpeed2": "rs",
       "statusEngineTemperature": "rs"
+    },
+    "de.bmw.infrastructure.VehicleCondition": {
+      "_optional": "whether BMW shows the gauge's numbers (ignition on) or not",
+      "VehicleCondition": "s",
+      "vehicleConditionNoCrc": "s"
     },
     "de.bmw.infotainment.vehicle.CDS2": {
       "_optional": "g in the second slot",
@@ -498,7 +500,7 @@
       "options": [
         [
           "bmw",
-          "Like BMW's (up to the ring, numbers show through)"
+          "Like BMW's (to the ring, its numbers on top)"
         ],
         [
           "custom",
@@ -793,22 +795,15 @@
       "default": true
     },
     {
-      "key": "full_map",
-      "label": "Press BC twice for the full map on the cluster (the steering wheel's scroll wheel where the car doesn't report BC)",
+      "key": "nav_glass",
+      "label": "Apple Maps directions and arrival in one glass bar, the map behind it",
       "type": "bool",
       "default": true,
-      "short": "BC twice: full map"
-    },
-    {
-      "key": "full_map_on",
-      "label": "Full map on the cluster now",
-      "type": "bool",
-      "default": false,
-      "short": "Full map now"
+      "short": "Glass directions bar"
     },
     {
       "key": "mode_fade",
-      "label": "Fade when a cluster theme comes or goes (Sport)",
+      "label": "Fade when a cluster theme comes (Sport)",
       "type": "bool",
       "default": true,
       "short": "Fade to Sport"

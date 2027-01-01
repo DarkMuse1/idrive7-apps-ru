@@ -1,9 +1,9 @@
 {
   "id": "bmwcaminfo-voice",
   "kind": "tool",
-  "version": "0.1.64",
+  "version": "0.1.65",
   "title": "BMW Camera Voice Service",
-  "description": "SpeedCAM voice alerts and dynamic beeper with M4A, PulseAudio, Pulse Clean and Pulse Pro support",
+  "description": "ID7 voice and beeper mixer with M4A, Pulse, Overlay and optional CarPlay DSP Mix",
   "enable": [
     {
       "unit": "bmwcaminfo-voice.service",
@@ -68,7 +68,7 @@
     {
       "path": "audio-trial.js",
       "mode": "0644",
-      "sha256": "c429aa25f8122eac70e344c9923c4ca83c8a536e8a5c441fd7fd60c9a1574879"
+      "sha256": "78ec6a5ad5f43692acd5f910e61ac720e851455f37de2951e6cc647321069671"
     },
     {
       "path": "audio-profiles.js",
@@ -83,7 +83,7 @@
     {
       "path": "voice.js",
       "mode": "0644",
-      "sha256": "123e311f67dfd434509147d4d7fe65685336f370d87e7008688ab10a92dab8c7"
+      "sha256": "cc0a544a3e3ccd5d5cfc7ee88805ee901ba52338fea7db4f625c98d180c44331"
     },
     {
       "path": "audio-manifest.json",
@@ -833,7 +833,7 @@
     {
       "path": "channel-diagnostics.js",
       "mode": "0644",
-      "sha256": "df81ebfe9f083e3bb0075c1e37e121548d2b076f9bbce269df2c09f31e9a345f"
+      "sha256": "5cc4ce20f341839d05cd3651faf2e0585f054a2d836d1f322ce90116d0950dea"
     },
     {
       "path": "diagnostics/voice.m4a",
@@ -873,7 +873,7 @@
     {
       "path": "audio-output.js",
       "mode": "0644",
-      "sha256": "3e1c525e5baee924daa0d04fca5cbffbb6bdcf5ad63e13d4360fdb678c3eed2e"
+      "sha256": "3735ea2c41fc44d77a345fe7b63e5595099991cc2a673751b9920677a32ed40f"
     },
     {
       "path": "command-control.js",
@@ -893,12 +893,12 @@
     {
       "path": "overlay-probe.js",
       "mode": "0644",
-      "sha256": "6eacc460299009e57495f34d4f558b469c9cf0e04f93751428d8ec95c558622f"
+      "sha256": "51d7f331aaa019e2ee44a931f0e8dc7b92bc03208a739ec211e2f4e6f0e6b924"
     },
     {
       "path": "overlay-output.js",
       "mode": "0644",
-      "sha256": "7f9321d1b6d7d385e36dc41b3747960468a43c33bddcfdd2bda743ae7ebd7f82"
+      "sha256": "bd74ea6bc56785ba3adb7dc6731a93e85760a820b576253e956fae6d85bc9e4b"
     },
     {
       "path": "carplay-duck-control.js",
@@ -913,7 +913,7 @@
     {
       "path": "audio-report.js",
       "mode": "0644",
-      "sha256": "6cf24429285f4f23e40ea4ef088850860283c8fe2c486ba3f679ebf1e50ee2e7"
+      "sha256": "36503456a1f9c153f6b0a9525ea75f70bc53cfca7dbf632b3d5c15c265109f0e"
     },
     {
       "path": "converter-output.js",
@@ -938,7 +938,7 @@
     {
       "path": "music-ducker.js",
       "mode": "0644",
-      "sha256": "697e7613a2a5124863026224715bf048e167dd9c4c584ef2106e23e88949608d"
+      "sha256": "ea0ee35e224e3a588922295af5de35d470d79c811806a106c57c036b1f13d555"
     },
     {
       "path": "pulse-runtime.js",
@@ -948,7 +948,7 @@
     {
       "path": "pulse-output.js",
       "mode": "0644",
-      "sha256": "e92140b1b599cb0af36bfa5cc954c11b7aeeb148e1bc50a4db2a52966abb3656"
+      "sha256": "071497b037fc8d72e20d03c16e93fddd70597743dd2c5765b6fd7e32a6e13c05"
     },
     {
       "path": "pulse/provenance.json",
@@ -3929,6 +3929,16 @@
       "path": "overlay-history.js",
       "mode": "0644",
       "sha256": "b36911c093a7203ba3d88121aff990fefd855bf87a6b6ad4a801e028bba90695"
+    },
+    {
+      "path": "dsp-client.js",
+      "mode": "0644",
+      "sha256": "61d29db1b5b915154ca5863d5ad60d068c2487e25c168d4b184195b129898c27"
+    },
+    {
+      "path": "hybrid-output.js",
+      "mode": "0644",
+      "sha256": "3b85bc64e3bdc3e1af6f5eac031a7ecf07d6e54f54fba36cc08933945de3e9ea"
     }
   ],
   "units": [

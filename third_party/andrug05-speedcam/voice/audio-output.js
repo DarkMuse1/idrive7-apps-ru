@@ -8,15 +8,20 @@ const {createConverterOutput}=require('./converter-output');
 const mix=require('./mixer-settings'),history=require('./overlay-history');
 class AudioOutput {
  constructor(service,options){this.s=service;this.options=options||{};this.profiles={};this.alsa=new AlsaOutput(service,options);this.fifo=new MixedOutput(service,options);this.converter=createConverterOutput(service,this.options,false);}
- get running(){return (this.pulsePro&&this.pulsePro.running)||(this.pulseClean&&this.pulseClean.running)||(this.pulse&&this.pulse.running)||Object.keys(this.profiles).map(k=>this.profiles[k].running).find(Boolean)||(this.stableConverter&&this.stableConverter.running)||this.alsa.running||this.converter.running||(this.overlayConverter&&this.overlayConverter.running)||this.fifo.running||(this.overlayAlsa&&this.overlayAlsa.running)||(this.overlayFifo&&this.overlayFifo.running);}
+ get running(){return (this.pulseDsp&&this.pulseDsp.running)||(this.pulsePro&&this.pulsePro.running)||(this.pulseClean&&this.pulseClean.running)||(this.pulse&&this.pulse.running)||Object.keys(this.profiles).map(k=>this.profiles[k].running).find(Boolean)||(this.stableConverter&&this.stableConverter.running)||this.alsa.running||this.converter.running||(this.overlayConverter&&this.overlayConverter.running)||this.fifo.running||(this.overlayAlsa&&this.overlayAlsa.running)||(this.overlayFifo&&this.overlayFifo.running);}
  get overlayRoute(){if(!this.overlayAdapter)this.overlayAdapter=new (require('./overlay-output').OverlayOutput)(this.s,this.options);return this.overlayAdapter;}
  prewarm(){
-  if(this.s.audioBackend!=='pulse-pro'||!this.s.audioOverlay||this.s.diagnosticBusy||this.s.fileFallback)return false;
+  if(!['pulse-pro','pulse-dsp'].includes(this.s.audioBackend)||!this.s.audioOverlay||this.s.diagnosticBusy||this.s.fileFallback)return false;
   const levels=mix.get(this.s,this.options);
   if(levels.voice===0&&levels.beeper===0)return false;
   return this.current.prewarm();
  }
  get current(){
+  if(this.s.audioBackend==='pulse-dsp'){
+   if(!this.s.audioOverlay)throw Error('DSP Mix requires Overlay fallback');
+   if(!this.pulseDsp)this.pulseDsp=require('./pulse-output').createPulseOutput(this.s,Object.assign({},this.options,{clean:true,pro:true,hybrid:true}));
+   return this.pulseDsp;
+  }
   if(this.s.audioBackend==='pulse-pro'){
    if(!this.s.audioOverlay)throw Error('Pulse Pro requires Overlay');
    if(!this.pulsePro)this.pulsePro=require('./pulse-output').createPulseOutput(this.s,Object.assign({},this.options,{clean:true,pro:true}));
@@ -56,8 +61,8 @@ class AudioOutput {
   const out=this.current,run=()=>out.speak(file,volume,permit);
   return !out.musicDuckWrapped&&this.s.musicDucker&&volume>0?this.s.musicDucker.withVoice(permit,run,600,levels):run();
  }
- clear(owner){[...Object.keys(this.profiles).map(k=>this.profiles[k]),this.pulse,this.pulseClean,this.pulsePro,this.stableConverter,this.alsa,this.converter,this.fifo,this.overlayAlsa,this.overlayConverter,this.overlayFifo].filter(Boolean).forEach(m=>m.clear(owner));}
- async releaseIdle(){for(const pulse of [this.pulse,this.pulseClean,this.pulsePro])if(pulse&&pulse.running){await pulse.finishSession();if(this.s.lastError)throw Error(this.s.lastError);}if(this.pulsePro)await this.pulsePro.cool();for(const k of Object.keys(this.profiles)){const out=this.profiles[k];if(out.running){if(isWav(k))throw Error('Audio busy; wait for WAV playback');if(out.pending())throw Error('Audio busy; wait for voice and beeper');await out.finishSession();if(out.s.lastError)throw Error(out.s.lastError);}}}
- async close(){await Promise.all([...Object.keys(this.profiles).map(k=>this.profiles[k]),this.pulse,this.pulseClean,this.pulsePro,this.stableConverter,this.alsa,this.converter,this.fifo,this.overlayAlsa,this.overlayConverter,this.overlayFifo].filter(Boolean).map(m=>m.close()));}
+ clear(owner){[...Object.keys(this.profiles).map(k=>this.profiles[k]),this.pulse,this.pulseClean,this.pulsePro,this.pulseDsp,this.stableConverter,this.alsa,this.converter,this.fifo,this.overlayAlsa,this.overlayConverter,this.overlayFifo].filter(Boolean).forEach(m=>m.clear(owner));}
+ async releaseIdle(){for(const pulse of [this.pulse,this.pulseClean,this.pulsePro,this.pulseDsp])if(pulse&&pulse.running){await pulse.finishSession();if(this.s.lastError)throw Error(this.s.lastError);}if(this.pulsePro)await this.pulsePro.cool();if(this.pulseDsp){this.pulseDsp.activity.stop();await this.pulseDsp.cool();}for(const k of Object.keys(this.profiles)){const out=this.profiles[k];if(out.running){if(isWav(k))throw Error('Audio busy; wait for WAV playback');if(out.pending())throw Error('Audio busy; wait for voice and beeper');await out.finishSession();if(out.s.lastError)throw Error(out.s.lastError);}}}
+ async close(){await Promise.all([...Object.keys(this.profiles).map(k=>this.profiles[k]),this.pulse,this.pulseClean,this.pulsePro,this.pulseDsp,this.stableConverter,this.alsa,this.converter,this.fifo,this.overlayAlsa,this.overlayConverter,this.overlayFifo].filter(Boolean).map(m=>m.close()));}
 }
 module.exports={AudioOutput};

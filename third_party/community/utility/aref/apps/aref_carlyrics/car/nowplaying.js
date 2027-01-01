@@ -45,6 +45,8 @@ const SKIP_FIELD = /^(prev|next|playlist|history|queue|browse|search|list)/i;
 // fields whose "position" is a place in a list (currentItemPosition = { position: 3, totalNumber: 20 }), not a time
 const NOT_TIME_FIELD = /(itemposition|listposition|index|number|count)/i;
 
+const COVER_DIR = '/tmp/mediaramdisk_hu/covers/', COVER_EARLY_MS = 3000, OTHER_MS = 700;     // (other sources: see NowPlaying.other)
+
 function shortName(iface) { return iface.split('.').pop(); }
 
 /** The instance names a generated interface config names (arrays, objects or one string), else fallback. */
@@ -168,7 +170,8 @@ class NowPlaying {
      * signals: ctx.signals (kit/runtime/signals.js). ifaces: [{ iface, instances: [fallback names] }],
      * each declared in app.json "signals" (with "*", so the install generates every field).
      */
-    constructor(signals, log, ifaces) {
+    constructor(signals, log, ifaces, opts) {
+        this.opts = opts || {};
         this.signals = signals;
         this.log = log;
         this.ifaces = ifaces;
@@ -280,9 +283,47 @@ class NowPlaying {
         return best;
     }
 
+    /**
+     * What BMW itself shows as playing (HmiMediaState), when that is another source than the player above: a video or podcast app of the
+     * car's own, Bluetooth, radio... (Dec 30, Aref's car: a YouTube video in RideTube, while CarPlay's paused song stayed on our widget).
+     * opts.any only: Car Lyrics wants songs. The player wins while it plays, and when both name the same title. null: nothing else.
+     * own: true (its picture is only ever the car's file, never looked up as a song).
+     */
+    other(direct) {
+        let m = null, p = null;
+        this.store.forEach((e) => { if (/HmiMediaState$/.test(e.iface)) { if (e.field === 'mainMenuMetadata') m = e; else if (e.field === 'trackProgress') p = e; } });
+        const v = m && m.value, line = (x) => { const t = String(x || '').trim(); return /^unknown( (artist|album|title))?$/i.test(t) ? '' : t; };
+        const title = v && typeof v === 'object' ? line(v.firstLineText) : '', now = Date.now(), flat = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9\u00c0-\uffff]+/g, '');
+        if (!title || (direct && (direct.playing || flat(direct.title) === flat(title)))) { this.otherT = null; return null; }
+        const O = this.otherT && this.otherT.title === title ? this.otherT : (this.otherT = { title: title, at: now, meta: m.at, first: !m.changes, cover: null, coverT: 0, scan: 0 });
+        // (BMW's lines change one after the other on a skip: the new artist under the old title for a moment)
+        if (direct && now - O.at < OTHER_MS) return null;
+        const g = p && p.value, el = g && Number(g.elapsed), to = g && Number(g.total), has = g && g.hasProgress !== false && to > 0;
+        if (has && el !== O.el) { O.moved = O.el === undefined ? 0 : now; O.el = el; }
+        const artist = line(v.secondLineText), album = line(v.thirdLineText);
+        return { title: title, artist: artist, album: album === title || album === artist ? '' : album, cover: this._otherCover(O, direct), duration: has ? to * 1000 : null, position: has && el >= 0 ? el * 1000 : null,
+            positionAt: p ? p.at : m.at, playing: !!(O.moved && now - O.moved < 2500), state: '', at: m.at, from: 'HmiMediaState', direct: true, own: true };
+    }
+    /** The picture the car's media service wrote for it: the newest one since the title came, not CarPlay's (its own files) nor the player's. */
+    _otherCover(O, direct) {
+        const now = Date.now();
+        if (now - O.scan < (O.cover ? 2000 : 250)) return O.cover;
+        O.scan = now;
+        try {
+            const dir = this.opts.coverDir || COVER_DIR;
+            fs.readdirSync(dir).filter((n) => /\.jpe?g$/i.test(n) && !/wifi/i.test(n) && !(direct && direct.cover === dir + n)).forEach((n) => {
+                const t = fs.statSync(dir + n).mtime.getTime();
+                if (t > O.coverT && (O.first || t >= O.meta - COVER_EARLY_MS)) { O.cover = dir + n; O.coverT = t; }
+            });
+        } catch (e) { /* no folder yet */ }
+        return O.cover;
+    }
+
     /** The best track among every value seen, or null. */
     track() {
         const direct = this.player();
+        const other = this.opts.any ? this.other(direct) : null;
+        if (other) return other;
         if (direct) return direct;
         let best = null;
         this.store.forEach((e, key) => {

@@ -15,6 +15,7 @@
  * KB at most then, nothing in between.
  * Node 8. Never throws out: every call is caught.
  */
+const DIGITS = require('./digits');
 const { Canvas } = require('./kit/canvas');
 let PX = null;                     // the pixel work in WebAssembly (Car Lyrics' art/px.js); without it the JavaScript here
 try { PX = require('./px'); PX.load().catch(() => {}); } catch (e) { PX = null; }
@@ -31,7 +32,19 @@ const FADE_STEPS = [0.03, 0.1, 0.22, 0.36, 0.5, 0.64, 0.78, 0.9, 0.97, 1], FADE_
 // a new song's pictures are shown once the cluster has written them (its count of each layer's writes, asked for every
 // WAIT_POLL_MS), else after WAIT_MS (WAIT_BLIND_MS where no count has ever come)
 const WAIT_POLL_MS = 70, WAIT_MS = 2000, WAIT_BLIND_MS = 450;
+// Dec 30 (Aref: "no blank cover for any seconds ... the music widget doesn't spin"): a skip keeps the last song's cover, backdrop,
+// title and artist up until the new cover is written, then everything changes together in a card turn like Car Lyrics' (Next
+// and Previous the other way). The cluster plays it itself from `animate` keys (nothing sent per frame); no cover within
+// FLIP_HOLD_MS: the card turns to the plain music tile with the new title, and turns again when the cover comes
+const FLIP_MS = 600, SWAP_MS = 260, XFADE_MS = 320, FLIP_HOLD_MS = 1000, FLIP_LAG_MS = 25;   // (LAG: the cluster starts the keys a moment after we send them)
+const FLIP_LIFT = 0.06, FLIP_SHADE = 0.45, FLAT = 0.002, RAMP_STEP_MS = 40;   // the card smaller mid-turn, darker as it turns; FLAT: under half a px wide, nothing is drawn
+const Z_COVER = [25, 26], Z_TILE = 28, Z_SHADE = 27;      // a cover layer for each of the two backdrops, the plain tile's, and the shade over the card
+const TILE_R = 14;                                        // the plain tile's corners (noCover)
+const SHADE_FS = '#version 100\nprecision mediump float;varying vec2 v_uv;uniform float u_a;uniform float u_s;uniform float u_r;uniform float u_n;void main(){'
+    + 'vec2 q=abs(v_uv-0.5)-(0.5-u_r);float m=clamp(0.5-(length(max(q,0.0))-u_r)*u_n,0.0,1.0);'
+    + 'float g=clamp(0.5+u_s*(v_uv.x-0.5),0.0,1.0);gl_FragColor=vec4(0.0,0.0,0.0,u_a*m*(0.45+0.55*g));}';
 const CAR_COVERS = '/tmp/mediaramdisk_hu/covers/';    // the only folder the cluster tool reads a cover from (its jpeg op)
+const SHARED_COVERS = '/tmp/aref_covers/';              // (Dec 30) ... and, on a tool with cr.jpegShared, the folder both apps share covers in
 const WHITE = [255, 255, 255, 255], GRAY = [152, 152, 159, 255], DIM = [99, 99, 102, 255];
 
 const cToF = (c) => (typeof c === 'number' ? Math.round(c * 9 / 5 + 32) : null);
@@ -137,7 +150,7 @@ function softGlow(cv, cx, cy, rx, ry, maxA) {
 }
 
 const SOFT_WHITE = [208, 209, 215, 255];      // the artist and the time over the light shade (GRAY was faint on a bright cover)
-const NIGHT = [6, 8, 16, 255], SHADE = 0.5, GLOW_R = 3, GLOW_A = 0.6;
+const NIGHT = [6, 8, 16, 255], SHADE = 0, GLOW_R = 3, GLOW_A = 0.85;      // (Dec 30, Aref: on a white cover the wide shade, 0.5, made the middle darker than the edges: only the letters' own shadow now, a little stronger)
 /** A soft shadow under text: what paint(canvas, top) writes, blurred and laid under it, in the strip y0 .. y0 + h. */
 function textGlow(cv, paint, y0, h) {
     const q = new Canvas(cv.w, h); q.clear([0, 0, 0, 0]); paint(q, y0);
@@ -191,7 +204,7 @@ function draw(c, fonts) {
             // light, wide one in the cluster's own night blue, darkest behind the names and gone long before the picture's
             // edges; the letters themselves are kept readable by a small soft shadow of their own (textGlow)
             const A = SHADE, L = x0 + 34, R = x0 + n - 34, T = y0 + n * 0.45, Bt = y0 + n + 62, ease = (t) => (t >= 1 ? 0 : 1 - t * t * t * (t * (6 * t - 15) + 10));
-            for (let y = 0; y < SH; y++) {
+            if (A > 0) for (let y = 0; y < SH; y++) {
                 const dy = y < T ? (T - y) / T : y > Bt ? (y - Bt) / (SH - Bt) : 0;
                 for (let x = 0; x < SW; x++) {
                     const dx = x < L ? (L - x) / L : x > R ? (x - R) / (SW - R) : 0, a = A * ease(Math.sqrt(dx * dx + dy * dy));
@@ -209,7 +222,8 @@ function draw(c, fonts) {
             softGlow(cv, SW / 2, cy, rx, ry, 0.66);
         }
         // (Dec 22) the cover is always a layer of its own over this tile (Slot._send), so this picture is drawn once a song
-        noCover(cv, x0, y0, n);
+        // (Dec 30) with a card on the cluster (a song on display) the tile is a card of its own, so a skip's turn never shows this one behind it
+        if (m.tile !== false) noCover(cv, x0, y0, n);
         const C = { align: 'center' };
         cv.text(fit(m.title, 30, SW - 20, B), SW / 2, y0 + n + 42, 30, WHITE, Object.assign({}, B, C));
         cv.text(fit(m.artist, 24, SW - 20, M), SW / 2, y0 + n + 76, 24, m.bmw ? SOFT_WHITE : GRAY, Object.assign({}, M, { align: 'center' }));
@@ -274,23 +288,68 @@ function drawBar(m, fonts, st) {
     }
     if (st.time === 'above' && bladeTop !== null) cv.text(tt, bx + bw, bladeTop - 3, 18, WHITE, Object.assign({ align: 'right' }, M));
     else if (st.time === 'above') cv.text(tt, bx + bw, BAR_Y - 12, 20, WHITE, Object.assign({ align: 'right' }, M));
-    else cv.text(tt, bx + bw + 10, BAR_Y + 6, 18, st.light ? SOFT_WHITE : GRAY, M);
+    else {
+        // (Dec 30: no wide shade under it any more: a thin dark rim keeps it readable on a white cover)
+        if (st.light) [[0, 1], [1, 0], [-1, 0], [0, -1], [1, 1], [-1, 1]].forEach((d) => cv.text(tt, bx + bw + 10 + d[0], BAR_Y + 6 + d[1], 18, [6, 8, 16, 90], M));
+        cv.text(tt, bx + bw + 10, BAR_Y + 6, 18, st.light ? WHITE : GRAY, M);
+    }
     return Buffer.from(cv.d.buffer, cv.d.byteOffset, cv.d.length);
 }
 
 // the backdrop's picture: 420 x 416 on the 525 x 520 box (Dec 16, Aref: the background looked blurry; at 300 x 300
 // the car's 600 px cover was stretched 1.75x), about 700 KB to the cluster a song (the map shares that budget)
-const BW = 416, BH = 416;           // (square: the cover's own shape; Dec 17)
+const BW = 352, BH = 352;           // (Dec 31: 416 till then. A skip sends one of these; the map takes nearly all the cluster's link can carry, so 28 % less comes sooner, and two are ~0.8 MB less of its memory)
+//           // (square: the cover's own shape; Dec 17)
 const FW = 208, FH = 206;           // the blurred fill under it (Music backdrop zoom > Blurred fill): soft, so small
 const FILL_BLUR = 10, FILL_DIM = 0.5;  // its blur (px of its 208) and dimming: soft and a little darker, so the sharp cover reads on it
 const MW = 300, MH = 300;                              // the shape's alpha is worked out at this size, then scaled up
 // its rect, from the slot's centre: the inside of the right gauge (cluster x 1280-1800, y 90-610 at the default place)
 // the backdrop's box on the cluster, from its centre: BMW's music art region in the Flume photo (panel px TL 1269,95
 // TR 1705,95 R 1794,357 BR 1646,613 BL 1451,613 ML 1522,357; the slot's centre 1465,340)
-const BG = { dx: 66, dy: 14, w: 525, h: 520 };
+const BG = { dx: 52, dy: 15, w: 553, h: 550 };     // (Dec 31: 28 px more to the left, 14 up: the tip of BMW's thin band under the 100 lay outside)
 // Settings > Music backdrop: shapes in the box (0..1 each way), drawn with soft edges
 // (a repeated point, the last one closing on the first most of all, is dropped: a zero-length edge made every
 // distance NaN, and NaN counted as inside, the whole box: Dec 16, the gray-face shape showed as a square)
+// BMW's own gauge face, clockwise, in cluster px at the default place (his photos of Dec 30, measured from our own drawing in them): the ring's thin line from the top left, then its side
+// beside the map from the bottom corner up, 2 px past it so no sliver of BMW's face shows there (two straight lines, round where they meet) to the thin band under the 100
+const FACE_RING = [[1300, 92.7], [1332, 95.2], [1395.1, 103.6], [1425, 108], [1450, 112], [1490.2, 118], [1532.2, 128.6], [1552.4, 134], [1580.7, 145.7], [1606.1, 160.3], [1636.5, 182.1], [1656.4, 198.8], [1676.9, 216.5], [1697, 236], [1719, 258.1], [1738.4, 279.2], [1753.2, 301.3], [1761.8, 319.9], [1765.7, 341.7], [1765, 362.5], [1759.9, 383.1], [1748.1, 411.4], [1734.6, 438.3], [1718.4, 466.8], [1692.1, 509.4], [1672, 537.4], [1647.9, 565.8], [1629.2, 583.8], [1610, 594], [1579.8, 601], [1530, 603.5], [1424, 604]];
+const FACE_SIDE = [[1424, 604], [1514, 369], [1519, 331], [1364, 122], [1291, 113], [1284, 93], [1300, 92]], FACE_ROUND = [0, 60, 60, 110, 0, 0];     // (Dec 30: 26 at the top read as a bend)
+/** A line through the points made smooth (Catmull-Rom, then evened out); its ends stay. */
+function smoothLine(P, rounds) {
+    const n = P.length, at = (i) => P[Math.max(0, Math.min(n - 1, i))];
+    let L = [];
+    for (let i = 0; i < n - 1; i++) for (let k = 0; k < 6; k++) {
+        const t = k / 6, a = at(i - 1), b = at(i), c = at(i + 1), d = at(i + 2);
+        L.push([0, 1].map((m) => 0.5 * (2 * b[m] + (c[m] - a[m]) * t + (2 * a[m] - 5 * b[m] + 4 * c[m] - d[m]) * t * t + (3 * b[m] - a[m] - 3 * c[m] + d[m]) * t * t * t)));
+    }
+    L.push(P[n - 1]);
+    for (let r = 0; r < rounds; r++) L = L.map((q, i) => (i && i < L.length - 1 ? [0, 1].map((m) => (L[i - 1][m] + 2 * q[m] + L[i + 1][m]) / 4) : q));
+    return L.filter((q, i) => i % 2 === 0 || i === L.length - 1);
+}
+/** Straight between the points, each corner rounded over r px. */
+function roundedLine(P, r) {
+    const out = [P[0]];
+    for (let i = 1; i < P.length - 1; i++) {
+        const a = P[i - 1], b = P[i], c = P[i + 1], la = Math.hypot(a[0] - b[0], a[1] - b[1]), lc = Math.hypot(c[0] - b[0], c[1] - b[1]), q = Math.min(r[i] || 0, la / 2, lc / 2);
+        if (!q) { out.push(b); continue; }
+        const s = [b[0] + (a[0] - b[0]) * q / la, b[1] + (a[1] - b[1]) * q / la], e = [b[0] + (c[0] - b[0]) * q / lc, b[1] + (c[1] - b[1]) * q / lc];
+        for (let k = 0; k <= 8; k++) { const t = k / 8; out.push([0, 1].map((m) => s[m] * (1 - t) * (1 - t) + 2 * b[m] * t * (1 - t) + e[m] * t * t)); }
+    }
+    return out.concat([P[P.length - 1]]);
+}
+function faceOutline() {
+    const x0 = DEF.x + BG.dx - BG.w / 2, y0 = DEF.y + BG.dy - BG.h / 2;
+    return smoothLine(FACE_RING, 24).concat(roundedLine(FACE_SIDE, FACE_ROUND).slice(1, -1)).map((q) => [(q[0] - x0) / BG.w, (q[1] - y0) / BG.h]);
+}
+/**
+ * Music backdrop edges > Like BMW's (Dec 31, from his photos: stopping inside the numbers left a dark gap to the ring and a hook at the top): BMW's
+ * whole face, out to the ring's line and to the tip of the thin band under the 100. BMW's own numbers show through it (cutNumbers).
+ */
+const BAND = [[1241.5, 89], [1300, 92.7], [1332, 95.2], [1395.1, 103.6], [1425, 108], [1450, 112], [1490.2, 118], [1490, 291], [1364, 122], [1345, 120], [1291, 113.5], [1254, 110.5]];
+const toBox = (q) => [(q[0] - (DEF.x + BG.dx - BG.w / 2)) / BG.w, (q[1] - (DEF.y + BG.dy - BG.h / 2)) / BG.h];
+const ramp = (x, a, b) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const CW = Math.round(BG.w / 3), CH = Math.round(BG.h / 3);     // the coat's picture: only soft light and shade (Dec 31: 2.4 MB of the cluster's 16 for all apps when full size; it ran out and the map stayed away)
+const BOX0 = { x: DEF.x + BG.dx - BG.w / 2, y: DEF.y + BG.dy - BG.h / 2 };       // the box at the default place
 const poly = (pts) => ({ poly: pts.filter((p, i) => { const q = pts[(i + 1) % pts.length]; return pts.length < 2 || p[0] !== q[0] || p[1] !== q[1]; }) });
 const arc = (cx, cy, rx, ry, a0, a1, n) => {
     const out = [];
@@ -317,7 +376,10 @@ const SHAPES = {
     // and filled from their neighbours, kept off the 0 (x 1739 at most beside it). The lower left 2-12 px further
     // out from y 500 down (Dec 17, Aref's photo: BMW's gray face showed past the art there, a second edge; measured
     // against the widget's own cover and title in the photo; that edge is a soft fade on the bare-gauge photo)
-    bmw: poly([[0.009, 0.000], [0.025, 0.000], [0.041, 0.000], [0.057, 0.000], [0.073, 0.000], [0.089, 0.000], [0.105, 0.000], [0.121, 0.000], [0.137, 0.000], [0.153, 0.000], [0.168, 0.002], [0.183, 0.006], [0.199, 0.009], [0.216, 0.013], [0.234, 0.016], [0.251, 0.020], [0.269, 0.023], [0.287, 0.026], [0.304, 0.030], [0.322, 0.034], [0.337, 0.036], [0.353, 0.039], [0.369, 0.042], [0.385, 0.044], [0.400, 0.046], [0.416, 0.048], [0.433, 0.050], [0.449, 0.053], [0.465, 0.057], [0.481, 0.062], [0.496, 0.066], [0.512, 0.071], [0.527, 0.076], [0.543, 0.080], [0.560, 0.085], [0.576, 0.090], [0.590, 0.100], [0.604, 0.111], [0.618, 0.120], [0.632, 0.129], [0.646, 0.139], [0.659, 0.149], [0.672, 0.160], [0.684, 0.171], [0.698, 0.182], [0.713, 0.192], [0.728, 0.201], [0.744, 0.210], [0.760, 0.220], [0.769, 0.236], [0.778, 0.252], [0.789, 0.265], [0.802, 0.278], [0.816, 0.290], [0.830, 0.302], [0.843, 0.313], [0.855, 0.326], [0.863, 0.340], [0.871, 0.354], [0.880, 0.372], [0.889, 0.391], [0.888, 0.410], [0.888, 0.430], [0.887, 0.446], [0.887, 0.462], [0.885, 0.480], [0.885, 0.496], [0.889, 0.513], [0.892, 0.531], [0.895, 0.547], [0.900, 0.567], [0.904, 0.587], [0.896, 0.606], [0.887, 0.625], [0.880, 0.640], [0.873, 0.657], [0.865, 0.673], [0.856, 0.690], [0.847, 0.706], [0.839, 0.722], [0.830, 0.737], [0.820, 0.754], [0.811, 0.770], [0.800, 0.785], [0.790, 0.799], [0.780, 0.812], [0.770, 0.826], [0.761, 0.839], [0.751, 0.852], [0.741, 0.865], [0.730, 0.877], [0.719, 0.890], [0.709, 0.902], [0.698, 0.914], [0.687, 0.927], [0.674, 0.944], [0.663, 0.958], [0.637, 0.974], [0.270, 0.943], [0.288, 0.920], [0.302, 0.882], [0.330, 0.843], [0.355, 0.766], [0.375, 0.727], [0.395, 0.688], [0.416, 0.649], [0.427, 0.610], [0.438, 0.571], [0.449, 0.532], [0.454, 0.490], [0.452, 0.454], [0.435, 0.414], [0.418, 0.375], [0.391, 0.335], [0.364, 0.295], [0.337, 0.255], [0.310, 0.216], [0.283, 0.176], [0.256, 0.136], [0.230, 0.096], [0.209, 0.066], [0.182, 0.051], [0.119, 0.043], [0.086, 0.038], [0.036, 0.036], [0.008, 0.026]]),   // down to the gauge's rim, the lower left filled (Nov 19 photo)   // down to the gauge's rim, the lower left filled (Nov 19 photo)
+    // Dec 30 (Aref: edges visible, the left not straight, top and bottom not alike): that trace had a dent by the 0 and stopped
+    // short of the ring. Now a smooth curve through the ring's own line, measured on his photo of the bare gauge (Dec 20, set
+    // straight with the cluster's numbers and ring ends, within 3 px), and beside the map the face's own two straight lines (a mirrored lower one stuck out past the face: two edges)
+    bmw: poly(faceOutline()),
     full: { circle: 0.5 },                                       // the whole gauge face
     circle: { circle: 0.4 },
     half: poly(arc(0.42, 0.5, 0.5, 0.48, -Math.PI / 2, Math.PI / 2, 40)),   // a D: flat left, round right like the gauge
@@ -325,6 +387,7 @@ const SHAPES = {
     heart: poly(heart()),
     square: poly([[0.12, 0.12], [0.88, 0.12], [0.88, 0.88], [0.12, 0.88]]),
 };
+const BAND_S = poly(BAND.map(toBox));
 // every other shape is drawn in the same safe area: clear of the tach's needle and the gauge's rim
 const SAFE = { x: 0.04, y: 0, s: 0.9 };
 const SHAPE_NAMES = ['bmw', 'full', 'circle', 'half', 'diamond', 'heart', 'square', 'off'];
@@ -354,7 +417,7 @@ function dist0(s, u, v) {
  * look: { top, bottom, left, right: each side's fade width in box units, opacity 0..1 }: a side over a gauge can
  * fade out instead of moving the whole backdrop.
  */
-const DEF_LOOK = { top: 0.05, bottom: 0.25, left: 0.05, right: 0.05, opacity: 1, blur: 0, crop: 1, wax: 0, zoom: 'full', zoomAmt: '1.3', edges: 'custom' };
+const DEF_LOOK = { top: 0.05, bottom: 0.25, left: 0.05, right: 0.05, opacity: 1, blur: 0, crop: 1, wax: 0, zoom: 'full', zoomAmt: '1.3', edges: 'custom', nums: true };
 /**
  * The shape's alpha (0..255 per backdrop pixel), made once per shape and look, not per song. Each side has its
  * own edge: look.top / bottom / left / right are fade widths in box units (0.015 sharp .. 0.45 a long gradient).
@@ -374,10 +437,15 @@ function edgesOf(s) {
     return (s.edges = E);
 }
 // squared weights: smooth where an edge turns from one side to the next (no crease in a round fade)
-const widthFor = (nx, ny, L) => {
+const edgeWidth = (e, L, beside) => widthFor(e.nx, e.ny, L, beside);
+const widthFor = (nx, ny, L, beside) => {
     if (L.ring !== undefined) { const t = Math.max(0, Math.min(1, (nx + 0.35) / 0.3)); return L.inner + (L.ring - L.inner) * t * t * (3 - 2 * t); }   // (bmwMasks: the side beside the map faces left)
     const r = Math.max(nx, 0), l = Math.max(-nx, 0), b = Math.max(ny, 0), t = Math.max(-ny, 0);
-    return (r * r * L.right + l * l * L.left + b * b * L.bottom + t * t * L.top) / Math.max(1e-6, r * r + l * l + b * b + t * t);
+    const w = (r * r * L.right + l * l * L.left + b * b * L.bottom + t * t * L.top) / Math.max(1e-6, r * r + l * l + b * b + t * t);
+    // (Dec 30) the bmw shape's two slanted lines beside the map are its left side: all left's width, however they lean,
+    // so both are as crisp as the left setting says (mixed in, a slant took the top's or bottom's fade: soft)
+    if (beside) { const q = Math.max(0, Math.min(1, (nx + 0.65) / 0.3)); return L.left + (w - L.left) * q * q * (3 - 2 * q); }
+    return w;
 };
 /**
  * Settings > Music backdrop zoom (Dec 17, Aref: the background cover looked zoomed in; show more of it, with no empty
@@ -445,17 +513,51 @@ const maskCache = new Map();
  * The shape's alpha over a layer of W x H showing geo's part of the box (the shape's own edges as set; a feathered
  * square's edges too). Worked out at up to 300 a side, scaled up smoothly; a few kept (sharp, fill, coat).
  */
+// Music backdrop edges > Like BMW's: how far the cover fades at the ring, when no edge setting says otherwise
+const LINE_EDGES = { top: 0.05, right: 0.05, bottom: 0.05, left: 0.015 };
+/** The thin band's part of the mask A (W x H over geo's part of the box), crisp and to its tip: the face's outline and fades leave it ragged. */
+function addBand(A, W, H, geo, L) {
+    const X = (x) => BOX0.x + (geo.u0 + (x + 0.5) / W * geo.su) * BG.w, Y = (y) => BOX0.y + (geo.v0 + (y + 0.5) / H * geo.sv) * BG.h;
+    for (let y = 0; y < H; y++) {
+        const cy = Y(y); if (cy < 86) continue; if (cy > 292) break;
+        for (let x = 0; x < W; x++) {
+            const cx = X(x); if (cx < 1240) continue; if (cx > 1440) break;
+            const d = dist0(BAND_S, (cx - BOX0.x) / BG.w, (cy - BOX0.y) / BG.h) * BG.w; if (d <= 0) continue;
+            const v = Math.round(240 * L.opacity * (1 - ramp(cx, 1330, 1440)) * ramp(d, 0, 4)), i = y * W + x; if (v > A[i]) A[i] = v;
+        }
+    }
+}
+/**
+ * BMW's numbers let through the mask: clear on their strokes and CUT px round them, then the cover fades in over CUT_SOFT. Never drawn by us (Aref: "the
+ * 80 is still off"): what shows is BMW's own number, with BMW's own shadow.
+ */
+const CUT = 2, CUT_SOFT = 5;
+let boxNow = null;             // where the box is, when he moved or resized it (Slot._bgPlace); the numbers stay where they are
+function cutNumbers(A, W, H, geo, key) {
+    const B = boxNow || { x: BOX0.x, y: BOX0.y, w: BG.w, h: BG.h }, kx = geo.su * B.w / W, ky = geo.sv * B.h / H, ox = B.x + geo.u0 * B.w, oy = B.y + geo.v0 * B.h, R = DIGITS.SHADOW_R;
+    DIGITS.numbers().concat(DIGITS.extraNumbers().filter((n) => key || n.name !== 'OFF')).forEach((n) => {       // (key: ignition on, engine off: OFF under the 0)
+        const S = DIGITS.distanceOf(n), I = DIGITS.insides(n), at = (x, y) => (x < 0 || y < 0 || x >= S.w || y >= S.h ? 99 : S.d[y * S.w + x]);
+        for (let y = Math.max(0, Math.floor((n.y - R - oy) / ky)); y < Math.min(H, (n.y + n.h + R - oy) / ky); y++) for (let x = Math.max(0, Math.floor((n.x - R - ox) / kx)); x < Math.min(W, (n.x + n.w + R - ox) / kx); x++) {
+            const fx = ox + (x + 0.5) * kx - n.x - 0.5 + R, fy = oy + (y + 0.5) * ky - n.y - 0.5 + R, ix = Math.floor(fx), iy = Math.floor(fy), wx = fx - ix, wy = fy - iy;
+            const d = (at(ix, iy) * (1 - wx) + at(ix + 1, iy) * wx) * (1 - wy) + (at(ix, iy + 1) * (1 - wx) + at(ix + 1, iy + 1) * wx) * wy, q = Math.round(fx - R), r = Math.round(fy - R);
+            const inside = q >= 0 && r >= 0 && q < n.w && r < n.h && I[r * n.w + q] > 0.5, i = y * W + x;
+            A[i] = Math.round(A[i] * (inside ? 0 : ramp(d, CUT, CUT + CUT_SOFT)));
+        }
+    });
+}
 function backdropMask(shape, L, geo, W, H, js) {
+    const face = L.edges === 'bmw' && (SHAPES[shape] || SHAPES.bmw) === SHAPES.bmw;
+    if (face) { L = Object.assign({}, LINE_EDGES, L); if (L.nums === 'off') L.bottom = Math.max(L.bottom, 0.16); if (L.nums === false) ['top', 'right', 'bottom'].forEach((k) => { L[k] = Math.max(L[k], 0.14); }); }     // (engine off: BMW's OFF and needle at the bottom stay clear)
     geo = geo || geoFor(shape, L); W = W || BW; H = H || BH;
-    const key = shape + JSON.stringify(Object.assign({}, L, { blur: 0, crop: 1, wax: 0, zoom: 0, zoomAmt: 0 })) + JSON.stringify(geo) + W + 'x' + H + (js ? 'js' : '');
+    const key = shape + JSON.stringify(Object.assign({}, L, { blur: 0, crop: 1, wax: 0, zoom: 0, zoomAmt: 0 })) + JSON.stringify(geo) + W + 'x' + H + (js ? 'js' : '') + JSON.stringify(boxNow);
     if (maskCache.has(key)) return maskCache.get(key);
     const MW = Math.min(300, W), MH = Math.min(300, H);
-    const keep = (A) => { maskCache.set(key, A); if (maskCache.size > 6) maskCache.delete(maskCache.keys().next().value); return A; };
+    const keep = (A) => { if (face) addBand(A, W, H, geo, L); if (shape === 'bmw' && (L.nums === true || L.nums === 'key') && L.ring === undefined) cutNumbers(A, W, H, geo, L.nums === 'key'); maskCache.set(key, A); if (maskCache.size > 6) maskCache.delete(maskCache.keys().next().value); return A; };
     {   // (Dec 22: ~0.6 s each in JavaScript on a homelab core, the first song's three held all of Car Hub for seconds)
-        const s1 = SHAPES[shape] || SHAPES.bmw;
+        const s1 = SHAPES[shape] || SHAPES.bmw, own = s1 === SHAPES.bmw;
         if (!js && PX && PX.ready() && s1.poly) {
-            const sf = s1 === SHAPES.bmw ? { x: 0, y: 0, s: 1 } : SAFE, E1 = edgesOf(s1), F = new Float32Array(E1.length * 6);
-            E1.forEach((e, i) => F.set([e.ax, e.ay, e.ex, e.ey, 1 / (e.ex * e.ex + e.ey * e.ey), Math.pow(sf.s / widthFor(e.nx, e.ny, L), 2)], i * 6));
+            const sf = own ? { x: 0, y: 0, s: 1 } : SAFE, E1 = edgesOf(s1), F = new Float32Array(E1.length * 6);
+            E1.forEach((e, i) => F.set([e.ax, e.ay, e.ex, e.ey, 1 / (e.ex * e.ex + e.ey * e.ey), Math.pow(sf.s / edgeWidth(e, L, own), 2)], i * 6));
             const A = PX.mask(F, { W: W, H: H, mw: MW, mh: MH, geo: geo, safe: sf, opacity: L.opacity });
             if (A) return keep(A);
         }
@@ -479,7 +581,7 @@ function backdropMask(shape, L, geo, W, H, js) {
                 for (let i = 0; i < E.length; i++) {
                     const e = E[i], t = Math.max(0, Math.min(1, ((u - e.ax) * e.ex + (v - e.ay) * e.ey) / (e.ex * e.ex + e.ey * e.ey)));
                     const de = Math.hypot(u - e.ax - e.ex * t, v - e.ay - e.ey * t) * k;
-                    const q = de / widthFor(e.nx, e.ny, L);
+                    const q = de / edgeWidth(e, L, !safe);
                     if (q < a) a = q;
                 }
             }
@@ -535,25 +637,39 @@ function blurCover(px, n, r) {
  * can't be baked in): a milky sheen at the top with a soft highlight band, deepening to a little shade at the bottom,
  * so the cover reads as under a glossy coat. look.wax: its strength (0 none, 1 BMW-like). Made once per shape and look.
  */
-let waxKey = null, waxPx = null;
-function waxCoat(shape, look) {
-    const L = Object.assign({}, DEF_LOOK, look), key = shape + JSON.stringify(L);
-    if (key === waxKey) return waxPx;
-    const A = backdropMask(shape, Object.assign({}, L, { opacity: 1 }), FULL_GEO, BW, BH), out = Buffer.alloc(BW * BH * 4), w = L.wax || 0;
-    for (let y = 0; y < BH; y++) {
-        const v = (y + 0.5) / BH;
+const COAT_MS = 8;             // the coat made this long at a time, with as long a rest
+const coats = new Map();       // the last few made (numbers on, engine off): 1.1 MB each
+const coatKey = (shape, look) => shape + JSON.stringify(Object.assign({}, DEF_LOOK, look));
+/** The coat's picture, made in small steps (Dec 30: ~0.2 s in one go on the homelab, ten times that on the car's busy thread). Yields between them. */
+function* coatSteps(shape, look) {
+    const L = Object.assign({}, DEF_LOOK, look), key = coatKey(shape, look);
+    if (coats.has(key)) return coats.get(key);
+    if (shape === 'bmw') for (const n of DIGITS.numbers().concat(DIGITS.extraNumbers())) { DIGITS.shadowOf(n); yield; DIGITS.insides(n); yield; }       // (what cutNumbers needs, made ahead a piece at a time: ~0.4 s in one go in the car)
+    // (the art's own mask, scaled up: made anyway)
+    const A = backdropMask(shape, L.opacity === 1 ? L : Object.assign({}, L, { opacity: 1 }), FULL_GEO, BW, BH), out = Buffer.alloc(CW * CH * 4), w = L.wax || 0;
+    yield;
+    for (let y = 0; y < CH; y++) {
+        if (y % 8 === 0) yield;
+        const v = (y + 0.5) / CH, fy = Math.min(BH - 1.001, Math.max(0, v * BH - 0.5)), y0 = fy | 0, wy = fy - y0;
         // white over the top two thirds (a band brightest near the top), black over the bottom
         const sheen = 0.13 * (1 - v) + 0.07 * Math.exp(-Math.pow((v - 0.22) / 0.09, 2)), shade = 0.16 * Math.max(0, (v - 0.55) / 0.45);
-        const white = sheen >= shade, a0 = white ? sheen - shade * 0.5 : shade - sheen * 0.5;
-        for (let x = 0; x < BW; x++) {
-            const i = y * BW + x, o = i * 4, a = Math.min(255, Math.round(255 * w * Math.max(0, a0) * A[i] / 240));
-            const c = white ? 246 : 0;
-            out[o] = c; out[o + 1] = c; out[o + 2] = white ? 250 : 0; out[o + 3] = a;
+        const white = sheen >= shade, wa = w * Math.max(0, white ? sheen - shade * 0.5 : shade - sheen * 0.5);
+        for (let x = 0; x < CW; x++) {
+            const i = y * CW + x;
+            if (!wa) continue;
+            const fx = Math.min(BW - 1.001, Math.max(0, (x + 0.5) / CW * BW - 0.5)), x0 = fx | 0, wx = fx - x0, k = y0 * BW + x0;
+            const m = Math.min(1, ((A[k] * (1 - wx) + A[k + 1] * wx) * (1 - wy) + (A[k + BW] * (1 - wx) + A[k + BW + 1] * wx) * wy) / 240);
+            if (!m) continue;
+            const a = Math.min(1, wa * m), c = white ? 246 : 0, o = i * 4;
+            out[o] = c; out[o + 1] = c; out[o + 2] = c ? 249 : 0;
+            out[o + 3] = Math.round(255 * a);
         }
     }
-    waxKey = key; waxPx = out;
+    coats.set(key, out); if (coats.size > 3) coats.delete(coats.keys().next().value);
     return out;
 }
+/** The coat's picture now, all at once. */
+function waxCoat(shape, look) { const g = coatSteps(shape, look); for (;;) { const s = g.next(); if (s.done) return s.value; } }
 
 /**
  * The backdrop picture for a layer: the cover dimmed, under the shape's alpha. opt: { geo (which part of the box the
@@ -671,9 +787,44 @@ function soften(px, n, crop, r) {
     }
     return { px: blurCover(sm, m, Math.max(1, Math.round(r * m))), n: m };
 }
-const FX_HEAD = 'precision mediump float;varying vec2 v_uv;uniform sampler2D u_art;uniform sampler2D u_mask;uniform float u_a;void main(){';
+const FX_HEAD = '#version 100\nprecision mediump float;varying vec2 v_uv;uniform sampler2D u_art;uniform sampler2D u_mask;uniform float u_a;void main(){';
 const FX_OVER = FX_HEAD + 'gl_FragColor=vec4(texture2D(u_art,v_uv).rgb,texture2D(u_mask,v_uv).r*u_a);}';
 const FX_LIGHT = FX_HEAD + 'gl_FragColor=vec4(texture2D(u_art,v_uv).rgb*(texture2D(u_mask,v_uv).r*u_a),0.0);}';
+
+const FX_BLEND = false;
+
+const flipEase = (e) => { e = Math.max(0, Math.min(1, e)); return e < 0.5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2; };   // (Car Lyrics' easeInOut)
+const rampEase = (x) => 0.5 - 0.5 * Math.cos(Math.PI * x);
+/**
+ * A card turning on its vertical middle, as `animate` scale keys: its width follows |cos| of its angle (0..180 degrees, eased as Car
+ * Lyrics' flip) and a little lift (smaller mid-turn). side 'old': the front half, then flat; 'new': flat, then the back half; else the
+ * whole turn. Linear keys on purpose: a cluster tool without eased curves plays them the same.
+ */
+function turnKeys(ms, side) {
+    const N = 32, out = [];
+    for (let i = 0; i <= N; i++) {
+        const u = i / N, th = Math.PI * flipEase(u), w = Math.abs(Math.cos(th)), sy = 1 - FLIP_LIFT * Math.sin(th);
+        const sx = side === 'old' ? (u <= 0.5 ? w : 0) : side === 'new' ? (u >= 0.5 ? w : 0) : w;
+        out.push(Math.round(ms * u) + ':' + Math.max(FLAT, sx).toFixed(4) + ',' + (sx <= FLAT ? FLAT : sy).toFixed(4) + ',1');      // (flat both ways: a full-height one could show as a 1 px line)
+    }
+    return out.join(' ');
+}
+/** The shade's strength through the turn: darkest edge-on. */
+function shadeKeys(ms) {
+    const N = 16, out = [];
+    for (let i = 0; i <= N; i++) out.push(Math.round(ms * i / N) + ':' + (FLIP_SHADE * Math.sin(Math.PI * flipEase(i / N))).toFixed(4));
+    return out.join(' ');
+}
+let tileCache = null;
+/** The plain music tile as a cover-sized picture (a layer of its own, so it can turn like a cover). */
+function tilePicture(n) {
+    if (tileCache && tileCache.n === n) return tileCache.px;
+    const cv = new Canvas(n, n);
+    cv.clear([0, 0, 0, 0]); noCover(cv, 0, 0, n);
+    const px = Buffer.from(cv.d.buffer, cv.d.byteOffset, cv.d.length);
+    tileCache = { n: n, px: px };
+    return px;
+}
 
 class Slot {
     /** cr: the cluster renderer client (or null); fonts: { bold, med } atlas names; note(line): the app's log. */
@@ -684,6 +835,9 @@ class Slot {
         this.ref = null; this.key = null; this.shown = false; this.at = 0; this.pixels = null;
         this.bg = null; this.sent = null; this.wait = null; this.up = false; this.timers = []; this.bar = null; this.barKey = null; this.barShown = false;
         this.music = { size: 140, bar: 180, thick: 3, time: 'right', back: false, textBack: false }; this.shape = 'bmw'; this.look = Object.assign({}, DEF_LOOK);
+        // (Dec 30) the song on display: disp { title, face (0 / 1: a cover with its backdrop, 2: the plain tile), settled, dir }; sent goes to
+        // the other face tp, hidden at opacity 0 till written; hold: a skip waiting for its cover; flip: a turn (or a short crossfade) running
+        this.pairs = [null, null]; this.tileRef = null; this.shadeRef = null; this.disp = null; this.hold = null; this.flip = null; this.tp = 0; this.lastC = null; this.lastWant = false;
     }
 
     /** Settings > backdrop softness, opacity and fade: redrawn at the next update. */
@@ -694,6 +848,24 @@ class Slot {
             this.look = l;
             if (moved) this._bgPlace();          // the zoom moves the sharp layer (and shows or hides the fill)
         }
+    }
+
+    /**
+     * The look to show, once its coat (with BMW's numbers) is made: in steps, a few ms at a time, so nothing stops for it (Dec 30). Till
+     * then the look stays as it was; before the very first one, no cover is sent (it would show without the numbers it hides).
+     */
+    wantLook(look) {
+        const l = Object.assign({}, DEF_LOOK, look), key = coatKey(this.shape, l), set = () => { this.making = null; this.waiting = false; this.setLook(l); };
+        if (!this.waiting && JSON.stringify(l) === JSON.stringify(this.look)) { this.making = null; return; }
+        if (this.shape === 'off' || !(l.wax > 0) || coats.has(key)) { set(); return; }
+        if (this.making === key) return;
+        this.making = key;
+        const g = coatSteps(this.shape, l), step = () => {
+            if (this.making !== key) return;                 // another look meanwhile
+            try { for (const t = Date.now(); Date.now() - t < COAT_MS;) if (g.next().done) { set(); if (this.onLook) this.onLook(); return; } } catch (e) { this.note('slot: ' + e.message); set(); return; }
+            const T = setTimeout(step, COAT_MS); if (T.unref) T.unref();
+        };
+        step();
     }
 
     /** Settings > Music backdrop: redrawn at the next update. */
@@ -766,25 +938,64 @@ class Slot {
         return { x: r.x + Math.round(x0 * k), y: r.y + Math.round(y0 * k), w: Math.round(fn * k), h: Math.round(fn * k) };
     }
 
-    /** The cover's layer and its frame's, made on first use (again for another size). */
+    /** The cover layers (one for each backdrop pair), the frame, the plain tile and the turn's shade: made on first use (again for another size). */
     _coverLayers() {
         const n = this.music.size || 140;
         if (this.coverRef && this.coverN === n) return;
-        [this.coverRef, this.frameRef].forEach((x) => { if (x) { try { this.cr.drop(x); } catch (e) { /* gone */ } } });
+        this._reset();                                     // (new layers: what was on display is gone with them)
+        [this.pairs[0] && this.pairs[0].cover, this.pairs[1] && this.pairs[1].cover, this.frameRef, this.tileRef, this.shadeRef].forEach((x) => { if (x) { try { this.cr.drop(x); } catch (e) { /* gone */ } } });
         const r = this.coverRect(n), fr = this.frameRect(n), fn = n + 2 * FRAME_M;
-        this.coverRef = this.cr.image({ target: 'panel', klass: 'content', z: 25, x: r.x, y: r.y, w: r.w, h: r.h, iw: n, ih: n,
-            sampling: 'bilinear', fps: 10, visible: false });
+        this.coverN = n; this.sent = null; this.tileLit = false;
+        this.coverRef = this._mkCover(0, r, n);
+        if (this.pairs[0]) this.pairs[0].cover = this.coverRef;
         // BMW's look (Dec 20, Aref's photos of both widgets): a nearly square cover on a thin light frame with a soft
         // shadow, so it stands off the backdrop. Sent once, shown and faded with the cover
         this.frameRef = this.cr.image({ target: 'panel', klass: 'content', z: 24, x: fr.x, y: fr.y, w: fr.w, h: fr.h, iw: fn, ih: fn,
             sampling: 'bilinear', fps: 1, visible: false });
-        this.coverN = n; this.sent = null;
+        if (this.pairs[1]) this.pairs[1].cover = this._mkCover(1, r, n);
+        // the plain tile, written once: a skip with no cover in time turns to it
+        this.tileRef = this.cr.image({ target: 'panel', klass: 'content', z: Z_TILE, x: r.x, y: r.y, w: r.w, h: r.h, iw: n, ih: n, sampling: 'bilinear', fps: 1, visible: false });
+        this.cr.pixels(this.tileRef, null, tilePicture(n));
+        // the turn's shade: black over the card, darker edge-on and on the side turning away (a layer that draws, no picture)
+        this.shadeRef = null;
+        if (this.cr.effect && this.cr.animate) {
+            this.shadeRef = this.cr.effect({ target: 'panel', klass: 'content', z: Z_SHADE, x: r.x, y: r.y, w: r.w, h: r.h, fs: SHADE_FS, visible: false });
+            if (this.shadeRef) { this.cr.uniform(this.shadeRef, 'u_a', [0]); this.cr.uniform(this.shadeRef, 'u_s', [1]); this.cr.uniform(this.shadeRef, 'u_r', [COVER_R / n]); this.cr.uniform(this.shadeRef, 'u_n', [r.w]); }
+        }
         const cv = new Canvas(fn, fn);
         cv.clear([0, 0, 0, 0]);
         softPatch(cv, FRAME_M, FRAME_M, FRAME_M + n, FRAME_M + n, 18, 0.5);
         cv.roundRect(FRAME_M - COVER_FRAME, FRAME_M - COVER_FRAME, n + 2 * COVER_FRAME, n + 2 * COVER_FRAME, COVER_R + COVER_FRAME, [205, 205, 210, 150]);
         this.cr.pixels(this.frameRef, null, Buffer.from(cv.d.buffer, cv.d.byteOffset, cv.d.length));
     }
+    _mkCover(i, r, n) {
+        return this.cr.image({ target: 'panel', klass: 'content', z: Z_COVER[i], x: r.x, y: r.y, w: r.w, h: r.h, iw: n, ih: n, sampling: 'bilinear', fps: 10, visible: false });
+    }
+    /** The second backdrop pair (cover, fill, sharp backdrop), made at the first skip: ~1 MB of pictures the cluster holds (twice that in its memory). */
+    _pair(i) {
+        if (this.pairs[i]) return this.pairs[i];
+        this._coverLayers();
+        const b = this.bgRect(), x = this.boxRect(), r = this.coverRect(this.coverN);
+        const bg = this.cr.image({ target: 'panel', klass: 'content', z: 21, x: b.x, y: b.y, w: b.w, h: b.h, iw: BW, ih: BH, sampling: 'bilinear', fps: 10, visible: false });
+        return (this.pairs[i] = { fill: null, bg: bg, cover: this._mkCover(i, r, this.coverN) });
+    }
+    /** Music backdrop zoom > Blurred fill: the soft copy under a pair's sharp cover, made only when that zoom is on (each takes the cluster's memory). */
+    _fill(P) {
+        if (P.fill) return;
+        const x = this.boxRect();
+        P.fill = this.cr.image({ target: 'panel', klass: 'content', z: 20, x: x.x, y: x.y, w: x.w, h: x.h, iw: FW, ih: FH, sampling: 'bilinear', fps: 10, visible: false });
+        if (P === this.pairs[0]) this.fill = P.fill;
+    }
+    /** The cluster has no room for the map: the pair not on display goes (~1.6 MB), made again at the next skip. */
+    trim() {
+        const P = this.pairs[1], D = this.disp;
+        if (!P || this.flip || this.wait || !D || D.face === 1) return false;
+        [P.bg, P.fill, P.cover].forEach((x) => { if (x) { try { this.cr.drop(x); } catch (e) { /* gone */ } } });
+        this.pairs[1] = null; this.note('slot: the spare cover let go, the map needs the room');
+        return true;
+    }
+    /** The cover layer of a face (0, 1: with its backdrop; 2: the plain tile). */
+    _cv(f) { return f === 2 ? this.tileRef : this.pairs[f] && this.pairs[f].cover; }
 
     /**
      * The song's cover and backdrop from the car's own file, decoded by the cluster tool (its jpeg op, as BMW's widget
@@ -795,7 +1006,7 @@ class Slot {
      */
     showCarCover(title, file) {
         // (nothing sent while the widget is off the cluster: a layer up, even at opacity 0, would take the panel)
-        if (!this.ref || !this.shown || !this.cr.jpegs || this.nativeOff || this.nativeBad === title || String(file).indexOf(CAR_COVERS) !== 0) return false;
+        if (!this.ref || !this.shown || this.waiting || !this.cr.jpegs || this.nativeOff || this.nativeBad === title || !(String(file).indexOf(CAR_COVERS) === 0 || (this.cr.jpegShared && String(file).indexOf(SHARED_COVERS) === 0))) return false;
         if (this._fxOn() || (this.shape !== 'off' && !this.cr.jpegBackdrops)) return false;     // (the tool writes a file into an image layer only, not a shader's picture)
         if (this.sent && this.sent.title === title && this.sent.px) return true;       // ours is up already: no second change
         try { return this._send(title, { file: file }); } catch (e) { this.note('slot: ' + e.message); return false; }
@@ -806,11 +1017,18 @@ class Slot {
         if (all) this.nativeOff = true;
         if (!this.sent || !this.sent.file) return;
         this.nativeBad = this.sent.title;
-        this._dark(); this.sent = null; this.wait = null;
+        if (this.flip) this._finish();
+        const D = this.disp;
+        if (D && D.face === this.tp && D.title === this.sent.title) {      // the one on display: nothing valid on it now
+            this._still(); this.up = false; this._forget(); this._songSet({ opacity: 0, visible: true }, [this.tp]);
+        } else this._darkFace(this.tp);                                    // a skip's cover still being written: the last song stays up
+        this.sent = null; this.wait = null;
     }
 
     /** Like BMW's edges (bmwMasks): the BMW shape, on a cluster tool that can blend. */
-    _fxOn() { return this.look.edges === 'bmw' && this.shape === 'bmw' && !!(this.cr && this.cr.effect && this.cr.renderState); }
+    // (Dec 30: off. On the car BMW's gauge is no picture ours can blend with: the 'max' layer never showed, and the art ended ~20 px short of the ring)
+    _fxOn() { return FX_BLEND && this._bmwOn() && !!(this.cr && this.cr.effect && this.cr.renderState); }
+    _bmwOn() { return this.look.edges === 'bmw' && this.shape === 'bmw'; }
     _fxLayers() {
         const b = this.boxRect(), key = [b.x, b.y, b.w, b.h].join();
         if (!this.fx) {
@@ -833,7 +1051,7 @@ class Slot {
     }
 
     /** What the pictures were made with: another shape, look or cover size makes them again. */
-    _lookKey() { return this.shape + '|' + (this.music.size || 140) + '|' + JSON.stringify(this.look) + this._fxOn(); }
+    _lookKey() { return this.shape + '|' + (this.music.size || 140) + '|' + JSON.stringify(this.look) + this._fxOn() + JSON.stringify(boxNow); }
 
     /**
      * A song's pictures to the cluster: src { file } (the car's, decoded there) or { px, n } (RGBA square, ours). The
@@ -844,20 +1062,25 @@ class Slot {
         const fx = this._fxOn() && !src.file;
         this._coverLayers();
         if (fx) this._fxLayers();
-        this._dark();
-        const L = this.look, k = L.crop || 1, bd = this.shape !== 'off' && !!this.bg, geo = bd ? geoFor(this.shape, L) : null;
-        const need = bd ? [fx ? 'art' : '21', '25'] : ['25'], W = this.writesNow || {}, from = {};
+        // (Dec 30) the new pictures go to the face that is not on display (the other cover and backdrop), dark; what is on display stays up
+        const D = this.disp, tp = D && D.face < 2 ? 1 - D.face : this.tp, P = tp ? this._pair(1) : this.pairs[0];
+        this.tp = tp;
+        if (D) this._darkFace(tp); else { this._still(); this.up = false; this._songSet({ opacity: 0, visible: true }, [tp]); }
+        const L = this.look, k = L.crop || 1, bd = this.shape !== 'off' && !!P.bg, geo = bd ? geoFor(this.shape, L) : null;
+        if (geo && geo.fill && !P.fill) { this._fill(P); this.cr.set(P.fill, { visible: true, opacity: 0 }); }
+        // (the cluster's status counts writes by z, and by the nth layer of that z: the two backdrops share z 21, see strip.js)
+        const need = bd ? [fx ? 'art' : '21#' + tp, Z_COVER[tp] + '#0'] : [Z_COVER[tp] + '#0'], W = this.writesNow || {}, from = {};
         need.forEach((z) => { from[z] = W[z] || 0; });
         if (src.file) {
             if (bd && !this._masks(geo)) return false;
-            if (bd && geo.fill && this.fill && this.fillMaskRef) this.cr.jpeg(this.fill, src.file, { crop: k, blur: FILL_BLUR, dim: FILL_DIM, mask: this.fillMaskRef });
-            if (bd && !this.cr.jpeg(this.bg, src.file, { crop: k, blur: Math.round((L.blur || 0) / k), dim: 0.6, mask: this.maskRef })) return false;
-            if (!this.cr.jpeg(this.coverRef, src.file, { crop: k, radius: COVER_R })) return false;
+            if (bd && geo.fill && P.fill && this.fillMaskRef) this.cr.jpeg(P.fill, src.file, { crop: k, blur: FILL_BLUR, dim: FILL_DIM, mask: this.fillMaskRef });
+            if (bd && !this.cr.jpeg(P.bg, src.file, { crop: k, blur: Math.round((L.blur || 0) / k), dim: 0.6, mask: this.maskRef })) return false;
+            if (!this.cr.jpeg(P.cover, src.file, { crop: k, radius: COVER_R })) return false;
         } else {
-            this.cr.pixels(this.coverRef, null, coverPicture(src.px, src.n, this.coverN, k));
+            this.cr.pixels(P.cover, null, coverPicture(src.px, src.n, this.coverN, k));
             if (fx) this.cr.pixels(this.fx.art, null, bmwArt(src.px, src.n, L));
-            else if (bd && geo.fill && this.fill) this.cr.pixels(this.fill, null, drawBackdrop(src.px, src.n, this.shape, L, { geo: FULL_GEO, w: FW, h: FH, dim: FILL_DIM, blur: FILL_BLUR }));
-            if (bd && !fx) this.cr.pixels(this.bg, null, drawBackdrop(src.px, src.n, this.shape, L));
+            else if (bd && geo.fill && P.fill) this.cr.pixels(P.fill, null, drawBackdrop(src.px, src.n, this.shape, L, { geo: FULL_GEO, w: FW, h: FH, dim: FILL_DIM, blur: FILL_BLUR }));
+            if (bd && !fx) this.cr.pixels(P.bg, null, drawBackdrop(src.px, src.n, this.shape, L));
         }
         this.sent = { title: title, file: src.file || null, px: src.px || null, n: src.n || 0, look: this._lookKey() };
         this.wait = { need: need, from: from, at: Date.now() };
@@ -870,7 +1093,7 @@ class Slot {
 
     /** The backdrop's shape as r8 assets for the cluster tool, sent once a shape and look. */
     _masks(geo) {
-        const mk = this.shape + JSON.stringify(Object.assign({}, this.look, { blur: 0, crop: 1, wax: 0 }));
+        const mk = JSON.stringify(boxNow) + this.shape + JSON.stringify(Object.assign({}, this.look, { blur: 0, crop: 1, wax: 0 }));
         const one = (ref, was, w, h, g) => {
             if (was === mk) return true;
             const A = backdropMask(this.shape, this.look, g, w, h);
@@ -888,7 +1111,7 @@ class Slot {
     /** The cluster's counts of our layers' writes, from its status (strip.js). */
     writes(lw) { this.writesNow = lw; if (Object.keys(lw).length) this.countsCome = true; if (this.wait) this._check(); }
 
-    /** Written (or waited long enough): cover, frame and backdrop fade in as one. */
+    /** Written (or waited long enough): the new cover, frame and backdrop come up as one (_arrive). */
     _check() {
         const w = this.wait;
         if (!w) { clearInterval(this.waitT); return; }
@@ -896,15 +1119,37 @@ class Slot {
         // (a count under the last one: the cluster tool started again, counting from 0)
         const done = w.need.every((z) => now[z] !== undefined && (now[z] > w.from[z] || (now[z] < w.from[z] && now[z] > 0)));
         if (!done && ms < (this.countsCome ? WAIT_MS : WAIT_BLIND_MS)) return;
+        if (this.flip) return;                         // (a turn runs: this one's comes right after it, see _turnEnd)
         clearInterval(this.waitT); this.wait = null;
         this.note('slot: cover on the cluster ' + ms + ' ms after it was sent' + (done ? '' : ' (no write count seen)'));
-        if (this.shown) this._in();
+        if (this.shown && !this.faded) this._arrive();
     }
 
-    /** Every song layer set as one: the cover, its frame and the backdrop. */
-    _songSet(o) {
-        if (this.coverRef) { this.cr.set(this.coverRef, o); this.cr.set(this.frameRef, o); }
-        if (this.bg) this._bgSet(this.shape === 'off' ? { visible: false } : o);
+    /**
+     * The song's pictures are written. Nothing up: they fade in. Another song on display: the card turns to them (Next and Previous
+     * the other way); the plain tile on display for this song: it turns to the cover; the same song's picture again (another look, the
+     * car's file for ours): a short crossfade.
+     */
+    _arrive() {
+        const S = this.sent, D = this.disp;
+        if (!S || this.wait || this.flip) return;
+        if (!D || !this.up || this._fxOn()) { this._in(); return; }
+        if (D.title !== S.title || D.face === 2) this._turn(this.tp, S.title, false);
+        else this._turn(this.tp, S.title, true);
+    }
+
+    /** The layers of the faces now live (a face: 0 / 1 a cover with its backdrop, 2 the plain tile). */
+    _faces() { return this.flip ? [this.flip.from, this.flip.to] : this.disp ? [this.disp.face] : [this.tp]; }
+    /** The cover, its frame, the backdrop and its coat set as one, for these faces (the ones live by default). */
+    _songSet(o, faces) {
+        (faces || this._faces()).forEach((f, i, a) => {
+            if (a.indexOf(f) !== i) return;
+            const cv = this._cv(f);
+            if (cv) this.cr.set(cv, o);
+            if (f === 2) return;
+            if (this.frameRef) this.cr.set(this.frameRef, o);
+            if (this.bg) this._bgSet(o, f);
+        });
     }
     _steps(list, ms) {
         this._still();
@@ -912,10 +1157,168 @@ class Slot {
         list.slice(1).forEach((o, i) => this.timers.push(setTimeout(() => { try { this._songSet({ opacity: o }); } catch (e) { /* gone */ } }, ms * (i + 1))));
     }
     _still() { (this.timers || []).forEach(clearTimeout); this.timers = []; }
-    /** At opacity 0 at once, still up: the cluster writes the next pictures into them. */
-    _dark() { this._still(); this.up = false; this._songSet({ opacity: 0, visible: true }); }
-    _in() { this.up = true; this._songSet({ visible: true, opacity: 0 }); this._steps(FADE_STEPS, FADE_STEP_MS); if (this.onIn) this.onIn(this.sent && this.sent.title); }
-    _out() { if (!this.up) return; this.up = false; this._steps(FADE_OUT, FADE_STEP_MS); }
+    /** One face's pictures at opacity 0 at once, still up: the cluster writes the next ones into them. */
+    _darkFace(f) {
+        const cv = this._cv(f), P = f < 2 ? this.pairs[f] : null;
+        if (cv) this.cr.set(cv, { opacity: 0, visible: true });
+        if (P && this.bg) this._backSet(P, { opacity: 0, visible: true });
+    }
+    /** Every picture hidden (off the cluster). */
+    _hideAll() {
+        [0, 1, 2].forEach((f) => { const cv = this._cv(f); if (cv) this.cr.set(cv, { visible: false, opacity: 0 }); });
+        if (this.frameRef) this.cr.set(this.frameRef, { visible: false, opacity: 0 });
+        if (this.bg) [0, 1].forEach((f) => { if (this.pairs[f]) this._backSet(this.pairs[f], { visible: false, opacity: 0 }); });
+        this._coatSet({ visible: false, opacity: 0 });
+        this.tileLit = false;
+    }
+    /** The song on display (or the one just sent) fades in; no card turns for a first song. */
+    _in() {
+        const S = this.sent;
+        if (S && !this.wait && (!this.disp || this.disp.title !== S.title)) {
+            // (Dec 30: a different song than the one held up, nothing turning: the new one fades in, the old one's face goes dark)
+            const old = this.disp ? this.disp.face : -1;
+            this._unhold(); this.disp = { title: S.title, face: this.tp, settled: false, dir: 1 };
+            if (old >= 0 && old !== this.tp) this._darkFace(old);
+        }
+        if (!this.disp) return;
+        this.up = true; this._songSet({ visible: true, opacity: 0 }); this._steps(FADE_STEPS, FADE_STEP_MS);
+        const D = this.disp;
+        this.timers.push(setTimeout(() => { if (this.disp === D) D.settled = true; }, FADE_STEPS.length * FADE_STEP_MS + 60));
+        if (this.onIn) this.onIn(D.title);
+    }
+    _forget() { this._unhold(); this.disp = null; }
+
+    /** A skip: the last song's pictures, names and bar stay up until the cover is written (or FLIP_HOLD_MS passes: the plain tile). */
+    _holdStart(m) {
+        this._unhold();
+        const T = setTimeout(() => { try { this._holdOut(T); } catch (e) { this.note('slot: ' + e.message); } }, FLIP_HOLD_MS);
+        if (T.unref) T.unref();
+        this.hold = { title: m.title, dir: m.dir === -1 ? -1 : 1, T: T };
+    }
+    _unhold() { if (this.hold) { clearTimeout(this.hold.T); this.hold = null; } }
+    _holdOut(T) {
+        const H = this.hold;
+        if (!H || H.T !== T || !this.disp) return;
+        if (this.flip) { H.T = setTimeout(() => { try { this._holdOut(H.T); } catch (e) { /* next */ } }, 200); if (H.T.unref) H.T.unref(); return; }
+        if (!this.shown || this.faded || !this.up) { H.T = setTimeout(() => { try { this._holdOut(H.T); } catch (e) { /* next */ } }, 300); if (H.T.unref) H.T.unref(); return; }
+        // (this song's cover is being written right now, normally ~70 ms: one turn, to it, not one to the tile and another right after)
+        if (this.wait && this.sent && this.sent.title === H.title && Date.now() - this.wait.at < 500) { H.T = setTimeout(() => { try { this._holdOut(H.T); } catch (e) { /* next */ } }, 100); if (H.T.unref) H.T.unref(); return; }
+        this.note('slot: no cover for ' + FLIP_HOLD_MS + ' ms: the card turns to the plain tile');
+        this._turn(2, H.title, false);
+    }
+    _dir(title) {
+        const D = this.disp, M = this.lastM, d = this.hold && this.hold.title === title ? this.hold.dir : D && D.title === title && D.dir ? D.dir : M && M.title === title ? M.dir : 1;
+        return d === -1 ? -1 : 1;
+    }
+    /** The music (with its names) of title as last handed in, for the turn's middle. */
+    _frozen(title) {
+        const c = this.lastC;
+        return c && c.music && c.music.title === title ? { music: Object.assign({}, c.music) } : null;
+    }
+    /** The names and bar to draw now, or null: they wait for the turn's middle (a turn's own song after it). */
+    _ccFor(c) {
+        if (this.flip) return !this.flip.mid ? null : this.flip.c || (c.music && c.music.title === this.flip.title ? c : null);
+        return this.hold ? null : c;
+    }
+
+    /**
+     * The card turns from the face on display to face `to` (title: the song it shows). The cluster plays the keys itself: the old
+     * cover and its frame narrow to nothing about their middle, then the new ones widen out, a shade darkening the turning face; the
+     * backdrop crossfades meanwhile, the coat (BMW's numbers) stays on top of both. At the middle the names and bar change. swap: the
+     * same song's picture again, a crossfade only. No `animate` (an older cluster tool): the covers crossfade too. Never a gap: the
+     * old face stays up until the end, and a face is only ever put away once the next one is whole.
+     */
+    _turn(to, title, swap) {
+        const cr = this.cr, D = this.disp, from = D.face, ms = swap ? SWAP_MS : this.turns && typeof cr.animate === 'function' ? FLIP_MS : XFADE_MS, dir = this._dir(title);
+        const F = this.flip = { from: from, to: to, title: title, dir: dir, ms: ms, swap: !!swap, mid: !!swap, c: swap ? null : this._frozen(title), timers: [], anims: [], at: Date.now() };
+        this._still(); this.up = true; this._unhold();
+        const later = (t, fn) => { const T = setTimeout(() => { try { fn(); } catch (e) { this.note('slot: ' + e.message); } }, t); if (T.unref) T.unref(); F.timers.push(T); };
+        const jobs = [], back = this.shape !== 'off' && !!this.bg, cvFrom = this._cv(from), cvTo = this._cv(to);
+        const an = (ref, o) => { const id = cr.animate(ref, o); if (id) F.anims.push([ref, id]); return id; };
+        const real = (f) => f < 2;
+        // the new face: up, but flat (nothing drawn) until the middle
+        // (Dec 31, Aref: "I don't want the music widget main picture to flip": the new cover fades in over the old one; `turns` true: the card)
+        let turning = !swap && this.turns && typeof cr.animate === 'function';
+        if (from !== to) cr.set(cvTo, turning ? { visible: true, opacity: 1, sx: FLAT, sy: FLAT } : { visible: true });
+        if (turning && !an(cvFrom, { property: 'scale', keys: turnKeys(ms, from === to ? 'all' : 'old') })) {
+            turning = false; if (from !== to) cr.set(cvTo, { sx: 1, sy: 1, opacity: 0 });
+        }
+        if (turning) {
+            if (from !== to) an(cvTo, { property: 'scale', keys: turnKeys(ms, 'new') });
+            if (this.frameRef) { an(this.frameRef, { property: 'scale', keys: turnKeys(ms, 'all') }); }
+            if (this.shadeRef) {
+                // the side turning away is darker: the right one for Next (as Car Lyrics' flip), the left for Previous; the other way round on the back
+                cr.uniform(this.shadeRef, 'u_a', [0]); cr.uniform(this.shadeRef, 'u_s', [dir]); cr.uniform(this.shadeRef, 'u_r', [(real(from) ? COVER_R : TILE_R) / this.coverN]);
+                cr.set(this.shadeRef, { visible: true });
+                an(this.shadeRef, { property: 'uniform', name: 'u_a', keys: shadeKeys(ms) });
+                an(this.shadeRef, { property: 'uniform', name: 'u_s', interp: 'step', keys: '0:' + dir + ' ' + Math.round(ms / 2) + ':' + (-dir) });
+                an(this.shadeRef, { property: 'uniform', name: 'u_r', interp: 'step', keys: '0:' + ((real(from) ? COVER_R : TILE_R) / this.coverN) + ' ' + Math.round(ms / 2) + ':' + ((real(to) ? COVER_R : TILE_R) / this.coverN) });
+            }
+        } else if (from !== to) {
+            // no turn: the covers crossfade (the newer layer is on top: it fades in; else it is put up at once and the old one fades away)
+            if (to > from) { cr.set(cvTo, { visible: true, opacity: 0 }); jobs.push({ f: (o) => cr.set(cvTo, { opacity: o }), a: 0, b: 1 }); }
+            else { cr.set(cvTo, { visible: true, opacity: 1 }); jobs.push({ f: (o) => cr.set(cvFrom, { opacity: o }), a: 1, b: 0 }); }
+        }
+        // the frame: gone with a cover that turns to the plain tile, back with the cover that turns from it
+        if (this.frameRef && real(from) !== real(to)) {
+            if (real(to)) { cr.set(this.frameRef, { visible: true, opacity: 0 }); jobs.push({ f: (o) => cr.set(this.frameRef, { opacity: o }), a: 0, b: 1, t0: 0.5, t1: 1 }); }
+            else jobs.push({ f: (o) => cr.set(this.frameRef, { opacity: o }), a: 1, b: 0, t0: 0, t1: 0.5 });
+        }
+        // the backdrop
+        if (back) {
+            const bk = (f) => (o) => this._backSet(this.pairs[f], { opacity: o });
+            if (real(from) && real(to) && from !== to) {
+                if (to > from) { this._backSet(this.pairs[to], { visible: true, opacity: 0 }); jobs.push({ f: bk(to), a: 0, b: 1 }); }
+                else { this._backSet(this.pairs[to], { visible: true, opacity: 1 }); jobs.push({ f: bk(from), a: 1, b: 0 }); }
+            } else if (real(to) && !real(from)) {
+                this._backSet(this.pairs[to], { visible: true, opacity: 0 }); this._coatSet({ visible: true, opacity: 0 });
+                jobs.push({ f: bk(to), a: 0, b: 1 }); jobs.push({ f: (o) => this._coatSet({ opacity: o }), a: 0, b: 1 });
+            } else if (real(from) && !real(to)) {
+                jobs.push({ f: bk(from), a: 1, b: 0 }); jobs.push({ f: (o) => this._coatSet({ opacity: o }), a: 1, b: 0 });
+            }
+        }
+        jobs.forEach((j) => {
+            const t0 = (j.t0 || 0) * ms, t1 = (j.t1 === undefined ? 1 : j.t1) * ms, k = Math.max(2, Math.round((t1 - t0) / RAMP_STEP_MS));
+            for (let i = 1; i <= k; i++) { const o = j.a + (j.b - j.a) * rampEase(i / k); later(t0 + (t1 - t0) * i / k, () => j.f(o)); }
+        });
+        if (this.onIn) this.onIn(title);
+        if (!swap) later(ms / 2 + FLIP_LAG_MS, () => this._mid());
+        later(ms + FLIP_LAG_MS + 60, () => this._turnEnd());
+    }
+    /** The turn's middle: the card is edge-on, the names and bar change. */
+    _mid() {
+        const F = this.flip;
+        if (!F || F.mid) return;
+        F.mid = true;
+        this.at = 0; this.barKey = null;
+        if (this.lastC) this.update(this.lastWant, this.lastC);
+    }
+    /** The turn is over (or ended early): the new face whole, the old one dark, the layers' keys stopped. */
+    _turnEnd() {
+        const F = this.flip, cr = this.cr;
+        if (!F || F.ending) return;
+        F.ending = true;
+        F.timers.forEach(clearTimeout);
+        if (!F.mid) { F.mid = true; this.at = 0; this.barKey = null; if (this.lastC) this.update(this.lastWant, this.lastC); }   // (ended early: the names now)
+        F.anims.forEach((a) => { try { cr.stop(a[0], a[1]); } catch (e) { /* gone */ } });
+        const real = (f) => f < 2, both = (r) => { if (r) cr.set(r, { sx: 1, sy: 1 }); };
+        [this._cv(F.from), this._cv(F.to), this.frameRef].forEach(both);
+        if (this.shadeRef) cr.set(this.shadeRef, { visible: false });
+        if (F.from !== F.to) this._darkFace(F.from);
+        const cvTo = this._cv(F.to);
+        cr.set(cvTo, { visible: true, opacity: 1 });
+        if (this.frameRef) cr.set(this.frameRef, { visible: real(F.to), opacity: real(F.to) ? 1 : 0 });
+        if (this.bg) { if (real(F.to)) this._backSet(this.pairs[F.to], { visible: true, opacity: 1 }); this._coatSet(real(F.to) ? { visible: true, opacity: 1 } : { opacity: 0 }); }
+        this.flip = null;
+        this.disp = { title: F.title, face: F.to, settled: true, dir: F.dir };
+        this.up = true;
+        this.tp = F.to < 2 ? F.to : this.tp;
+        if (this.lastC) this.update(this.lastWant, this.lastC);       // (the names of whatever came meanwhile: its own turn is next)
+    }
+    /** A turn over at once (the full map opens, a size changes, off the cluster): its end state, now. */
+    _finish() { if (this.flip) this._turnEnd(); }
+    /** What was on display and pending is let go (layers made again). */
+    _reset() { this._finish(); this._unhold(); this.disp = null; this.wait = null; this.sent = null; }
 
     rect() {
         const s = this.place.scale, w = Math.round(SW * s), h = Math.round(SH * s);
@@ -929,15 +1332,14 @@ class Slot {
             this.ref = this.cr.image({ target: 'panel', klass: 'content', z: 23, x: r.x, y: r.y, w: r.w, h: r.h, iw: SW, ih: SH,
                 sampling: 'bilinear', fps: 10, visible: false });
             const b = this.bgRect(), x = this.boxRect();
-            // (Music backdrop zoom > Blurred fill) the soft copy under the sharp cover, across the box
-            this.fill = this.cr.image({ target: 'panel', klass: 'content', z: 20, x: x.x, y: x.y, w: x.w, h: x.h, iw: FW, ih: FH,
-                sampling: 'bilinear', fps: 10, visible: false });
+            this._bgPlace();                // (where the box is, before the first mask)
             this.bg = this.cr.image({ target: 'panel', klass: 'content', z: 21, x: b.x, y: b.y, w: b.w, h: b.h, iw: BW, ih: BH,
                 sampling: 'bilinear', fps: 10, visible: false });
             // the finish's coat over it (Settings > Music backdrop finish): shown and faded with it
-            this.wax = this.cr.image({ target: 'panel', klass: 'content', z: 22, x: x.x, y: x.y, w: x.w, h: x.h, iw: BW, ih: BH,
+            this.wax = this.cr.image({ target: 'panel', klass: 'content', z: 22, x: x.x, y: x.y, w: x.w, h: x.h, iw: CW, ih: CH,
                 sampling: 'bilinear', fps: 1, visible: false });
             this.waxSent = null;
+            this.pairs[0] = { fill: null, bg: this.bg, cover: null };
             const k = this.barRect();
             this.bar = this.cr.image({ target: 'panel', klass: 'content', z: 24, x: k.x, y: k.y, w: k.w, h: k.h, iw: BAR_W, ih: BAR_H,
                 sampling: 'bilinear', fps: 2, visible: false });
@@ -975,22 +1377,34 @@ class Slot {
 
     /**
      * The song's cover and backdrop kept to m (content()'s music, m.bg: { px, n } our decode of its cover, or null while it
-     * loads). Another song: the last one's fade out as one at once, never under this one's names.
+     * loads). Another song: the last one's cover, backdrop, names and bar stay up while this one's are made, then they turn
+     * (_turn); never a blank between (Dec 30: the last song's faded out at once and the plain tile showed till the new cover came).
      */
     _song(m) {
-        const S = this.sent;
         if (!m) {
             // off the cluster (another app's panel, no song): kept, for when this song is back
+            if (this.flip) this._finish();
+            if (this.hold) this._forget();                                  // (a skip waiting: the old song would come back under the new one's names)
             if (this.wait) { this.wait = null; this.sent = null; }          // not written yet: sent again then
-            if (this.up || this.lit) { this._still(); this.up = false; this.lit = false; this._songSet({ visible: false, opacity: 0 }); }
+            if (this.up || this.lit) { this._still(); this.up = false; this.lit = false; this._hideAll(); }
             return;
         }
+        if (this.flip) return;                                              // a turn runs: the next song starts when it ends (_turnEnd)
+        if (this.tileRef && !this.tileLit) { this.tileLit = true; this.cr.set(this.tileRef, { visible: true, opacity: 0 }); }   // (up and dark, so the cluster writes the tile before a turn needs it)
         this.lit = true;
-        if (S && S.title !== m.title) { this._out(); this.sent = null; this.wait = null; this.nativeBad = null; }
+        const S = this.sent;
+        if (S && S.title !== m.title) { this.sent = null; this.wait = null; this.nativeBad = null; }
         const now = this.sent, look = this._lookKey();
         if (now && now.look !== look) this._send(now.title, now.file ? { file: now.file } : { px: now.px, n: now.n });    // another shape or look
         else if (m.bg && !(now && (now.file || now.px === m.bg.px))) this._send(m.title, m.bg);                           // (or the car's picture replaced iTunes')
-        else if (now && !this.wait && !this.up) this._in();
+        else if (now && !this.wait && !this.up && !this.faded) this._arrive();
+    }
+    /** A song other than the one on display: its names wait (and it holds, see _holdStart); back to the one on display: no hold. */
+    _watch(m) {
+        const D = this.disp;
+        if (this.flip) return;
+        if (D && D.title !== m.title) { if (!this.hold || this.hold.title !== m.title) this._holdStart(m); }
+        else this._unhold();
     }
 
     /** The names' picture: whole the first time, then only the rows that changed (a new song: ~150 KB instead of 700). */
@@ -1006,7 +1420,10 @@ class Slot {
     }
 
     /** want: the bottom strip is on the cluster now; c: content() or null. */
-    /** The widget's text and bar faded in steps (its cover and backdrop fade by themselves, _out / _in): for the full map. */
+    /**
+     * The whole widget faded in steps, for the full map: names and bar, and with them the cover, its backdrop and the numbers on it (till
+     * Dec 30 those stayed full over the opening map and then went at once).
+     */
     fade(out) {
         if (!!out === !!this.faded || !this.ref) return;
         this.faded = !!out;
@@ -1016,47 +1433,67 @@ class Slot {
             const k = (i + 1) / n, a = out ? 1 - k : k;
             try { [this.ref, this.bar].forEach((r) => { if (r) this.cr.set(r, { opacity: a }); }); } catch (e) { /* next */ }
         }, i * 28));
+        if (this.flip) this._finish();                          // (Dec 30: a turn running as the map opens ends at once, then fades out as one)
+        if (out) { if (this.up) { this.up = false; this._steps(Array.from({ length: n }, (x, i) => 1 - (i + 1) / n), 28); } }
+        else if (this.disp || (this.sent && !this.wait)) this._in();     // (no cover up: _check or _song shows it once not faded)
+    }
+
+    /** The names picture's and the bar's own words for the settings and the song on display. */
+    _decorate(m) {
+        const D = this.disp;
+        m.size = this.music.size; m.back = !!this.music.textBack; m.barBack = !!this.music.back; m.bmw = this._bmwOn(); m.barW = this.music.bar; m.barTime = this.music.time;
+        m.tile = !(D && D.settled);                       // (a card of its own shows the tile once a song is on display: Slot._turn)
     }
 
     update(want, c) {
         if (!this.ref) return;
         try {
-            const show = !!(want && c);
-            if (show) {
-                if (c.music) { c.music.size = this.music.size; c.music.back = !!this.music.textBack; c.music.barBack = !!this.music.back; c.music.bmw = this._fxOn(); c.music.barW = this.music.bar; c.music.barTime = this.music.time; }
-                const key = JSON.stringify(c, (k, v) => (k === 'cover' || k === 'bg' || k === 'pos' ? undefined : v));
+            this.lastWant = want; this.lastC = c;
+            const show = !!(want && c), mus = show && c.music ? c.music : null;
+            if (mus && !this.waiting) this._watch(mus);
+            // (Dec 30) names and bar wait for the turn's middle: cc is what to draw, or null
+            const cc = show ? this._ccFor(c) : null;
+            if (show && cc) {
+                if (cc.music) this._decorate(cc.music);
+                const key = JSON.stringify(cc, (k, v) => (k === 'cover' || k === 'bg' || k === 'pos' || k === 'dir' ? undefined : v));
                 const now = Date.now();
                 if (key !== this.key && now - this.at >= MIN_MS) {
                     this.key = key; this.at = now;
-                    this._sendPicture(draw(c, this.fonts));
+                    this._sendPicture(draw(cc, this.fonts));
                 }
             }
             if (show !== this.shown) { this.shown = show; this.cr.set(this.ref, { visible: show }); this.note('slot: ' + (show ? 'show' : 'hide')); }
             // the progress bar: its own small picture, at most once a second
-            const bm = show && c && c.music && c.music.dur && c.music.pos !== null ? c.music : null;
-            if (this.bar && bm) {
-                const bk = Math.floor(bm.pos / 1000) + '/' + bm.dur + '/' + JSON.stringify(this.music);
-                if (bk !== this.barKey) { const full = !this.barKey; this.barKey = bk; this._sendBar(drawBar(bm, this.fonts, { w: this.music.bar, h: this.music.thick, time: this.music.time, ends: this.music.ends, light: this._fxOn() }), full); }
+            if (!(show && !cc)) {
+                const bm = show && cc && cc.music && cc.music.dur && cc.music.pos !== null ? cc.music : null;
+                if (this.bar && bm) {
+                    const bk = Math.floor(bm.pos / 1000) + '/' + bm.dur + '/' + JSON.stringify(this.music);
+                    if (bk !== this.barKey) { const full = !this.barKey; this.barKey = bk; this._sendBar(drawBar(bm, this.fonts, { w: this.music.bar, h: this.music.thick, time: this.music.time, ends: this.music.ends, light: this._bmwOn() }), full); }
+                }
+                if (this.bar && !!bm !== this.barShown) { this.barShown = !!bm; this.cr.set(this.bar, { visible: !!bm }); }
             }
-            if (this.bar && !!bm !== this.barShown) { this.barShown = !!bm; this.cr.set(this.bar, { visible: !!bm }); }
-            this._song(show && c.music ? c.music : null);
+            if (!this.waiting) this._song(mus);
         } catch (e) { this.note('slot: ' + e.message); }
     }
 
     /** Every backdrop layer where it belongs (the sharp one at the zoom's square, the fill and the coat over the box). */
     _bgPlace() {
+        const q = this.boxRect(); boxNow = Math.abs(q.x - BOX0.x) <= 1 && Math.abs(q.y - BOX0.y) <= 1 && q.w === BG.w && q.h === BG.h ? null : q;
         if (!this.bg) return;
         try {
             if (this.fx) this._fxLayers();
             const b = this.bgRect(), x = this.boxRect();
-            this.cr.set(this.bg, { x: b.x, y: b.y, w: b.w, h: b.h });
-            if (this.fill) this.cr.set(this.fill, { x: x.x, y: x.y, w: x.w, h: x.h });
+            this.pairs.forEach((P) => {
+                if (!P) return;
+                this.cr.set(P.bg, { x: b.x, y: b.y, w: b.w, h: b.h });
+                if (P.fill) this.cr.set(P.fill, { x: x.x, y: x.y, w: x.w, h: x.h });
+                if (P.fill && (this._fxOn() || !geoFor(this.shape, this.look).fill)) this.cr.set(P.fill, { visible: false });
+            });
             if (this.wax) this.cr.set(this.wax, { x: x.x, y: x.y, w: x.w, h: x.h });
-            if (this.fill && (this._fxOn() || !geoFor(this.shape, this.look).fill)) this.cr.set(this.fill, { visible: false });
         } catch (e) { /* next */ }
     }
-    /** The backdrop's layer (its fill, and the finish's coat on it, when there are) set as one. */
-    _bgSet(o) {
+    /** The backdrop's layers (its fill when there is one) of face f, with the coat, set as one. */
+    _bgSet(o, f) {
         const fx = this._fxOn();
         if (this.fx) this.fx.refs.forEach((x) => {
             if (o.opacity !== undefined) this.cr.uniform(x, 'u_a', [o.opacity]);
@@ -1064,10 +1501,19 @@ class Slot {
         });
         if (fx) { if (this.plain !== false) { this.plain = false; [this.bg, this.fill, this.wax].forEach((x) => { if (x) this.cr.set(x, { visible: false }); }); this.waxSent = null; } return; }
         this.plain = true;
-        this.cr.set(this.bg, o);
-        if (this.fill) { if (geoFor(this.shape, this.look).fill) this.cr.set(this.fill, o); else this.cr.set(this.fill, { visible: false }); }
-        if (!this.wax) return;
-        const on = (this.look.wax || 0) > 0 && this.shape !== 'off';
+        this._backSet(this.pairs[f || 0], o);
+        this._coatSet(o);
+    }
+    /** One pair's sharp backdrop and its fill (the fill only in the zoom modes that have one). */
+    _backSet(P, o) {
+        if (!P) return;
+        this.cr.set(P.bg, this.shape === 'off' ? { visible: false } : o);
+        if (P.fill) { if (geoFor(this.shape, this.look).fill) this.cr.set(P.fill, o); else this.cr.set(P.fill, { visible: false }); }
+    }
+    /** The finish's coat (BMW's numbers, the glossy sheen): one layer over whichever backdrop is up, so a turn never doubles or flickers it. */
+    _coatSet(o) {
+        if (!this.wax || this._fxOn()) return;
+        const on = this.shape !== 'off' && ((this.look.wax || 0) > 0);
         if (on) {
             const k = this.shape + JSON.stringify(this.look);
             if (this.waxSent !== k) { this.cr.pixels(this.wax, null, waxCoat(this.shape, this.look)); this.waxSent = k; }
@@ -1081,9 +1527,12 @@ class Slot {
         if (this.ref) { try { const r = this.rect(); this.cr.set(this.ref, { x: r.x, y: r.y, w: r.w, h: r.h }); } catch (e) { /* next */ } }
         if (this.bar) { try { const k = this.barRect(); this.cr.set(this.bar, { x: k.x, y: k.y, w: k.w, h: k.h }); } catch (e) { /* next */ } }
         this._bgPlace();
-        if (this.coverRef) { try { const c = this.coverRect(this.coverN); this.cr.set(this.coverRef, { x: c.x, y: c.y, w: c.w, h: c.h }); } catch (e) { /* next */ } }
+        const cr = this.coverN ? this.coverRect(this.coverN) : null;
+        if (cr) [this.pairs[0] && this.pairs[0].cover, this.pairs[1] && this.pairs[1].cover, this.tileRef, this.shadeRef].forEach((x) => { if (x) { try { this.cr.set(x, { x: cr.x, y: cr.y, w: cr.w, h: cr.h }); } catch (e) { /* next */ } } });
         if (this.frameRef) { try { const c = this.frameRect(this.coverN); this.cr.set(this.frameRef, { x: c.x, y: c.y, w: c.w, h: c.h }); } catch (e) { /* next */ } }
     }
 }
 
-module.exports = { Slot, bmwMasks, bmwArt, NUMBERS, coverPicture, maskJs: (a, b, c, d, e) => backdropMask(a, b, c, d, e, true), SLOTS, SHAPE_NAMES, drawBar, DEF, SW, SH, BW, BH, content, draw, drawBackdrop, waxCoat, geoFor, backdropMask, FULL_GEO, FW, FH, BG, gearText };
+Slot.prototype.turns = false;
+
+module.exports = { Slot, backdropMask, faceOutline, FACE_RING, smoothLine, bmwMasks, bmwArt, NUMBERS, coverPicture, maskJs: (a, b, c, d, e) => backdropMask(a, b, c, d, e, true), SLOTS, SHAPE_NAMES, drawBar, DEF, SW, SH, BW, BH, content, draw, drawBackdrop, waxCoat, geoFor, backdropMask, FULL_GEO, FW, FH, BG, gearText };

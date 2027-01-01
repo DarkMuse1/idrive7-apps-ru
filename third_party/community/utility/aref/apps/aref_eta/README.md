@@ -33,11 +33,6 @@ progress, and the blurred cover behind it). Size, edges, blur and strength are i
 - **Another app's cluster theme:** everything of ETA Bar's leaves, and comes back after it. It learns which driving modes bring a
   theme, and a short dark fade covers the switch (Settings > Fade when a cluster theme comes or goes).
 
-## Full map (not working yet)
-
-Pressing BC on the left stalk twice will spread the cluster's map to the gauges. It waits for a version of the Cluster renderer
-that isn't released. Until then the press does nothing.
-
 ## Safety
 
 It reads the car's route, song and driving data, and draws on the cluster through the Cluster renderer. It sends nothing to

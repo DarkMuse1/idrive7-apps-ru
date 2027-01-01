@@ -8,7 +8,7 @@ const ROOT = '/var/opt/bmwcaminfo-voice/current';
 const SRC_ID = 1046;
 const SINK_ID = 1024;
 const LANG = 7695972;
-const SERVICE_VERSION='0.1.64';
+const SERVICE_VERSION='0.1.65';
 const ASSETS = require('./audio-manifest.json');
 const ALLOWED = Object.create(null);
 Object.keys(ASSETS).forEach(function (file) {
@@ -396,7 +396,7 @@ var server = net.createServer(function (socket) {
         if(request.stopOnDisconnect===true)permit.cancelled=()=>!connected;
         voice.play(request.file,request.volume,permit).then(result=>{activeVoice=false;reply(socket,result);},error=>{activeVoice=false;reply(socket,{ok:false,error:error.message});});
       } else if (request.action === 'status') {
-        let answered=false;const send=error=>{if(answered)return;answered=true;clearTimeout(probeTimer);reply(socket,{ok:true,version:SERVICE_VERSION,speechProtocol:3,beeperProtocol:3,audioMix:voice.audioMix,pulseProtocol:1,pulseProProtocol:1,mixerProtocol:1,diagnosticProtocol:2,overlaySaveSupported:true,audioOverlay:!!voice.audioOverlay,savedAudioRoute:diagnostics.saved||null,alsaProbeSupported:true,routeSinkId:voice.routeSinkId||SINK_ID,audioBackend:voice.fileFallback?'m4a-file-fallback':voice.audioBackend||'pcm-fifo',degraded:!!voice.fileFallback,beeperAvailable:!voice.fileFallback,fallbackReason:voice.fileFallbackReason||null,ready:!error&&!voice.lastError&&voice.ccAvailable&&(voice.audioBackend==='pulse'||voice.audioBackend==='pulse-clean'||voice.audioBackend==='pulse-pro'||voice.audioBackend==='alsa'||voice.audioBackend==='converter'||voice.audioBackend==='converter-stable'||require('./audio-profiles').isProfile(voice.audioBackend)||voice.mpAvailable),independentVolume:'not-confirmed',ccAvailable:!error&&voice.ccAvailable,mpAvailable:!error&&voice.mpAvailable,lastError:error||voice.lastError});};
+        let answered=false;const send=error=>{if(answered)return;answered=true;clearTimeout(probeTimer);reply(socket,{ok:true,version:SERVICE_VERSION,speechProtocol:3,beeperProtocol:3,audioMix:voice.audioMix,pulseProtocol:1,pulseProProtocol:1,dspMixProtocol:1,mixerProtocol:1,diagnosticProtocol:2,overlaySaveSupported:true,audioOverlay:!!voice.audioOverlay,savedAudioRoute:diagnostics.saved||null,alsaProbeSupported:true,routeSinkId:voice.routeSinkId||SINK_ID,audioBackend:voice.fileFallback?'m4a-file-fallback':voice.audioBackend||'pcm-fifo',degraded:!!voice.fileFallback,beeperAvailable:!voice.fileFallback,fallbackReason:voice.fileFallbackReason||null,ready:!error&&!voice.lastError&&voice.ccAvailable&&(voice.audioBackend==='pulse'||voice.audioBackend==='pulse-clean'||voice.audioBackend==='pulse-pro'||voice.audioBackend==='pulse-dsp'||voice.audioBackend==='alsa'||voice.audioBackend==='converter'||voice.audioBackend==='converter-stable'||require('./audio-profiles').isProfile(voice.audioBackend)||voice.mpAvailable),independentVolume:'not-confirmed',ccAvailable:!error&&voice.ccAvailable,mpAvailable:!error&&voice.mpAvailable,lastError:error||voice.lastError});};
         const probeTimer=setTimeout(()=>send('Audio status timeout'),2000);
         voice.init().then(async()=>{voice.ccAvailable=await voice.cc.isAvailable();voice.mpAvailable=await voice.mp.isAvailable();send(null);}).catch(e=>send(e.message));
       } else if (request.action === 'play' && ALLOWED[request.file]) {

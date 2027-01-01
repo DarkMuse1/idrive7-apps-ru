@@ -1,7 +1,7 @@
 Upstream: https://github.com/skalitov-bit/bmwcaminfo
 Release: aurelm_speed_camera_warning@0.9.146
 Commit: e5737e0c04cad0df1805eadca03c43125d45fa5d
-SpeedCAM 0.9.146 and voice service bmwcaminfo-voice 0.1.64, by andrug05.
+SpeedCAM 0.9.146 and voice service bmwcaminfo-voice 0.1.65, by andrug05.
 Author notices, camera databases and all kit files are preserved.
 Localization only: HU display language automatically selects the author's Russian, English or German
 presentation and voice language, including changes while running. Unsupported HU languages
@@ -10,7 +10,7 @@ The app is repacked with two read/subscribe-only HMI language declarations.
 The manual language tile is removed from the author's settings-panel.js. Other settings are unchanged.
 
 Original author app: 15535765 bytes, sha256 a6de3d6b26814e9b0e9e262d3623ae74889938b5b6044909a0f9b7e4cdfd8874
-Original voice service: 29940121 bytes, sha256 e680a57b283d1a3ebe68b4640424c674751573395e4369605bcc5b0aea61cb46
+Original voice service: 29731004 bytes, sha256 2711fe3ffe146e8efc12071236f47e576713b6c2123e7ee086c7ad538ffdeeb3
 The voice service is unpacked byte for byte, component file hashes are checked.
 Corresponding PulseAudio source: PulseAudio_Corresponding_Source.zip from the author's 0.9.118 release,
 36634358 bytes, sha256 13ea5dd4911e4e6c345f722b66b237cc15ca2a09acfa6ed69d21c0e491a69ce2.
@@ -19,7 +19,9 @@ Source download: https://github.com/skalitov-bit/bmwcaminfo/releases/download/au
 MGU Updater 0.8.40+ reads app/*.tgz directly from the pinned commit.
 The voice service stays in the archive because direct downloads are limited to 400 files.
 
-Voice 0.1.64 is from the published catalog release (app release 0.9.145).
+Voice 0.1.65 is from the published catalog release (catalog asset, checked 2027-01-01).
+Source download: https://github.com/skalitov-bit/bmwcaminfo/releases/download/catalog/bmwcaminfo-voice%400.1.65.tgz
+All 785 package files and their modes are preserved; all 44 native ELF files are unchanged from 0.1.64.
 All 78 pulse/ files are byte-identical to the previous 0.1.56 package; the same corresponding source applies.
 SpeedCAM Cluster Service 0.1.2 by skalitov-bit is preserved byte for byte from
 https://github.com/skalitov-bit/logo-lab/releases/download/speedcam_logo_lab%400.1.14/speedcam-cluster%400.1.2.tgz

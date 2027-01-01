@@ -3793,5 +3793,9 @@
   "Full map on the cluster now": "Показать полную карту на приборной панели",
   "Full map now": "Полная карта сейчас",
   "Fade when a cluster theme comes or goes (Sport)": "Плавный переход при смене темы приборной панели (Sport)",
-  "Fade to Sport": "Плавный переход в Sport"
+  "Fade to Sport": "Плавный переход в Sport",
+  "Like BMW's (to the ring, its numbers on top)": "Как у BMW (до кольца, цифры поверх)",
+  "Apple Maps directions and arrival in one glass bar, the map behind it": "Указания Apple Maps и время прибытия на одной полупрозрачной панели поверх карты",
+  "Glass directions bar": "Полупрозрачная панель навигации",
+  "Fade when a cluster theme comes (Sport)": "Плавный переход при включении темы приборной панели (Sport)"
 }

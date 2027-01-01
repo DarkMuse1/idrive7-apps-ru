@@ -42,8 +42,12 @@ const GUIDANCE = ['1000200', '1000201', '1000210', '1000211', '1000300', '100030
 const CLEAR_MS = 1500, MODE_GRACE_MS = 2500, FAST_MS = 4000, FAST_POLL_MS = 250, STATUS_STALE_MS = 10000;
 const GUIDE_GAP_MS = 15000;          // BMW's guidance spot cleared longer than this: not a notice
 const POPUP_POLL_MS = 700, POPUP_HOLD_MS = 1300, POPUP_MAX_MS = 60000, TOGGLE_HOLD_MS = 3000;   // a safety net: something up longer isn't a pop-up
+// (Dec 30, Aref: heated steering, the ETA left and came back slowly) the car's own heated-steering signal steps the strip aside
+// before the next status read; no pop-up in the slots within EARLY_MS: it comes back (earlyPopup)
+const EARLY_MS = 700;
 const DESIGN = require('./design');
 const SLOT = require('./slot');
+const AGAIN_MS = 6000;
 const IW = LOOK.IW, IH = LOOK.IH;         // the image; the rect on the cluster scales it (bilinear)
 const PREVIEW_MS = 30000;
 const MAP_WAIT_MS = 3000;            // longest the ETA waits for the cluster's map to come up
@@ -151,12 +155,13 @@ class Strip {
             });
             cr.on('target', (name, state, holder, reason) => {
                 if (name === 'map') {        // Waze on cluster's map (CarPlay's map on the cluster): the ETA comes and goes with it
-                    // (on the panel as the full map: its own slot let go is no map gone; fullmap.js)
                     this.mapReal = state;
-                    if (state !== 'shown' && this.fullMap && this.fullMap.near()) return;
+                    if (state !== 'shown' && this.navGlass && this.navGlass.hosting()) return;     // (on the panel, navglass.js: its own slot let go is no map gone)
                     if (state !== this.map.state) this.note('cluster: map ' + state + (holder ? ' by ' + holder : ''));
                     this.map = { state: state, at: Date.now() };
                     if (state === 'shown' && this.pending) this.update(this.pending.route, this.pending.arrival);
+                    // (Dec 30: with no map a moment ago nothing was pending, and the ETA came on the next 1 s tick: up to 0.7 s after the map)
+                    else if (state === 'shown' && !this.shown) this._changed();
                     return;
                 }
                 if (name !== 'panel') return;
@@ -177,12 +182,14 @@ class Strip {
                 if (this.cr && this.cr.status && (fast || this.shown || (this.wantsStatus && this.wantsStatus()) || (this.slot && this.slot.shown) || (this.design && this.design.shown) || this.pendingRoute || now < (this.hideUntil || 0) || this.foreign())) { try { this.cr.status(); } catch (e) { /* next */ } }
             }, FAST_POLL_MS);
             cr.on('refused', (op, ref, reason) => {
-                this.note('cluster: refused ' + op + ': ' + reason); this.state.reason = 'refused: ' + reason;
+                if (reason !== 'no such layer' || this.saidNone !== op) this.note('cluster: refused ' + op + ': ' + reason);
+                this.saidNone = reason === 'no such layer' ? op : null; this.state.reason = 'refused: ' + reason;
+                if (/pixel memory/.test(String(reason))) this._again();
                 // the cluster tool couldn't decode the cover file: the app draws covers itself again
                 // (Dec 7: only when the tool can't; a cover file the car already replaced is that song's problem only, and
                 // turned native covers off for the rest of the drive)
                 if (op === 'jpeg' && this.slot) {
-                    this.slot.refused(!/cover file|a cover is a/.test(String(reason)));
+                    this.slot.refused(!/cover file|a cover is a|a mask is an? /.test(String(reason)));      // (Dec 31: its mask refused for want of memory turned native covers off for the drive)
                     if (this.onSlotStatus) this.onSlotStatus();
                 }
             });
@@ -255,8 +262,23 @@ class Strip {
             this.note('drive mode ' + (was || '?') + ' -> ' + (mode || '?') + ': no other app here');
         }
     }
+    /**
+     * A picture of ours refused for want of memory is never made by itself, and all sent to it is lost (Dec 31: covers lagged the rest of the drive).
+     * A new connection sends every layer again: AGAIN_MS later, three times at most, further apart each time.
+     */
+    _again() {
+        if (this.againT || (this.agains || 0) >= 3) return;
+        const n = this.agains = (this.agains || 0) + 1;
+        this.againT = setTimeout(() => {
+            this.againT = null;
+            if (!this.cr || !this.cr.close || !this.cr.connect) return;
+            this.note('cluster: pictures were refused, sent again (' + n + ')');
+            try { this.cr.close(); this.cr.connect(); } catch (e) { this.note('cluster: ' + e.message); }
+        }, AGAIN_MS * n * n);
+        if (this.againT.unref) this.againT.unref();
+    }
     _learn(mode, drawn) {
-        if (!mode) return;
+        if (!mode || (this.themeLinked && this.themeLinked())) return;       // (Sport Themes says itself when it covers; its hidden copy looked like a theme in Comfort)
         const tm = this.cfg.themeModes = this.cfg.themeModes || {};
         if (tm[mode] === drawn) return;
         tm[mode] = drawn; this.save();
@@ -276,7 +298,7 @@ class Strip {
         text.split('\n').forEach((line) => {
             const m = /^layer \d+ \w+ of (\S+) on (\w+), \w+ z -?\d+: (\w+)/.exec(line);
             if (m && m[2] === 'panel' && m[1] === 'aref_eta') return;
-            if (m && this.fullMap && this.fullMap.near() && /^waze-on-cluster/.test(m[1])) return;             // the map, hosted here: the full map (fullmap.js)
+            if (m && /^waze-on-cluster/.test(m[1]) && this.navGlass && (this.navGlass.hosting() || Date.now() - this.navGlass.at < 4000)) return;      // (the map we host here, and its glass)
             if (m && m[2] === 'panel' && m[3] === 'shown') drawn = true;
             if (m && m[2] === 'panel' && m[3] !== 'hidden') apps[m[1].replace(/_\d+$/, '')] = true;
         });
@@ -301,13 +323,16 @@ class Strip {
 
     _onStatus(text) {
         this._foreignFrom(text);
-        if (this.fullMap) this.fullMap.status(text);
+        if (this.navGlass) this.navGlass.status(text);
         // how many writes of each of our panel image layers have landed (by z: the music backdrop is z 21), so a new
         // picture shows only once it's on the cluster (Slot: no last song's backdrop for half a second)
-        const lw = {}, lines = text.split('\n');
+        const lw = {}, lines = text.split('\n'), nth = {};
         for (let i = 0; i < lines.length - 1; i++) {
             const m = /^layer \d+ image of aref_eta on panel, \w+ z (-?\d+)/.exec(lines[i]), w = m && /^\s+(\d+) writes,/.exec(lines[i + 1]);
-            if (w) lw[m[1]] = Number(w[1]);
+            // (Dec 30: the music widget's two covers' backdrops share z 21; the status lists a client's layers in the order it made them, so each
+            // is also counted as 'z#n', its place among the layers of that z: Slot._send waits on those)
+            const n = m ? (nth[m[1]] = (nth[m[1]] === undefined ? 0 : nth[m[1]] + 1)) : 0;
+            if (w) { lw[m[1]] = Number(w[1]); lw[m[1] + '#' + n] = Number(w[1]); }
             const a = /^asset \d+ rgba8 416x416 of aref_eta on panel: (\d+) writes,/.exec(lines[i]);      // (slot.js: the art)
             if (a) lw.art = Number(a[1]);
         }
@@ -355,13 +380,50 @@ class Strip {
         if (pop) {
             if (!(now < (this.hideUntil || 0)) && pop !== 'guidance gone') this.note('BMW pop-up in slot ' + pop + ': the ETA steps aside');
             // a toggle pop-up (0x200: heated steering and such) is in the slot ~0.5 s but on the cluster ~3 s
-            const wasHidden = now < (this.hideUntil || 0);
-            this.hideFor(/^0x200 /.test(pop) ? TOGGLE_HOLD_MS : POPUP_HOLD_MS);
+            const wasHidden = now < (this.hideUntil || 0), toggle = /^0x200 /.test(pop);
+            if (this.earlyAt) { this.note('BMW pop-up ' + (now - this.earlyAt) + ' ms after the heated-steering signal'); this.earlyAt = 0; }
+            this.popKind = toggle ? 'toggle' : pop === 'guidance gone' ? 'guide' : 'slot';
+            this.popHide(toggle ? TOGGLE_HOLD_MS : POPUP_HOLD_MS);
+            // (Dec 30) while BMW's guidance spot is gone the status is read every 250 ms, so its return is seen at once
+            if (this.popKind === 'guide') this.fastUntil = Math.max(this.fastUntil || 0, now + 1000);
             if (!wasHidden) this._changed();       // out now, not at the next second's route update
+        } else if (this.popKind === 'guide') {
+            // (Dec 30) the guidance spot is back: the notice is over, the ETA comes back now, not after the 1.3 s hold and the next 1 s tick
+            this.popKind = null;
+            if ((this.hideUntil || 0) <= (this.popUntil || 0)) this.hideUntil = 0;     // (a Check Control message's own hide stays)
+            this.popUntil = 0;
+            this._changed();
         }
     }
 
-    hideFor(ms) { this.hideUntil = Math.max(this.hideUntil || 0, Date.now() + ms); }   // the longer of two hides wins
+    hideFor(ms) {
+        this.hideUntil = Math.max(this.hideUntil || 0, Date.now() + ms);   // the longer of two hides wins
+        // (Dec 30) back when it ends, not at the next 1 s route tick
+        clearTimeout(this.hideTimer);
+        this.hideTimer = setTimeout(() => {
+            this.hideTimer = null;
+            if (this.earlyAt && Date.now() >= (this.hideUntil || 0)) { this.note('no BMW pop-up after the heated-steering signal: the ETA is back'); this.earlyAt = 0; }
+            this._changed();
+        }, Math.max(0, this.hideUntil - Date.now()) + 20);
+        if (this.hideTimer.unref) this.hideTimer.unref();
+    }
+    /** A BMW pop-up hides the ETA for ms; popUntil tells the way back (a short fade) from a Check Control message's (the spring). */
+    popHide(ms) { this.popUntil = Math.max(this.popUntil || 0, Date.now() + ms); this.hideFor(ms); }
+    /**
+     * The car's heated-steering signal (SteeringWheelClimate.heatingState changed): the pop-up is coming, and this arrives
+     * ~0.1-0.3 s before the status read sees it (Dec 21 and 30 logs). Out in one step now; if no pop-up shows in the slots
+     * within EARLY_MS (a signal at engine start, say) it comes back by itself. Never written to the car.
+     */
+    earlyPopup() {
+        const now = Date.now();
+        if (!this.shown && now >= (this.hideUntil || 0)) return;       // nothing of ours on the cluster: nothing to step aside
+        const wasHidden = now < (this.hideUntil || 0);
+        if (!wasHidden) { this.earlyAt = now; this.note('heated-steering signal: the ETA steps aside'); }
+        if (!this.popKind) this.popKind = 'early';
+        this.popHide(EARLY_MS);
+        this.fastUntil = Math.max(this.fastUntil || 0, now + EARLY_MS + 1000);     // the slots read every 250 ms, to see the pop-up (or none)
+        if (!wasHidden) this._changed();
+    }
     /** Apple or BMW type, for the ETA and the second slot (the same fonts object, changed in place). */
     setFont(name) {
         if (name === 'bmw' && this.families && !this.families.bmw && this.fontSrc) {
@@ -450,7 +512,8 @@ class Strip {
         // not over BMW's own strip: while the cluster map is off (BMW shows the odometer there at start) and for a few
         // seconds after a BMW Check Control message (hideFor)
         const mapOff = !preview && this.map.state && this.map.state !== 'shown';
-        const want = !!(this.cfg.on && p && (route || preview)) && !mapOff && Date.now() >= (this.hideUntil || 0) && !this.foreign() &&
+        this.routeParts = route ? p : null;
+        const want = !!(this.cfg.on && p && (route || preview)) && !mapOff && !(this.navGlass && this.navGlass.covers()) && Date.now() >= (this.hideUntil || 0) && !this.foreign() &&
             this.onSchedule(!!(route || preview), arrival);
         const key = p ? JSON.stringify(p) + this.styleKey : null;
         try {
@@ -472,7 +535,10 @@ class Strip {
             if (want !== this.shown) {
                 this.shown = want;
                 // a BMW notice: out at once (the spring-out takes ~0.35 s, the notice's own animation about as long)
-                if (want) this.springIn(); else if (Date.now() < (this.hideUntil || 0)) this.quickOut(); else this.springOut();
+                // (Dec 30) back from a BMW pop-up: a short fade, not the 0.56 s spring
+                if (want) { if (this.outBy === 'pop') this.fadeIn(); else this.springIn(); this.outBy = null; }
+                else if (Date.now() < (this.hideUntil || 0)) { this.quickOut(); this.outBy = Date.now() < (this.popUntil || 0) ? 'pop' : null; }
+                else { this.springOut(); this.outBy = null; }
                 this.note('cluster: ' + (want ? 'show ' + p.map((q) => q.v + (q.u ? ' ' + q.u : '')).join(' · ') : 'hide'));
             }
         } catch (e) { this.state.reason = 'draw: ' + e.message; }
@@ -514,6 +580,18 @@ class Strip {
             // squeezed until a BMW pop-up hid and showed it again: the cluster takes the panel back a moment after
             // the app starts, and the spring could stall on its first, 30 %-wide key)
             [650, 4000, 12000].forEach((ms) => this._springAt(ms, () => this._settle()));
+        } catch (e) { this.cr.set(this.ref, { visible: true, opacity: 1 }); }
+    }
+    /** Back after a BMW pop-up: in 150 ms at full size (opacity steps), no spring. */
+    fadeIn() {
+        this._springStop();
+        try {
+            this._blurNow();
+            this._springAnim('scale', '0:1,1,1 40:1,1,1');
+            this.cr.set(this.ref, { opacity: 0, visible: true });
+            if (this.blurRef) this.cr.set(this.blurRef, { opacity: 0, visible: false });
+            [[0, 0.3], [50, 0.65], [100, 0.9], [150, 1]].forEach((x) => this._op(x[0], x[1], null));
+            [400, 3000].forEach((ms) => this._springAt(ms, () => this._settle()));      // (as springIn: the end state, set outright)
         } catch (e) { this.cr.set(this.ref, { visible: true, opacity: 1 }); }
     }
     /** The strip at full size and opacity, no spring running (its end state, set outright). */

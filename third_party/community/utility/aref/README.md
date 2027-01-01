@@ -20,6 +20,7 @@ Apps that run on your BMW's own iDrive 7 head unit. You install and update them 
 |:-:|---|---|
 | <img src="apps/aref_carlyrics/icon.png" width="36" alt=""> | see lyrics that follow the song, without Spotify | [Car Lyrics](#car-lyrics) |
 | <img src="apps/aref_eta/icon.png" width="36" alt=""> | see Apple Maps' arrival time and my music on the instrument cluster | [ETA Bar](#eta-bar) |
+| <img src="apps/aref_themes/icon.png" width="36" alt=""> | have Sport redraw the cluster with a full theme, and switch to and from Comfort without gaps | [Sport Themes](#sport-themes) |
 | <img src="apps/aref_ambient/icon.png" width="36" alt=""> | set any ambient light color, or have it follow the driving mode | [Cabin Light](#cabin-light) |
 | <img src="apps/aref_startclimate/icon.png" width="36" alt=""> | get into a warm car after a remote start | [Start Climate](#start-climate) |
 | <img src="apps/aref_carwatch/icon.png" width="36" alt=""> | catch misfires and fault codes, and log my drives | [Car Watch](#car-watch) |
@@ -45,6 +46,15 @@ each app costs the head unit about 60 MB of memory.
 - **Inside:** ETA Bar, HUD, Start Climate, Car Watch and Cabin Light.
 - **Only in Car Hub:** [Leaving Check](#leaving-check-and-drive-replay), [Drive Replay](#leaving-check-and-drive-replay) and a test called [Touchpad](apps/aref_touchpad/README.md).
 - **Remove the single apps** once you use Car Hub, so nothing runs twice.
+
+### Sport Themes
+
+A fork of **Cluster Themes** by [bimmer-lab](https://github.com/bimmer-lab/apps) and [alexpereap](https://github.com/alexpereap/pereaperformance-idrive7-apps): the full cluster themes (GT3, M, Sport, Rally, and more) are theirs, with a page on the center screen to pick them and set what each shows.
+
+- **What it adds:** the switch between Comfort and Sport is one fade, in and out, together with ETA Bar, instead of dark gaps and pieces appearing one by one. Quick flicks of the drive mode settle right.
+- **Beside the original:** it has its own id, takes the original's settings over once, and stays off while the original runs.
+
+**Needs** the *Cluster renderer* tool. · [More about Sport Themes](apps/aref_themes/README.md)
 
 ### Car Lyrics
 
@@ -175,6 +185,7 @@ No app here codes a control unit, clears faults, or sends anything to the engine
 | Leaving Check, Drive Replay | doors, windows, position, speed | nothing |
 | Car Lyrics | the song playing | the song's position, when you tap a line. Draws on the HUD if you turn that on |
 | ETA Bar, HUD | route, song, driving data | nothing in the car. They draw on the cluster and HUD |
+| Sport Themes | driving mode, speed, rpm, temperatures, tyre data, the engine unit's boost and fuel (read requests) | nothing in the car. It draws on the cluster, and moves ETA Bar's map to the HUD in Sport |
 | Start Climate | cabin temperature, car state | climate temperature, seat and wheel heat. Only while stopped |
 | Cabin Light | driving mode, doors, turn signals | the ambient light. Its optional exterior light effects are for private property only |
 | Tire Setup | tire monitor | the same settings as BMW's tire menu. Only parked, and only after you allow it |

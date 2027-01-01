@@ -29,6 +29,7 @@ class OverlayOutput {
    if(backend==='converter')await this.alsa.checkConverterStream();else if(backend==='alsa')await this.alsa.checkOverlay();
    this.profile=await this.probe.inventory();
    trace.route(this.profile);
+   if(this.o.hybrid&&this.profile.sourceID!==1048)throw Error('Overlay 1048 unavailable');
    if(live&&!live())throw Error('Overlay playback cancelled');
    if(backend!=='alsa'&&backend!=='converter')this.mp=await this.s.createOverlayPlayer();
    if(live&&!live())throw Error('Overlay playback cancelled');

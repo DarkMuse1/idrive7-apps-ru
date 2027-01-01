@@ -13,6 +13,7 @@ class PulseOutput {
  constructor(service,options){
   this.s=service;this.o=options||{};this.root=this.o.root||'/var/opt/bmwcaminfo-voice/current';this.read=this.o.read||(n=>fs.readFileSync(path.join(this.root,'pcm',n)));
   this.now=this.o.now||Date.now;this.sleep=this.o.sleep||sleep;this.route=this.o.pulseRoute||new OverlayOutput(service,this.o);
+  if(this.o.hybrid)this.activity=new (require('./hybrid-output').Activity)(this.o);
   this.pro=!!this.o.pro;this.clean=this.pro||!!this.o.clean;
   if(this.pro){
    this.o=Object.assign({},this.o,{clean:true});
@@ -94,6 +95,7 @@ class PulseOutput {
  }
  prewarm(){
   if(!this.pro||this.closed||this.running||this.cooling||this.now()<this.retryWarmAt||this.now()<this.retryAt)return false;
+  if(this.activity)this.activity.observe();
   this.warmStats.predictions++;
   if(!this.warmTask){
    const task=this.warmTask=this.prepare();
@@ -111,6 +113,11 @@ class PulseOutput {
   return this.cooling;
  }
  async run(){
+  if(!this.activity)return this.runOverlay();
+  this.hybrid=new (require('./hybrid-output').Hybrid)(this);
+  return this.hybrid.run();
+ }
+ async runOverlay(guard){
   let rt,connected=false,failure=null,detached=false;
   const start=this.now();
   this.voice.interrupted=this.beep.interrupted=false;
@@ -120,7 +127,7 @@ class PulseOutput {
    record.backend=this.pro?'pulse-pro':'pulse-clean';
    if(this.demo)record.intervals=this.demo.intervals;
   }
-  const live=()=>!this.closed&&!!this.pending();
+  const live=()=>!this.closed&&!(guard&&guard.block)&&!!this.pending();
   try{
    if(this.pro){
     if(this.cooling)await this.cooling;
@@ -134,7 +141,9 @@ class PulseOutput {
    }
    this.runtime=rt=rt||this.makeRuntime();
    if(!detached)await rt.check();
-   await this.route.waitAvailable(live);if(!live())return;
+   await this.route.waitAvailable(live);
+   if(guard){await guard.routes();if(guard.block){guard.skip();return;}}
+   if(!live())return;
    const speech=!!(this.voice.speech||this.voice.jobs.length);
    const beeping=this.beep.live()||!!this.demo;
    await this.route.connectAudio('converter',live,speech?(beeping?'both':'voice'):'beeper',record.backend);connected=true;
@@ -151,10 +160,15 @@ class PulseOutput {
     }
    }
    if(!detached)await rt.start(live);
+   if(guard){await guard.routes();if(guard.block){guard.skip();return;}}
    if(this.pro)this.warmStats.state='playing';
    this.s.lastError=null;this.s.ready=true;
    let idle=0,last=this.now(),next=last;this.duck=1;
    while(!this.closed){
+    if(guard){
+     guard.watch();
+     if(guard.block){guard.skip();record.interrupted=true;return;}
+    }
     // A phrase may have left the mixer but still be waiting for device acknowledgement.
     if(this.completions.length)this.completions=this.completions.filter(j=>{
      if(!j.permit||!j.permit.cancelled||!j.permit.cancelled())return true;
@@ -209,7 +223,7 @@ class PulseOutput {
   }
  }
  async finishSession(){if(this.pending())throw Error('Audio busy; wait for voice and beeper');if(this.running)await this.running;}
- async close(){this.closed=true;this.voice.fail('Audio service stopped');if(!this.clean)this.beep.fail('Audio service stopped');if(this.pro)await this.cool();if(this.runtime)await this.runtime.close();if(this.running)await this.running;}
+ async close(){this.closed=true;if(this.activity)this.activity.stop();this.voice.fail('Audio service stopped');if(!this.clean)this.beep.fail('Audio service stopped');if(this.pro)await this.cool();if(this.runtime)await this.runtime.close();if(this.running)await this.running;}
 }
 function createPulseOutput(s,o){return require('./music-ducker').wrapOutput(new PulseOutput(s,o),s,o);}
 async function testPulseOutput(s,o,alive){
@@ -223,7 +237,10 @@ async function testPulseOutput(s,o,alive){
   const result=await out.speak(require('./speech-language').file('camera-500.m4a',o.language),40,{live});if(!result.ok)throw Error(result.error||'PulseAudio cancelled');
   await (o.sleep||sleep)(1000);clearInterval(timer);timer=null;out.clear(owner);if(out.running)await out.running;
   if(beatError)throw beatError;if(!live())throw Error('PulseAudio test cancelled');if(s.lastError)throw Error(s.lastError);
-  const p=out.route.profile;return {sourceID:p.sourceID,sinkID:p.sinkID,stream:s.pulseDiagnostics,outputMechanism:o.clean?'private-pulseaudio-single-stream':'private-pulseaudio-two-streams'};
+  const h=out.hybrid;
+  if(h&&h.row.skipped)throw Error('DSP test skipped: '+h.row.skipped);
+  const p=h?h.profile:out.route.profile;
+  return {sourceID:p.sourceID,sinkID:p.sinkID,stream:s.pulseDiagnostics,outputMechanism:h&&h.row.route==='dsp'?'carplay-dsp':o.clean?'private-pulseaudio-single-stream':'private-pulseaudio-two-streams'};
  }finally{if(timer)clearInterval(timer);await out.close();}
 }
 module.exports={PulseOutput,createPulseOutput,testPulseOutput};

@@ -50,13 +50,14 @@ class MusicDucker {
    return this.control=c;
   }catch(e){this.retryAt=this.now()+60000;throw e;}
  }
- async inventory(){
+ async inventory(hybrid){
   const lists=await Promise.all(['listOfMainSources','listOfMainSinks','listOfMainConnections'].map(k=>readList(this.s.cc,k,700)));
   if(lists.some(a=>a.length>256))throw Error('Music inventory exceeds limit');
   const sinks=lists[1].filter(s=>s.name==='MediaSink_Front');
   if(sinks.length!==1||!valid(sinks[0].sinkID))throw Error('Front music sink is ambiguous');
   const sources=lists[0],routes=lists[2],active=sources.filter(s=>musicName(s.name)&&valid(s.sourceID)&&sources.filter(x=>x.sourceID===s.sourceID||x.name===s.name).length===1&&routes.some(r=>r.sourceID===s.sourceID&&r.sinkID===sinks[0].sinkID&&connected(r)));
   if(active.length>8)throw Error('Too many active music sources');
+  if(hybrid&&require('./hybrid-output').callActive(sources,routes))return {sources,active:[]};
   return {sources,active};
  }
  async value(id,p){const rows=(await this.control.read(id)).filter(x=>x.type===p.type);if(rows.length!==1)throw Error('Music offset missing or ambiguous');return rows[0].value;}
@@ -81,7 +82,7 @@ class MusicDucker {
  async reconcile(token){
   if(fs.existsSync(this.legacyJournal))throw Error('Previous engineering ducking recovery is pending; new attenuation deferred');
   await this.load();await this.getControl();
-  const inv=await this.inventory();
+  const inv=await this.inventory(token.hybrid);
   for(const e of this.entries.slice()){
    if(!token.allow||e.uncertain||!inv.active.some(s=>s.sourceID===e.sourceID&&s.name===e.name))await this.restore(e,inv.sources);
    else if(await this.value(e.sourceID,e.property)!==e.applied){
@@ -98,7 +99,7 @@ class MusicDucker {
    const property=candidates[0],original=await this.value(source.sourceID,property),applied=original-6*property.units;
    if(!Number.isInteger(original)||original>12*property.units||applied<-60*property.units){token.excluded.add(source.sourceID);this.event('unsupported',source.name+': offset out of range');continue;}
    // Recheck route and value immediately before mutation; a source switch is not a pause command.
-   const check=await this.inventory();if(!check.active.some(s=>s.sourceID===source.sourceID&&s.name===source.name))continue;
+   const check=await this.inventory(token.hybrid);if(!check.active.some(s=>s.sourceID===source.sourceID&&s.name===source.name))continue;
    if(await this.value(source.sourceID,property)!==original)continue;
    if(!token.allow||this.closed)break;
    const entry={sourceID:source.sourceID,name:source.name,property,original,applied,uncertain:true};
@@ -110,7 +111,7 @@ class MusicDucker {
    this.status.apiConfirmed=true;this.status.sources=this.entries.map(e=>e.name);this.event('ducked',source.name+' -6 dB');
   }
  }
- async withVoice(permit,run,tailMs,mix){
+ async withVoice(permit,run,tailMs,mix,hybrid){
   if(this.closed)return {ok:false,error:'Audio service stopping'};
   if(this.pending>=2)return {ok:false,retryable:true,error:'Voice queue busy'};
   this.pending++;
@@ -127,7 +128,7 @@ class MusicDucker {
    }
    clearTimeout(this.recoveryTimer);this.recoveryTimer=null;
    this.status.apiConfirmed=false;this.status.sources=[];
-   const token={allow:true,excluded:new Set()};this.token=token;let poll=null,watch=null,waiting=false,budget;
+   const token={allow:true,excluded:new Set(),hybrid};this.token=token;let poll=null,watch=null,waiting=false,budget;
    try{
     const prepare=this.serial(async()=>{await this.recover();await this.reconcile(token);}).catch(e=>{token.allow=false;this.event('unavailable',e.message);});
     // Slow/unsupported OEM control must not hold up a camera warning. A late write
@@ -162,7 +163,7 @@ function wrapOutput(output,service,options){
   const mix=require('./mixer-settings').get(service,options);
   if(volume===0||mix.voice===0)return Promise.resolve(require('./overlay-history').muted(service,'voice'));
   const run=()=>speak(file,volume,permit);
-  return service.musicDucker&&volume>0?service.musicDucker.withVoice(permit,run,600,mix):run();
+  return service.musicDucker&&volume>0?service.musicDucker.withVoice(permit,run,600,mix,!!output.activity):run();
  };
  output.musicDuckWrapped=true;return output;
 }
